@@ -191,6 +191,8 @@ Grilled with Frank on 2026-11-16 in a separate session; this part records it, th
 
 ### E. Journeys (amendment, proposed 2026-11-18)
 
+> **Amended by [ADR-040](./ADR-040-registration-flowchart-answers-and-routing.md) (2026-11-30, proposed)** for the Mailberatung check-in: one registration flowchart with branches replaces the questionnaires per topic and per link and the journeys per topic (decisions 15 to 17, 25 to 27); pages replace one question per screen (41); three blocks replace the postcode and centre pair (24, 30, 36); registration answers are a frozen record per session (9, 11, 22). On board and arrival stay as decided here.
+
 Frank's review of 2026-11-17 and his sketch of 2026-11-18 (`paths`): the registration part was too coarse. Topics must be reachable both in the registration and by link, with different questions; postcode and e-mail are building blocks, not switches; and the editor must see the advice seeker's way as a whole.
 
 23. **A journey is the way one person takes through one conversation type**, in three phases named after a flight:
