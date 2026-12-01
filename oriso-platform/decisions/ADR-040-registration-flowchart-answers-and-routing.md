@@ -15,6 +15,7 @@
     - It also answers ADR-036 open question 3 (decision 13) and drops the "link only" topic switch (decision 7). Everything else in ADR-036 stays, including the on-board and arrival phases and decisions 38 to 40.
 - **Related:** [ADR-014](ADR-014-shared-legal-text-objects-multi-topic-agencies-topic-before-consent.md) decision 5 (topic and centre before consent), [ADR-029](ADR-029-direct-links-knock-first-admission-and-temporary-accounts.md) (direct links, temporary accounts), [ADR-035](ADR-035-read-only-statistics-reader-role.md) (statistics reader).
 - **Issues:** [ORISO-Admin#1702](https://github.com/OpenResilienceInitiative/ORISO-Admin/issues/1702), epic [ORISO-Admin#1565](https://github.com/OpenResilienceInitiative/ORISO-Admin/issues/1565), [ORISO-Frontend#2333](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2333), [ORISO-UserService#1789](https://github.com/OpenResilienceInitiative/ORISO-UserService/issues/1789), [ORISO-Frontend#2526](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2526), [ORISO-Frontend#2527](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2527).
+- **Pull requests:** [ORISO-Admin#1705](https://github.com/OpenResilienceInitiative/ORISO-Admin/pull/1705), [ORISO-Frontend#2655](https://github.com/OpenResilienceInitiative/ORISO-Frontend/pull/2655), [ORISO-UserService#1821](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1821) (drafts until this ADR is accepted).
 
 ## Context
 
