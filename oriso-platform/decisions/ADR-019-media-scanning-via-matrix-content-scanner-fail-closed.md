@@ -1,6 +1,6 @@
 # ADR-019 — Media scanning via matrix-content-scanner, fail-closed, pluggable AI check
 
-**Status:** Accepted · **Date:** 2026-07-18
+**Status:** Accepted · **Date:** 2026-07-18 · **Amended:** 2026-12-01 (E2EE addendum, see the end)
 
 > **Renumbered 2026-08-08 from ADR-014 (ORISO-Docs#73).** Two accepted ADRs both carried
 > the number 014, so every cross-reference to "ADR-014" was ambiguous. The later of the two —
@@ -67,6 +67,65 @@ human verdict.
 - Scan-on-download adds latency on first open of a file; mitigated by scanning
   eagerly and caching verdicts (scanner behaviour).
 - Mistral becomes a KDG/AVV-documented sub-processor until self-hosting lands.
-- If Matrix E2E encryption is enabled later, the scanner's encrypted-media
+- ~~If Matrix E2E encryption is enabled later, the scanner's encrypted-media
   support must be wired into the clients (key forwarding) — tracked in the chat
-  rebuild epic, not here.
+  rebuild epic, not here.~~ Superseded: E2EE is permanently on and the key
+  forwarding is built. See the addendum below.
+
+## Addendum 2026-12-01 — E2EE is permanently on: encrypted media via key forwarding
+
+**Tracking:** ORISO-Frontend#1072 (epic ORISO-Admin#366, phase 2) · **Code:** ORISO-Frontend
+`src/services/mediaContentScanner.ts` (merged via ORISO-Frontend#1075 and follow-ups, on `dev`).
+
+### Changed context
+
+The decision above was written while Matrix crypto was off. Matrix E2EE is now permanently on.
+A plain proxy-GET scanner sees only ciphertext: it cannot scan it, and in a fail-open setup it
+would clear everything while the platform reported itself protected. The download-path
+enforcement chosen above therefore needs the scanner's encrypted-media protocol.
+
+### Mechanism
+
+1. The client fetches the scanner's public key (`GET {scanner}/public_key`, no redirects).
+2. It seals the attachment's `EncryptedFile` metadata (the file's decryption keys) to that key
+   with Olm public-key encryption (`PkEncryption`, Curve25519).
+3. It POSTs `{"encrypted_body": …}` to `{scanner}/download_encrypted` with the user's Matrix
+   access token. The scanner fetches the ciphertext, decrypts, runs the scan script (ClamAV, then
+   the optional image check) and returns the file only if it is clean.
+4. The client decrypts the returned bytes locally with the same keys and renders them.
+5. Unencrypted legacy media takes the same scanner through `{scanner}/download/{server}/{mediaId}`,
+   so no class of media keeps a route nothing inspects.
+
+### Hard properties (pinned by unit tests in the Frontend)
+
+- **Keys never travel unsealed.** The protocol also accepts a plain `file` body; ORISO never uses
+  it. If the public key cannot be fetched, the attachment stays withheld.
+- **Same origin only.** The client forwards keys and the access token only to a scanner on the
+  homeserver's origin.
+- **No verdict means withheld (fail-closed).** Unreachable scanner, timeout, unreadable answer,
+  media repository down, or a response that does not decrypt: no image is rendered and no file
+  is linked. The UI distinguishes *rejected* (`MCS_MEDIA_NOT_CLEAN`, `MCS_MIME_TYPE_FORBIDDEN`)
+  from *not judged* (error); both withhold the file.
+- **A scanner verdict outranks event metadata.** It is the only judgement made on the actual
+  bytes, so a sender cannot annotate their own file into visibility.
+- **`download_encrypted`, not `scan_encrypted`.** The delivered bytes are the ones that were
+  scanned; a verdict-only call would let the client fetch different bytes afterwards.
+
+### Trade-off accepted
+
+The scanner briefly holds the plaintext of each attachment it scans. That is inherent to
+server-side scanning of end-to-end encrypted content and is the reason the scanner runs inside
+the cluster, on the homeserver's origin, with the AI check replaceable by a self-hosted model
+(see Decision, property 2). The KDG/AVV documentation must describe the scanner as a component
+that processes attachment plaintext.
+
+### Still open (not covered by this addendum)
+
+- **Runtime activation.** The client code is inert until an environment sets the scanner URL in
+  the Frontend runtime configuration. As of 2026-12-01 no environment deploys the scanner; the
+  Dev overlay leaves it absent. Activation needs a decision on the environment and operator
+  approval (ORISO-Helm#305 for Pre-Dev).
+- **Runtime acceptance** from ORISO-Frontend#1072: an encrypted clean image receives a real ClamAV
+  verdict, and EICAR inside an encrypted room is blocked server-side. This can only be shown once
+  a scanner runs.
+
