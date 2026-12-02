@@ -58,9 +58,11 @@ jobs:
           curl -fsS -m 20 https://understand.oriso.org/refresh-attempt.json -o "$tmp/receipt.json" || rm -f "$tmp/receipt.json"
           latest=$(gh release view --repo OpenResilienceInitiative/ORISO-Helm --json tagName -q .tagName 2>/dev/null || true)
           printf '{"conclusion":"%s","event":"%s"}' "$TRIGGER_CONCLUSION" "$TRIGGER_EVENT" > "$tmp/run.json"
-          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$TITLE\" in:title" --json number,title --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")
+          # Only the bot's own issue and comments carry alarm state; text by people cannot silence it.
+          bot='select(.author.login == "github-actions" or .author.login == "app/github-actions" or .author.login == "github-actions[bot]")'
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$TITLE\" in:title" --json number,title,author --jq "[.[] | select(.title == \"$TITLE\") | $bot][0].number // empty")
           if [ -n "$number" ]; then
-            gh issue view "$number" --repo "$GITHUB_REPOSITORY" --json number,body,comments --jq '{number, body, comments: [.comments[].body]}' > "$tmp/issue.json"
+            gh issue view "$number" --repo "$GITHUB_REPOSITORY" --json number,body,comments --jq "{number, body, comments: [.comments[] | $bot | .body]}" > "$tmp/issue.json"
           else echo '{}' > "$tmp/issue.json"; fi
           node tools/understand-anything/site/hub/release-alarm.mjs --receipt "$tmp/receipt.json" --latest "$latest" --run "$tmp/run.json" --issue "$tmp/issue.json" --run-url "$run_url" > "$tmp/plan.json"
           action=$(jq -r .action "$tmp/plan.json"); live=$(jq -r .live "$tmp/plan.json"); code=$(jq -r .errorCode "$tmp/plan.json")
