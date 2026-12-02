@@ -62,6 +62,9 @@ not its `_artifacts/` subfolder). The series was re-synchronised on 2026-08-17 f
 - [`ADR-038-one-user-id-rule-for-all-advice-seekers.md`](ADR-038-one-user-id-rule-for-all-advice-seekers.md)
   — proposed 2026-11-21 (ORISO-UserService#1697, ORISO-Frontend#2347). One User-ID rule for every advice seeker, guests included: names from the guest identity catalog, guests recognised by registration type instead of the `anon_`/`Anonymous-` prefix, one creation path, legacy names kept, a CI guard against new prefix checks. Extends ADR-029 §3.
 
+- [`ADR-041-generated-display-name-and-user-id-for-every-advice-seeker.md`](ADR-041-generated-display-name-and-user-id-for-every-advice-seeker.md)
+  — accepted by the product owner 2026-12-02 (ORISO-Frontend#2346, ORISO-Admin#1527 checkpoint 8). One roll gives a readable display name (spaces allowed) and a unique User-ID shown underneath, both read-only once the account exists; only the Frontend rolls, UserService rejects a missing name; no `anon_`/"Anonymous" anywhere; free typing stays an off-by-default Träger option. Extends ADR-038; supersedes ADR-039 decision 1 (open PR #296).
+
 - Amendments 2026-11-17 (ORISO-UserService#1662, ORISO-Frontend#2287): **ADR-029** — guest account
   mode per link (delete after session, guests choose, permanent) with platform/Träger caps,
   keep-account by entry mode, no e-mail for temporary accounts, guest links for group calls.

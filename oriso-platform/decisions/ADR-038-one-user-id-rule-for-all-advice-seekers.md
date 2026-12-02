@@ -2,6 +2,7 @@
 
 - **Status:** Proposed for product and engineering review, 21 November 2026.
 - **Decision owner:** Frank Gerhardt (product owner).
+- **Extended by:** [ADR-041](ADR-041-generated-display-name-and-user-id-for-every-advice-seeker.md) (display name and User-ID from one roll; the server never rolls a name).
 - **Extends:** [ADR-029 §3](ADR-029-direct-links-knock-first-admission-and-temporary-accounts.md#3-temporary-accounts-always-have-a-username-and-a-password) (temporary accounts always have a unique username and a password).
 - **Issues:** epic [ORISO-Frontend#2346](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2346), [ORISO-UserService#1696](https://github.com/OpenResilienceInitiative/ORISO-UserService/issues/1696), [ORISO-UserService#1697](https://github.com/OpenResilienceInitiative/ORISO-UserService/issues/1697), [ORISO-Frontend#2347](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2347), [ORISO-UserService#1745](https://github.com/OpenResilienceInitiative/ORISO-UserService/issues/1745), [ORISO-UserService#1183](https://github.com/OpenResilienceInitiative/ORISO-UserService/issues/1183).
 
