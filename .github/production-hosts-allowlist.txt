@@ -113,6 +113,8 @@ tools/understand-anything/site/hub/index.html # ORISO own public host, artifact 
 tools/understand-anything/site/hub/render-features.mjs # ORISO own public host, artifact origin or deliberate publication regression fixture
 tools/understand-anything/site/hub/test/hub.test.mjs # ORISO own public host, artifact origin or deliberate publication regression fixture
 .github/workflows/ua-public-site.yml # ORISO own public installation binding or deliberate publication regression fixture
+.github/workflows/ua-release-alarm.yml # alarm that reads the receipt of ORISO own public Understand site
+tools/understand-anything/site/hub/release-alarm.mjs # same
 tools/truth-chain/requirements-reconciliation.json # ORISO own public installation binding or deliberate publication regression fixture
 tools/understand-anything/hosted-viewer/configure-source-mounts.py # ORISO own public installation binding or deliberate publication regression fixture
 tools/understand-anything/hosted-viewer/consumer_test.py # ORISO own public installation binding or deliberate publication regression fixture
