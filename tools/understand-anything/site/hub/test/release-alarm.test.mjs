@@ -20,6 +20,15 @@ test('assess: live, failed receipt, behind, unreadable, failed release run', () 
   assert.equal(assess({receipt: ok, latestRelease: 'v2.0.18', run: {conclusion: 'failure', event: 'pull_request'}}).live, true);
 });
 
+test('assess: a receipt cannot establish freshness when the latest release is unavailable', () => {
+  for (const latestRelease of [null, 'unavailable']) {
+    const assessment = assess({receipt: ok, latestRelease});
+    assert.equal(assessment.live, false);
+    assert.equal(assessment.errorCode, 'LATEST_RELEASE_UNREADABLE');
+    assert.equal(plan({assessment, issue: null, runUrl: 'unknown'}).action, 'create');
+  }
+});
+
 test('plan: open once, comment on change only, comment recovered, never close', () => {
   const runUrl = 'https://github.com/x/y/actions/runs/1';
   const down = assess({receipt: failed, latestRelease: 'v2.0.18'});

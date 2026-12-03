@@ -39,8 +39,10 @@ export function assess({receipt, latestRelease, run}) {
   if (run && run.conclusion && run.conclusion !== 'success' && ['repository_dispatch', 'workflow_dispatch'].includes(run.event)) {
     return {...base, live: false, errorCode: 'RELEASE_RUN_FAILED'};
   }
-  if (latestRelease && compareVersions(installed, latestRelease) === null) return {...base, live: false, errorCode: 'INSTALLED_VERSION_UNKNOWN'};
-  if (latestRelease && compareVersions(installed, latestRelease) < 0) return {...base, live: false, errorCode: 'RELEASE_BEHIND'};
+  if (!parseVersion(latestRelease)) return {...base, live: false, errorCode: 'LATEST_RELEASE_UNREADABLE'};
+  const comparison = compareVersions(installed, latestRelease);
+  if (comparison === null) return {...base, live: false, errorCode: 'INSTALLED_VERSION_UNKNOWN'};
+  if (comparison < 0) return {...base, live: false, errorCode: 'RELEASE_BEHIND'};
   return {...base, live: true, errorCode: 'NONE'};
 }
 
@@ -83,7 +85,7 @@ export function plan({assessment: a, issue, runUrl}) {
       table,
       '',
       'Where to look: the latest run of `ua-public-site.yml` (jobs `consume` and `record-attempt`) and the public receipt https://understand.oriso.org/refresh-attempt.json. '
-        + 'Error codes `INSTALLATION_FAILED` and `READBACK_FAILED` usually point at the server (nginx / viewer containers), `GENERATION_FAILED` at the graph build, `RELEASE_BEHIND` at a release that never reached the site.',
+        + 'Error codes `INSTALLATION_FAILED` and `READBACK_FAILED` usually point at the server (nginx / viewer containers), `GENERATION_FAILED` at the graph build, `RELEASE_BEHIND` at a release that never reached the site. `LATEST_RELEASE_UNREADABLE` means the check could not read a version from ORISO-Helm Releases.',
       '',
       'This issue was opened by the `ua-release-alarm.yml` workflow. It comments here when the failure changes and when the site recovers; it never closes the issue.',
     ].join('\n')};

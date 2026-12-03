@@ -51,7 +51,7 @@ jobs:
           TRIGGER_EVENT: ${{ github.event.workflow_run.event }}
           TRIGGER_URL: ${{ github.event.workflow_run.html_url }}
         run: |
-          set -uo pipefail
+          set -euo pipefail
           tmp="$RUNNER_TEMP/alarm"; mkdir -p "$tmp"
           run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           [ -n "$TRIGGER_URL" ] && run_url="$TRIGGER_URL (checked by $run_url)"
