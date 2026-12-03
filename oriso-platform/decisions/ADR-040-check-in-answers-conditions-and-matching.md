@@ -43,7 +43,7 @@ Building a real check-in for an addiction counselling installation shows four mo
     - `answer`: the chosen options of a single or multiple choice question include one of the listed options.
 
     The core steps "Thema wählen", "Beratungsstelle wählen", "Benutzername und Passwort" and "Einwilligung" cannot carry a condition, so a check-in can never end without them. A condition is part of the step's meaning. The rules function of decision 36 checks it in the Admin, and UserService checks it again when the journey is stored.
-3. **The check-in follows the answers live.** A step whose condition fails is skipped; the stepper, "Weiter" and "Zurück" only know the shown steps. Inside a shown step, the questions still come one per screen (decision 41). Answers of a skipped step are dropped by the Frontend and ignored by the server. In the Admin, the condition is edited in the step dialog, and the step card shows that it has one.
+3. **The check-in follows the answers live.** A step whose condition fails is skipped; the stepper, "Weiter" and "Zurück" only know the shown steps. Inside a shown step that has a screen of its own, the questions still come one per screen (decision 41); linked steps share a screen (decision 17). Answers of a skipped step are dropped by the Frontend and ignored by the server. In the Admin, the condition is edited in the step dialog, and the step card shows that it has one.
 
 ### Add-ons
 
@@ -97,7 +97,8 @@ The checks below are one contract. UserService applies them; the Admin's rules f
     - a question id is unique within the whole journey, not only within its step;
     - a question's version never goes below the stored version of the same question;
     - an add-on is one the platform knows (`age`, `state`, `accountCompletion`, `gender`, `topics`, `language`);
-    - a Mailberatung check-in that has steps keeps "Thema wählen", "Benutzername und Passwort" and "Einwilligung".
+    - a Mailberatung check-in that has steps keeps "Thema wählen", "Benutzername und Passwort" and "Einwilligung";
+    - `withPrevious` is a boolean, set only on a check-in step that is not the first, and only when that step and the one before it may share a screen (decision 17).
 16. **Registering.** UserService checks the check-in answers before the account is created:
     - conditions are evaluated again against the stored journey; answers of skipped steps are dropped;
     - gender is one of female, male, diverse or not stated;
@@ -107,6 +108,10 @@ The checks below are one contract. UserService applies them; the Admin's rules f
     - free text is kept only for free text questions, and for "Etwas anderes" when the question offers it and the person chose it; one text holds at most 2000 characters, a longer one is refused;
     - the main topic is a registration topic of the journey, or a topic of the link the person came by; the ticked topics lie within the same set;
     - the centre fits (decision 10).
+
+### Screens
+
+17. **Neighbouring steps can share a screen.** A check-in step may carry `withPrevious: true`: it is shown on the same screen as the step before it. A screen is a run of steps joined this way. Questions, the add-ons that ask something (age, state, gender, further topics, language) and the postcode may share a screen; "Thema wählen", "Beratungsstelle wählen" and the account steps always have a screen of their own. Each step keeps its own condition, and a step on a shared screen appears or disappears live when an answer above it on the same screen changes; a screen whose steps are all skipped is skipped. On a shared screen a question step shows all its questions at once, and "Weiter" waits until every shown step on it is complete. The stepper shows one entry per screen. In the Admin a link button between two steps joins them, and moving or removing a step keeps the remaining links valid. Screens exist only in the Frontend and the Admin: the server stores and checks answers per step as before.
 
 ## Consequences
 
@@ -141,4 +146,5 @@ The checks below are one contract. UserService applies them; the Admin's rules f
 - Postcode: with a postcode step, a postcode inside one centre's area offers only centres whose areas hold it, a topic narrows that list further, and a postcode no centre covers offers no centre.
 - Each check of decisions 15 and 16 has a test in UserService, and the save checks the same test in the Admin; a forged registration that breaks one of them is refused with 400 and creates no account.
 - A counsellor of another Beratungsstelle is refused the record; deleting the account deletes it.
+- Screens: age and gender linked show on one screen and "Weiter" waits for both; a question linked with "Weitere Themen" shows both at once; linking "Beratungsstelle wählen" to the step before it is refused on save.
 - In every entry path (registration, link with and without centre, old `?aid=` link) topic and centre are known before the consent step.
