@@ -4,7 +4,6 @@
 - **Date:** 2026-12-02
 - **Decision owners:** Björn Ludwig and Christine Bussian (technical product owners).
 - **Amends:** [ADR-036](ADR-036-configurable-conversation-modules-and-one-question-model.md) part E for the check-in of Mailberatung (`AGENCY_COUNSELLING`):
-    - decision 15 and the rule that "Thema wählen" always comes first: the topic step may move (decision 1);
     - decision 24: check-in steps may carry a condition (decisions 2 and 3);
     - decisions 11 and 22: what happens to an answer is set per question (decisions 5 to 8);
     - decision 30 and the three postcode blocks of ORISO-Frontend#2526: "Beratungsstelle wählen" no longer depends on the postcode, and the centres decide by their own criteria (decisions 9 to 13).
@@ -33,7 +32,7 @@ Building a real check-in for an addiction counselling installation shows four mo
 
 ### Order
 
-1. **The topic step may move.** "Thema wählen" may sit anywhere in the check-in, after other steps. Because the topic then no longer picks the journey, a journey that asks the topic later must be the only journey with a registration route, and it routes every registration topic. The server refuses a save that breaks this. Link journeys are not affected: their link preselects the topic, and the topic step is skipped (`preselected`). When the add-on "Weitere Themen" (decision 4) comes before the topic step, the topic step offers only the topics the person ticked.
+1. **"Thema wählen" stays the first check-in step** (keeps ADR-036 decision 15). The topic picks the journey, so it is asked before anything the journey asks. The Admin pins the step to the top of the check-in and the server refuses a save that puts another step before it. Link journeys are not affected: their link preselects the topic, and the topic step is skipped (`preselected`). A first draft let the topic move later in the check-in; it was dropped for simplicity, since it allowed only one registration journey (see Rejected).
 
 ### Conditional steps
 
@@ -130,7 +129,8 @@ The checks below are one contract. UserService applies them; the Admin's rules f
 
 ## Rejected
 
-- **One registration as a flowchart of pages, in its own tab** (the first draft of this ADR). It replaced the journeys editor, its travel names and one question per screen. Conditions on steps, the movable topic and matching by criteria give the same check-ins within the existing editor.
+- **One registration as a flowchart of pages, in its own tab** (the first draft of this ADR). It replaced the journeys editor, its travel names and one question per screen. Conditions on steps and matching by criteria give the same check-ins within the existing editor.
+- **A topic step that may move later in the check-in.** The topic picks the journey; asking it later works only when a single journey serves every registration topic. That restriction was judged not worth the extra rules and editor states.
 - **Routing rules on the journey that name Beratungsstellen.** The platform admin does not know which centre takes what, and the list breaks once many centres offer the same. The centre's own criteria scale and are kept by the Träger who knows them.
 - **Matching in the Frontend.** It would make every centre's criteria public, and the server could not refuse a centre that does not fit.
 - **One of three uses per question.** "For the counsellor and for the statistics" is the common case for age and gender; two switches cover it.
@@ -145,8 +145,8 @@ The checks below are one contract. UserService applies them; the Admin's rules f
 
 ## How we check it
 
-- Unit tests in Admin, Frontend, UserService and AgencyService cover the movable topic and its save rule, conditions (all and any, earlier steps only, steps that cannot be conditional), the uses and their version, the frozen record, the statistics rows without free text, the matching criteria, the fallback, outdated rules and the refusal of a check-in that finds no centre.
-- End to end: a check-in asks age, gender, reason and problems, then the main topic, which offers only the ticked problems; a step "Für Angehörige" appears only for relatives; the counsellor of the matched centre sees exactly the answers with the counsellor use.
+- Unit tests in Admin, Frontend, UserService and AgencyService cover the topic step as the first step and its save rule, conditions (all and any, earlier steps only, steps that cannot be conditional), the uses and their version, the frozen record, the statistics rows without free text, the matching criteria, the fallback, outdated rules and the refusal of a check-in that finds no centre.
+- End to end: a check-in asks the main topic, then age, gender, reason and further problems; a step "Für Angehörige" appears only for relatives; the counsellor of the matched centre sees exactly the answers with the counsellor use.
 - A centre with the criterion "only when Glücksspiel is ticked" is offered only then; a registration for it without that answer is refused by the server.
 - An answer with neither use is in no table and in no log.
 - Postcode: with a postcode step, a postcode inside one centre's area offers only centres whose areas hold it, a topic narrows that list further, and a postcode no centre covers offers no centre.
