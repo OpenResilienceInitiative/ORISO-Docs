@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Called only by the approved release consumer, inside activation.py's rollback boundary.
 set -euo pipefail
+# Name the failing step in the run log; activation.py only reports the exit code.
+trap 'echo "activate.sh failed at line $LINENO: $BASH_COMMAND" >&2' ERR
 printf 'installation\n' > "$RUNNER_TEMP/ua-activation-phase"
 python3 tools/understand-anything/install.py --runtime-root "$UNDERSTAND_RUNTIME_ROOT"
 python3 tools/understand-anything/hosted-viewer/consumer.py --generation "$RUNNER_TEMP/ua-artifact/generation" --source-root "$UNDERSTAND_SOURCE_ROOT"

@@ -1,0 +1,475 @@
+{
+  "about": "Known stale enrichment related paths (ratchet). check-enrichment-paths.mjs fails on any stale path not listed here and on any entry listed here that is no longer stale. Fix entries by updating the enrichment, then remove them; never add new ones by hand.",
+  "entries": [
+    {
+      "repository": "ORISO-Admin",
+      "owner": "concept:tenant-administration",
+      "path": "src/hooks/useTenantDataMutation.hook.ts"
+    },
+    {
+      "repository": "ORISO-Admin",
+      "owner": "concept:two-factor-authentication",
+      "path": "src/hooks/useTwoFactorSetupDeferral.hook.ts"
+    },
+    {
+      "repository": "ORISO-Admin",
+      "owner": "concept:two-factor-authentication",
+      "path": "src/utils/platformAdminTwoFactorGate.ts"
+    },
+    {
+      "repository": "ORISO-Admin",
+      "owner": "flow:platform-admin-creates-tenant",
+      "path": "src/api/tenant/addTenantData.ts"
+    },
+    {
+      "repository": "ORISO-Admin",
+      "owner": "flow:platform-admin-creates-tenant",
+      "path": "src/hooks/useTenantDataMutation.hook.ts"
+    },
+    {
+      "repository": "ORISO-AgencyService",
+      "owner": "flow:agency-deletion-purge",
+      "path": "src/main/java/de/caritas/cob/agencyservice/api/admin/validation/DeleteAgencyValidator.java"
+    },
+    {
+      "repository": "ORISO-ConsultingTypeService",
+      "owner": "concept:dpa-signing-mail",
+      "path": "src/main/java/de/caritas/cob/consultingtypeservice/api/controller/DpaSigningEmailController.java"
+    },
+    {
+      "repository": "ORISO-ConsultingTypeService",
+      "owner": "concept:dpa-signing-mail",
+      "path": "src/main/java/de/caritas/cob/consultingtypeservice/api/exception/SmtpSendException.java"
+    },
+    {
+      "repository": "ORISO-ConsultingTypeService",
+      "owner": "concept:dpa-signing-mail",
+      "path": "src/main/java/de/caritas/cob/consultingtypeservice/api/service/DpaSigningEmailService.java"
+    },
+    {
+      "repository": "ORISO-ConsultingTypeService",
+      "owner": "concept:dpa-signing-mail",
+      "path": "src/main/java/de/caritas/cob/consultingtypeservice/api/service/JakartaDpaMailTransport.java"
+    },
+    {
+      "repository": "ORISO-ConsultingTypeService",
+      "owner": "concept:tenant-context",
+      "path": "src/main/java/de/caritas/cob/consultingtypeservice/api/tenant/TenantAspect.java"
+    },
+    {
+      "repository": "ORISO-ConsultingTypeService",
+      "owner": "flow:dpa-signing-invitation",
+      "path": "src/main/java/de/caritas/cob/consultingtypeservice/api/controller/DpaSigningEmailController.java"
+    },
+    {
+      "repository": "ORISO-ConsultingTypeService",
+      "owner": "flow:dpa-signing-invitation",
+      "path": "src/main/java/de/caritas/cob/consultingtypeservice/api/exception/SmtpSendException.java"
+    },
+    {
+      "repository": "ORISO-ConsultingTypeService",
+      "owner": "flow:dpa-signing-invitation",
+      "path": "src/main/java/de/caritas/cob/consultingtypeservice/api/service/DpaMailSettings.java"
+    },
+    {
+      "repository": "ORISO-ConsultingTypeService",
+      "owner": "flow:dpa-signing-invitation",
+      "path": "src/main/java/de/caritas/cob/consultingtypeservice/api/service/DpaSigningEmailService.java"
+    },
+    {
+      "repository": "ORISO-ConsultingTypeService",
+      "owner": "flow:dpa-signing-invitation",
+      "path": "src/main/java/de/caritas/cob/consultingtypeservice/api/service/JakartaDpaMailTransport.java"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-001-006-counselling-modalities-as-modules",
+      "path": "site/content/docs/produkt/architecture-und-roles/architecture.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-001-006-counselling-modalities-as-modules",
+      "path": "site/content/docs/produkt/core-features/session-management.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-001-006-counselling-modalities-as-modules",
+      "path": "site/content/docs/produkt/flows-und-internals/data-model.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-002-silent-room-membership-access-curtain",
+      "path": "site/content/docs/plattform/core-systems/backend-services.md"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-002-silent-room-membership-access-curtain",
+      "path": "site/content/docs/produkt/architecture-und-roles/roles-permissions.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-002-silent-room-membership-access-curtain",
+      "path": "site/content/docs/produkt/core-features/handover.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-003-014-department-agency-topic",
+      "path": "site/content/docs/plattform/core-systems/database-and-data-model.md"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-003-014-department-agency-topic",
+      "path": "site/content/docs/plattform/platform-flows/tenant-lifecycle.md"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-004-matrix-sdk-megolm-under-custom-ui",
+      "path": "site/content/docs/betrieb/deployment/deploy-matrix.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-004-matrix-sdk-megolm-under-custom-ui",
+      "path": "site/content/docs/plattform/core-systems/frontend-admin-overview.md"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-004-matrix-sdk-megolm-under-custom-ui",
+      "path": "site/content/docs/produkt/core-features/index.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-005-matrix-federation-off",
+      "path": "site/content/docs/betrieb/architecture/infra.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-005-matrix-federation-off",
+      "path": "site/content/docs/betrieb/configuration-und-testing/dns-ssl.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-005-matrix-federation-off",
+      "path": "site/content/docs/betrieb/deployment/deploy-matrix.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-007-live-chat-liveness",
+      "path": "site/content/docs/plattform/core-systems/backend-services.md"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-007-live-chat-liveness",
+      "path": "site/content/docs/produkt/core-features/live-chat.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-007-live-chat-liveness",
+      "path": "site/content/docs/produkt/core-features/session-management.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-008-016-side-rooms-supervision-team-besprechung",
+      "path": "site/content/docs/produkt/architecture-und-roles/roles-permissions.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-008-016-side-rooms-supervision-team-besprechung",
+      "path": "site/content/docs/produkt/core-features/handover.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-009-010-platform-governed-configuration",
+      "path": "site/content/docs/plattform/core-systems/frontend-admin-overview.md"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-009-010-platform-governed-configuration",
+      "path": "site/content/docs/plattform/platform-flows/tenant-lifecycle.md"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-011-helm-only-single-domain-routing",
+      "path": "site/content/docs/betrieb/architecture/infra.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-011-helm-only-single-domain-routing",
+      "path": "site/content/docs/betrieb/deployment/deploy-nginx.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-011-helm-only-single-domain-routing",
+      "path": "site/content/docs/plattform/core-systems/kubernetes-deployment.md"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-011-helm-only-single-domain-routing",
+      "path": "site/content/docs/plattform/repository-graphs/ORISO-Helm.md"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-012-017-group-chat-and-native-threads",
+      "path": "site/content/docs/produkt/core-features/group-chats.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-012-017-group-chat-and-native-threads",
+      "path": "site/content/docs/produkt/flows-und-internals/internal-functionality.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-013-2fa-vendored-otp-spi",
+      "path": "site/content/docs/betrieb/deployment/configure-keycloak.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-013-2fa-vendored-otp-spi",
+      "path": "site/content/docs/plattform/core-systems/authentication-and-keycloak.md"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-013-2fa-vendored-otp-spi",
+      "path": "site/content/docs/plattform/repository-graphs/ORISO-Keycloak.md"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-015-019-media-flags-and-scanning",
+      "path": "site/content/docs/betrieb/operations/security-hardening.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-015-019-media-flags-and-scanning",
+      "path": "site/content/docs/produkt/core-features/index.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-018-erstantwort-carimat",
+      "path": "site/content/docs/plattform/core-systems/backend-services.md"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-018-erstantwort-carimat",
+      "path": "site/content/docs/produkt/core-features/notifications.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-018-erstantwort-carimat",
+      "path": "site/content/docs/produkt/flows-und-internals/user-flows.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-020-scheduled-calls-and-contact-calendar",
+      "path": "site/content/docs/betrieb/deployment/deploy-matrix.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-020-scheduled-calls-and-contact-calendar",
+      "path": "site/content/docs/produkt/core-features/index.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-020-scheduled-calls-and-contact-calendar",
+      "path": "site/content/docs/produkt/flows-und-internals/user-flows.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-021-022-023-legal-hierarchy-consent-and-governance",
+      "path": "site/content/docs/plattform/platform-flows/tenant-lifecycle.md"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "concept:adr-021-022-023-legal-hierarchy-consent-and-governance",
+      "path": "site/content/docs/produkt/flows-und-internals/user-flows.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "flow:consent-and-re-consent",
+      "path": "site/content/docs/produkt/core-features/live-chat.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "flow:consent-and-re-consent",
+      "path": "site/content/docs/produkt/design-und-quality/edge-cases.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "flow:deploy-an-environment",
+      "path": "site/content/docs/betrieb/configuration-und-testing/verification-testing.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "flow:deploy-an-environment",
+      "path": "site/content/docs/betrieb/deployment/deploy-backend-services.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "flow:deploy-an-environment",
+      "path": "site/content/docs/betrieb/getting-started/overview.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "flow:enquiry-to-accepted-case",
+      "path": "site/content/docs/produkt/core-features/session-management.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "flow:enquiry-to-accepted-case",
+      "path": "site/content/docs/produkt/flows-und-internals/user-flows.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "flow:handover-and-supervision-of-a-case",
+      "path": "site/content/docs/produkt/architecture-und-roles/roles-permissions.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "flow:handover-and-supervision-of-a-case",
+      "path": "site/content/docs/produkt/core-features/handover.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "flow:local-development-loop",
+      "path": "site/content/docs/betrieb/operations/coding-standards.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "flow:local-development-loop",
+      "path": "site/content/docs/plattform/operations/troubleshooting.md"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "flow:local-development-loop",
+      "path": "site/content/docs/plattform/platform-flows/local-development.md"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "flow:onboarding-a-traeger",
+      "path": "site/content/docs/plattform/platform-flows/tenant-lifecycle.md"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "flow:onboarding-a-traeger",
+      "path": "site/content/docs/plattform/platform-flows/user-management-flow.md"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "flow:read-the-docs-repository",
+      "path": "site/content/docs/index.mdx"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "flow:read-the-docs-repository",
+      "path": "site/content/docs/plattform/architecture-hub/overview.md"
+    },
+    {
+      "repository": "ORISO-Docs",
+      "owner": "flow:refresh-the-knowledge-graphs",
+      "path": "site/content/docs/plattform/graphs-und-diagrams/understand-anything-inventory.md"
+    },
+    {
+      "repository": "ORISO-Frontend",
+      "owner": "concept:anonymous-asker-identity",
+      "path": "src/components/anonymousChat/AnonymousChat.tsx"
+    },
+    {
+      "repository": "ORISO-Frontend",
+      "owner": "concept:bookings-and-appointments",
+      "path": "src/api/apiGetAppointmentsServiceBookingEventsByUserId.ts"
+    },
+    {
+      "repository": "ORISO-Frontend",
+      "owner": "concept:bookings-and-appointments",
+      "path": "src/api/apiGetConsultantAppointments.ts"
+    },
+    {
+      "repository": "ORISO-Frontend",
+      "owner": "concept:bookings-and-appointments",
+      "path": "src/containers/bookings/booking.routes.ts"
+    },
+    {
+      "repository": "ORISO-Frontend",
+      "owner": "concept:bookings-and-appointments",
+      "path": "src/containers/bookings/components/BookingEvents/bookingEvents.tsx"
+    },
+    {
+      "repository": "ORISO-Helm",
+      "owner": "concept:keycloak-subchart-theme",
+      "path": "restore-keycloak-settings.sh"
+    },
+    {
+      "repository": "ORISO-SigNoz",
+      "owner": "concept:observability-stack",
+      "path": "DEPLOYMENT.md"
+    },
+    {
+      "repository": "ORISO-SigNoz",
+      "owner": "concept:service-monitors",
+      "path": "MONITORING-GUIDE.md"
+    },
+    {
+      "repository": "ORISO-UserService",
+      "owner": "concept:appointments-booking",
+      "path": "src/main/java/de/caritas/cob/userservice/api/adapters/web/controller/AppointmentController.java"
+    },
+    {
+      "repository": "ORISO-UserService",
+      "owner": "concept:appointments-booking",
+      "path": "src/main/java/de/caritas/cob/userservice/api/config/apiclient/AppointmentConsultantServiceApiControllerFactory.java"
+    },
+    {
+      "repository": "ORISO-UserService",
+      "owner": "concept:appointments-booking",
+      "path": "src/main/java/de/caritas/cob/userservice/api/model/Appointment.java"
+    },
+    {
+      "repository": "ORISO-UserService",
+      "owner": "concept:appointments-booking",
+      "path": "src/main/java/de/caritas/cob/userservice/api/port/out/AppointmentRepository.java"
+    },
+    {
+      "repository": "ORISO-UserService",
+      "owner": "concept:appointments-booking",
+      "path": "src/main/java/de/caritas/cob/userservice/api/service/appointment/AppointmentService.java"
+    },
+    {
+      "repository": "ORISO-UserService",
+      "owner": "concept:notification-and-branded-email",
+      "path": "src/main/java/de/caritas/cob/userservice/api/service/email/layout/BrandedEmailLayoutRenderer.java"
+    },
+    {
+      "repository": "ORISO-UserService",
+      "owner": "concept:statistics-and-audit",
+      "path": "src/main/java/de/caritas/cob/userservice/api/service/statistics/StatisticsService.java"
+    },
+    {
+      "repository": "ORISO-UserService",
+      "owner": "flow:anonymous-conversation",
+      "path": "src/main/java/de/caritas/cob/userservice/api/conversation/service/user/anonymous/AnonymousUserCreatorService.java"
+    },
+    {
+      "repository": "ORISO-UserService",
+      "owner": "flow:appointment-to-enquiry",
+      "path": "documentation/APPOINTMENT_CLEANUP_REPLICA_SAFETY.md"
+    },
+    {
+      "repository": "ORISO-UserService",
+      "owner": "flow:appointment-to-enquiry",
+      "path": "src/main/java/de/caritas/cob/userservice/api/adapters/web/controller/AppointmentController.java"
+    },
+    {
+      "repository": "ORISO-UserService",
+      "owner": "flow:appointment-to-enquiry",
+      "path": "src/main/java/de/caritas/cob/userservice/api/port/out/AppointmentRepository.java"
+    },
+    {
+      "repository": "ORISO-UserService",
+      "owner": "flow:appointment-to-enquiry",
+      "path": "src/main/java/de/caritas/cob/userservice/api/service/appointment/AppointmentService.java"
+    },
+    {
+      "repository": "ORISO-UserService",
+      "owner": "flow:consultant-accepts-enquiry",
+      "path": "src/main/java/de/caritas/cob/userservice/api/service/statistics/event/AssignSessionStatisticsEvent.java"
+    }
+  ]
+}

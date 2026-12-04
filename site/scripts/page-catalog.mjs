@@ -59,3 +59,15 @@ export function validateFullCurrent(index) {
  if(c.currentPages!==c.completePairs || c.missing.length || c.stale.length)throw Error(`Current documentation translations incomplete: ${c.completePairs}/${c.currentPages} pairs, ${c.missing.length} missing, ${c.stale.length} stale`);
  return true;
 }
+// Every decision record on the branch must have a catalog page; otherwise docs.oriso.org drops it
+// silently (ADR-027..038 were missing for weeks because only catalogued pages were checked).
+export const decisionSourcePattern = /^ADR-\d{3}-.*\.md$/;
+export function uncataloguedDecisions(catalog, decisionFiles, dir='oriso-platform/decisions') {
+ const sources=new Set(catalog.pages.map(p=>p.source));
+ return decisionFiles.filter(name=>decisionSourcePattern.test(name)).map(name=>`${dir}/${name}`).filter(path=>!sources.has(path)).sort();
+}
+export function validateDecisionsCatalogued(catalog, decisionFiles) {
+ const missing=uncataloguedDecisions(catalog, decisionFiles);
+ if(missing.length)throw Error(`Decision records without a docs page (add them to site/page-catalog.json with de/en translations): ${missing.join(', ')}`);
+ return true;
+}

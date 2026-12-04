@@ -2717,7 +2717,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-002-silent-room-membership-and-access-control-curtain.md",
-      "sourceHash": "de277fa51642e82467355b8bf34c26b31aacdb086f6e8a565c4a32924291c059",
+      "sourceHash": "078ccb147a0f3c6728406765588a10515f1184afb364747991f4e3c07ea0926b",
       "locales": {
         "de": {
           "available": true,
@@ -2746,7 +2746,9 @@
             "addendum-2026-10-14--optional-explanations-with-a-per-reason-policy": "addendum-2026-10-14--optional-explanations-with-a-per-reason-policy",
             "nachtrag-2026-10-14--optionale-erläuterungen-mit-einer-richtlinie-je-grund": "addendum-2026-10-14--optional-explanations-with-a-per-reason-policy",
             "amendment-2026-11-14--late-joiners-see-messages-from-their-join-onwards": "amendment-2026-11-14--late-joiners-see-messages-from-their-join-onwards",
-            "nachtrag-2026-11-14--späte-beitretende-sehen-nachrichten-ab-ihrem-beitritt": "amendment-2026-11-14--late-joiners-see-messages-from-their-join-onwards"
+            "nachtrag-2026-11-14--späte-beitretende-sehen-nachrichten-ab-ihrem-beitritt": "amendment-2026-11-14--late-joiners-see-messages-from-their-join-onwards",
+            "amendment-2026-11-25--three-explanation-levels-per-reason-default-off": "amendment-2026-11-25--three-explanation-levels-per-reason-default-off",
+            "nachtrag-2026-11-25--drei-stufen-für-die-erläuterung-je-grund-standard-aus": "amendment-2026-11-25--three-explanation-levels-per-reason-default-off"
           }
         },
         "en": {
@@ -2764,11 +2766,12 @@
             "implementation-notes-added-2026-07-30-after-905-made-§1-live": "implementation-notes-added-2026-07-30-after-905-made-§1-live",
             "addendum-2026-09-05--case-handover-gains-a-push-direction-no-third-consent-gate-no-room-clearing": "addendum-2026-09-05--case-handover-gains-a-push-direction-no-third-consent-gate-no-room-clearing",
             "addendum-2026-10-14--optional-explanations-with-a-per-reason-policy": "addendum-2026-10-14--optional-explanations-with-a-per-reason-policy",
-            "amendment-2026-11-14--late-joiners-see-messages-from-their-join-onwards": "amendment-2026-11-14--late-joiners-see-messages-from-their-join-onwards"
+            "amendment-2026-11-14--late-joiners-see-messages-from-their-join-onwards": "amendment-2026-11-14--late-joiners-see-messages-from-their-join-onwards",
+            "amendment-2026-11-25--three-explanation-levels-per-reason-default-off": "amendment-2026-11-25--three-explanation-levels-per-reason-default-off"
           }
         }
       },
-      "sourceRevision": "3a9da26117b80bfedbc129b33f7015a7efbf61a0",
+      "sourceRevision": "46c419dc420a3aba5d67cb70e5919c7c20704c90",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -3341,6 +3344,47 @@
       "factsStatus": "source-only"
     },
     {
+      "id": "oriso-platform/decisions/ADR-014-amendment-2026-09-25-one-topic-per-agency-policy",
+      "route": "decisions/adr-014-amendment",
+      "aliases": [
+        "oriso-platform/decisions/ADR-014-amendment-2026-09-25-one-topic-per-agency-policy",
+        "oriso-platform/decisions/ADR-014-amendment-2026-09-25-one-topic-per-agency-policy.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "source": "oriso-platform/decisions/ADR-014-amendment-2026-09-25-one-topic-per-agency-policy.md",
+      "sourceHash": "14e117299cc86b1674d78f014795d0dd0e39051e395b12fe51b6352ff8b58e6c",
+      "locales": {
+        "de": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-014-amendment-2026-09-25-platform-policy-one-topic-per-agency": "adr-014-amendment-2026-09-25-platform-policy-one-topic-per-agency",
+            "änderung-zu-adr-014-vom-2026-09-25-plattformregel-ein-fachbereich-pro-beratungsstelle": "adr-014-amendment-2026-09-25-platform-policy-one-topic-per-agency",
+            "context": "context",
+            "kontext": "context",
+            "decision": "decision",
+            "entscheidung": "decision",
+            "consequences": "consequences",
+            "konsequenzen": "consequences"
+          }
+        },
+        "en": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-014-amendment-2026-09-25-platform-policy-one-topic-per-agency": "adr-014-amendment-2026-09-25-platform-policy-one-topic-per-agency",
+            "context": "context",
+            "decision": "decision",
+            "consequences": "consequences"
+          }
+        }
+      },
+      "sourceRevision": "230c20634e557604c67bb55bd4075a4534fc5a03",
+      "sourceState": "committed",
+      "factsStatus": "source-only"
+    },
+    {
       "id": "oriso-platform/decisions/ADR-014-shared-legal-text-objects-multi-topic-agencies-topic-before-consent",
       "route": "decisions/adr-014",
       "aliases": [
@@ -3474,8 +3518,8 @@
           }
         }
       },
-      "sourceRevision": "329f0c3bb71f72740589b408dbd21bee1a183e8d",
-      "sourceState": "working-copy",
+      "sourceRevision": "8220d35f26800a088997c3badf31f057f5984d1a",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
@@ -3579,7 +3623,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-019-media-scanning-via-matrix-content-scanner-fail-closed.md",
-      "sourceHash": "aa74867ec3bb4c977bbcd72a78ba7fb32389a743394e68a9c405ada22625d329",
+      "sourceHash": "48b3e46e2d3c7194127b8280c78275527f432dc9d5e5ff5a47fa4d9ed4cd5533",
       "locales": {
         "de": {
           "available": true,
@@ -3594,7 +3638,19 @@
             "decision": "decision",
             "entscheidung": "decision",
             "consequences": "consequences",
-            "folgen": "consequences"
+            "folgen": "consequences",
+            "addendum-2026-12-01--e2ee-is-permanently-on-encrypted-media-via-key-forwarding": "addendum-2026-12-01--e2ee-is-permanently-on-encrypted-media-via-key-forwarding",
+            "nachtrag-2026-12-01--e2ee-ist-dauerhaft-aktiv-verschlüsselte-medien-über-schlüsselweitergabe": "addendum-2026-12-01--e2ee-is-permanently-on-encrypted-media-via-key-forwarding",
+            "changed-context": "changed-context",
+            "geänderter-kontext": "changed-context",
+            "mechanism": "mechanism",
+            "ablauf": "mechanism",
+            "hard-properties-pinned-by-unit-tests-in-the-frontend": "hard-properties-pinned-by-unit-tests-in-the-frontend",
+            "verbindliche-eigenschaften-durch-unit-tests-im-frontend-abgesichert": "hard-properties-pinned-by-unit-tests-in-the-frontend",
+            "trade-off-accepted": "trade-off-accepted",
+            "akzeptierter-zielkonflikt": "trade-off-accepted",
+            "still-open-not-covered-by-this-addendum": "still-open-not-covered-by-this-addendum",
+            "noch-offen-nicht-teil-dieses-nachtrags": "still-open-not-covered-by-this-addendum"
           }
         },
         "en": {
@@ -3605,11 +3661,17 @@
             "context": "context",
             "options": "options",
             "decision": "decision",
-            "consequences": "consequences"
+            "consequences": "consequences",
+            "addendum-2026-12-01--e2ee-is-permanently-on-encrypted-media-via-key-forwarding": "addendum-2026-12-01--e2ee-is-permanently-on-encrypted-media-via-key-forwarding",
+            "changed-context": "changed-context",
+            "mechanism": "mechanism",
+            "hard-properties-pinned-by-unit-tests-in-the-frontend": "hard-properties-pinned-by-unit-tests-in-the-frontend",
+            "trade-off-accepted": "trade-off-accepted",
+            "still-open-not-covered-by-this-addendum": "still-open-not-covered-by-this-addendum"
           }
         }
       },
-      "sourceRevision": "b02af4254a944f33fb24e11c82ab6b961e4ec01b",
+      "sourceRevision": "4c01f2fd217ee759fd67f9a4dea1107b242373ad",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -4030,6 +4092,801 @@
       "factsStatus": "source-only"
     },
     {
+      "id": "oriso-platform/decisions/ADR-027-restricted-task-identities-and-keycloak-commands",
+      "route": "decisions/adr-027",
+      "aliases": [
+        "oriso-platform/decisions/ADR-027-restricted-task-identities-and-keycloak-commands",
+        "oriso-platform/decisions/ADR-027-restricted-task-identities-and-keycloak-commands.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "source": "oriso-platform/decisions/ADR-027-restricted-task-identities-and-keycloak-commands.md",
+      "sourceHash": "6ba6092bd9b52fd7a5e81ddbdcf129262ed7f6a165ff89c87b5fe405c50b4267",
+      "locales": {
+        "de": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-027--scenario-c-task-identities-and-native-permission-boundaries": "adr-027--scenario-c-task-identities-and-native-permission-boundaries",
+            "adr-027--aufgabenidentitäten-nach-szenario-c-und-native-berechtigungsgrenzen": "adr-027--scenario-c-task-identities-and-native-permission-boundaries",
+            "current-decision-scenario-c": "current-decision-scenario-c",
+            "aktuelle-entscheidung-szenario-c": "current-decision-scenario-c",
+            "c-amendments-to-credential-isolation": "c-amendments-to-credential-isolation",
+            "änderungen-durch-c-an-der-isolation-der-zugangsdaten": "c-amendments-to-credential-isolation",
+            "native-account-policy-and-human-groups": "native-account-policy-and-human-groups",
+            "native-kontorichtlinie-und-menschliche-gruppen": "native-account-policy-and-human-groups",
+            "smtp-native-gap-and-bounded-alternative": "smtp-native-gap-and-bounded-alternative",
+            "native-smtp-lücke-und-begrenzte-alternative": "smtp-native-gap-and-bounded-alternative",
+            "origin-context-and-residual-trust": "origin-context-and-residual-trust",
+            "ursprungskontext-und-verbleibendes-vertrauen": "origin-context-and-residual-trust",
+            "activation-gates-and-migration-order": "activation-gates-and-migration-order",
+            "aktivierungs-gates-und-migrationsreihenfolge": "activation-gates-and-migration-order",
+            "historical-option-d-record--superseded-implementation-target": "historical-option-d-record--superseded-implementation-target",
+            "historische-aufzeichnung-zu-option-d--abgelöstes-implementierungsziel": "historical-option-d-record--superseded-implementation-target",
+            "adr-027--restricted-task-identities-and-keycloak-commands": "adr-027--restricted-task-identities-and-keycloak-commands",
+            "adr-027--eingeschränkte-aufgabenidentitäten-und-keycloak-befehle": "adr-027--restricted-task-identities-and-keycloak-commands",
+            "context": "context",
+            "kontext": "context",
+            "proposed-decision": "proposed-decision",
+            "vorgeschlagene-entscheidung": "proposed-decision",
+            "alternatives-considered": "alternatives-considered",
+            "betrachtete-alternativen": "alternatives-considered",
+            "consequences-and-verification": "consequences-and-verification",
+            "folgen-und-verifizierung": "consequences-and-verification",
+            "lifecycle-and-approval": "lifecycle-and-approval",
+            "lebenszyklus-und-freigabe": "lifecycle-and-approval",
+            "source-evidence": "source-evidence",
+            "quellennachweise": "source-evidence"
+          }
+        },
+        "en": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-027--scenario-c-task-identities-and-native-permission-boundaries": "adr-027--scenario-c-task-identities-and-native-permission-boundaries",
+            "current-decision-scenario-c": "current-decision-scenario-c",
+            "c-amendments-to-credential-isolation": "c-amendments-to-credential-isolation",
+            "native-account-policy-and-human-groups": "native-account-policy-and-human-groups",
+            "smtp-native-gap-and-bounded-alternative": "smtp-native-gap-and-bounded-alternative",
+            "origin-context-and-residual-trust": "origin-context-and-residual-trust",
+            "activation-gates-and-migration-order": "activation-gates-and-migration-order",
+            "historical-option-d-record--superseded-implementation-target": "historical-option-d-record--superseded-implementation-target",
+            "adr-027--restricted-task-identities-and-keycloak-commands": "adr-027--restricted-task-identities-and-keycloak-commands",
+            "context": "context",
+            "proposed-decision": "proposed-decision",
+            "alternatives-considered": "alternatives-considered",
+            "consequences-and-verification": "consequences-and-verification",
+            "lifecycle-and-approval": "lifecycle-and-approval",
+            "source-evidence": "source-evidence"
+          }
+        }
+      },
+      "sourceRevision": "03a498b8da0783c62fb0660c4118c9ffdf1d80fb",
+      "sourceState": "committed",
+      "factsStatus": "source-only"
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-028-capability-map-stays-in-hub-health-in-viewer-node-panel",
+      "route": "decisions/adr-028",
+      "aliases": [
+        "oriso-platform/decisions/ADR-028-capability-map-stays-in-hub-health-in-viewer-node-panel",
+        "oriso-platform/decisions/ADR-028-capability-map-stays-in-hub-health-in-viewer-node-panel.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "source": "oriso-platform/decisions/ADR-028-capability-map-stays-in-hub-health-in-viewer-node-panel.md",
+      "sourceHash": "ece79dcf0f7ecf2d844175a81db5d5387e927b8ca1945c5fd2c6a3ae9d27bbd7",
+      "locales": {
+        "de": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-028--capability-map-stay-in-the-hub-add-health-to-the-viewer-node-panel-through-the-patch-mechanism": "adr-028--capability-map-stay-in-the-hub-add-health-to-the-viewer-node-panel-through-the-patch-mechanism",
+            "adr-028--fähigkeitenkarte-bleibt-im-hub-health-kommt-über-den-patch-mechanismus-in-das-knotenpanel-des-viewers": "adr-028--capability-map-stay-in-the-hub-add-health-to-the-viewer-node-panel-through-the-patch-mechanism",
+            "question": "question",
+            "frage": "question",
+            "where-we-are-today-measured-on-feat213-health-jobs": "where-we-are-today-measured-on-feat213-health-jobs",
+            "wo-wir-heute-stehen-gemessen-auf-feat213-health-jobs": "where-we-are-today-measured-on-feat213-health-jobs",
+            "options": "options",
+            "optionen": "options",
+            "a-keep-the-map-in-the-hub-link-with-deep-links-status-quo": "a-keep-the-map-in-the-hub-link-with-deep-links-status-quo",
+            "a-karte-bleibt-im-hub-verknüpfung-über-deep-links-status-quo": "a-keep-the-map-in-the-hub-link-with-deep-links-status-quo",
+            "b-health-section-in-the-viewer-node-panel-through-the-existing-patch-mechanism": "b-health-section-in-the-viewer-node-panel-through-the-existing-patch-mechanism",
+            "b-health-abschnitt-im-knotenpanel-des-viewers-über-den-bestehenden-patch-mechanismus": "b-health-section-in-the-viewer-node-panel-through-the-existing-patch-mechanism",
+            "c-fork-the-dashboard-and-make-the-map-a-native-view": "c-fork-the-dashboard-and-make-the-map-a-native-view",
+            "c-dashboard-forken-und-die-karte-zu-einer-nativen-ansicht-machen": "c-fork-the-dashboard-and-make-the-map-a-native-view",
+            "comparison": "comparison",
+            "vergleich": "comparison",
+            "decision": "decision",
+            "entscheidung": "decision",
+            "prototype-status": "prototype-status",
+            "stand-des-prototyps": "prototype-status",
+            "trigger-to-switch": "trigger-to-switch",
+            "auslöser-für-einen-wechsel": "trigger-to-switch",
+            "consequences": "consequences",
+            "folgen": "consequences"
+          }
+        },
+        "en": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-028--capability-map-stay-in-the-hub-add-health-to-the-viewer-node-panel-through-the-patch-mechanism": "adr-028--capability-map-stay-in-the-hub-add-health-to-the-viewer-node-panel-through-the-patch-mechanism",
+            "question": "question",
+            "where-we-are-today-measured-on-feat213-health-jobs": "where-we-are-today-measured-on-feat213-health-jobs",
+            "options": "options",
+            "a-keep-the-map-in-the-hub-link-with-deep-links-status-quo": "a-keep-the-map-in-the-hub-link-with-deep-links-status-quo",
+            "b-health-section-in-the-viewer-node-panel-through-the-existing-patch-mechanism": "b-health-section-in-the-viewer-node-panel-through-the-existing-patch-mechanism",
+            "c-fork-the-dashboard-and-make-the-map-a-native-view": "c-fork-the-dashboard-and-make-the-map-a-native-view",
+            "comparison": "comparison",
+            "decision": "decision",
+            "prototype-status": "prototype-status",
+            "trigger-to-switch": "trigger-to-switch",
+            "consequences": "consequences"
+          }
+        }
+      },
+      "sourceRevision": "049a1e91612cf237fe6fc9ee45f84e33d585164c",
+      "sourceState": "committed",
+      "factsStatus": "source-only"
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-029-direct-links-knock-first-admission-and-temporary-accounts",
+      "route": "decisions/adr-029",
+      "aliases": [
+        "oriso-platform/decisions/ADR-029-direct-links-knock-first-admission-and-temporary-accounts",
+        "oriso-platform/decisions/ADR-029-direct-links-knock-first-admission-and-temporary-accounts.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "source": "oriso-platform/decisions/ADR-029-direct-links-knock-first-admission-and-temporary-accounts.md",
+      "sourceHash": "c75cd59d24a9d36142009987b915f2f81b111cb53c4e0418b4d65b259e588c6e",
+      "locales": {
+        "de": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-029-direct-links-knock-first-admission-and-temporary-accounts": "adr-029-direct-links-knock-first-admission-and-temporary-accounts",
+            "adr-029-direktlinks-einlass-erst-nach-anklopfen-und-temporäre-konten": "adr-029-direct-links-knock-first-admission-and-temporary-accounts",
+            "context": "context",
+            "kontext": "context",
+            "decision": "decision",
+            "entscheidung": "decision",
+            "1-direct-links-are-persistent-invite-links-of-the-agencyinvitelink-model": "1-direct-links-are-persistent-invite-links-of-the-agencyinvitelink-model",
+            "1-direktlinks-sind-dauerhafte-einladungslinks-des-modells-agencyinvitelink": "1-direct-links-are-persistent-invite-links-of-the-agencyinvitelink-model",
+            "2-admission-knock-first-for-calls-direct-entry-for-chat": "2-admission-knock-first-for-calls-direct-entry-for-chat",
+            "2-einlass-anklopfen-bei-anrufen-direkter-eintritt-beim-chat": "2-admission-knock-first-for-calls-direct-entry-for-chat",
+            "3-temporary-accounts-always-have-a-username-and-a-password": "3-temporary-accounts-always-have-a-username-and-a-password",
+            "3-temporäre-konten-haben-immer-einen-benutzernamen-und-ein-passwort": "3-temporary-accounts-always-have-a-username-and-a-password",
+            "4-lifetimes-are-platform-settings": "4-lifetimes-are-platform-settings",
+            "4-lebensdauern-sind-plattformeinstellungen": "4-lifetimes-are-platform-settings",
+            "5-message-retention-is-one-platform-setting-with-three-modes": "5-message-retention-is-one-platform-setting-with-three-modes",
+            "5-die-aufbewahrung-von-nachrichten-ist-eine-plattformeinstellung-mit-drei-modi": "5-message-retention-is-one-platform-setting-with-three-modes",
+            "6-permission-to-create-direct-links-uses-the-existing-inheritance": "6-permission-to-create-direct-links-uses-the-existing-inheritance",
+            "6-die-berechtigung-zum-erstellen-von-direktlinks-nutzt-die-bestehende-vererbung": "6-permission-to-create-direct-links-uses-the-existing-inheritance",
+            "7-out-of-scope": "7-out-of-scope",
+            "7-nicht-im-umfang": "7-out-of-scope",
+            "considered-options-rejected": "considered-options-rejected",
+            "betrachtete-optionen-abgelehnt": "considered-options-rejected",
+            "consequences": "consequences",
+            "folgen": "consequences",
+            "bounded-context-ownership": "bounded-context-ownership",
+            "zuständigkeit-nach-bounded-context": "bounded-context-ownership",
+            "amendment-2026-10-28--direkteinladung-erlauben-replaces-the-call-policy-admission-holds-per-conversation": "amendment-2026-10-28--direkteinladung-erlauben-replaces-the-call-policy-admission-holds-per-conversation",
+            "änderung-2026-10-28--direkteinladung-erlauben-ersetzt-die-anruf-richtlinie-ein-einlass-gilt-pro-gespräch": "amendment-2026-10-28--direkteinladung-erlauben-replaces-the-call-policy-admission-holds-per-conversation",
+            "amendment-2026-11-17--guest-account-modes-keep-account-group-call-links": "amendment-2026-11-17--guest-account-modes-keep-account-group-call-links",
+            "änderung-2026-11-17--gastkontomodi-konto-behalten-links-für-gruppenanrufe": "amendment-2026-11-17--guest-account-modes-keep-account-group-call-links",
+            "context-1": "context-1",
+            "kontext-1": "context-1",
+            "decision-1": "decision-1",
+            "entscheidung-1": "decision-1",
+            "consequences-1": "consequences-1",
+            "folgen-1": "consequences-1"
+          }
+        },
+        "en": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-029-direct-links-knock-first-admission-and-temporary-accounts": "adr-029-direct-links-knock-first-admission-and-temporary-accounts",
+            "context": "context",
+            "decision": "decision",
+            "1-direct-links-are-persistent-invite-links-of-the-agencyinvitelink-model": "1-direct-links-are-persistent-invite-links-of-the-agencyinvitelink-model",
+            "2-admission-knock-first-for-calls-direct-entry-for-chat": "2-admission-knock-first-for-calls-direct-entry-for-chat",
+            "3-temporary-accounts-always-have-a-username-and-a-password": "3-temporary-accounts-always-have-a-username-and-a-password",
+            "4-lifetimes-are-platform-settings": "4-lifetimes-are-platform-settings",
+            "5-message-retention-is-one-platform-setting-with-three-modes": "5-message-retention-is-one-platform-setting-with-three-modes",
+            "6-permission-to-create-direct-links-uses-the-existing-inheritance": "6-permission-to-create-direct-links-uses-the-existing-inheritance",
+            "7-out-of-scope": "7-out-of-scope",
+            "considered-options-rejected": "considered-options-rejected",
+            "consequences": "consequences",
+            "bounded-context-ownership": "bounded-context-ownership",
+            "amendment-2026-10-28--direkteinladung-erlauben-replaces-the-call-policy-admission-holds-per-conversation": "amendment-2026-10-28--direkteinladung-erlauben-replaces-the-call-policy-admission-holds-per-conversation",
+            "amendment-2026-11-17--guest-account-modes-keep-account-group-call-links": "amendment-2026-11-17--guest-account-modes-keep-account-group-call-links",
+            "context-1": "context-1",
+            "decision-1": "decision-1",
+            "consequences-1": "consequences-1"
+          }
+        }
+      },
+      "sourceRevision": "fbc49fdf64215fde3f83f511746dc733a4d2e0bb",
+      "sourceState": "committed",
+      "factsStatus": "source-only"
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-030-activity-timeline-read-state-filters-and-preview",
+      "route": "decisions/adr-030",
+      "aliases": [
+        "oriso-platform/decisions/ADR-030-activity-timeline-read-state-filters-and-preview",
+        "oriso-platform/decisions/ADR-030-activity-timeline-read-state-filters-and-preview.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "source": "oriso-platform/decisions/ADR-030-activity-timeline-read-state-filters-and-preview.md",
+      "sourceHash": "b6ad5673e2961949e4972291e15b2b155f5ee9426e0e1b364e89a3ba9ff34495",
+      "locales": {
+        "de": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-030-activity-timeline--bulk-read-state-data-driven-family-filters-working-detail-preview": "adr-030-activity-timeline--bulk-read-state-data-driven-family-filters-working-detail-preview",
+            "adr-030-aktivitätszeitstrahl--gelesen-status-für-alle-datengetriebene-familienfilter-funktionierende-detailvorschau": "adr-030-activity-timeline--bulk-read-state-data-driven-family-filters-working-detail-preview",
+            "context": "context",
+            "kontext": "context",
+            "decision": "decision",
+            "entscheidung": "decision",
+            "consequences": "consequences",
+            "folgen": "consequences",
+            "alternatives-considered": "alternatives-considered",
+            "betrachtete-alternativen": "alternatives-considered"
+          }
+        },
+        "en": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-030-activity-timeline--bulk-read-state-data-driven-family-filters-working-detail-preview": "adr-030-activity-timeline--bulk-read-state-data-driven-family-filters-working-detail-preview",
+            "context": "context",
+            "decision": "decision",
+            "consequences": "consequences",
+            "alternatives-considered": "alternatives-considered"
+          }
+        }
+      },
+      "sourceRevision": "647de6c277087939d09fe8cc04dbab02abe3dbbb",
+      "sourceState": "committed",
+      "factsStatus": "source-only"
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-031-production-telemetry-boundary-for-signoz",
+      "route": "decisions/adr-031",
+      "aliases": [
+        "oriso-platform/decisions/ADR-031-production-telemetry-boundary-for-signoz",
+        "oriso-platform/decisions/ADR-031-production-telemetry-boundary-for-signoz.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "source": "oriso-platform/decisions/ADR-031-production-telemetry-boundary-for-signoz.md",
+      "sourceHash": "8fcf347c004b7a9b80f3fc468a338c3cb67bf9ca5226eb0d3cbb1791d53b8f6f",
+      "locales": {
+        "de": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-031--keep-production-signoz-behind-a-telemetry-protection-boundary": "adr-031--keep-production-signoz-behind-a-telemetry-protection-boundary",
+            "adr-031--produktives-signoz-hinter-einer-schutzgrenze-für-telemetrie-halten": "adr-031--keep-production-signoz-behind-a-telemetry-protection-boundary",
+            "context": "context",
+            "kontext": "context",
+            "proposed-decision": "proposed-decision",
+            "vorgeschlagene-entscheidung": "proposed-decision",
+            "before-activation": "before-activation",
+            "vor-der-aktivierung": "before-activation"
+          }
+        },
+        "en": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-031--keep-production-signoz-behind-a-telemetry-protection-boundary": "adr-031--keep-production-signoz-behind-a-telemetry-protection-boundary",
+            "context": "context",
+            "proposed-decision": "proposed-decision",
+            "before-activation": "before-activation"
+          }
+        }
+      },
+      "sourceRevision": "87b5b83b197ae85a4161b893e623bb62537cda9f",
+      "sourceState": "committed",
+      "factsStatus": "source-only"
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-032-counsellor-calendar-module-and-external-calendar-sync",
+      "route": "decisions/adr-032",
+      "aliases": [
+        "oriso-platform/decisions/ADR-032-counsellor-calendar-module-and-external-calendar-sync",
+        "oriso-platform/decisions/ADR-032-counsellor-calendar-module-and-external-calendar-sync.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "source": "oriso-platform/decisions/ADR-032-counsellor-calendar-module-and-external-calendar-sync.md",
+      "sourceHash": "1e73584e9acf93e8a09b8454e4b4199903cc4a9f234beb402259ae1e9e9cee8a",
+      "locales": {
+        "de": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-032-counsellor-calendar-module-and-external-calendar-sync": "adr-032-counsellor-calendar-module-and-external-calendar-sync",
+            "adr-032-kalendermodul-für-beratende-und-synchronisation-mit-externen-kalendern": "adr-032-counsellor-calendar-module-and-external-calendar-sync",
+            "context": "context",
+            "kontext": "context",
+            "decision": "decision",
+            "entscheidung": "decision",
+            "1-own-data-fullcalendar-mit-core-for-the-ui": "1-own-data-fullcalendar-mit-core-for-the-ui",
+            "1-eigene-daten-mit-core-von-fullcalendar-für-die-oberfläche": "1-own-data-fullcalendar-mit-core-for-the-ui",
+            "2-views-and-actions": "2-views-and-actions",
+            "2-ansichten-und-aktionen": "2-views-and-actions",
+            "2a-appointment-kinds": "2a-appointment-kinds",
+            "2a-terminarten": "2a-appointment-kinds",
+            "3-team-view-as-orisos-own-code-visibility-set-by-the-träger": "3-team-view-as-orisos-own-code-visibility-set-by-the-träger",
+            "3-teamansicht-als-eigener-oriso-code-sichtbarkeit-durch-den-träger-festgelegt": "3-team-view-as-orisos-own-code-visibility-set-by-the-träger",
+            "4-outbound-sync-one-secret-ics-subscription-link-per-counsellor": "4-outbound-sync-one-secret-ics-subscription-link-per-counsellor",
+            "4-ausgehende-synchronisation-ein-geheimer-ics-abonnementlink-pro-beratender-person": "4-outbound-sync-one-secret-ics-subscription-link-per-counsellor",
+            "5-inbound-busy-times-from-the-counsellors-own-calendar": "5-inbound-busy-times-from-the-counsellors-own-calendar",
+            "5-eingehend-belegte-zeiten-aus-dem-eigenen-kalender-der-beratenden-person": "5-inbound-busy-times-from-the-counsellors-own-calendar",
+            "6-not-now": "6-not-now",
+            "6-nicht-jetzt": "6-not-now",
+            "7-delivery-order-storybook-first-franks-click-through-acceptance-then-backend": "7-delivery-order-storybook-first-franks-click-through-acceptance-then-backend",
+            "7-lieferreihenfolge-storybook-zuerst-abnahme-per-durchklicken-durch-frank-dann-backend": "7-delivery-order-storybook-first-franks-click-through-acceptance-then-backend",
+            "8-priority": "8-priority",
+            "8-priorität": "8-priority",
+            "bounded-context-ownership": "bounded-context-ownership",
+            "zuständigkeit-nach-bounded-context": "bounded-context-ownership",
+            "considered-options-rejected": "considered-options-rejected",
+            "betrachtete-optionen-abgelehnt": "considered-options-rejected",
+            "consequences": "consequences",
+            "folgen": "consequences",
+            "amendment-2026-11-17--sprechstunden-booking-approval-and-the-advice-seekers-booking-entry": "amendment-2026-11-17--sprechstunden-booking-approval-and-the-advice-seekers-booking-entry",
+            "änderung-2026-11-17--sprechstunden-buchungsfreigabe-und-der-buchungseinstieg-für-ratsuchende": "amendment-2026-11-17--sprechstunden-booking-approval-and-the-advice-seekers-booking-entry",
+            "context-1": "context-1",
+            "kontext-1": "context-1",
+            "decision-1": "decision-1",
+            "entscheidung-1": "decision-1",
+            "consequences-1": "consequences-1",
+            "folgen-1": "consequences-1"
+          }
+        },
+        "en": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-032-counsellor-calendar-module-and-external-calendar-sync": "adr-032-counsellor-calendar-module-and-external-calendar-sync",
+            "context": "context",
+            "decision": "decision",
+            "1-own-data-fullcalendar-mit-core-for-the-ui": "1-own-data-fullcalendar-mit-core-for-the-ui",
+            "2-views-and-actions": "2-views-and-actions",
+            "2a-appointment-kinds": "2a-appointment-kinds",
+            "3-team-view-as-orisos-own-code-visibility-set-by-the-träger": "3-team-view-as-orisos-own-code-visibility-set-by-the-träger",
+            "4-outbound-sync-one-secret-ics-subscription-link-per-counsellor": "4-outbound-sync-one-secret-ics-subscription-link-per-counsellor",
+            "5-inbound-busy-times-from-the-counsellors-own-calendar": "5-inbound-busy-times-from-the-counsellors-own-calendar",
+            "6-not-now": "6-not-now",
+            "7-delivery-order-storybook-first-franks-click-through-acceptance-then-backend": "7-delivery-order-storybook-first-franks-click-through-acceptance-then-backend",
+            "8-priority": "8-priority",
+            "bounded-context-ownership": "bounded-context-ownership",
+            "considered-options-rejected": "considered-options-rejected",
+            "consequences": "consequences",
+            "amendment-2026-11-17--sprechstunden-booking-approval-and-the-advice-seekers-booking-entry": "amendment-2026-11-17--sprechstunden-booking-approval-and-the-advice-seekers-booking-entry",
+            "context-1": "context-1",
+            "decision-1": "decision-1",
+            "consequences-1": "consequences-1"
+          }
+        }
+      },
+      "sourceRevision": "e8e033f7f67429bf668f0211c7501c44f2d7fe7a",
+      "sourceState": "committed",
+      "factsStatus": "source-only"
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-033-direkteinladung-direct-invitation-with-optional-appointment",
+      "route": "decisions/adr-033",
+      "aliases": [
+        "oriso-platform/decisions/ADR-033-direkteinladung-direct-invitation-with-optional-appointment",
+        "oriso-platform/decisions/ADR-033-direkteinladung-direct-invitation-with-optional-appointment.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "source": "oriso-platform/decisions/ADR-033-direkteinladung-direct-invitation-with-optional-appointment.md",
+      "sourceHash": "98fe4e6b0a8f144758d08ecf9620c2dc3d9389e1eb70abe176270dbaf1b9e125",
+      "locales": {
+        "de": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-033-direkteinladung--direct-invitation-with-optional-appointment": "adr-033-direkteinladung--direct-invitation-with-optional-appointment",
+            "adr-033-direkteinladung--direkte-einladung-mit-optionalem-termin": "adr-033-direkteinladung--direct-invitation-with-optional-appointment",
+            "in-plain-words": "in-plain-words",
+            "in-einfachen-worten": "in-plain-words",
+            "context": "context",
+            "kontext": "context",
+            "decision": "decision",
+            "entscheidung": "decision",
+            "guests-in-an-existing-conversation": "guests-in-an-existing-conversation",
+            "gäste-in-einem-bestehenden-gespräch": "guests-in-an-existing-conversation",
+            "revision-2026-11-14-after-build": "revision-2026-11-14-after-build",
+            "überarbeitung-2026-11-14-nach-dem-build": "revision-2026-11-14-after-build",
+            "consequences": "consequences",
+            "folgen": "consequences",
+            "considered-and-dropped": "considered-and-dropped",
+            "betrachtet-und-verworfen": "considered-and-dropped"
+          }
+        },
+        "en": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-033-direkteinladung--direct-invitation-with-optional-appointment": "adr-033-direkteinladung--direct-invitation-with-optional-appointment",
+            "in-plain-words": "in-plain-words",
+            "context": "context",
+            "decision": "decision",
+            "guests-in-an-existing-conversation": "guests-in-an-existing-conversation",
+            "revision-2026-11-14-after-build": "revision-2026-11-14-after-build",
+            "consequences": "consequences",
+            "considered-and-dropped": "considered-and-dropped"
+          }
+        }
+      },
+      "sourceRevision": "3a9da26117b80bfedbc129b33f7015a7efbf61a0",
+      "sourceState": "committed",
+      "factsStatus": "source-only"
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-034-addons-optional-services-with-their-own-ui",
+      "route": "decisions/adr-034",
+      "aliases": [
+        "oriso-platform/decisions/ADR-034-addons-optional-services-with-their-own-ui",
+        "oriso-platform/decisions/ADR-034-addons-optional-services-with-their-own-ui.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "source": "oriso-platform/decisions/ADR-034-addons-optional-services-with-their-own-ui.md",
+      "sourceHash": "871bd3c19a3b7e079b5dc2dfb4e1aef383dff509947ea055e98852ef56eb49d9",
+      "locales": {
+        "de": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-034-add-ons-optional-services-with-their-own-ui-discovered-by-the-platform-and-enabled-per-träger": "adr-034-add-ons-optional-services-with-their-own-ui-discovered-by-the-platform-and-enabled-per-träger",
+            "adr-034-add-ons--optionale-dienste-mit-eigener-oberfläche-von-der-plattform-erkannt-und-pro-träger-aktiviert": "adr-034-add-ons-optional-services-with-their-own-ui-discovered-by-the-platform-and-enabled-per-träger",
+            "context": "context",
+            "kontext": "context",
+            "decision-drivers": "decision-drivers",
+            "entscheidungsgründe": "decision-drivers",
+            "decision": "decision",
+            "entscheidung": "decision",
+            "1-what-an-add-on-is": "1-what-an-add-on-is",
+            "1-was-ein-add-on-ist": "1-what-an-add-on-is",
+            "2-discovery-and-enablement": "2-discovery-and-enablement",
+            "2-erkennung-und-aktivierung": "2-discovery-and-enablement",
+            "3-backend-one-route-one-gateway": "3-backend-one-route-one-gateway",
+            "3-backend-eine-route-ein-gateway": "3-backend-one-route-one-gateway",
+            "4-frontend-slots-and-a-mount-contract": "4-frontend-slots-and-a-mount-contract",
+            "4-frontend-slots-und-ein-mount-vertrag": "4-frontend-slots-and-a-mount-contract",
+            "5-admin-settings-statistics-and-admin-pages-in-oriso-admin": "5-admin-settings-statistics-and-admin-pages-in-oriso-admin",
+            "5-admin-einstellungen-statistiken-und-admin-seiten-in-oriso-admin": "5-admin-settings-statistics-and-admin-pages-in-oriso-admin",
+            "6-host-api-and-lifecycle-events": "6-host-api-and-lifecycle-events",
+            "6-host-api-und-lebenszyklus-ereignisse": "6-host-api-and-lifecycle-events",
+            "7-operations": "7-operations",
+            "7-betrieb": "7-operations",
+            "8-versioning": "8-versioning",
+            "8-versionierung": "8-versioning",
+            "consequences": "consequences",
+            "folgen": "consequences",
+            "considered-options": "considered-options",
+            "erwogene-optionen": "considered-options"
+          }
+        },
+        "en": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-034-add-ons-optional-services-with-their-own-ui-discovered-by-the-platform-and-enabled-per-träger": "adr-034-add-ons-optional-services-with-their-own-ui-discovered-by-the-platform-and-enabled-per-träger",
+            "context": "context",
+            "decision-drivers": "decision-drivers",
+            "decision": "decision",
+            "1-what-an-add-on-is": "1-what-an-add-on-is",
+            "2-discovery-and-enablement": "2-discovery-and-enablement",
+            "3-backend-one-route-one-gateway": "3-backend-one-route-one-gateway",
+            "4-frontend-slots-and-a-mount-contract": "4-frontend-slots-and-a-mount-contract",
+            "5-admin-settings-statistics-and-admin-pages-in-oriso-admin": "5-admin-settings-statistics-and-admin-pages-in-oriso-admin",
+            "6-host-api-and-lifecycle-events": "6-host-api-and-lifecycle-events",
+            "7-operations": "7-operations",
+            "8-versioning": "8-versioning",
+            "consequences": "consequences",
+            "considered-options": "considered-options"
+          }
+        }
+      },
+      "sourceRevision": "df95ee3ec11bfd68f3ad646b185b105fa348e2c1",
+      "sourceState": "committed",
+      "factsStatus": "source-only"
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-035-read-only-statistics-reader-role",
+      "route": "decisions/adr-035",
+      "aliases": [
+        "oriso-platform/decisions/ADR-035-read-only-statistics-reader-role",
+        "oriso-platform/decisions/ADR-035-read-only-statistics-reader-role.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "source": "oriso-platform/decisions/ADR-035-read-only-statistics-reader-role.md",
+      "sourceHash": "e342cc4f87599a93725a3001a375f9e37ef6d68f9b62a41bee57fce67abe58fd",
+      "locales": {
+        "de": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-035-statistik-leser--a-read-only-statistics-role": "adr-035-statistik-leser--a-read-only-statistics-role",
+            "adr-035-statistik-leser--eine-schreibgeschützte-statistikrolle": "adr-035-statistik-leser--a-read-only-statistics-role",
+            "in-plain-words": "in-plain-words",
+            "in-einfachen-worten": "in-plain-words",
+            "context": "context",
+            "kontext": "context",
+            "decision": "decision",
+            "entscheidung": "decision",
+            "consequences": "consequences",
+            "folgen": "consequences",
+            "accepted-risks": "accepted-risks",
+            "akzeptierte-risiken": "accepted-risks"
+          }
+        },
+        "en": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-035-statistik-leser--a-read-only-statistics-role": "adr-035-statistik-leser--a-read-only-statistics-role",
+            "in-plain-words": "in-plain-words",
+            "context": "context",
+            "decision": "decision",
+            "consequences": "consequences",
+            "accepted-risks": "accepted-risks"
+          }
+        }
+      },
+      "sourceRevision": "e9b209ef0f56dedbe17ab616d94010887f27a5a6",
+      "sourceState": "committed",
+      "factsStatus": "source-only"
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-036-configurable-conversation-modules-and-one-question-model",
+      "route": "decisions/adr-036",
+      "aliases": [
+        "oriso-platform/decisions/ADR-036-configurable-conversation-modules-and-one-question-model",
+        "oriso-platform/decisions/ADR-036-configurable-conversation-modules-and-one-question-model.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "source": "oriso-platform/decisions/ADR-036-configurable-conversation-modules-and-one-question-model.md",
+      "sourceHash": "509464b979917ff714bb0351903c22c9aacb25c31f53a928bc4852b51cb54504",
+      "locales": {
+        "de": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-036-configurable-conversation-modules-and-one-question-model-for-three-moments": "adr-036-configurable-conversation-modules-and-one-question-model-for-three-moments",
+            "adr-036-konfigurierbare-gesprächsmodule-und-ein-fragenmodell-für-drei-zeitpunkte": "adr-036-configurable-conversation-modules-and-one-question-model-for-three-moments",
+            "context": "context",
+            "kontext": "context",
+            "decision": "decision",
+            "entscheidung": "decision",
+            "a-conversation-modules": "a-conversation-modules",
+            "a-gesprächsmodule": "a-conversation-modules",
+            "b-one-question-model-for-three-moments": "b-one-question-model-for-three-moments",
+            "b-ein-fragenmodell-für-drei-zeitpunkte": "b-one-question-model-for-three-moments",
+            "c-moment-1-registration-questions-per-topic-mailberatung": "c-moment-1-registration-questions-per-topic-mailberatung",
+            "c-zeitpunkt-1-registrierungsfragen-pro-thema-mailberatung": "c-moment-1-registration-questions-per-topic-mailberatung",
+            "e-journeys-amendment-proposed-2026-11-18": "e-journeys-amendment-proposed-2026-11-18",
+            "e-reisen-änderung-vorgeschlagen-2026-11-18": "e-journeys-amendment-proposed-2026-11-18",
+            "d-storage": "d-storage",
+            "d-speicherung": "d-storage",
+            "consequences": "consequences",
+            "folgen": "consequences",
+            "open-questions": "open-questions",
+            "offene-fragen": "open-questions",
+            "rejected": "rejected",
+            "verworfen": "rejected"
+          }
+        },
+        "en": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-036-configurable-conversation-modules-and-one-question-model-for-three-moments": "adr-036-configurable-conversation-modules-and-one-question-model-for-three-moments",
+            "context": "context",
+            "decision": "decision",
+            "a-conversation-modules": "a-conversation-modules",
+            "b-one-question-model-for-three-moments": "b-one-question-model-for-three-moments",
+            "c-moment-1-registration-questions-per-topic-mailberatung": "c-moment-1-registration-questions-per-topic-mailberatung",
+            "e-journeys-amendment-proposed-2026-11-18": "e-journeys-amendment-proposed-2026-11-18",
+            "d-storage": "d-storage",
+            "consequences": "consequences",
+            "open-questions": "open-questions",
+            "rejected": "rejected"
+          }
+        }
+      },
+      "sourceRevision": "d30be03850cda53f276a1a38be6cf93640d4bda2",
+      "sourceState": "committed",
+      "factsStatus": "source-only"
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-036-delivery-plan",
+      "route": "decisions/adr-036-delivery-plan",
+      "aliases": [
+        "oriso-platform/decisions/ADR-036-delivery-plan",
+        "oriso-platform/decisions/ADR-036-delivery-plan.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "source": "oriso-platform/decisions/ADR-036-delivery-plan.md",
+      "sourceHash": "8d98e6e3f75d767a441434779b5f90e1682c81f87b9a9b0541966eae41b98861",
+      "locales": {
+        "de": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-036-delivery-plan-conversation-modules-questions-registration-journeys": "adr-036-delivery-plan-conversation-modules-questions-registration-journeys",
+            "lieferplan-zu-adr-036-gesprächsmodule-fragen-registrierungsreisen": "adr-036-delivery-plan-conversation-modules-questions-registration-journeys",
+            "resume-here": "resume-here",
+            "hier-weitermachen": "resume-here",
+            "where-everything-is": "where-everything-is",
+            "wo-alles-liegt": "where-everything-is",
+            "what-is-built-storybook-only": "what-is-built-storybook-only",
+            "was-gebaut-ist-nur-storybook": "what-is-built-storybook-only",
+            "franks-review-2026-11-17": "franks-review-2026-11-17",
+            "target-shape-franks-words-turned-into-a-flow": "target-shape-franks-words-turned-into-a-flow",
+            "zielform-franks-worte-in-einen-ablauf-übertragen": "target-shape-franks-words-turned-into-a-flow",
+            "journeys-round-2026-11-18": "journeys-round-2026-11-18",
+            "reisen-runde-2026-11-18": "journeys-round-2026-11-18",
+            "decisions-of-2026-11-18-second-round": "decisions-of-2026-11-18-second-round",
+            "entscheidungen-vom-2026-11-18-zweite-runde": "decisions-of-2026-11-18-second-round",
+            "use-case-walk-through-a-träger-extends-on-board-and-arrival": "use-case-walk-through-a-träger-extends-on-board-and-arrival",
+            "durchgang-durch-einen-anwendungsfall-ein-träger-erweitert-an-bord-und-ankunft": "use-case-walk-through-a-träger-extends-on-board-and-arrival",
+            "questions-answered-on-2026-11-18-third-round": "questions-answered-on-2026-11-18-third-round",
+            "am-2026-11-18-beantwortete-fragen-dritte-runde": "questions-answered-on-2026-11-18-third-round",
+            "fourth-round-of-2026-11-18-built": "fourth-round-of-2026-11-18-built",
+            "vierte-runde-vom-2026-11-18-gebaut": "fourth-round-of-2026-11-18-built",
+            "fifth-round-of-2026-11-18-built": "fifth-round-of-2026-11-18-built",
+            "fünfte-runde-vom-2026-11-18-gebaut": "fifth-round-of-2026-11-18-built",
+            "review-and-foundation-of-2026-11-18-built": "review-and-foundation-of-2026-11-18-built",
+            "review-und-fundament-vom-2026-11-18-gebaut": "review-and-foundation-of-2026-11-18-built",
+            "ideas-for-reuse-pooling--for-frank": "ideas-for-reuse-pooling--for-frank",
+            "ideen-zur-wiederverwendung-pooling--für-frank": "ideas-for-reuse-pooling--for-frank",
+            "open-questions-for-the-redesign": "open-questions-for-the-redesign",
+            "offene-fragen-für-die-neugestaltung": "open-questions-for-the-redesign",
+            "checkpoints": "checkpoints",
+            "side-findings-not-part-of-this-work": "side-findings-not-part-of-this-work",
+            "nebenbefunde-nicht-teil-dieser-arbeit": "side-findings-not-part-of-this-work"
+          }
+        },
+        "en": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-036-delivery-plan-conversation-modules-questions-registration-journeys": "adr-036-delivery-plan-conversation-modules-questions-registration-journeys",
+            "resume-here": "resume-here",
+            "where-everything-is": "where-everything-is",
+            "what-is-built-storybook-only": "what-is-built-storybook-only",
+            "franks-review-2026-11-17": "franks-review-2026-11-17",
+            "target-shape-franks-words-turned-into-a-flow": "target-shape-franks-words-turned-into-a-flow",
+            "journeys-round-2026-11-18": "journeys-round-2026-11-18",
+            "decisions-of-2026-11-18-second-round": "decisions-of-2026-11-18-second-round",
+            "use-case-walk-through-a-träger-extends-on-board-and-arrival": "use-case-walk-through-a-träger-extends-on-board-and-arrival",
+            "questions-answered-on-2026-11-18-third-round": "questions-answered-on-2026-11-18-third-round",
+            "fourth-round-of-2026-11-18-built": "fourth-round-of-2026-11-18-built",
+            "fifth-round-of-2026-11-18-built": "fifth-round-of-2026-11-18-built",
+            "review-and-foundation-of-2026-11-18-built": "review-and-foundation-of-2026-11-18-built",
+            "ideas-for-reuse-pooling--for-frank": "ideas-for-reuse-pooling--for-frank",
+            "open-questions-for-the-redesign": "open-questions-for-the-redesign",
+            "checkpoints": "checkpoints",
+            "side-findings-not-part-of-this-work": "side-findings-not-part-of-this-work"
+          }
+        }
+      },
+      "sourceRevision": "a2ccd1fce2421325cbd3eba81a740b0fe4d2c4d6",
+      "sourceState": "committed",
+      "factsStatus": "source-only"
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-037-personal-display-and-colour-contract",
+      "route": "decisions/adr-037",
+      "aliases": [
+        "oriso-platform/decisions/ADR-037-personal-display-and-colour-contract",
+        "oriso-platform/decisions/ADR-037-personal-display-and-colour-contract.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "source": "oriso-platform/decisions/ADR-037-personal-display-and-colour-contract.md",
+      "sourceHash": "e9b19641772769dd014731446d966f852df6325985e05461c05ba3b8797b00fd",
+      "locales": {
+        "de": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-037-personal-display-and-colour-contract": "adr-037-personal-display-and-colour-contract",
+            "adr-037-vertrag-für-persönliche-anzeige-und-farben": "adr-037-personal-display-and-colour-contract",
+            "context": "context",
+            "kontext": "context",
+            "product-contract": "product-contract",
+            "produktvertrag": "product-contract",
+            "technical-choices": "technical-choices",
+            "technische-entscheidungen": "technical-choices",
+            "candidate-behaviour-and-open-decisions": "candidate-behaviour-and-open-decisions",
+            "verhalten-der-kandidaten-und-offene-entscheidungen": "candidate-behaviour-and-open-decisions",
+            "acceptance": "acceptance",
+            "abnahme": "acceptance"
+          }
+        },
+        "en": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-037-personal-display-and-colour-contract": "adr-037-personal-display-and-colour-contract",
+            "context": "context",
+            "product-contract": "product-contract",
+            "technical-choices": "technical-choices",
+            "candidate-behaviour-and-open-decisions": "candidate-behaviour-and-open-decisions",
+            "acceptance": "acceptance"
+          }
+        }
+      },
+      "sourceRevision": "637110a44ec07a9f9b29c504ce523caa8a7b32db",
+      "sourceState": "committed",
+      "factsStatus": "source-only"
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-038-one-user-id-rule-for-all-advice-seekers",
+      "route": "decisions/adr-038",
+      "aliases": [
+        "oriso-platform/decisions/ADR-038-one-user-id-rule-for-all-advice-seekers",
+        "oriso-platform/decisions/ADR-038-one-user-id-rule-for-all-advice-seekers.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "source": "oriso-platform/decisions/ADR-038-one-user-id-rule-for-all-advice-seekers.md",
+      "sourceHash": "c630cbf5300ae73e71dc7988e7d9ff5a7cc6cc98c227f427411e1188c52cd607",
+      "locales": {
+        "de": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-038-one-user-id-rule-for-all-advice-seekers": "adr-038-one-user-id-rule-for-all-advice-seekers",
+            "adr-038-eine-user-id-regel-für-alle-ratsuchenden": "adr-038-one-user-id-rule-for-all-advice-seekers",
+            "context": "context",
+            "kontext": "context",
+            "decision": "decision",
+            "entscheidung": "decision",
+            "consequences": "consequences",
+            "folgen": "consequences",
+            "how-we-check-it": "how-we-check-it",
+            "wie-wir-es-prüfen": "how-we-check-it"
+          }
+        },
+        "en": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-038-one-user-id-rule-for-all-advice-seekers": "adr-038-one-user-id-rule-for-all-advice-seekers",
+            "context": "context",
+            "decision": "decision",
+            "consequences": "consequences",
+            "how-we-check-it": "how-we-check-it"
+          }
+        }
+      },
+      "sourceRevision": "a77db3a9da0a77ae52a9b2a2a0a15469be699c53",
+      "sourceState": "committed",
+      "factsStatus": "source-only"
+    },
+    {
       "id": "oriso-platform/decisions/README",
       "route": "decisions",
       "aliases": [
@@ -4066,8 +4923,8 @@
           }
         }
       },
-      "sourceRevision": "87c3606c2a51c3240657e87426102890310b1308",
-      "sourceState": "working-copy",
+      "sourceRevision": "a77db3a9da0a77ae52a9b2a2a0a15469be699c53",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
@@ -5735,8 +6592,8 @@
           }
         }
       },
-      "sourceRevision": null,
-      "sourceState": "working-copy",
+      "sourceRevision": "a8c9b416dd1df395b155a436cc14c2070c9347e0",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
@@ -5780,8 +6637,8 @@
           }
         }
       },
-      "sourceRevision": null,
-      "sourceState": "working-copy",
+      "sourceRevision": "a8c9b416dd1df395b155a436cc14c2070c9347e0",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
@@ -6003,8 +6860,8 @@
           }
         }
       },
-      "sourceRevision": null,
-      "sourceState": "working-copy",
+      "sourceRevision": "a8c9b416dd1df395b155a436cc14c2070c9347e0",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
@@ -6054,8 +6911,8 @@
           }
         }
       },
-      "sourceRevision": null,
-      "sourceState": "working-copy",
+      "sourceRevision": "a8c9b416dd1df395b155a436cc14c2070c9347e0",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
@@ -6102,8 +6959,8 @@
           }
         }
       },
-      "sourceRevision": "a7e93a2b48a2d7f3b638d804a67d58e2f2210823",
-      "sourceState": "working-copy",
+      "sourceRevision": "a8c9b416dd1df395b155a436cc14c2070c9347e0",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
@@ -6153,8 +7010,8 @@
           }
         }
       },
-      "sourceRevision": "a7e93a2b48a2d7f3b638d804a67d58e2f2210823",
-      "sourceState": "working-copy",
+      "sourceRevision": "a8c9b416dd1df395b155a436cc14c2070c9347e0",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
@@ -6396,8 +7253,8 @@
           }
         }
       },
-      "sourceRevision": null,
-      "sourceState": "working-copy",
+      "sourceRevision": "a8c9b416dd1df395b155a436cc14c2070c9347e0",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
@@ -6444,8 +7301,8 @@
           }
         }
       },
-      "sourceRevision": null,
-      "sourceState": "working-copy",
+      "sourceRevision": "a8c9b416dd1df395b155a436cc14c2070c9347e0",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
@@ -7261,8 +8118,8 @@
     }
   ],
   "coverage": {
-    "currentPages": 80,
-    "completePairs": 80,
+    "currentPages": 94,
+    "completePairs": 94,
     "missing": [],
     "stale": []
   }

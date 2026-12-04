@@ -1,0 +1,58 @@
+name: Understand enrichment freshness
+
+# Fails when a concept or flow in tools/understand-anything/enrichments names a source file that no
+# longer exists on the analysed branch of its repository. Before this gate, a removed file was dropped
+# silently while the concept kept describing it (the legacy cal.com Appointment model in UserService).
+# Known debt is listed in enrichments/stale-related-baseline.json; the gate is a ratchet: a new stale
+# path fails, and a baseline entry that is no longer stale must be removed. The daily schedule catches
+# files removed upstream, which no ORISO-Docs pull request would touch.
+
+on:
+  pull_request:
+    paths:
+      - 'tools/understand-anything/enrichments/**'
+      - 'tools/understand-anything/lib/enrichment-paths.mjs'
+      - 'tools/understand-anything/check-enrichment-paths.mjs'
+      - 'tools/understand-anything/bundle/pipeline.py'
+      - '.github/workflows/ua-enrichment-paths.yml'
+  push:
+    branches: [dev]
+    paths:
+      - 'tools/understand-anything/enrichments/**'
+      - 'tools/understand-anything/lib/enrichment-paths.mjs'
+      - 'tools/understand-anything/check-enrichment-paths.mjs'
+  repository_dispatch:
+    types: [platform-release-published]
+  schedule:
+    - cron: '41 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ua-enrichment-paths-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - name: Unit tests
+        run: node --test tools/understand-anything/test/enrichment-paths.test.mjs
+      - name: List the tracked files of every public input repository
+        run: |
+          set -euo pipefail
+          trees="$RUNNER_TEMP/trees"; mkdir -p "$trees/clones"
+          node tools/understand-anything/check-enrichment-paths.mjs --list-inputs | while read -r repo branch; do
+            git clone --quiet --depth 1 --filter=blob:none --no-checkout --branch "$branch" \
+              "https://github.com/OpenResilienceInitiative/$repo.git" "$trees/clones/$repo"
+            git -C "$trees/clones/$repo" ls-tree -r --name-only HEAD > "$trees/$repo.txt"
+          done
+      - name: Check enrichment related paths against the baseline
+        run: node tools/understand-anything/check-enrichment-paths.mjs --trees "$RUNNER_TEMP/trees"
