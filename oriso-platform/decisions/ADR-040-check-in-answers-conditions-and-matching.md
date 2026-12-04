@@ -98,7 +98,10 @@ The checks below are one contract. UserService applies them; the Admin's rules f
     - a question's version never goes below the stored version of the same question;
     - an add-on is one the platform knows (`age`, `state`, `accountCompletion`, `gender`, `topics`, `language`);
     - a Mailberatung check-in that has steps keeps "Thema wählen", "Benutzername und Passwort" and "Einwilligung";
-    - `withPrevious` is a boolean, set only on a check-in step that is not the first, and only when that step and the one before it may share a screen (decision 17).
+    - `withPrevious` is a boolean, set only on a check-in step that is not the first, and only when that step and the one before it may share a screen (decision 17);
+    - a question condition reads only earlier steps and earlier questions of its own step (decision 18);
+    - no check-in step comes after the account steps (decision 19);
+    - an after-registration screen has 1 to 6 cards with unique ids, a title each, known motifs only, texts of at most 500 characters and no other fields, and exists only on Mailberatung journeys (decision 20).
 16. **Registering.** UserService checks the check-in answers before the account is created:
     - conditions are evaluated again against the stored journey; answers of skipped steps are dropped;
     - gender is one of female, male, diverse or not stated;
@@ -112,6 +115,9 @@ The checks below are one contract. UserService applies them; the Admin's rules f
 ### Screens
 
 17. **Neighbouring steps can share a screen.** A check-in step may carry `withPrevious: true`: it is shown on the same screen as the step before it. A screen is a run of steps joined this way. Questions, the add-ons that ask something (age, state, gender, further topics, language) and the postcode may share a screen; "Thema wählen", "Beratungsstelle wählen" and the account steps always have a screen of their own. Each step keeps its own condition, and a step on a shared screen appears or disappears live when an answer above it on the same screen changes; a screen whose steps are all skipped is skipped. On a shared screen a question step shows all its questions at once, and "Weiter" waits until every shown step on it is complete. The stepper shows one entry per screen. In the Admin a link button between two steps joins them, and moving or removing a step keeps the remaining links valid. Screens exist only in the Frontend and the Admin: the server stores and checks answers per step as before.
+18. **A question can have a condition too.** A question carries the same optional `when` as a step. An answer rule on a question reads a choice question of an earlier step or an earlier question of its own step, never itself or a later one. A question whose condition fails is not asked and not required, and its answer is dropped everywhere: the counsellor record, the statistics rows and the centre check. A rule that reads a hidden question does not hold. The Frontend shows and hides the question live; "Frage x von y" counts the shown questions. In the Admin each question has its own condition section and a badge.
+19. **The registration is the last check-in screen.** "Benutzername und Passwort", "Einwilligung" and "E-Mail-Adresse" form the account page, which always ends the check-in and never shares a screen with other steps. No other step may follow them; the Admin keeps them at the end and the server refuses a journey that breaks this. When the check-in holds "E-Mail-Adresse", the account page asks for the e-mail address even where the installation hides it by default; a setting that forbids asking for an e-mail address still wins, and whether it is required stays as before.
+20. **The screen after registration belongs to the journey.** A Mailberatung journey may carry `handover`: the headline, the line below it, the button text and up to six cards (title, text, a motif from the platform's set or none). Whatever is not set shows the platform's text, and a journey without `handover` shows today's screen. The status texts while the room is prepared and the encryption note stay platform texts. In the Admin the screen is a fixed tile below the account page.
 
 ## Consequences
 
@@ -147,4 +153,7 @@ The checks below are one contract. UserService applies them; the Admin's rules f
 - Each check of decisions 15 and 16 has a test in UserService, and the save checks the same test in the Admin; a forged registration that breaks one of them is refused with 400 and creates no account.
 - A counsellor of another Beratungsstelle is refused the record; deleting the account deletes it.
 - Screens: age and gender linked show on one screen and "Weiter" waits for both; a question linked with "Weitere Themen" shows both at once; linking "Beratungsstelle wählen" to the step before it is refused on save.
+- Question conditions: a follow-up question that reads an earlier question of its step appears and disappears live, and its answer is not stored when it is hidden.
+- A step placed after the account steps is refused on save; a journey with an "E-Mail-Adresse" step asks for the e-mail address on the account page.
+- A journey with `handover` shows its own headline, cards and button after the registration; without it, the platform screen.
 - In every entry path (registration, link with and without centre, old `?aid=` link) topic and centre are known before the consent step.
