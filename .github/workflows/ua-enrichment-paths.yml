@@ -8,19 +8,12 @@ name: Understand enrichment freshness
 # files removed upstream, which no ORISO-Docs pull request would touch.
 
 on:
+  # No paths filter: a Docs PR that moves a file referenced by enrich-docs.json must be checked too.
   pull_request:
-    paths:
-      - 'tools/understand-anything/enrichments/**'
-      - 'tools/understand-anything/lib/enrichment-paths.mjs'
-      - 'tools/understand-anything/check-enrichment-paths.mjs'
-      - 'tools/understand-anything/bundle/pipeline.py'
-      - '.github/workflows/ua-enrichment-paths.yml'
   push:
     branches: [dev]
-    paths:
-      - 'tools/understand-anything/enrichments/**'
-      - 'tools/understand-anything/lib/enrichment-paths.mjs'
-      - 'tools/understand-anything/check-enrichment-paths.mjs'
+  # schedule and repository_dispatch always run from the default branch (main); the job checks out
+  # dev for them, because the producer analyses the dev enrichments.
   repository_dispatch:
     types: [platform-release-published]
   schedule:
@@ -40,7 +33,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-        with: {persist-credentials: false}
+        with:
+          persist-credentials: false
+          ref: ${{ (github.event_name == 'schedule' || github.event_name == 'repository_dispatch') && 'dev' || '' }}
       - uses: actions/setup-node@v4
         with: {node-version: '24'}
       - name: Unit tests
@@ -49,7 +44,10 @@ jobs:
         run: |
           set -euo pipefail
           trees="$RUNNER_TEMP/trees"; mkdir -p "$trees/clones"
+          # ORISO-Docs is the commit under test, not a clone of its dev branch.
+          git ls-tree -r --name-only HEAD > "$trees/ORISO-Docs.txt"
           node tools/understand-anything/check-enrichment-paths.mjs --list-inputs | while read -r repo branch; do
+            [ "$repo" = ORISO-Docs ] && continue
             git clone --quiet --depth 1 --filter=blob:none --no-checkout --branch "$branch" \
               "https://github.com/OpenResilienceInitiative/$repo.git" "$trees/clones/$repo"
             git -C "$trees/clones/$repo" ls-tree -r --name-only HEAD > "$trees/$repo.txt"

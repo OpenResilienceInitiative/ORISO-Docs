@@ -10,7 +10,10 @@ node tools/understand-anything/hosted-viewer/production.mjs --install --artifact
 UA_STATIC_NODE_IMAGE=$(python3 -c 'import json;print(json.load(open("tools/understand-anything/toolchain.lock.json"))["nodeImage"])')
 docker build --build-arg NODE_IMAGE="$UA_STATIC_NODE_IMAGE" -t "oriso-understand-static:$REVISION" -f tools/understand-anything/hosted-viewer/Dockerfile tools/understand-anything
 python3 tools/understand-anything/hosted-viewer/configure-source-mounts.py --compose "$UNDERSTAND_COMPOSE_FILE" --source-root "$UNDERSTAND_SOURCE_ROOT/current" --runtime-root "$UNDERSTAND_RUNTIME_ROOT" --static-root "$UNDERSTAND_STATIC_ROOT" --bindings "$RUNNER_TEMP/ua-viewer-bindings.json" --manifest "$RUNNER_TEMP/ua-artifact/generation/manifest.json"
-mapfile -t VIEWER_SERVICES < <(python3 -c 'import json,sys;print("\n".join(b["service"] for b in json.load(open(sys.argv[1]))))' "$RUNNER_TEMP/ua-viewer-bindings.json")
+# Capture first: a failure inside <(...) would escape set -e and the ERR trap and start no viewers.
+VIEWER_SERVICE_LIST=$(python3 -c 'import json,sys;print("\n".join(b["service"] for b in json.load(open(sys.argv[1]))))' "$RUNNER_TEMP/ua-viewer-bindings.json")
+mapfile -t VIEWER_SERVICES <<<"$VIEWER_SERVICE_LIST"
+[ "${#VIEWER_SERVICES[@]}" -gt 0 ] && [ -n "${VIEWER_SERVICES[0]}" ] || { echo "activate.sh: no approved viewer services in bindings" >&2; exit 1; }
 # Start the viewers one at a time and wait for each to answer HTTP: starting all of them at once raced the public
 # readback and exhausted memory on a small host (ORISO-Docs#258).
 for service in "${VIEWER_SERVICES[@]}"; do
