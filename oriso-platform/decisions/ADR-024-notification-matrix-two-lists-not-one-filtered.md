@@ -234,9 +234,9 @@ is awaiting a product decision; this addendum does not authorize that policy.
 
 ## No appointment times in the feed or in e-mails — decision addendum, 2026-12-04
 
-**Decision.** The notification feed and notification e-mails carry **ids, never the time** of an appointment. The appointment notice inside the conversation is an end-to-end encrypted Matrix message (ADR-004); the feed row and the e-mail are not encrypted, so a time there undoes that protection. The person signs in and reads the time in the appointment view.
+**Decision.** The notification feed and notification e-mails carry **ids, never the time** of an appointment. The appointment notice inside the conversation is an end-to-end encrypted Matrix message (ADR-004); the feed row and the e-mail are not encrypted, so a time there undoes that protection. The person signs in; the app then loads the time from the appointment itself (feed card and appointment view).
 
-- Feed parameters: `appointment.cancelled.absence` keeps `sessionId`, `appointmentId`, `reason`; `group_chat.opened`, `reminder` and `cancelled` keep `seriesId`, `occurrenceIndex`, `roomRef`, `callRoomId`, `isVideo`. Start and end times are not stored.
+- Feed parameters: `appointment.cancelled.absence` keeps `sessionId`, `appointmentId`, `reason`; `group_chat.opened`, `reminder` and `cancelled` keep `seriesId`, `occurrenceIndex`, `roomRef`, `callRoomId`, `isVideo`. Start and end times are not stored. Group-chat dedup keys without an occurrence index hold `t<sha256(seriesId|start)>`: a pseudonym, not a secret, since start times are guessable; a keyed hash belongs to ADR-042.
 - E-mails (`termin`, `selbsthilfe-termin-*`, `calendar-move-proposal`, the absence cancellation): no date, time, type or place in subject, preheader or body; the button leads to sign-in.
 - Existing feed rows are cleaned by a one-way migration (`20261204_event_notification_strip_appointment_times_1874`).
 

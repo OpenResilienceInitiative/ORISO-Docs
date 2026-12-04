@@ -3,7 +3,7 @@
 - **Status:** Proposed — 2026-12-04. Records decisions already delivered on `dev`; awaiting the product owner's acceptance of this text.
 - **Date:** 2026-12-04 (product decisions taken at and after the Staging demo of 3 December 2026)
 - **Decision owner:** Frank Gerhardt (product owner)
-- **Amends:** [ADR-007](ADR-007-live-chat-availability-and-liveness.md) decision 4 (strict FIFO) and resolved question 1 (time-to-DONE)
+- **Amends:** [ADR-007](ADR-007-live-chat-availability-and-liveness.md) decision 4 (strict FIFO)
 - **Related:** [ADR-038](ADR-038-one-user-id-rule-for-all-advice-seekers.md) (how a guest is created), [ADR-044](ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md) (what happens after the end)
 - **Issues and PRs:** [ORISO-Frontend#2788](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2788), [ORISO-Frontend#2807](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2807); [ORISO-UserService#1862](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1862), [ORISO-Frontend#2789](https://github.com/OpenResilienceInitiative/ORISO-Frontend/pull/2789), [ORISO-Frontend#2808](https://github.com/OpenResilienceInitiative/ORISO-Frontend/pull/2808)
 
@@ -26,7 +26,7 @@ Presence has to be decided somewhere. The browser knows whether the page is visi
 5. **Expired guests are deleted.** Every minute one replica deletes guests who are anonymous, have only NEW and unassigned sessions, and have been silent for more than 15 minutes. The check is repeated under the row lock, so a guest who was accepted or came back in the meantime stays.
 6. **The guest is told.** The page warns before the guest becomes inactive (30 seconds before, with sound and speech in the app language where the browser has a voice), tells them how long the place is held, warns one minute before the end, and sends them back to the first screen of the invite link when the place is gone.
 7. **One running live chat per counsellor.** Accepting a new guest while a chat runs asks first, then accepts the new guest and ends the old chat. Leaving a running chat offers: end and accept the next awake person, end, or keep it running.
-8. **One way to end.** The counsellor's menu says "Chat beenden"; the guest's menu says "Konto löschen" for the same step. Both run the same finish path. A finish that the server answers with 404 counts as ended, because the chat no longer exists.
+8. **One way to end.** The counsellor's menu says "Chat beenden"; the guest's menu says "Konto löschen" for the same step. Both run the same finish path. A finish that the server answers with 409 (already ended) counts as ended. A 404 does not: the error stays visible, because a 404 can also mean the counsellor's tenant cannot see the chat (ADR-045).
 
 The numbers are configuration (`live.chat.queue.activePeriodMinutes=15`, `asleepAfterSeconds=15`, `idleAfterSeconds=180`, `heartbeatThrottleSeconds=3`, `expiredGuestCleanup.cron`), not constants.
 

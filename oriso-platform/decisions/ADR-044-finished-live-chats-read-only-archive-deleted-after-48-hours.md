@@ -19,7 +19,7 @@ Counsellors still need a short look back after a chat, for example to write a no
 ## Decision
 
 1. **The end moves the chat to the archive.** A finished (DONE) live chat leaves "Meine Gespräche" and is listed in the "Archiv" tab, newest change first. It is read-only for everyone.
-2. **48 hours, then gone.** The anonymous clean-up deletes the guest account and its sessions 2,820 minutes (47 hours) after the last status change. The job runs every hour, so the chat is gone at the latest 48 hours after the end. The window is the existing setting `user.anonymous.deleteworkflow.periodMinutes`.
+2. **48 hours, then gone.** The anonymous clean-up deletes the guest account and its sessions 2,820 minutes (47 hours) after each session's last update (`updateDate`, set when the status changes); all of the guest's sessions must have reached the end state. The job runs every hour, so the chat is gone at the latest 48 hours after the end. The window is the existing setting `user.anonymous.deleteworkflow.periodMinutes`.
 3. **The guest is told once, clearly.** When the chat ends, the guest's composer locks and a dialog says that the account is deleted, removed for good after 48 hours, and archived with the counsellor. The only action is "Abmelden". Turning a finished guest chat into a permanent account is not offered (product owner, 3 December 2026); making that switchable is [ORISO-Frontend#2798](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2798).
 4. **Archiving by hand follows the same clock.** A live chat in status IN_ARCHIVE is deleted by the same clean-up and the same window as a DONE one. (Built locally, not yet in a pull request.)
 5. **The server states the deletion date.** The session list carries `liveChatDeletionDate`; the Frontend shows it for finished and archived live chats instead of computing it from the last message. (Built locally.)
@@ -39,5 +39,5 @@ Counsellors still need a short look back after a chat, for example to write a no
 ## How we check it
 
 - UserService: tests that DONE and IN_ARCHIVE anonymous sessions are deletion candidates after the window, and that a registered session is not.
-- Frontend: Storybook stories `LiveChatInTheArchive` (desktop and phone) show the read-only chat with the deletion date.
+- Frontend: `LiveChatDeletionNote` stories on `dev`; the stories `LiveChatInTheArchive` (desktop and phone) come with decisions 4–6 (built locally).
 - On Dev: end a live chat, find it under "Archiv" with a date at most 48 hours ahead, and check that it is gone after that date.

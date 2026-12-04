@@ -8,18 +8,18 @@
 
 ## In plain words
 
-Each Träger (tenant) sees only its own conversations. A topic live chat breaks that pattern: the guest starts it in one tenant, and a counsellor of another Träger who serves the topic may accept it. This record allows exactly one exception: **the counsellor who is directly assigned to that anonymous chat** may see it in their list, open it, end it and archive it. Nobody else of that Träger, and no other kind of conversation, crosses the tenant line.
+Each Träger (tenant) sees only its own conversations. A topic live chat breaks that pattern: the guest starts it in one tenant, and a counsellor of another Träger who serves the topic may accept it. This record sets the rule for live chats: **the counsellor who is directly assigned to that anonymous chat** may see it in their list, end it and archive it. Nobody else of that Träger reaches it. Members-only conversations have their own, older exception for their participants (see Context).
 
 ## Context
 
-Topics are platform-level. A guest who opens a topic live chat gets a session in the guest's tenant. When a counsellor of another Träger accepts it, the session's agency becomes theirs, but `tenant_id` stays with the guest. UserService filters every load by id and every list by the caller's tenant (`TenantScopedLoadByIdListener`). So the accepted chat was in no list, and "Chat beenden" answered 404 while the guest's chat kept running (Dev, 4 December 2026). Accepting already worked across tenants.
+Topics are platform-level. A guest who opens a topic live chat gets a session in the guest's tenant. When a counsellor of another Träger accepts it, the session's agency becomes theirs, but `tenant_id` stays with the guest. UserService filters every load by id and every list by the caller's tenant (`TenantScopedLoadByIdListener`). So the accepted chat was in no list, and "Chat beenden" answered 404 while the guest's chat kept running (Dev, 4 December 2026). Accepting already worked across tenants. Two cross-tenant paths existed before this record and are wider than it: opening by id (`getDirectlyAssignedSessionsByIdsCrossTenant`) admits any session the counsellor advises or is a members-only participant of, not only anonymous ones; and `participantSessionAcrossTenants` opens members-only chats to participants of another Träger.
 
 ## Decision
 
 1. **The session stays in the guest's tenant.** It is not moved to the counsellor's tenant on accept, because the guest's account and finish claim live there and the guest would lose access to their own chat.
-2. **One narrow exception.** When the tenant-scoped load finds nothing and the caller is a counsellor, UserService looks the session up across tenants and accepts it only if it is an **anonymous** session and the caller is its **directly assigned** counsellor. The same rule already governs opening by id (`getDirectlyAssignedSessionsByIdsCrossTenant`).
+2. **One narrow exception.** When the tenant-scoped load finds nothing and the caller is a counsellor, UserService looks the session up across tenants and accepts it only if the caller is its **directly assigned** counsellor. The list adds only **anonymous** sessions; finish refuses a registered session in its permission check (decision 4).
 3. **It applies to list, finish and archive.** The counsellor's session list adds such chats; finish and archive run the whole operation in the technical tenant, as accept does, and restore the caller's tenant afterwards. Archive across tenants is built locally, not yet in a pull request.
-4. **Everything else is refused, without revealing existence.** Another counsellor and a missing session get 404, not 403, so the answer does not reveal that a session of another tenant exists. A registered (non-anonymous) session of another tenant is refused and keeps running. An advice seeker never triggers a lookup across tenants.
+4. **Everything else is refused, without revealing existence.** Another counsellor and a missing session get 404, not 403, so the answer does not reveal that a session of another tenant exists. A registered (non-anonymous) session of another tenant gets 403 (only its assigned counsellor reaches that check) and keeps running. An advice seeker never triggers a lookup across tenants.
 
 ## Considered options
 
@@ -29,10 +29,10 @@ Topics are platform-level. A guest who opens a topic live chat gets a session in
 
 ## Consequences
 
-- Each further operation on such a chat needs the same check, one by one. Known gaps on 4 December 2026: sync register (no message notifications are registered), supervisors, case handover, appointments and `getTeamSessionsForConsultant` still answer 404 or were not checked.
+- Each further operation on such a chat needs the same check, one by one. Narrowing the open-by-id path to anonymous sessions is a separate decision. Known gaps on 4 December 2026: `fetchSessionForConsultant` (404 seen on Dev for such a chat), sync register (no message notifications are registered), supervisors, case handover, appointments and `getTeamSessionsForConsultant` still answer 404 or were not checked.
 - Every new endpoint that loads a session by id must decide whether it joins this exception. The default is no.
 
 ## How we check it
 
-- UserService: `AcceptedLiveChatOfAnotherTenantListIT`, `FinishAcceptedLiveChatOfAnotherTenantIT` (assigned counsellor ends it; another counsellor 404; registered session refused; missing 404) and, once in a pull request, `ArchiveAcceptedLiveChatOfAnotherTenantIT`.
+- UserService: `AcceptedLiveChatOfAnotherTenantListIT`, `FinishAcceptedLiveChatOfAnotherTenantIT` (assigned counsellor ends it; another counsellor 404; registered session 403; missing 404) and, once in a pull request, `ArchiveAcceptedLiveChatOfAnotherTenantIT`.
 - On Dev: a guest enters through tenant A, a counsellor of tenant B accepts, sees the chat under "Live-Chat", ends it; a second counsellor of tenant B gets 404 for the same id.
