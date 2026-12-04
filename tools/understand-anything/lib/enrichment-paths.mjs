@@ -44,3 +44,43 @@ export function pipelineInputs(pipelineSource) {
   return [...pipelineSource.matchAll(/\("(ORISO-[A-Za-z0-9]+)",\s*"([^"]+)",\s*"([^"]+\.json)"\)/g)]
     .map(([, repository, branch, enrichment]) => ({ repository, branch, enrichment }));
 }
+
+export const baselineKey = (e) => `${e.repository}|${e.owner}|${e.path}`;
+
+/**
+ * The ratchet. readTree(repository) returns the tracked files or undefined when no tree was listed.
+ * baseBaseline is the baseline on the PR's base branch: the baseline may only shrink against it.
+ */
+export function evaluateGate({ inputs, publicRepos, readTree, readEnrichment, baseline, baseBaseline }) {
+  const found = [], checked = new Set(), errors = [], notes = [];
+  if (!inputs.length) errors.push("no pipeline inputs found in bundle/pipeline.py");
+  for (const { repository, branch, enrichment } of inputs) {
+    const files = readTree(repository);
+    if (files === undefined) {
+      if (publicRepos.has(repository)) errors.push(`${repository}: no source tree for ${branch}`);
+      else notes.push(`${repository}: private repository, not checked here`);
+      continue;
+    }
+    if (!files.length) { errors.push(`${repository}: empty source tree for ${branch}`); continue; }
+    checked.add(repository);
+    for (const s of staleRelatedPaths(readEnrichment(enrichment), treeExists(files))) found.push({ repository, ...s });
+  }
+  const known = new Set(baseline.entries.map(baselineKey));
+  const now = new Set(found.map(baselineKey));
+  for (const e of found.filter((e) => !known.has(baselineKey(e))))
+    errors.push(`stale: ${e.repository} ${e.owner} -> ${e.path} (file no longer exists; update or remove the related path)`);
+  for (const e of baseline.entries.filter((e) => checked.has(e.repository) && !now.has(baselineKey(e))))
+    errors.push(`resolved: ${e.repository} ${e.owner} -> ${e.path} is no longer stale; remove it from the baseline`);
+  if (baseBaseline) {
+    const before = new Set(baseBaseline.entries.map(baselineKey));
+    for (const e of baseline.entries.filter((e) => !before.has(baselineKey(e))))
+      errors.push(`baseline grew: ${e.repository} ${e.owner} -> ${e.path} is not in the base branch baseline; fix the enrichment instead`);
+  }
+  return { found, checked, errors, notes, known: found.length - found.filter((e) => !known.has(baselineKey(e))).length };
+}
+
+/** Baseline after a full check: entries of unchecked (private) repositories are kept as they were. */
+export function nextBaseline(baseline, found, checked) {
+  const kept = baseline.entries.filter((e) => !checked.has(e.repository));
+  return { about: baseline.about, entries: [...kept, ...found].sort((a, b) => baselineKey(a).localeCompare(baselineKey(b))) };
+}

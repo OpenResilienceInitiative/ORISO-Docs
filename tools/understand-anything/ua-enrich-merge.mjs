@@ -284,7 +284,7 @@ graph.metadata ??= {};
 // Stale-enrichment evidence: related paths that no longer exist in the analysed source. The
 // gate itself is check-enrichment-paths.mjs (CI); here the release graph records and prints them.
 if (process.env.UA_SOURCE_ROOT && existsSync(`${process.env.UA_SOURCE_ROOT}/.git`)) {
-  const files = execFileSync("git", ["-C", process.env.UA_SOURCE_ROOT, "ls-files"], {
+  const files = execFileSync("git", ["-c", "core.quotePath=false", "-C", process.env.UA_SOURCE_ROOT, "ls-files"], {
     encoding: "utf8",
     maxBuffer: 64 << 20,
   }).split("\n").filter(Boolean);

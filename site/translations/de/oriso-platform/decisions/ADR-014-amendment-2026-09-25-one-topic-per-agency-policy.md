@@ -32,7 +32,7 @@ mit mehreren Fachbereichen, deshalb darf sich das Datenmodell nicht ändern.
    Beratungsstelle, die bereits mehrere Fachbereiche hat, zeigt alle mit einem Hinweis an, statt
    stillschweigend welche wegzulassen (deaktivieren, nicht verstecken).
 
-## Konsequenzen
+## Folgen
 
 - Betreiber wählen die Regel ohne Migration und ohne Codeänderung. Der Server übernimmt einen
   Wechsel innerhalb von Sekunden: Der AgencyService liest das Flag bei jedem Speichern, das einen

@@ -45,12 +45,52 @@ jobs:
           set -euo pipefail
           trees="$RUNNER_TEMP/trees"; mkdir -p "$trees/clones"
           # ORISO-Docs is the commit under test, not a clone of its dev branch.
-          git ls-tree -r --name-only HEAD > "$trees/ORISO-Docs.txt"
+          git -c core.quotePath=false ls-tree -r --name-only HEAD > "$trees/ORISO-Docs.txt"
           node tools/understand-anything/check-enrichment-paths.mjs --list-inputs | while read -r repo branch; do
             [ "$repo" = ORISO-Docs ] && continue
             git clone --quiet --depth 1 --filter=blob:none --no-checkout --branch "$branch" \
               "https://github.com/OpenResilienceInitiative/$repo.git" "$trees/clones/$repo"
-            git -C "$trees/clones/$repo" ls-tree -r --name-only HEAD > "$trees/$repo.txt"
+            git -c core.quotePath=false -C "$trees/clones/$repo" ls-tree -r --name-only HEAD > "$trees/$repo.txt"
           done
+      - name: Read the base branch baseline (pull requests may only shrink it)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          set -euo pipefail
+          git fetch --quiet --depth 1 origin "refs/heads/$BASE_REF"
+          if git cat-file -e FETCH_HEAD:tools/understand-anything/enrichments/stale-related-baseline.json 2>/dev/null; then
+            git show FETCH_HEAD:tools/understand-anything/enrichments/stale-related-baseline.json > "$RUNNER_TEMP/base-baseline.json"
+          else
+            echo "No baseline on $BASE_REF yet; this PR introduces it."
+          fi
       - name: Check enrichment related paths against the baseline
-        run: node tools/understand-anything/check-enrichment-paths.mjs --trees "$RUNNER_TEMP/trees"
+        run: |
+          set -euo pipefail
+          extra=()
+          [ -f "$RUNNER_TEMP/base-baseline.json" ] && extra=(--base-baseline "$RUNNER_TEMP/base-baseline.json")
+          node tools/understand-anything/check-enrichment-paths.mjs --trees "$RUNNER_TEMP/trees" "${extra[@]}"
+
+  alarm:
+    # Scheduled and release runs have no pull request to turn red, so a failure keeps one issue
+    # up to date instead (same pattern as ua-release-alarm.yml). Never closes the issue.
+    needs: check
+    if: failure() && (github.event_name == 'schedule' || github.event_name == 'repository_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Open or update the stale-enrichment issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: Understand enrichments reference files that no longer exist
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          bot='select(.author.login == "github-actions" or .author.login == "app/github-actions" or .author.login == "github-actions[bot]")'
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$TITLE\" in:title" --json number,title,author --jq "[.[] | select(.title == \"$TITLE\") | $bot][0].number // empty")
+          body="The enrichment freshness gate failed on \`dev\`: $RUN_URL. A concept or flow names a file that was removed upstream, or a baseline entry was fixed and must be removed. See the run log for the exact paths."
+          if [ -n "$number" ]; then gh issue comment "$number" --repo "$GITHUB_REPOSITORY" --body "$body"
+          else gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "$body"; fi
