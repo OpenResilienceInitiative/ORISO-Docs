@@ -8,6 +8,189 @@
   "sourceObservation": "Local origin/dev snapshots, not refreshed or deployed. Runtime verification is explicitly absent.",
   "entries": [
     {
+      "slug": "appointment-plaintext-times",
+      "chapter": "6.2.6",
+      "claim": "Ein 1:1-Termin speichert Beratungsgespräch, Beginn, Ende, Status und Art im Klartext in der Datenbank des Anwendungsdienstes; er ist nicht Ende-zu-Ende-verschlüsselt.",
+      "source": {
+        "branch": "docs/adr-042-appointment-data-protection",
+        "commit": "dce8a524813572afbbc3301d7753768a56437d3b",
+        "path": "oriso-platform/dsfa-text/evidence-map.yaml",
+        "sha256": "f037a5a508b52e88f0b63370716efefa9abd25e396ad7ba8de8dfaef07cf682e"
+      },
+      "legacyStatus": "live",
+      "lifecycle": "documented",
+      "runtime": {
+        "state": "not-verified",
+        "environment": null,
+        "deployedCommit": null,
+        "observedAt": null,
+        "evidence": []
+      },
+      "evidence": [
+        {
+          "repo": "ORISO-UserService",
+          "path": "src/main/java/de/caritas/cob/userservice/api/model/SessionAppointment.java",
+          "lines": "30-110",
+          "expect": [
+            "session_appointment",
+            "start_time",
+            "end_time",
+            "Kind"
+          ],
+          "source": {
+            "branch": "origin/dev",
+            "commit": "ecc14c113b9b319d8002c5219b71414f7a4d6a89",
+            "path": "src/main/java/de/caritas/cob/userservice/api/model/SessionAppointment.java",
+            "sha256": "d21651242282f932192d36793ed0b20e1f42f5748d9deabc91c4edd4939213af"
+          },
+          "sourceVerification": "matched",
+          "sourceKind": "blob"
+        }
+      ],
+      "decision": "oriso-platform/decisions/ADR-042-appointment-data-retention-and-field-encryption.md"
+    },
+    {
+      "slug": "appointment-request-auto-decline",
+      "chapter": "6.2.6",
+      "claim": "Unbeantwortete Terminanfragen werden zu ihrem Beginn automatisch abgelehnt.",
+      "source": {
+        "branch": "docs/adr-042-appointment-data-protection",
+        "commit": "dce8a524813572afbbc3301d7753768a56437d3b",
+        "path": "oriso-platform/dsfa-text/evidence-map.yaml",
+        "sha256": "f037a5a508b52e88f0b63370716efefa9abd25e396ad7ba8de8dfaef07cf682e"
+      },
+      "legacyStatus": "live",
+      "lifecycle": "documented",
+      "runtime": {
+        "state": "not-verified",
+        "environment": null,
+        "deployedCommit": null,
+        "observedAt": null,
+        "evidence": []
+      },
+      "evidence": [
+        {
+          "repo": "ORISO-UserService",
+          "path": "src/main/java/de/caritas/cob/userservice/api/port/out/SessionAppointmentRepository.java",
+          "lines": "175-190",
+          "expect": [
+            "declineRequestsStartedBy",
+            "autoDeclined"
+          ],
+          "source": {
+            "branch": "origin/dev",
+            "commit": "ecc14c113b9b319d8002c5219b71414f7a4d6a89",
+            "path": "src/main/java/de/caritas/cob/userservice/api/port/out/SessionAppointmentRepository.java",
+            "sha256": "967f1c96335c5d233b03d42f7fac49153339a10045c4856c09148ec78ba50542"
+          },
+          "sourceVerification": "matched",
+          "sourceKind": "blob"
+        }
+      ]
+    },
+    {
+      "slug": "appointment-deleted-with-session",
+      "chapter": "6.18",
+      "claim": "Vergangene Termine haben keine eigene Löschfrist; sie werden mit dem Beratungsgespräch gelöscht.",
+      "source": {
+        "branch": "docs/adr-042-appointment-data-protection",
+        "commit": "dce8a524813572afbbc3301d7753768a56437d3b",
+        "path": "oriso-platform/dsfa-text/evidence-map.yaml",
+        "sha256": "f037a5a508b52e88f0b63370716efefa9abd25e396ad7ba8de8dfaef07cf682e"
+      },
+      "legacyStatus": "live",
+      "lifecycle": "documented",
+      "runtime": {
+        "state": "not-verified",
+        "environment": null,
+        "deployedCommit": null,
+        "observedAt": null,
+        "evidence": []
+      },
+      "evidence": [
+        {
+          "repo": "ORISO-UserService",
+          "path": "src/main/resources/db/changelog/changeset/20261102_session_appointment_1960/changeSet.xml",
+          "lines": "15-22",
+          "expect": [
+            "fk_session_appointment_session",
+            "CASCADE"
+          ],
+          "source": {
+            "branch": "origin/dev",
+            "commit": "ecc14c113b9b319d8002c5219b71414f7a4d6a89",
+            "path": "src/main/resources/db/changelog/changeset/20261102_session_appointment_1960/changeSet.xml",
+            "sha256": "291e33a892f31880fac8c6b259a270564a5136723d225cf34ad067431bde5c2f"
+          },
+          "sourceVerification": "matched",
+          "sourceKind": "blob"
+        }
+      ]
+    },
+    {
+      "slug": "appointment-feed-neutral",
+      "chapter": "6.2.6",
+      "claim": "Das Kalender-Abonnement enthält nur „ORISO-Termin“ und die Zeit, 30 Tage zurück und 180 Tage voraus.",
+      "source": {
+        "branch": "docs/adr-042-appointment-data-protection",
+        "commit": "dce8a524813572afbbc3301d7753768a56437d3b",
+        "path": "oriso-platform/dsfa-text/evidence-map.yaml",
+        "sha256": "f037a5a508b52e88f0b63370716efefa9abd25e396ad7ba8de8dfaef07cf682e"
+      },
+      "legacyStatus": "live",
+      "lifecycle": "documented",
+      "runtime": {
+        "state": "not-verified",
+        "environment": null,
+        "deployedCommit": null,
+        "observedAt": null,
+        "evidence": []
+      },
+      "evidence": [
+        {
+          "repo": "ORISO-UserService",
+          "path": "src/main/java/de/caritas/cob/userservice/api/service/calendar/CalendarFeedService.java",
+          "lines": "25-40",
+          "expect": [
+            "ORISO-Termin",
+            "PAST",
+            "FUTURE"
+          ],
+          "source": {
+            "branch": "origin/dev",
+            "commit": "ecc14c113b9b319d8002c5219b71414f7a4d6a89",
+            "path": "src/main/java/de/caritas/cob/userservice/api/service/calendar/CalendarFeedService.java",
+            "sha256": "55f4a6812059be5552fe5a98af0854203e284b87f9e42adca175d0bb61994e16"
+          },
+          "sourceVerification": "matched",
+          "sourceKind": "blob"
+        }
+      ],
+      "decision": "oriso-platform/decisions/ADR-032-counsellor-calendar-module-and-external-calendar-sync.md"
+    },
+    {
+      "slug": "appointment-retention-and-field-encryption",
+      "chapter": "6.2.6",
+      "claim": "Löschfristen (90 bzw. 30 Tage) und Feldverschlüsselung von Beginn, Ende und Art sind beschlossen, aber nicht umgesetzt.",
+      "source": {
+        "branch": "docs/adr-042-appointment-data-protection",
+        "commit": "dce8a524813572afbbc3301d7753768a56437d3b",
+        "path": "oriso-platform/dsfa-text/evidence-map.yaml",
+        "sha256": "f037a5a508b52e88f0b63370716efefa9abd25e396ad7ba8de8dfaef07cf682e"
+      },
+      "legacyStatus": "not-deployed",
+      "lifecycle": "documented",
+      "runtime": {
+        "state": "not-verified",
+        "environment": null,
+        "deployedCommit": null,
+        "observedAt": null,
+        "evidence": []
+      },
+      "evidence": [],
+      "decision": "oriso-platform/decisions/ADR-042-appointment-data-retention-and-field-encryption.md"
+    },
+    {
       "slug": "username-base32-not-encrypted",
       "chapter": "6.3",
       "claim": "Benutzernamen sind nicht verschlüsselt, sondern lediglich Base32-kodiert; sie sind als Klartext zu behandeln.",

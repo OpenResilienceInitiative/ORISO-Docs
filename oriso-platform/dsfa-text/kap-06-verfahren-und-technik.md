@@ -54,14 +54,38 @@ Abschnitt 6.10 gesondert beschrieben.
 Sprachnachrichten sind in allen Chat-Formen möglich und je Träger und Chat-Typ abschaltbar; sie
 sind wegen ihres besonderen Risikoprofils in Abschnitt 6.11 gesondert beschrieben.
 
-### 6.2.6 Terminverwaltung — nicht ausgeliefert
+### 6.2.6 Terminverwaltung
 
-Eine Terminverwaltung im Sinne eines Kalender- oder Buchungsmoduls ist **nicht Bestandteil des
-aktuellen Leistungsumfangs**. Ein entsprechendes Modell ist als Architekturentscheidung
-beschrieben (ADR-020, „Scheduled calls, secure invitations, and a unified contact calendar",
-Status „Accepted"); ausgeliefert ist davon bisher nichts. Ein im Datenmodell vorhandener
-Termin-Datensatz stammt aus der Vorgängerplattform und ist im Auslieferungsstand nicht aktiviert.
-Diese DSFA bewertet die geplante Funktion daher nicht; sie ist bei Auslieferung zu ergänzen.
+**Umsetzungsstand: ausgeliefert; Löschfristen und Feldverschlüsselung beschlossen, nicht umgesetzt.**
+Beratende und Ratsuchende können 1:1-Termine zu einem Beratungsgespräch vereinbaren (vor Ort,
+Video, Telefon, Chat). Ratsuchende buchen freie Zeiten in den Sprechstunden der Beratenden oder
+senden eine Anfrage. Beratende sehen ihre Termine in einem Kalender, können Termine mit
+Kolleginnen und Kollegen vereinbaren und Abwesenheiten eintragen. Eine Teamansicht zeigt
+Kolleginnen und Kollegen nur „belegt“ und die Terminart. Den Benutzernamen der ratsuchenden
+Person zeigt sie nur, wenn der Träger dies einschaltet. Ein Kalender-Abonnement für externe
+Kalenderprogramme enthält nur „ORISO-Termin“ und die Zeit, keine Namen und kein Thema
+(ADR-020, ADR-032).
+
+Gespeichert werden je Termin das Beratungsgespräch, Beginn, Ende, Status und Art. Gespeichert
+werden außerdem Verschiebe-Vorschläge, Termine zwischen Beratenden und Abwesenheiten mit einer
+optionalen Notiz. Gesprächsinhalte enthält ein Termin nicht. Die Termindaten sind **nicht
+Ende-zu-Ende-verschlüsselt**: Der Server braucht die Zeiten für Kalender, freie Zeiten, den
+Schutz vor Doppelbuchungen, Erinnerungen, das automatische Ablehnen unbeantworteter Anfragen,
+Abwesenheiten, das Kalender-Abonnement und die Statistik. Terminhinweise im Gespräch selbst
+sind Ende-zu-Ende-verschlüsselte Chat-Nachrichten.
+
+**Risiko und Kompensation.** Wer die Datenbank oder eine entschlüsselte Sicherung liest, erkennt,
+zu welchem Beratungsgespräch wann ein Termin welcher Art stattfindet. Über das Gespräch ist die
+ratsuchende Person bestimmbar. Vergangene Termine werden heute erst mit dem Beratungsgespräch
+gelöscht. Kompensierend wirken die Zugriffsbeschränkung der Datenbank auf den Dienst, die
+verschlüsselten Sicherungen und die neutralen externen Kalenderdaten. Beschlossen sind
+(ADR-042): Löschung stattgefundener Termine 90 Tage und abgesagter oder abgelehnter Termine
+30 Tage nach Terminende, wobei die Statistik zuvor auf Tageszähler umgestellt wird; außerdem
+die Verschlüsselung von Beginn, Ende und Art mit einem Schlüssel außerhalb der Datenbank. Die
+Verschlüsselung schützt gegen reinen Datenbankzugriff und abgeflossene Sicherungen. Sie schützt
+nicht gegen einen kompromittierten Anwendungsdienst. Dass es zu einem Gespräch Termine gibt,
+bleibt erkennbar. Bis zur Umsetzung sind beide Punkte als Maßnahmen geführt (Abschnitt 6.18,
+Kapitel 10). Termine von Gruppenchats sind in Abschnitt 6.2.3 beschrieben.
 
 ## 6.3 Registrierung, Anonymität und Pseudonymität der Ratsuchenden
 
@@ -752,6 +776,10 @@ bestehen folgende Verfahren:
 - **Anonyme Konten.** Deaktivierung nach 360 Minuten Inaktivität, Löschung nach 2 820 Minuten
   (47 Stunden), jeweils stündlich geprüft.
 - **Gruppenchats.** Abgelaufene Gruppenchats werden minütlich geprüft und deaktiviert.
+- **Termine.** Unbeantwortete Terminanfragen werden zu ihrem Beginn automatisch abgelehnt. Eine
+  Löschfrist für vergangene Termine besteht noch nicht; sie werden mit dem Beratungsgespräch
+  gelöscht. Beschlossen und noch nicht umgesetzt sind 90 Tage nach stattgefundenen und 30 Tage
+  nach abgesagten oder abgelehnten Terminen (Abschnitt 6.2.6, ADR-042).
 - **Nur registrierte Konten ohne Beratung.** Ein Löschlauf nach 30 Tagen ist implementiert, im
   Auslieferungsstand jedoch deaktiviert; bleibt er aus, verbleiben Konten mit hinterlegter
   E-Mail-Adresse unbegrenzt.

@@ -24,6 +24,56 @@ repo_root: /Users/frankgerhardt/ORISO
 #             Ist-Zustand; dafür ist `status` zuständig.
 
 entries:
+  # ---------------------------------------------------------------- Kapitel 6.2.6
+  - slug: appointment-plaintext-times
+    chapter: "6.2.6"
+    claim: "Ein 1:1-Termin speichert Beratungsgespräch, Beginn, Ende, Status und Art im Klartext in der Datenbank des Anwendungsdienstes; er ist nicht Ende-zu-Ende-verschlüsselt."
+    status: live
+    decision: oriso-platform/decisions/ADR-042-appointment-data-retention-and-field-encryption.md
+    evidence:
+      - repo: ORISO-UserService
+        path: src/main/java/de/caritas/cob/userservice/api/model/SessionAppointment.java
+        lines: "30-110"
+        expect: ["session_appointment", "start_time", "end_time", "Kind"]
+
+  - slug: appointment-request-auto-decline
+    chapter: "6.2.6"
+    claim: "Unbeantwortete Terminanfragen werden zu ihrem Beginn automatisch abgelehnt."
+    status: live
+    evidence:
+      - repo: ORISO-UserService
+        path: src/main/java/de/caritas/cob/userservice/api/port/out/SessionAppointmentRepository.java
+        lines: "175-190"
+        expect: ["declineRequestsStartedBy", "autoDeclined"]
+
+  - slug: appointment-deleted-with-session
+    chapter: "6.18"
+    claim: "Vergangene Termine haben keine eigene Löschfrist; sie werden mit dem Beratungsgespräch gelöscht."
+    status: live
+    evidence:
+      - repo: ORISO-UserService
+        path: src/main/resources/db/changelog/changeset/20261102_session_appointment_1960/changeSet.xml
+        lines: "15-22"
+        expect: ["fk_session_appointment_session", "CASCADE"]
+
+  - slug: appointment-feed-neutral
+    chapter: "6.2.6"
+    claim: "Das Kalender-Abonnement enthält nur „ORISO-Termin“ und die Zeit, 30 Tage zurück und 180 Tage voraus."
+    status: live
+    decision: oriso-platform/decisions/ADR-032-counsellor-calendar-module-and-external-calendar-sync.md
+    evidence:
+      - repo: ORISO-UserService
+        path: src/main/java/de/caritas/cob/userservice/api/service/calendar/CalendarFeedService.java
+        lines: "25-40"
+        expect: ["ORISO-Termin", "PAST", "FUTURE"]
+
+  - slug: appointment-retention-and-field-encryption
+    chapter: "6.2.6"
+    claim: "Löschfristen (90 bzw. 30 Tage) und Feldverschlüsselung von Beginn, Ende und Art sind beschlossen, aber nicht umgesetzt."
+    status: not-deployed
+    decision: oriso-platform/decisions/ADR-042-appointment-data-retention-and-field-encryption.md
+    evidence: []
+
   # ---------------------------------------------------------------- Kapitel 6.3 / 6.4
   - slug: username-base32-not-encrypted
     chapter: "6.3"
