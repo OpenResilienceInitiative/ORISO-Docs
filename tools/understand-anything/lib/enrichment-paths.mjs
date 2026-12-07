@@ -21,8 +21,9 @@ export function staleRelatedPaths(enrichment, exists) {
 }
 
 /**
- * Mirrors resolveReference in semantic-claims.mjs: a related path matches a file or directory at that
- * exact repository path, or any file whose path ends with "/<path>" (bare file names are allowed).
+ * Close to resolveReference in semantic-claims.mjs, but deliberately more lenient: a related path matches a
+ * file or directory at that exact repository path, or any file whose path ends with "/<path>" (bare file
+ * names are allowed; an ambiguous suffix counts as existing). It only flags paths that match nothing.
  * @param files every tracked file path of the target repository at the analysed ref
  */
 export function treeExists(files) {
@@ -41,7 +42,7 @@ export function treeExists(files) {
 
 /** Repository, branch and enrichment file of every input declared in bundle/pipeline.py REPOS. */
 export function pipelineInputs(pipelineSource) {
-  return [...pipelineSource.matchAll(/\("(ORISO-[A-Za-z0-9]+)",\s*"([^"]+)",\s*"([^"]+\.json)"\)/g)]
+  return [...pipelineSource.matchAll(/\("(ORISO-[A-Za-z0-9-]+)",\s*"([^"]+)",\s*"([^"]+\.json)"\)/g)]
     .map(([, repository, branch, enrichment]) => ({ repository, branch, enrichment }));
 }
 

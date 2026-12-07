@@ -33,7 +33,11 @@ if (!trees) { console.error("usage: see header of check-enrichment-paths.mjs"); 
 const baselinePath = opt("--baseline", join(enrichmentsDir, "stale-related-baseline.json"));
 const baseline = existsSync(baselinePath) ? readJson(baselinePath) : { entries: [] };
 const basePath = opt("--base-baseline");
-const baseBaseline = basePath && existsSync(basePath) ? readJson(basePath) : undefined;
+if (basePath && !existsSync(basePath)) {
+  console.error(`--base-baseline ${basePath} does not exist`);
+  process.exit(2);
+}
+const baseBaseline = basePath ? readJson(basePath) : undefined;
 
 const result = evaluateGate({
   inputs, publicRepos, baseline, baseBaseline,

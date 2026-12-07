@@ -10,6 +10,8 @@ name: Understand enrichment freshness
 on:
   # No paths filter: a Docs PR that moves a file referenced by enrich-docs.json must be checked too.
   pull_request:
+  merge_group:
+    types: [checks_requested]
   push:
     branches: [dev]
   # schedule and repository_dispatch always run from the default branch (main); the job checks out
@@ -91,6 +93,6 @@ jobs:
           set -euo pipefail
           bot='select(.author.login == "github-actions" or .author.login == "app/github-actions" or .author.login == "github-actions[bot]")'
           number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$TITLE\" in:title" --json number,title,author --jq "[.[] | select(.title == \"$TITLE\") | $bot][0].number // empty")
-          body="The enrichment freshness gate failed on \`dev\`: $RUN_URL. A concept or flow names a file that was removed upstream, or a baseline entry was fixed and must be removed. See the run log for the exact paths."
+          body="The enrichment freshness gate failed on \`dev\`: $RUN_URL. Usually a concept or flow names a file that was removed upstream, or a baseline entry was fixed and must be removed; a failed clone of an input repository fails the run too. See the run log for the exact cause."
           if [ -n "$number" ]; then gh issue comment "$number" --repo "$GITHUB_REPOSITORY" --body "$body"
           else gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "$body"; fi

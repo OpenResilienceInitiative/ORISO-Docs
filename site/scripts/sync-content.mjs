@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, existsSync
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { makeLinkRewriter } from './catalog/link-rewriter.mjs';
-import { buildPageIndex, mergeCatalog, sourceHash, validateFullCurrent, validateDecisionsCatalogued, sectionAliases } from './page-catalog.mjs';
+import { buildPageIndex, mergeCatalog, sourceHash, validateFullCurrent, validateDecisionsCatalogued, decisionSourcePattern, sectionAliases } from './page-catalog.mjs';
 import { sourceEvidence } from './catalog/source-evidence.mjs';
 import { nginxRedirectMap } from './catalog/redirect-map.mjs';
 import { parse as parseYaml } from 'yaml';
@@ -304,7 +304,7 @@ function syncCatalogDocs() {
 // Die DSFA lebt als eigenständiges Dokument auf understand.oriso.org/legal/dsfa/ und wird
 // hier bewusst NICHT gerendert — diese Site trägt die Entwickler- und Produktdokumentation.
 rmSync(join(OUT_DOCS, 'legal'), { recursive: true, force: true });
-const adrCount = readdirSync(SRC_ADR).filter(name => /^ADR-\d{3}-.*\.md$/.test(name)).length;
+const adrCount = readdirSync(SRC_ADR).filter(name => decisionSourcePattern.test(name)).length;
 syncCatalogDocs();
 const assets = copyDocsAssets();
 

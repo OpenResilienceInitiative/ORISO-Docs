@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { uncataloguedDecisions, validateDecisionsCatalogued, sourceHash, buildPageIndex, validateFullCurrent } from '../scripts/page-catalog.mjs';
+import { decisionSourcePattern, uncataloguedDecisions, validateDecisionsCatalogued, sourceHash, buildPageIndex, validateFullCurrent } from '../scripts/page-catalog.mjs';
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const catalog = JSON.parse(readFileSync(join(repo, 'site/page-catalog.json'), 'utf8'));
@@ -17,7 +17,7 @@ test('uncataloguedDecisions lists only ADR files without a catalog page', () => 
 
 test('every decision record on this branch is published with current de/en translations', () => {
   assert.equal(validateDecisionsCatalogued(catalog, decisions), true);
-  for (const name of decisions.filter(n => /^ADR-\d{3}-.*\.md$/.test(n))) {
+  for (const name of decisions.filter(n => decisionSourcePattern.test(n))) {
     const source = `oriso-platform/decisions/${name}`;
     const page = catalog.pages.find(p => p.source === source);
     assert.equal(page.lifecycle, 'current', `${source} must be a current page`);
