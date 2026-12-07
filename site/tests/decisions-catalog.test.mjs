@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { uncataloguedDecisions, validateDecisionsCatalogued, sourceHash } from '../scripts/page-catalog.mjs';
+import { uncataloguedDecisions, validateDecisionsCatalogued, sourceHash, buildPageIndex, validateFullCurrent } from '../scripts/page-catalog.mjs';
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const catalog = JSON.parse(readFileSync(join(repo, 'site/page-catalog.json'), 'utf8'));
@@ -28,4 +28,11 @@ test('every decision record on this branch is published with current de/en trans
       assert.equal(record.sourceHash, hash, `${source}: ${locale} translation is stale; update it and its sourceHash`);
     }
   }
+});
+
+// The release build runs sync-content --full-current; PR CI did not, so a source edit without its
+// translations (decisions/README in #307) reached dev and would only have failed the next release.
+test('every current catalog page has current de/en translations, as the release build requires', () => {
+  const read = p => existsSync(join(repo, p)) ? readFileSync(join(repo, p), 'utf8') : undefined;
+  assert.equal(validateFullCurrent(buildPageIndex(catalog, read)), true);
 });

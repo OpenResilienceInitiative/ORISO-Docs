@@ -51,3 +51,6 @@ Zwei weitere lokale ADR-Sammlungen wurden bewusst ausgeschlossen, weil sie zuers
 Beide müssen von einem Menschen mit der hier importierten Reihe abgeglichen werden, bevor sie aufgenommen werden können.
 
 - `ADR-027-restricted-task-identities-and-keycloak-commands.md` — vorgeschlagen am 2026-10-07 im Rahmen von ORISO-Helm#367; zusätzlicher begrenzter Provider für Konto- und SMTP-Befehle sowie getrennte Zugangsdaten je technischer Aufgabe. Die technische Freigabe durch einen Menschen steht noch aus. Gemeinsamer Vertrag: `../contracts/technical-task-identities.md`.
+
+- [`ADR-042-appointment-data-retention-and-field-encryption.md`](ADR-042-appointment-data-retention-and-field-encryption.md)
+  — angenommen durch den Product Owner am 2026-12-04. Termindaten sind nicht Ende-zu-Ende-verschlüsselt; vergangene Termine werden gelöscht (90 Tage nach einem stattgefundenen Termin, 30 Tage nach einer Absage), sobald die Statistik auf Zählern läuft und die Aufbewahrungsfrage mit dem Datenschutzbeauftragten und der Caritas geklärt ist; Beginn, Ende und Art werden feldverschlüsselt (AES-256-GCM, Schlüssel außerhalb der Datenbank). ADR-039 bis ADR-041 liegen in offenen PRs.

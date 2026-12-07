@@ -1758,13 +1758,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/README.md",
-          "sourceHash": "31c9ae5a8cfdc49f0bce1fd8e4534e39f9e1a76b76f41ec64f890ef7b48d7fe4",
-          "reviewedAt": "2026-11-22"
+          "sourceHash": "2020d6850e1428985ebc28fb6b4556c56c6b8313e84f7c685dc957f40bbcda5a",
+          "reviewedAt": "2026-12-07"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/README.md",
-          "sourceHash": "31c9ae5a8cfdc49f0bce1fd8e4534e39f9e1a76b76f41ec64f890ef7b48d7fe4",
-          "reviewedAt": "2026-11-22"
+          "sourceHash": "2020d6850e1428985ebc28fb6b4556c56c6b8313e84f7c685dc957f40bbcda5a",
+          "reviewedAt": "2026-12-07"
         }
       }
     },

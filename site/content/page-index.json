@@ -4968,7 +4968,7 @@
       "locales": {
         "de": {
           "available": true,
-          "translationState": "stale",
+          "translationState": "current",
           "sectionAliases": {
             "platform-adrs": "platform-adrs",
             "plattform-adrs": "platform-adrs",
@@ -4982,7 +4982,7 @@
         },
         "en": {
           "available": true,
-          "translationState": "stale",
+          "translationState": "current",
           "sectionAliases": {
             "platform-adrs": "platform-adrs",
             "decisions-authored-after-the-import": "decisions-authored-after-the-import",
@@ -8187,17 +8187,8 @@
   ],
   "coverage": {
     "currentPages": 95,
-    "completePairs": 94,
+    "completePairs": 95,
     "missing": [],
-    "stale": [
-      {
-        "id": "oriso-platform/decisions/README",
-        "locale": "de"
-      },
-      {
-        "id": "oriso-platform/decisions/README",
-        "locale": "en"
-      }
-    ]
+    "stale": []
   }
 }
