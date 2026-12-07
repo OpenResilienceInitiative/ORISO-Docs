@@ -408,31 +408,6 @@
     },
     {
       "repository": "ORISO-UserService",
-      "owner": "concept:appointments-booking",
-      "path": "src/main/java/de/caritas/cob/userservice/api/adapters/web/controller/AppointmentController.java"
-    },
-    {
-      "repository": "ORISO-UserService",
-      "owner": "concept:appointments-booking",
-      "path": "src/main/java/de/caritas/cob/userservice/api/config/apiclient/AppointmentConsultantServiceApiControllerFactory.java"
-    },
-    {
-      "repository": "ORISO-UserService",
-      "owner": "concept:appointments-booking",
-      "path": "src/main/java/de/caritas/cob/userservice/api/model/Appointment.java"
-    },
-    {
-      "repository": "ORISO-UserService",
-      "owner": "concept:appointments-booking",
-      "path": "src/main/java/de/caritas/cob/userservice/api/port/out/AppointmentRepository.java"
-    },
-    {
-      "repository": "ORISO-UserService",
-      "owner": "concept:appointments-booking",
-      "path": "src/main/java/de/caritas/cob/userservice/api/service/appointment/AppointmentService.java"
-    },
-    {
-      "repository": "ORISO-UserService",
       "owner": "concept:notification-and-branded-email",
       "path": "src/main/java/de/caritas/cob/userservice/api/service/email/layout/BrandedEmailLayoutRenderer.java"
     },
@@ -445,26 +420,6 @@
       "repository": "ORISO-UserService",
       "owner": "flow:anonymous-conversation",
       "path": "src/main/java/de/caritas/cob/userservice/api/conversation/service/user/anonymous/AnonymousUserCreatorService.java"
-    },
-    {
-      "repository": "ORISO-UserService",
-      "owner": "flow:appointment-to-enquiry",
-      "path": "documentation/APPOINTMENT_CLEANUP_REPLICA_SAFETY.md"
-    },
-    {
-      "repository": "ORISO-UserService",
-      "owner": "flow:appointment-to-enquiry",
-      "path": "src/main/java/de/caritas/cob/userservice/api/adapters/web/controller/AppointmentController.java"
-    },
-    {
-      "repository": "ORISO-UserService",
-      "owner": "flow:appointment-to-enquiry",
-      "path": "src/main/java/de/caritas/cob/userservice/api/port/out/AppointmentRepository.java"
-    },
-    {
-      "repository": "ORISO-UserService",
-      "owner": "flow:appointment-to-enquiry",
-      "path": "src/main/java/de/caritas/cob/userservice/api/service/appointment/AppointmentService.java"
     },
     {
       "repository": "ORISO-UserService",

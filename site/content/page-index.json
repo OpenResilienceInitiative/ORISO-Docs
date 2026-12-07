@@ -4887,6 +4887,74 @@
       "factsStatus": "source-only"
     },
     {
+      "id": "oriso-platform/decisions/ADR-042-appointment-data-retention-and-field-encryption",
+      "route": "decisions/adr-042",
+      "aliases": [
+        "oriso-platform/decisions/ADR-042-appointment-data-retention-and-field-encryption",
+        "oriso-platform/decisions/ADR-042-appointment-data-retention-and-field-encryption.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "source": "oriso-platform/decisions/ADR-042-appointment-data-retention-and-field-encryption.md",
+      "sourceHash": "f42fa7f79d3cf89cc8c95cc1f445bb0cf01d83903c4db42fc95ca4a793f87222",
+      "locales": {
+        "de": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-042-appointment-data-retention-and-field-level-encryption": "adr-042-appointment-data-retention-and-field-level-encryption",
+            "adr-042-termindaten-aufbewahrung-und-verschlüsselung-auf-feldebene": "adr-042-appointment-data-retention-and-field-level-encryption",
+            "context": "context",
+            "kontext": "context",
+            "decision": "decision",
+            "entscheidung": "decision",
+            "1-no-end-to-end-encryption-for-appointment-data": "1-no-end-to-end-encryption-for-appointment-data",
+            "1-keine-ende-zu-ende-verschlüsselung-für-termindaten": "1-no-end-to-end-encryption-for-appointment-data",
+            "2-retention-past-appointment-data-is-deleted": "2-retention-past-appointment-data-is-deleted",
+            "2-aufbewahrung-vergangene-termindaten-werden-gelöscht": "2-retention-past-appointment-data-is-deleted",
+            "3-statistics-move-to-counters-first": "3-statistics-move-to-counters-first",
+            "3-die-statistik-wird-zuerst-auf-zähler-umgestellt": "3-statistics-move-to-counters-first",
+            "4-field-level-encryption-of-start-end-and-kind": "4-field-level-encryption-of-start-end-and-kind",
+            "4-verschlüsselung-von-beginn-ende-und-art-auf-feldebene": "4-field-level-encryption-of-start-end-and-kind",
+            "5-what-users-see-instead-of-deleted-history": "5-what-users-see-instead-of-deleted-history",
+            "5-was-nutzende-statt-des-gelöschten-verlaufs-sehen": "5-what-users-see-instead-of-deleted-history",
+            "6-legal-check-before-deleting": "6-legal-check-before-deleting",
+            "6-rechtliche-prüfung-vor-dem-löschen": "6-legal-check-before-deleting",
+            "what-this-protects-against-and-what-not": "what-this-protects-against-and-what-not",
+            "wovor-das-schützt-und-wovor-nicht": "what-this-protects-against-and-what-not",
+            "considered-options-rejected": "considered-options-rejected",
+            "betrachtete-optionen-abgelehnt": "considered-options-rejected",
+            "consequences": "consequences",
+            "folgen": "consequences",
+            "implementation-slices": "implementation-slices",
+            "umsetzungsschritte": "implementation-slices"
+          }
+        },
+        "en": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-042-appointment-data-retention-and-field-level-encryption": "adr-042-appointment-data-retention-and-field-level-encryption",
+            "context": "context",
+            "decision": "decision",
+            "1-no-end-to-end-encryption-for-appointment-data": "1-no-end-to-end-encryption-for-appointment-data",
+            "2-retention-past-appointment-data-is-deleted": "2-retention-past-appointment-data-is-deleted",
+            "3-statistics-move-to-counters-first": "3-statistics-move-to-counters-first",
+            "4-field-level-encryption-of-start-end-and-kind": "4-field-level-encryption-of-start-end-and-kind",
+            "5-what-users-see-instead-of-deleted-history": "5-what-users-see-instead-of-deleted-history",
+            "6-legal-check-before-deleting": "6-legal-check-before-deleting",
+            "what-this-protects-against-and-what-not": "what-this-protects-against-and-what-not",
+            "considered-options-rejected": "considered-options-rejected",
+            "consequences": "consequences",
+            "implementation-slices": "implementation-slices"
+          }
+        }
+      },
+      "sourceRevision": "cab5f8d3b56d603d9d9c39aa6c313a591da7ae6f",
+      "sourceState": "committed",
+      "factsStatus": "source-only"
+    },
+    {
       "id": "oriso-platform/decisions/README",
       "route": "decisions",
       "aliases": [
@@ -4896,11 +4964,11 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/README.md",
-      "sourceHash": "31c9ae5a8cfdc49f0bce1fd8e4534e39f9e1a76b76f41ec64f890ef7b48d7fe4",
+      "sourceHash": "2020d6850e1428985ebc28fb6b4556c56c6b8313e84f7c685dc957f40bbcda5a",
       "locales": {
         "de": {
           "available": true,
-          "translationState": "current",
+          "translationState": "stale",
           "sectionAliases": {
             "platform-adrs": "platform-adrs",
             "plattform-adrs": "platform-adrs",
@@ -4914,7 +4982,7 @@
         },
         "en": {
           "available": true,
-          "translationState": "current",
+          "translationState": "stale",
           "sectionAliases": {
             "platform-adrs": "platform-adrs",
             "decisions-authored-after-the-import": "decisions-authored-after-the-import",
@@ -4923,7 +4991,7 @@
           }
         }
       },
-      "sourceRevision": "a77db3a9da0a77ae52a9b2a2a0a15469be699c53",
+      "sourceRevision": "cab5f8d3b56d603d9d9c39aa6c313a591da7ae6f",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -8118,9 +8186,18 @@
     }
   ],
   "coverage": {
-    "currentPages": 94,
+    "currentPages": 95,
     "completePairs": 94,
     "missing": [],
-    "stale": []
+    "stale": [
+      {
+        "id": "oriso-platform/decisions/README",
+        "locale": "de"
+      },
+      {
+        "id": "oriso-platform/decisions/README",
+        "locale": "en"
+      }
+    ]
   }
 }
