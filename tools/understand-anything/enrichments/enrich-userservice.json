@@ -2,7 +2,9 @@
   "meta": {
     "generatedAt": "2026-09-04T12:40:00Z",
     "generatedBy": "claude-opus-deep-run-2026-09",
-    "repo": "ORISO-UserService"
+    "repo": "ORISO-UserService",
+    "updatedAt": "2026-12-04T00:00:00Z",
+    "updatedBy": "ADR-042 appointment data protection (appointments concept and booking flow rewritten against UserService origin/dev ecc14c113)"
   },
   "concepts": [
     {
@@ -63,13 +65,7 @@
       "id": "concept:identity-authentication-2fa",
       "name": "Keycloak Identity, 2FA and Passwordless Entry",
       "summary": "UserService is a client of the Keycloak second-factor implementation. IdentitySecondFactor declares credential lookup, app setup/deletion and e-mail verification operations. KeycloakService implements those operations with the matching GET, PUT, DELETE and POST requests to otp-config. UserTwoFactorAuthControllerDelegate handles the user-facing setup result and invitation state. OTP code generation, expiry and login verification belong to the ORISO-Keycloak SPI, reachable through the related second-factor concepts and owning classes. This source review covers the second-factor route; the other related identity and passwordless entrypoints remain discovery links.",
-      "tags": [
-        "keycloak",
-        "authentication",
-        "2fa",
-        "otp",
-        "magic-link"
-      ],
+      "tags": ["keycloak", "authentication", "2fa", "otp", "magic-link"],
       "related": [
         "class:src/main/java/de/caritas/cob/userservice/api/adapters/keycloak/KeycloakService.java:de.caritas.cob.userservice.api.adapters.keycloak.KeycloakService",
         "class:src/main/java/de/caritas/cob/userservice/api/port/out/IdentitySecondFactor.java:de.caritas.cob.userservice.api.port.out.IdentitySecondFactor",
@@ -205,15 +201,23 @@
     },
     {
       "id": "concept:appointments-booking",
-      "name": "Appointments and Booking",
-      "summary": "api/model/Appointment.java stores counselling appointments with an optional external booking id (migrate-add-booking-id-to-appointment.sql), and api/service/appointment/AppointmentService.java plus api/adapters/web/controller/AppointmentController.java expose /appointments including the enquiry-creating POST /appointments/sessions/{sessionId}/enquiry/new. The AppointmentService REST client factories in api/config/apiclient (AppointmentAgencyServiceApiControllerFactory and siblings) show that event types, slots and bookings live in a separate ORISO appointment service that this repo only calls out to.",
-      "tags": ["appointments", "booking", "integration", "calendar"],
+      "name": "Appointments, Contact Calendar and Self-Booking",
+      "summary": "1:1 appointments of a conversation are owned by UserService alone (ADR-020, ADR-032): api/model/SessionAppointment.java (table session_appointment: session, start, end, status SCHEDULED/REQUESTED/CANCELLED/DECLINED, kind ONSITE/VIDEO/PHONE/CHAT) behind api/port/out/SessionAppointmentRepository.java and api/service/sessionappointment/SessionAppointmentService.java on /users/sessions/{id}/appointments and /users/appointments/upcoming. The counsellor calendar (api/service/calendar: CalendarService, CalendarEntryReader, CounsellorFreeTime, CalendarFeedService for the neutral ICS feed, CalendarColleagueScope for the team view) projects these appointments, group occurrences, blockers, imported busy times, move proposals (CalendarMoveProposal) and colleague appointments (CalendarColleagueAppointment). Advice seekers self-book in Sprechstunden with a race-safe locked range check. Jobs: AppointmentRequestExpiry declines unanswered requests at their start (every minute), AbsenceAppointmentCancellation cancels appointments in an absence. Appointment data is not end-to-end encrypted; ADR-042 decides retention (90 days after a held appointment, 30 after cancellation) with statistics moved to counters first, and AES-GCM field encryption of start, end and kind with the key outside the database. The legacy cal.com Appointment model and the external AppointmentService are gone.",
+      "tags": ["appointments", "calendar", "booking", "privacy", "retention"],
       "related": [
-        "src/main/java/de/caritas/cob/userservice/api/model/Appointment.java",
-        "src/main/java/de/caritas/cob/userservice/api/service/appointment/AppointmentService.java",
-        "src/main/java/de/caritas/cob/userservice/api/adapters/web/controller/AppointmentController.java",
-        "src/main/java/de/caritas/cob/userservice/api/config/apiclient/AppointmentConsultantServiceApiControllerFactory.java",
-        "src/main/java/de/caritas/cob/userservice/api/port/out/AppointmentRepository.java"
+        "src/main/java/de/caritas/cob/userservice/api/model/SessionAppointment.java",
+        "src/main/java/de/caritas/cob/userservice/api/port/out/SessionAppointmentRepository.java",
+        "src/main/java/de/caritas/cob/userservice/api/service/sessionappointment/SessionAppointmentService.java",
+        "src/main/java/de/caritas/cob/userservice/api/adapters/web/controller/SessionAppointmentController.java",
+        "src/main/java/de/caritas/cob/userservice/api/adapters/web/controller/CalendarController.java",
+        "src/main/java/de/caritas/cob/userservice/api/service/calendar/CalendarEntryReader.java",
+        "src/main/java/de/caritas/cob/userservice/api/service/calendar/CounsellorFreeTime.java",
+        "src/main/java/de/caritas/cob/userservice/api/service/calendar/CalendarFeedService.java",
+        "src/main/java/de/caritas/cob/userservice/api/service/calendar/CalendarColleagueScope.java",
+        "src/main/java/de/caritas/cob/userservice/api/service/calendar/CalendarMoveProposalService.java",
+        "src/main/java/de/caritas/cob/userservice/api/model/CalendarColleagueAppointment.java",
+        "src/main/java/de/caritas/cob/userservice/api/model/CalendarBlocker.java",
+        "src/main/java/de/caritas/cob/userservice/api/service/statistics/ConsultantStatisticsService.java"
       ]
     },
     {
@@ -406,16 +410,17 @@
       ]
     },
     {
-      "id": "flow:appointment-to-enquiry",
-      "name": "Booked appointment turns into a counselling session",
-      "summary": "Appointments are read and written on api/adapters/web/controller/AppointmentController.java, backed by api/service/appointment/AppointmentService.java and api/port/out/AppointmentRepository.java, with GET /appointments/booking/{id} resolving the external booking id stored by migrate-add-booking-id-to-appointment.sql. POST /appointments/sessions/{sessionId}/enquiry/new converts a booking into a real counselling thread by delegating into the same api/facade/CreateEnquiryMessageFacade.java path used by ordinary enquiries, so the resulting Matrix room and notifications are identical. Stale appointments are removed by the replica-safe cleanup described in documentation/APPOINTMENT_CLEANUP_REPLICA_SAFETY.md.",
-      "tags": ["appointments", "enquiry", "booking", "session"],
+      "id": "flow:asker-self-booking-and-request-expiry",
+      "name": "Advice seeker books a Sprechstunde → confirmed, or a request that expires",
+      "summary": "The asker reads free slots on GET /users/sessions/{sessionId}/appointment-slots (api/service/calendar/CounsellorFreeTime.java: Sprechstunden minus appointments, requests, blockers and busy import) and books via POST .../appointment-slots/booking. api/service/sessionappointment/SessionAppointmentService.java locks the counsellor's appointments in the window (SessionAppointmentRepository.lockScheduledOfConsultantBetween) and the conversation's upcoming ones, re-checks, and stores SCHEDULED (auto-accept) or REQUESTED. The counsellor confirms or declines; a request nobody answered is declined at its start by api/workflow/appointmentrequestexpiry/scheduler/AppointmentRequestExpiryScheduler.java via api/service/sessionappointment/AppointmentRequestExpiry.java, and the first participant client posts the notice (claimExpiryNotice). Under ADR-042 the range lock becomes a per-counsellor lock with in-memory filtering, because start and end are field-encrypted.",
+      "tags": ["appointments", "booking", "scheduler", "concurrency"],
       "related": [
-        "src/main/java/de/caritas/cob/userservice/api/adapters/web/controller/AppointmentController.java",
-        "src/main/java/de/caritas/cob/userservice/api/service/appointment/AppointmentService.java",
-        "src/main/java/de/caritas/cob/userservice/api/facade/CreateEnquiryMessageFacade.java",
-        "src/main/java/de/caritas/cob/userservice/api/port/out/AppointmentRepository.java",
-        "documentation/APPOINTMENT_CLEANUP_REPLICA_SAFETY.md"
+        "src/main/java/de/caritas/cob/userservice/api/service/calendar/CounsellorFreeTime.java",
+        "src/main/java/de/caritas/cob/userservice/api/service/sessionappointment/SessionAppointmentService.java",
+        "src/main/java/de/caritas/cob/userservice/api/port/out/SessionAppointmentRepository.java",
+        "src/main/java/de/caritas/cob/userservice/api/service/sessionappointment/AppointmentRequestExpiry.java",
+        "src/main/java/de/caritas/cob/userservice/api/workflow/appointmentrequestexpiry/scheduler/AppointmentRequestExpiryScheduler.java",
+        "src/main/java/de/caritas/cob/userservice/api/adapters/web/controller/SessionAppointmentController.java"
       ]
     }
   ],

@@ -25,6 +25,10 @@
     {
       "path": "patches/oriso-deep-link-v1.patch",
       "sha256": "7a2a14d07fc7ffac889aa40fac171902d6ce690d300ba4fc8bf84df12bd47119"
+    },
+    {
+      "path": "patches/oriso-theme-v1.patch",
+      "sha256": "f0c5e2fd88a4ab931bfdd1947278eedf3f787d9a99217d464592db0dbc69e371"
     }
   ],
   "nodeImage": "node@sha256:8a34c4ab3ea2c5cd194f07e317b2a8f09461d3c8b05c4e34c8ccd56d56024c4d",

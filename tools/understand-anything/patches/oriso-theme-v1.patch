@@ -1,0 +1,269 @@
+diff --git a/understand-anything-plugin/packages/dashboard/src/components/ContainerNode.tsx b/understand-anything-plugin/packages/dashboard/src/components/ContainerNode.tsx
+index af514fb..481a233 100644
+--- a/understand-anything-plugin/packages/dashboard/src/components/ContainerNode.tsx
++++ b/understand-anything-plugin/packages/dashboard/src/components/ContainerNode.tsx
+@@ -25,8 +25,8 @@ export function ContainerNodeComponent({ data, width, height }: NodeProps<Contai
+   const borderColor = data.isDiffAffected
+     ? "var(--color-diff-changed)"
+     : data.isExpanded || data.isFocusedViaChild
+-      ? "rgba(212,165,116,0.6)"
+-      : "rgba(212,165,116,0.25)";
++      ? "var(--glow-accent-pulse)"
++      : "var(--color-border-medium)";
+   const borderWidth = data.isExpanded || data.isFocusedViaChild ? 1.5 : 1;
+ 
+   const labelDimmed = data.name === "~";
+@@ -43,7 +43,7 @@ export function ContainerNodeComponent({ data, width, height }: NodeProps<Contai
+       tabIndex={0}
+       aria-expanded={data.isExpanded}
+       aria-label={`${labelText} container, ${data.childCount} item${data.childCount !== 1 ? "s" : ""}, ${data.isExpanded ? "expanded" : "collapsed"}`}
+-      className="rounded-xl cursor-pointer transition-all focus:outline-none focus:ring-2 focus:ring-[rgba(212,165,116,0.6)]"
++      className="rounded-xl cursor-pointer transition-all focus:outline-none focus:ring-2 focus:ring-[var(--glow-accent-pulse)]"
+       style={{
+         width,
+         height,
+@@ -83,8 +83,8 @@ export function ContainerNodeComponent({ data, width, height }: NodeProps<Contai
+               style={{
+                 marginLeft: 6,
+                 fontSize: 10,
+-                background: "rgba(212,165,116,0.2)",
+-                color: "var(--color-gold, #d4a574)",
++                background: "var(--kbd-bg)",
++                color: "var(--color-accent)",
+                 padding: "1px 6px",
+                 borderRadius: 8,
+               }}
+@@ -93,7 +93,7 @@ export function ContainerNodeComponent({ data, width, height }: NodeProps<Contai
+             </span>
+           )}
+         </span>
+-        <span style={{ color: "#a39787", fontSize: 11 }}>{data.childCount}</span>
++        <span style={{ color: "var(--color-text-secondary)", fontSize: 11 }}>{data.childCount}</span>
+       </div>
+       <Handle type="source" position={Position.Bottom} className="!bg-text-muted !w-2 !h-2" />
+     </div>
+diff --git a/understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx b/understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx
+index 7081d5c..f0c8786 100644
+--- a/understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx
++++ b/understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx
+@@ -301,10 +301,10 @@ function useOverviewGraph() {
+       label: agg.edgeTypes.some(type => ["calls_unconfirmed", "mentions", "proposes_for"].includes(type)) ? `${agg.count} · hints` : `${agg.count}`,
+       ariaLabel: `Summary of ${agg.count} relationships: ${agg.edgeTypes.join(", ")}. Expand for direction and evidence.`,
+       style: {
+-        stroke: "rgba(212,165,116,0.4)",
++        stroke: "var(--color-edge)",
+         strokeWidth: Math.min(1 + Math.log2(agg.count + 1), 5),
+       },
+-      labelStyle: { fill: "#a39787", fontSize: 11, fontWeight: 600 },
++      labelStyle: { fill: "var(--color-text-secondary)", fontSize: 11, fontWeight: 600 },
+     }));
+ 
+     const dims = new Map<string, { width: number; height: number }>();
+@@ -589,9 +589,9 @@ function useLayerDetailTopology(): LayerDetailTopology & {
+     // container, so just fade everything in diff mode at this stage).
+     const aggEdges: Edge[] = interContainerAggregated.map((agg, i) => {
+       const baseStyle = diffMode
+-        ? { stroke: "rgba(212,165,116,0.08)", strokeWidth: 1 }
++        ? { stroke: "var(--color-edge-dim)", strokeWidth: 1 }
+         : {
+-            stroke: "rgba(212,165,116,0.4)",
++            stroke: "var(--color-edge)",
+             strokeWidth: Math.min(1 + Math.log2(agg.count + 1), 5),
+           };
+       return {
+@@ -602,7 +602,7 @@ function useLayerDetailTopology(): LayerDetailTopology & {
+         ariaLabel: `Summary of ${agg.count} relationships: ${agg.edgeTypes.join(", ")}. Expand for direction and evidence.`,
+         style: baseStyle,
+         labelStyle: {
+-          fill: diffMode ? "rgba(163,151,135,0.3)" : "#a39787",
++          fill: diffMode ? "var(--color-text-muted)" : "var(--color-text-secondary)",
+           fontSize: 11,
+         },
+       };
+@@ -642,7 +642,7 @@ function useLayerDetailTopology(): LayerDetailTopology & {
+           id: `e-${portalEdgeIdx++}`,
+           source: atomId,
+           target: `portal:${portal.layerId}`,
+-          style: { stroke: "rgba(212,165,116,0.2)", strokeWidth: 1, strokeDasharray: "4 4" },
++          style: { stroke: "var(--color-edge)", strokeWidth: 1, strokeDasharray: "4 4" },
+           animated: false,
+         });
+       }
+@@ -1251,8 +1251,8 @@ function useLayerDetailGraph() {
+           source: realSrc,
+           target: realTgt,
+           label: m.type,
+-          style: { stroke: "rgba(212,165,116,0.5)", strokeWidth: 1.5, strokeDasharray: ["calls_unconfirmed", "proposes_for", "mentions"].includes(m.type) ? "6 4" : undefined },
+-          labelStyle: { fill: "#a39787", fontSize: 10 },
++          style: { stroke: "var(--color-edge)", strokeWidth: 1.5, strokeDasharray: ["calls_unconfirmed", "proposes_for", "mentions"].includes(m.type) ? "6 4" : undefined },
++          labelStyle: { fill: "var(--color-text-secondary)", fontSize: 10 },
+         });
+       }
+     }
+@@ -1269,8 +1269,8 @@ function useLayerDetailGraph() {
+         source: e.source,
+         target: e.target,
+         label: e.type,
+-        style: { stroke: "rgba(212,165,116,0.5)", strokeWidth: 1.5, strokeDasharray: ["calls_unconfirmed", "proposes_for", "mentions"].includes(e.type) ? "6 4" : undefined },
+-        labelStyle: { fill: "#a39787", fontSize: 10 },
++        style: { stroke: "var(--color-edge)", strokeWidth: 1.5, strokeDasharray: ["calls_unconfirmed", "proposes_for", "mentions"].includes(e.type) ? "6 4" : undefined },
++        labelStyle: { fill: "var(--color-text-secondary)", fontSize: 10 },
+       });
+     }
+     return out;
+@@ -1295,10 +1295,10 @@ function useLayerDetailGraph() {
+       if ((edge.style as Record<string, unknown>)?.strokeDasharray) return edge;
+ 
+       if (isSelectedEdge) {
+-        return { ...edge, animated: true, style: { stroke: "rgba(212,165,116,0.8)", strokeWidth: 2.5 }, labelStyle: { fill: "#d4a574", fontSize: 11, fontWeight: 600 } };
++        return { ...edge, animated: true, style: { stroke: "var(--color-accent)", strokeWidth: 2.5 }, labelStyle: { fill: "var(--color-accent)", fontSize: 11, fontWeight: 600 } };
+       }
+       // Fade unrelated edges
+-      return { ...edge, animated: false, style: { stroke: "rgba(212,165,116,0.08)", strokeWidth: 1 }, labelStyle: { fill: "rgba(163,151,135,0.2)", fontSize: 10 } };
++      return { ...edge, animated: false, style: { stroke: "var(--color-edge-dim)", strokeWidth: 1 }, labelStyle: { fill: "var(--color-text-muted)", fontSize: 10 } };
+     });
+   }, [expandedEdges, topo.portalEdges, selectedNodeId]);
+ 
+@@ -1587,7 +1587,7 @@ function GraphViewInner() {
+             zIndex: 10,
+           }}
+         >
+-          <span style={{ color: "#d4a574", fontSize: 14 }}>
++          <span style={{ color: "var(--color-accent)", fontSize: 14 }}>
+             {tourFitPending ? "Locating tour highlight…" : "Computing layout…"}
+           </span>
+         </div>
+diff --git a/understand-anything-plugin/packages/dashboard/src/components/ThemePicker.tsx b/understand-anything-plugin/packages/dashboard/src/components/ThemePicker.tsx
+index 8c7e9e7..cd97b93 100644
+--- a/understand-anything-plugin/packages/dashboard/src/components/ThemePicker.tsx
++++ b/understand-anything-plugin/packages/dashboard/src/components/ThemePicker.tsx
+@@ -155,7 +155,7 @@ export function ThemePicker() {
+                   key={opt.id}
+                   onClick={() => setHeadingFont(opt.id)}
+                   className={`flex-1 px-2 py-1.5 rounded text-xs transition-colors ${
+-                    (config.headingFont ?? "serif") === opt.id
++                    (config.headingFont ?? "sans") === opt.id
+                       ? "bg-accent/15 text-accent"
+                       : "text-text-secondary hover:text-text-primary hover:bg-elevated"
+                   }`}
+diff --git a/understand-anything-plugin/packages/dashboard/src/main.tsx b/understand-anything-plugin/packages/dashboard/src/main.tsx
+index 15753af..3cc85d5 100644
+--- a/understand-anything-plugin/packages/dashboard/src/main.tsx
++++ b/understand-anything-plugin/packages/dashboard/src/main.tsx
+@@ -1,6 +1,7 @@
+ import { StrictMode } from "react";
+ import { createRoot } from "react-dom/client";
+ import "./index.css";
++import "./oriso-theme.css";
+ import App from "./App";
+ 
+ createRoot(document.getElementById("root")!).render(
+diff --git a/understand-anything-plugin/packages/dashboard/src/oriso-theme.css b/understand-anything-plugin/packages/dashboard/src/oriso-theme.css
+new file mode 100644
+index 0000000..26183d8
+--- /dev/null
++++ b/understand-anything-plugin/packages/dashboard/src/oriso-theme.css
+@@ -0,0 +1,71 @@
++/* ORISO theme layer for the Understand-Anything viewer (oriso-theme-v1, ORISO-Docs).
++   Source of truth: ORISO Frontend Storybook "Design System/Colour tokens" (M3 roles, seed #A5000A).
++   The theme engine writes these variables inline on <html>; !important lets this layer win for
++   every preset, so the viewer always shows the ORISO light or dark scheme. Node-type colours stay
++   as they are: they carry meaning in the graph. */
++
++:root {
++  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif !important;
++}
++
++/* Light: --m3-* light scheme */
++html[data-theme="light"] {
++  --color-root: #fcf9f9 !important;            /* m3-surface */
++  --color-surface: #f6f3f3 !important;         /* m3-surface-container-low */
++  --color-elevated: #ffffff !important;        /* m3-surface-container-lowest */
++  --color-panel: #f0edee !important;           /* m3-surface-container */
++  --color-text-primary: #1b1b1c !important;    /* m3-on-surface */
++  --color-text-secondary: #444748 !important;  /* m3-on-surface-variant */
++  --color-text-muted: #747878 !important;      /* m3-outline */
++  --color-accent: #a5000a !important;          /* m3-primary */
++  --color-accent-dim: #820006 !important;      /* m3-primary-hover */
++  --color-accent-bright: #cc1e1c !important;   /* m3-primary-container */
++  --color-border-subtle: #e0e3e3 !important;   /* m3-surface-variant */
++  --color-border-medium: #c4c7c8 !important;   /* m3-outline-variant */
++  --glass-bg: rgba(252, 249, 249, 0.85) !important;
++  --glass-bg-heavy: rgba(252, 249, 249, 0.96) !important;
++  --glass-border: #e0e3e3 !important;
++  --glass-border-heavy: #c4c7c8 !important;
++  --scrollbar-thumb: rgba(116, 120, 120, 0.35) !important;
++  --scrollbar-thumb-hover: rgba(116, 120, 120, 0.55) !important;
++  --glow-accent: rgba(165, 0, 10, 0.12) !important;
++  --glow-accent-strong: rgba(165, 0, 10, 0.35) !important;
++  --glow-accent-pulse: rgba(165, 0, 10, 0.5) !important;
++  --color-edge: rgba(68, 71, 72, 0.35) !important;      /* neutral edges, red only on focus */
++  --color-edge-dim: rgba(68, 71, 72, 0.1) !important;
++  --color-edge-dot: rgba(68, 71, 72, 0.18) !important;
++  --color-accent-overlay-bg: #f9eff0 !important;        /* m3-hover-layer */
++  --color-accent-overlay-border: rgba(165, 0, 10, 0.25) !important;
++  --kbd-bg: #eae7e8 !important;                         /* m3-surface-container-high */
++}
++
++/* Dark: --m3-* dark scheme */
++html[data-theme="dark"] {
++  --color-root: #1f1f20 !important;            /* m3-surface */
++  --color-surface: #1d1d1e !important;         /* m3-surface-container-lowest */
++  --color-elevated: #2e2e2f !important;        /* m3-surface-container-high */
++  --color-panel: #242424 !important;           /* m3-surface-container-low */
++  --color-text-primary: #e4e2e2 !important;    /* m3-on-surface */
++  --color-text-secondary: #c4c7c8 !important;  /* m3-on-surface-variant */
++  --color-text-muted: #8e9192 !important;      /* m3-outline */
++  --color-accent: #ffb4aa !important;          /* m3-primary */
++  --color-accent-dim: #ffb4aa !important;
++  --color-accent-bright: #ffd3cd !important;   /* m3-primary-hover */
++  --color-border-subtle: #373738 !important;   /* m3-surface-container-highest */
++  --color-border-medium: #444748 !important;   /* m3-outline-variant */
++  --glass-bg: rgba(31, 31, 32, 0.85) !important;
++  --glass-bg-heavy: rgba(31, 31, 32, 0.96) !important;
++  --glass-border: #373738 !important;
++  --glass-border-heavy: #444748 !important;
++  --scrollbar-thumb: rgba(142, 145, 146, 0.35) !important;
++  --scrollbar-thumb-hover: rgba(142, 145, 146, 0.55) !important;
++  --glow-accent: rgba(255, 180, 170, 0.12) !important;
++  --glow-accent-strong: rgba(255, 180, 170, 0.35) !important;
++  --glow-accent-pulse: rgba(255, 180, 170, 0.5) !important;
++  --color-edge: rgba(196, 199, 200, 0.3) !important;
++  --color-edge-dim: rgba(196, 199, 200, 0.08) !important;
++  --color-edge-dot: rgba(196, 199, 200, 0.15) !important;
++  --color-accent-overlay-bg: #331f21 !important;        /* m3-hover-layer */
++  --color-accent-overlay-border: rgba(255, 180, 170, 0.25) !important;
++  --kbd-bg: #2e2e2f !important;
++}
+diff --git a/understand-anything-plugin/packages/dashboard/src/themes/ThemeContext.tsx b/understand-anything-plugin/packages/dashboard/src/themes/ThemeContext.tsx
+index c5a7ceb..c583c75 100644
+--- a/understand-anything-plugin/packages/dashboard/src/themes/ThemeContext.tsx
++++ b/understand-anything-plugin/packages/dashboard/src/themes/ThemeContext.tsx
+@@ -46,8 +46,14 @@ function saveToLocalStorage(config: ThemeConfig): void {
+   }
+ }
+ 
++// ORISO: without a saved choice, follow the system light/dark setting.
++function systemTheme(): ThemeConfig {
++  const light = typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: light)").matches;
++  return light ? { presetId: "light-minimal", accentId: "indigo" } : DEFAULT_THEME_CONFIG;
++}
++
+ function resolveInitialTheme(metaTheme?: ThemeConfig | null): ThemeConfig {
+-  return loadFromLocalStorage() ?? metaTheme ?? DEFAULT_THEME_CONFIG;
++  return loadFromLocalStorage() ?? metaTheme ?? systemTheme();
+ }
+ 
+ interface ThemeProviderProps {
+diff --git a/understand-anything-plugin/packages/dashboard/src/themes/theme-engine.ts b/understand-anything-plugin/packages/dashboard/src/themes/theme-engine.ts
+index ceb7bda..0faf499 100644
+--- a/understand-anything-plugin/packages/dashboard/src/themes/theme-engine.ts
++++ b/understand-anything-plugin/packages/dashboard/src/themes/theme-engine.ts
+@@ -60,6 +60,6 @@ export function applyTheme(config: ThemeConfig): void {
+     sans: "var(--font-sans)",
+     mono: "var(--font-mono)",
+   };
+-  const headingFont = config.headingFont ?? "serif";
++  const headingFont = config.headingFont ?? "sans";
+   style.setProperty("--font-heading", fontMap[headingFont] ?? fontMap.serif);
+ }
