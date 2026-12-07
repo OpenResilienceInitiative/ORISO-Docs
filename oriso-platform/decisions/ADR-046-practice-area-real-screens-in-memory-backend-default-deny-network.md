@@ -1,6 +1,6 @@
 # ADR-046: The practice area runs the real screens on an in-memory backend behind a default-deny network guard
 
-- **Status:** Proposed — 2026-12-04. Records decisions delivered on `dev` (ORISO-Frontend#2824 is still open); awaiting the product owner's acceptance of this text.
+- **Status:** Proposed — 2026-12-04. Records decisions delivered on `dev` (ORISO-Frontend#2824 merged 7 December 2026); awaiting the product owner's acceptance of this text.
 - **Date:** 2026-12-04 (heartbeat exception decided by the product owner on 2026-11-25)
 - **Decision owner:** Frank Gerhardt (product owner)
 - **Related:** [ADR-007](ADR-007-live-chat-availability-and-liveness.md) (live-chat availability heartbeat), [ADR-043](ADR-043-live-chat-queue-presence-and-one-running-chat-per-counsellor.md)

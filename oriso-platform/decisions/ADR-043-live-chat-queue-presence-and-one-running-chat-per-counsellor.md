@@ -41,7 +41,7 @@ The numbers are configuration (`live.chat.queue.activePeriodMinutes=15`, `asleep
 
 - Deleting an expired guest is a one-way door: Keycloak, Matrix and database records go. The guard in decision 5 limits it to guests with nothing else in ORISO.
 - An old Frontend without the idle report keeps a guest in a background tab polling and present; a guest who closed the browser is still deleted after 15 minutes, without the notice on return. Deploy Frontend and UserService together.
-- The 10-minute time-to-DONE for abandoned running chats from ADR-007 is unchanged; this record only covers the queue and the counsellor's own end of the chat.
+- This record does not touch ADR-007's 10-minute time-to-DONE for abandoned running chats. That rule is not built yet (ADR-007 lists it as held); `dev` only has the 360-minute anonymous deactivation (`user.anonymous.deactivateworkflow.periodMinutes`).
 
 ## How we check it
 

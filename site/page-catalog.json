@@ -953,12 +953,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-007-live-chat-availability-and-liveness.md",
-          "sourceHash": "273400ab763a560b736ee7bf5f826d5ec4dacd98b5d9cdce52fbe465fd0f1087",
+          "sourceHash": "9bb58b1b891fa4ec5cea30068fa5c715a4ff288f0fdd1afad538c34bf7809a3f",
           "reviewedAt": "2026-12-07"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-007-live-chat-availability-and-liveness.md",
-          "sourceHash": "273400ab763a560b736ee7bf5f826d5ec4dacd98b5d9cdce52fbe465fd0f1087",
+          "sourceHash": "9bb58b1b891fa4ec5cea30068fa5c715a4ff288f0fdd1afad538c34bf7809a3f",
           "reviewedAt": "2026-12-07"
         }
       }
@@ -1344,12 +1344,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-024-notification-matrix-two-lists-not-one-filtered.md",
-          "sourceHash": "52284ff9c3b3132861e11a71f4872bc3030acb654d09eb69f237044bfe9bd4a1",
+          "sourceHash": "2410b972e3e57e0fbb58e05d86a2c0ca90edc8ed2f8b4b2c4cd6136469b326b7",
           "reviewedAt": "2026-12-07"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-024-notification-matrix-two-lists-not-one-filtered.md",
-          "sourceHash": "52284ff9c3b3132861e11a71f4872bc3030acb654d09eb69f237044bfe9bd4a1",
+          "sourceHash": "2410b972e3e57e0fbb58e05d86a2c0ca90edc8ed2f8b4b2c4cd6136469b326b7",
           "reviewedAt": "2026-12-07"
         }
       }
@@ -1413,12 +1413,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/README.md",
-          "sourceHash": "9447e595f2d2e57d30a947ba60656e415297c39af2c50ddc52fc4e49dc98de2e",
+          "sourceHash": "eb43c7ce13c0e761defa5d0df69f5ffc43b0b471f36f02fd062d1454d6508dd7",
           "reviewedAt": "2026-12-07"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/README.md",
-          "sourceHash": "9447e595f2d2e57d30a947ba60656e415297c39af2c50ddc52fc4e49dc98de2e",
+          "sourceHash": "eb43c7ce13c0e761defa5d0df69f5ffc43b0b471f36f02fd062d1454d6508dd7",
           "reviewedAt": "2026-12-07"
         }
       }
