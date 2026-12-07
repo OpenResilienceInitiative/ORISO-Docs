@@ -79,7 +79,7 @@ Building a real check-in for an addiction counselling installation shows four mo
 
     The platform admin and the admin of the centre's Träger edit them in the centre's settings. Whether a Träger lets its Beratungsstelle admins edit them is a cascading setting, like the other Funktionszugriff settings. A rule may refer to any question of the platform's registration journey, so a criterion never depends on a layer.
 12. **Nothing fits.** The platform chooses what is offered then: all centres of the topic near the postcode with a note (the default), or the centres of the topic without postcode areas (nationwide, online). A topic that has centres never leaves the person without one. The first cut builds the default only: the endpoint then returns all candidates and says so (`fallback`), and the Frontend shows the note.
-13. **Criteria follow the questions they read.** When a question or an option a rule refers to is removed, or its version changes, the centre's settings show the rule as outdated, and it does not hold until someone fixes it. A rule keeps the version of the question it was written for; since a change of the use raises the version (decision 5), it marks the rule outdated too (open question 4). Before the platform admin removes such a question or option, the Journeys dialog names the centres that use it; this warning is not in the first cut.
+13. **Criteria follow the questions they read.** When a question or an option a rule refers to is removed, or its version changes, the centre's settings show the rule as outdated, and it does not hold until someone fixes it. A rule keeps the version of the question it was written for, and the matching request carries the current version of each question it sends answers for; since a change of the use raises the version (decision 5), it marks the rule outdated too (open question 4). Before the platform admin removes such a question or option, the Journeys dialog names the centres that use it; this warning is not in the first cut.
 
 ### Topic and centre before consent
 
@@ -107,9 +107,11 @@ The checks below are one contract. UserService applies them; the Admin's rules f
     - language is "any language" or a two-letter ISO 639-1 code; the federal state is one the state add-on offers;
     - the age in years is a whole number from 1 to 120 (open question 3);
     - a single choice or dropdown question takes at most one option; unknown option ids are dropped;
+    - every required question the person saw has an answer with a known option or a text; a question hidden by its condition is not required, and an answer sent only for matching counts;
     - free text is kept only for free text questions, and for "Etwas anderes" when the question offers it and the person chose it; one text holds at most 2000 characters, a longer one is refused;
     - the main topic is a registration topic of the journey, or a topic of the link the person came by; the ticked topics lie within the same set;
-    - the centre fits (decision 10).
+    - the centre fits (decision 10);
+    - a registration for a topic that a registration journey routes names that journey, so the check-in cannot be skipped by leaving the journey out; registrations through a group invite, a direct link or a chosen counsellor are exempt.
 
 ### Screens
 
