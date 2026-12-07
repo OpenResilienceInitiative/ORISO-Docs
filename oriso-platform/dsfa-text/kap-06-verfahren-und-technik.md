@@ -80,7 +80,8 @@ ratsuchende Person bestimmbar. Vergangene Termine werden heute erst mit dem Bera
 gelöscht. Kompensierend wirken die Zugriffsbeschränkung der Datenbank auf den Dienst, die
 verschlüsselten Sicherungen und die neutralen externen Kalenderdaten. Beschlossen sind
 (ADR-042): Löschung stattgefundener Termine 90 Tage und abgesagter oder abgelehnter Termine
-30 Tage nach Terminende, wobei die Statistik zuvor auf Tageszähler umgestellt wird; außerdem
+30 Tage nach Terminende, wobei die Statistik zuvor auf Tageszähler umgestellt wird; die Fristen
+sind einstellbare Arbeitsannahmen, Sicherungen werden 30 Tage aufbewahrt; außerdem
 die Verschlüsselung von Beginn, Ende und Art mit einem Schlüssel außerhalb der Datenbank. Die
 Verschlüsselung schützt gegen reinen Datenbankzugriff und abgeflossene Sicherungen. Sie schützt
 nicht gegen einen kompromittierten Anwendungsdienst. Dass es zu einem Gespräch Termine gibt,

@@ -6,7 +6,7 @@
 - **Scope:** ORISO-UserService, ORISO-Frontend
 - **Supersedes:** none
 - **Superseded-by:** none
-- **Gate:** no deletion run in any environment with real people's data until the retention question below is answered by the data-protection officer and Caritas (decision 6).
+- **Amended:** 2026-12-07: the legal gate before deletion is removed; the periods are working defaults (decision 6); database backups are kept 30 days (decision 2).
 - **Related:** [ADR-020](ADR-020-scheduled-calls-secure-invitations-and-unified-contact-calendar.md) (appointments, contact calendar), [ADR-032](ADR-032-counsellor-calendar-module-and-external-calendar-sync.md) (calendar module, ICS feed, busy import), [ADR-033](ADR-033-direkteinladung-direct-invitation-with-optional-appointment.md) (direct invitation with appointment), DSFA §6.2.6 (`oriso-platform/dsfa-text/kap-06-verfahren-und-technik.md`), analysis `oriso-platform/dsfa-analysis/dsfa-deepdive-termine.md`.
 
 ## Context
@@ -51,7 +51,7 @@ Appointments stay readable by ORISO-UserService. End-to-end encryption would rem
 - A row whose auto-decline notice is still pending (`notice_pending`) is kept until the notice is claimed, for at most 30 days.
 - The periods are platform-wide. A per-Träger setting is added only when a Träger documents a need for it.
 - The deletion is a daily, idempotent, replica-safe job with a dry-run mode that logs counts per table, never content.
-- After a database restore, the job runs before the service accepts traffic. MariaDB backups are logical dumps per schema, encrypted with age ([Configure backups](../backup-configuration.mdx), `ORISO-Helm/scripts/backup_mariadb.py`, isolated-restore runbook). Their retention period is not documented yet. Operations sets it, and deleted appointments are gone for good only after it ends.
+- After a database restore, the job runs before the service accepts traffic. MariaDB backups are logical dumps per schema, encrypted with age ([Configure backups](../backup-configuration.mdx), `ORISO-Helm/scripts/backup_mariadb.py`, isolated-restore runbook). Backups are kept for 30 days (decided 2026-12-07; Operations configures it in the backup job). A deleted appointment is gone for good 30 days after the deletion run.
 
 ### 3. Statistics move to counters first
 
@@ -83,9 +83,11 @@ Times in `event_notification` are removed from the stored parameters by separate
 - **Calendar:** for days older than the retention period, the calendar shows a short notice that older appointments are deleted for data protection, instead of an empty week. "Open in calendar" on an old appointment card in a conversation leads to the same notice.
 - **Local reminders:** the Frontend removes a local appointment reminder (`oriso.appointmentReminder.*` in `localStorage`) once the appointment has ended.
 
-### 6. Legal check before deleting
+### 6. Periods are working defaults; no legal gate
 
-Before the first deletion run with real data, the data-protection officer and Caritas confirm that no counselling field or funding condition requires ORISO itself to keep individual appointment records. A documentation duty for the Träger's case file does not cover ORISO's appointment rows. If a field needs longer retention, the periods for that field are changed here by amendment before deletion starts. Counters (decision 3) and encryption (decision 4) do not wait for this answer.
+(Amended 2026-12-07; the original text required the data-protection officer and Caritas to confirm before the first deletion run.)
+
+The periods in decision 2 are working defaults based on data minimisation: ORISO is a communication platform, not the Träger's case file, and a documentation duty of the Träger does not extend to ORISO's appointment rows. The deletion job ships enabled with these defaults. Every period is a configuration value, so it can be changed without a code change. If Caritas, a Träger or the data-protection officer later documents a counselling field or funding condition that needs longer retention, the period for that case is changed by an amendment to this ADR. The DSFA states the defaults as assumptions.
 
 ## What this protects against, and what not
 
@@ -124,9 +126,9 @@ Before the first deletion run with real data, the data-protection officer and Ca
 ## Implementation slices
 
 1. **Statistics counters:** table, writer, one-off backfill, statistics read from counters. Same API, same CSV.
-2. **Retention job:** periods as in decision 2, dry-run mode, `notice_pending` guard, restore runbook entry. Disabled until decision 6 is answered.
+2. **Retention job:** periods as in decision 2 as configuration values, dry-run mode, `notice_pending` guard, restore runbook entry. Enabled by default after a dry run on Dev (decision 6).
 3. **Key management:** secret or key service, per-tenant data keys, key versions, rotation job, separate key backup, per-environment keys.
 4. **Encrypted columns and backfill:** new columns, background encryption of existing rows, read path switched, plaintext columns dropped in a later release.
 5. **Query rewrite:** in-memory filtering, per-counsellor booking lock, request-expiry and absence jobs, blind index for idempotent create. Concurrency tests for double booking stay green.
 6. **Frontend:** calendar notice for deleted history, "last appointment on / n appointments" in the conversation, local reminder clean-up.
-7. **DSFA and records:** §6.2.6, the deletion concept (Annex 2) and the record of processing updated once slices 1–5 are live.
+7. **Backups and records:** backup retention set to 30 days in the backup job (Operations). DSFA and records: §6.2.6, the deletion concept (Annex 2) and the record of processing updated once slices 1–5 are live.

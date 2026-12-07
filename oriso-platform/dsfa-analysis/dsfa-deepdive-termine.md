@@ -16,7 +16,7 @@ Anlass war die Frage der Datenschutzbeauftragten, ob Termine Ende-zu-Ende-versch
 | `chat`, `group_appointment_occurrence_state`, `group_appointment_mail_outbox` | Gruppentermine, verschobene Einzeltermine, Mail-Warteschlange | Gruppe, nicht Einzelfall |
 | `event_notification` | In-App-Hinweis, z. B. Absage wegen Abwesenheit, mit Zeiten in den Parametern | ja; die Zeiten werden in gesonderter Arbeit entfernt |
 
-Keine dieser Tabellen enthält Gesprächsinhalte. Die Werte liegen im Klartext in MariaDB. Sicherungen sind logische, mit age verschlüsselte Dumps je Schema (siehe „Configure backups“). Ihre Aufbewahrungsfrist ist nicht festgelegt.
+Keine dieser Tabellen enthält Gesprächsinhalte. Die Werte liegen im Klartext in MariaDB. Sicherungen sind logische, mit age verschlüsselte Dumps je Schema (siehe „Configure backups“). Sie werden künftig 30 Tage aufbewahrt (beschlossen am 7. Dezember 2026).
 
 ## 2. Wozu der Server die Zeiten braucht
 
@@ -54,7 +54,7 @@ Im Browser bleiben lokale Erinnerungen (`localStorage`, `oriso.appointmentRemind
 
 ## 5. Beschlossene Maßnahmen (ADR-042, nicht umgesetzt)
 
-1. **Löschfristen:** stattgefundene Termine 90 Tage nach Ende, abgesagte und abgelehnte Termine 30 Tage nach Ende. Weitere Fristen für Vorschläge, Blocker, Mail-Warteschlange und Gruppen-Einzeltermine stehen in ADR-042. Vor dem ersten Löschlauf werden mögliche Aufbewahrungspflichten mit dem Träger geklärt.
+1. **Löschfristen:** stattgefundene Termine 90 Tage nach Ende, abgesagte und abgelehnte Termine 30 Tage nach Ende. Weitere Fristen für Vorschläge, Blocker, Mail-Warteschlange und Gruppen-Einzeltermine stehen in ADR-042. Die Fristen sind Arbeitsannahmen und einstellbar. Braucht ein Träger nachweislich längere Fristen, werden sie per Nachtrag zu ADR-042 geändert.
 2. **Statistik auf Tageszähler** je Beratende/Beratender, Tag und Art, vor dem ersten Löschlauf.
 3. **Feldverschlüsselung** von Beginn, Ende und Art (AES-256-GCM, Schlüssel je Mandant, Hauptschlüssel außerhalb der Datenbank, Rotation). Gruppenserien sind ausgenommen und als Restrisiko geführt.
 4. **Ersatz für die Nutzenden:** im Gespräch „letzter Termin am …“ und „x Termine“; im Kalender ein Hinweis statt leerer Wochen; lokale Erinnerungen werden nach dem Termin entfernt.
@@ -64,4 +64,4 @@ Im Browser bleiben lokale Erinnerungen (`localStorage`, `oriso.appointmentRemind
 - Ein kompromittierter Anwendungsdienst liest die Zeiten, denn der Schlüssel liegt im Arbeitsspeicher.
 - Dass es zu einem Gespräch Termine gibt und wie viele, bleibt erkennbar.
 - Kopien außerhalb von ORISO bleiben bestehen: versandte E-Mails, abonnierte Kalender der Beratenden, Terminhinweise im Chat.
-- Bis zum Ablauf der Sicherungsfrist bestehen gelöschte Termine in den verschlüsselten Sicherungen fort.
+- Bis zum Ablauf der Sicherungsfrist von 30 Tagen bestehen gelöschte Termine in den verschlüsselten Sicherungen fort.

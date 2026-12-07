@@ -46,8 +46,8 @@ festzuhalten:
    Scan aktiv ist, verbleibt ein mittleres Restrisiko, das in der Risikoanalyse als solches zu
    führen und gegenüber den Trägern transparent zu machen ist.
 9. **Termindaten** (Abschnitt 6.2.6): Umsetzung der beschlossenen Löschfristen (90 Tage nach
-   stattgefundenen, 30 Tage nach abgesagten Terminen) nach Klärung möglicher
-   Aufbewahrungspflichten mit dem Träger, vorherige Umstellung der Statistik auf Tageszähler sowie
+   stattgefundenen, 30 Tage nach abgesagten Terminen; einstellbare Arbeitsannahmen, die ein Träger
+   mit Begründung ändern lassen kann) und Aufbewahrung der Sicherungen für 30 Tage, vorherige Umstellung der Statistik auf Tageszähler sowie
    Verschlüsselung von Beginn, Ende und Art mit einem Schlüssel außerhalb der Datenbank
    (ADR-042). Bis dahin bleiben vergangene Termine unbefristet gespeichert.
 
