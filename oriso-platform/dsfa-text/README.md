@@ -35,8 +35,8 @@ betreiberspezifisch — für sechs von ihnen liegen Entwürfe in `vorlagen-betre
 ## Drei Regeln, nach denen diese Texte geschrieben sind
 
 1. **Was nicht live ist, wird nicht als vorhanden beschrieben.** Der Medien-Prüf-Proxy ist
-   Zielarchitektur, kein Ist-Zustand. Die Terminverwaltung ist eine Architekturentscheidung, kein
-   Feature. Statistik-Ereignisse, Push-Benachrichtigungen und das geparkte Gerät sind im
+   Zielarchitektur, kein Ist-Zustand. Die Terminverwaltung ist ausgeliefert; ihre Löschfristen und
+   die Feldverschlüsselung (ADR-042) sind beschlossen, nicht umgesetzt. Statistik-Ereignisse, Push-Benachrichtigungen und das geparkte Gerät sind im
    Auslieferungsstand abgeschaltet. Der `status`-Schlüssel in `evidence-map.yaml` trägt diese
    Unterscheidung maschinenlesbar.
 2. **Risiko benennen, Kompensation sofort nachschieben.** Jede offen benannte Schwäche steht
@@ -56,7 +56,7 @@ Alle Quellen liegen in `0 - Docs/artifacts/dsfa-2026-08-13/`.
 | 2.1–2.2 Vorfragen und Prüffragen | `dsfa-analyse-dokument.md` §§ 1, 5 (Struktur und Normen-Mapping) | `dsfa-inventar-backend.md` Kap. 1, 9 (besondere Kategorien, `sessionDataInitializing`) |
 | 2.2 zu Frage 3 (keine systematische Überwachung) | `dsfa-inventar-frontend-infra.md` Kap. 4 (keine Telemetrie) | `dsfa-deepdive-notification-center.md` § 1.4 (`read_date`), `dsfa-inventar-frontend-infra.md` Kap. 3 (Presence) |
 | 6.2 Beratungsarten | `dsfa-alt-neu-vergleich.md` § 1 | `dsfa-inventar-backend.md` Kap. 1 (`Chat`, `Session`) |
-| 6.2.6 Terminverwaltung | `dsfa-alt-neu-vergleich.md` § 2.4 + § 4.1 | `dsfa-oriso-luecken.md` § 4 (ADR-020 nicht umgesetzt), `dsfa-inventar-backend.md` Kap. 1 (`appointment`, default disabled) |
+| 6.2.6 Terminverwaltung | `../dsfa-analysis/dsfa-deepdive-termine.md` (Stand 04.12.2026, ersetzt die frühere Aussage „nicht ausgeliefert“) | ADR-020, ADR-032, ADR-033, ADR-042 |
 | 6.3 Registrierung und Anonymität | `dsfa-alt-neu-vergleich.md` § 2.2 | `dsfa-oriso-luecken.md` § 4 (Namensgenerator, Pseudonym ist kein anonymes Datum), `dsfa-inventar-backend.md` Kap. 1 (`session.referer`) |
 | 6.4 Einladungsverfahren | `dsfa-inventar-backend.md` Kap. 1 (`account_invite`, `invite_email_delivery`) | `dsfa-inventar-frontend-infra.md` Kap. 6 (CSV-Import → Art.-14-Pflicht) |
 | 6.5 IAM, Rollen, 2FA | `dsfa-inventar-backend.md` Kap. 10 (Keycloak-Quellenlage) | `dsfa-oriso-luecken.md` § 2 (Rollen, Komposit-Bündel); Code-Nachprüfung `CreateAdminService`, `AccountInviteService`, `platformAdminTwoFactorGate.ts` (siehe `evidence-map.yaml`) |
