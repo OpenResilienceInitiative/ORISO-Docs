@@ -72,7 +72,10 @@ entries:
     claim: "Löschfristen (90 bzw. 30 Tage) und Feldverschlüsselung von Beginn, Ende und Art sind beschlossen, aber nicht umgesetzt."
     status: not-deployed
     decision: oriso-platform/decisions/ADR-042-appointment-data-retention-and-field-encryption.md
-    evidence: []
+    evidence:
+      - repo: ORISO-UserService
+        path: src/main/java/de/caritas/cob/userservice/api/model/SessionAppointment.java
+        absent: ["@Convert", "Encrypt"]
 
   # ---------------------------------------------------------------- Kapitel 6.3 / 6.4
   - slug: username-base32-not-encrypted

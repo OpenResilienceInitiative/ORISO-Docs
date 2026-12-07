@@ -187,7 +187,23 @@
         "observedAt": null,
         "evidence": []
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "repo": "ORISO-UserService",
+          "path": "src/main/java/de/caritas/cob/userservice/api/model/SessionAppointment.java",
+          "absent": [
+            "@Convert",
+            "Encrypt"
+          ],
+          "source": {
+            "branch": "origin/dev",
+            "commit": "781b1164d65cfd826350a59e4d44db4c98163850",
+            "path": "src/main/java/de/caritas/cob/userservice/api/model/SessionAppointment.java",
+            "sha256": "d21651242282f932192d36793ed0b20e1f42f5748d9deabc91c4edd4939213af"
+          },
+          "sourceVerification": "source-bound/no-identifiers"
+        }
+      ],
       "decision": "oriso-platform/decisions/ADR-042-appointment-data-retention-and-field-encryption.md"
     },
     {
