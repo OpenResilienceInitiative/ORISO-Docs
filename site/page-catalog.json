@@ -15,13 +15,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/docs/platform/architecture.md",
-          "sourceHash": "23e88344ee5ff6c30b74f1fe67f2f3a3f3983aa7ebc39a8d1c040c4c6c0cbbfa",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "dc0a8654320a682bd325b1e8fd70a72a308beab68214c2c5a74897510caf27d7",
+          "reviewedAt": "2026-11-21"
         },
         "en": {
           "path": "site/translations/en/docs/platform/architecture.md",
-          "sourceHash": "23e88344ee5ff6c30b74f1fe67f2f3a3f3983aa7ebc39a8d1c040c4c6c0cbbfa",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "dc0a8654320a682bd325b1e8fd70a72a308beab68214c2c5a74897510caf27d7",
+          "reviewedAt": "2026-11-21"
         }
       }
     },
@@ -88,13 +88,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/docs/platform/database-and-data-model.md",
-          "sourceHash": "eb82ce6dac9a1467b53ec2023cff1db15398bb476afc503c2c9fbb6498039ed3",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "877d03321ef58199ab389e24460028cc7c11c779ea76cdc062f6769843184658",
+          "reviewedAt": "2026-11-21"
         },
         "en": {
           "path": "site/translations/en/docs/platform/database-and-data-model.md",
-          "sourceHash": "eb82ce6dac9a1467b53ec2023cff1db15398bb476afc503c2c9fbb6498039ed3",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "877d03321ef58199ab389e24460028cc7c11c779ea76cdc062f6769843184658",
+          "reviewedAt": "2026-11-21"
         }
       }
     },
@@ -223,13 +223,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/docs/platform/local-development.md",
-          "sourceHash": "6ae55d59c2551c95f651e392add04b27b775108c1f6d298946ffc9b0ebfed3f9",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "a393d232a58f04797a152b9278adba9d9d15879be8436deae5bf289e3e1e793f",
+          "reviewedAt": "2026-11-21"
         },
         "en": {
           "path": "site/translations/en/docs/platform/local-development.md",
-          "sourceHash": "6ae55d59c2551c95f651e392add04b27b775108c1f6d298946ffc9b0ebfed3f9",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "a393d232a58f04797a152b9278adba9d9d15879be8436deae5bf289e3e1e793f",
+          "reviewedAt": "2026-11-21"
         }
       }
     },
@@ -501,13 +501,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/docs/platform/troubleshooting.md",
-          "sourceHash": "9b906cdfe0067ccab78cdf94ffe3a40751df8ca9551396c8ed4b153a10cb9d04",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "d423ddbec2cf66647d8cf9cfb903cd323372cf1f7338d2d36d5b91b95b194ae3",
+          "reviewedAt": "2026-11-21"
         },
         "en": {
           "path": "site/translations/en/docs/platform/troubleshooting.md",
-          "sourceHash": "9b906cdfe0067ccab78cdf94ffe3a40751df8ca9551396c8ed4b153a10cb9d04",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "d423ddbec2cf66647d8cf9cfb903cd323372cf1f7338d2d36d5b91b95b194ae3",
+          "reviewedAt": "2026-11-21"
         }
       }
     },
@@ -576,13 +576,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/index.mdx",
-          "sourceHash": "465d58883b9bcb6da1758bff426bcf1041224fe257c280d5fb97251534b5b569",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "dd3f4a41c82b55ca7347f2d1a51882119b94f2af514dfc034debbf2269b3a92f",
+          "reviewedAt": "2026-11-21"
         },
         "en": {
           "path": "site/translations/en/index.mdx",
-          "sourceHash": "465d58883b9bcb6da1758bff426bcf1041224fe257c280d5fb97251534b5b569",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "dd3f4a41c82b55ca7347f2d1a51882119b94f2af514dfc034debbf2269b3a92f",
+          "reviewedAt": "2026-11-21"
         }
       }
     },
@@ -596,17 +596,17 @@
         "oriso-platform/architecture/backend.mdx"
       ],
       "owner": "ORISO-Docs",
-      "lifecycle": "current",
+      "lifecycle": "archived",
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/architecture/backend.mdx",
-          "sourceHash": "180f2bc2193075ec8c100069e5407b595b157261e443b51e0b88d6543c5388af",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "2f40460969fe11fe1ed9ce6da5cb7032c109717890e0334adb112297799d5f09",
+          "reviewedAt": "2026-11-21"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/architecture/backend.mdx",
-          "sourceHash": "180f2bc2193075ec8c100069e5407b595b157261e443b51e0b88d6543c5388af",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "2f40460969fe11fe1ed9ce6da5cb7032c109717890e0334adb112297799d5f09",
+          "reviewedAt": "2026-11-21"
         }
       }
     },
@@ -620,17 +620,17 @@
         "oriso-platform/architecture/data.mdx"
       ],
       "owner": "ORISO-Docs",
-      "lifecycle": "current",
+      "lifecycle": "archived",
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/architecture/data.mdx",
-          "sourceHash": "32bb2e3ea9adadfc2f37ce53636925ae107e733b6716ac559420c846acadb632",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "1dfc936f7413c17a5f3375b3333c19f28845866ce5996f46d27187ffb71626e5",
+          "reviewedAt": "2026-11-21"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/architecture/data.mdx",
-          "sourceHash": "32bb2e3ea9adadfc2f37ce53636925ae107e733b6716ac559420c846acadb632",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "1dfc936f7413c17a5f3375b3333c19f28845866ce5996f46d27187ffb71626e5",
+          "reviewedAt": "2026-11-21"
         }
       }
     },
@@ -644,7 +644,7 @@
         "oriso-platform/architecture/frontend.mdx"
       ],
       "owner": "ORISO-Docs",
-      "lifecycle": "current",
+      "lifecycle": "archived",
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/architecture/frontend.mdx",
@@ -668,17 +668,17 @@
         "oriso-platform/architecture/infra.mdx"
       ],
       "owner": "ORISO-Docs",
-      "lifecycle": "current",
+      "lifecycle": "archived",
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/architecture/infra.mdx",
-          "sourceHash": "24111581db62937427125d6b62fd9189ffb19c7a4d62695a9f59c354135eb664",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "cd93ed4e2acf65ad3f3f1e53d78c70d3d6e40031ef0d2d586561e6e555fd8863",
+          "reviewedAt": "2026-11-21"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/architecture/infra.mdx",
-          "sourceHash": "24111581db62937427125d6b62fd9189ffb19c7a4d62695a9f59c354135eb664",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "cd93ed4e2acf65ad3f3f1e53d78c70d3d6e40031ef0d2d586561e6e555fd8863",
+          "reviewedAt": "2026-11-21"
         }
       }
     },
@@ -692,17 +692,17 @@
         "oriso-platform/architecture/overview.mdx"
       ],
       "owner": "ORISO-Docs",
-      "lifecycle": "current",
+      "lifecycle": "archived",
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/architecture/overview.mdx",
-          "sourceHash": "63aea765f7310f12c9742bc0001b12f4bb467775bbe3e5ad9e5ef85eb6061680",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "deb64c9213432bd75361383e57f55d01581ca217d9815258355d7cb14e3081ad",
+          "reviewedAt": "2026-11-21"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/architecture/overview.mdx",
-          "sourceHash": "63aea765f7310f12c9742bc0001b12f4bb467775bbe3e5ad9e5ef85eb6061680",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "deb64c9213432bd75361383e57f55d01581ca217d9815258355d7cb14e3081ad",
+          "reviewedAt": "2026-11-21"
         }
       }
     },
@@ -744,13 +744,13 @@
       "translations": {
         "en": {
           "path": "site/translations/en/oriso-platform/backup-configuration.mdx",
-          "sourceHash": "3beefec7e1191570de8db450d77f5619821b1c0421055dc39b2810bf3427df4d",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "1c2bd66d7436bf7faf79ae2127d7034e8840fdba8dd07b6baaaaa98527d9259d",
+          "reviewedAt": "2026-11-21"
         },
         "de": {
           "path": "site/translations/de/oriso-platform/backup-configuration.mdx",
-          "sourceHash": "3beefec7e1191570de8db450d77f5619821b1c0421055dc39b2810bf3427df4d",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "1c2bd66d7436bf7faf79ae2127d7034e8840fdba8dd07b6baaaaa98527d9259d",
+          "reviewedAt": "2026-11-21"
         }
       }
     },
@@ -764,17 +764,17 @@
         "oriso-platform/clone-repositories.mdx"
       ],
       "owner": "ORISO-Docs",
-      "lifecycle": "current",
+      "lifecycle": "archived",
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/clone-repositories.mdx",
-          "sourceHash": "cae0d125e86ff0a3a6e801e606fdcf4afc464286ae9f87f5d1b6d78bce1a27f0",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "2685247b2468a4e314f2fea38cdb91a80f961950fd5e1b88d0d9f33cf389a011",
+          "reviewedAt": "2026-11-21"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/clone-repositories.mdx",
-          "sourceHash": "cae0d125e86ff0a3a6e801e606fdcf4afc464286ae9f87f5d1b6d78bce1a27f0",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "2685247b2468a4e314f2fea38cdb91a80f961950fd5e1b88d0d9f33cf389a011",
+          "reviewedAt": "2026-11-21"
         }
       }
     },
@@ -792,13 +792,13 @@
       "translations": {
         "en": {
           "path": "site/translations/en/oriso-platform/coding-standards.mdx",
-          "sourceHash": "65e3237d71491aaa5384c7b56df395801cbfd8e0a585e3180dded8890ee05b15",
-          "reviewedAt": "2026-10-28"
+          "sourceHash": "c26054702b2fabbf2c00795937e5a16cdde80526896f07f38a6084f06e68d96a",
+          "reviewedAt": "2026-11-21"
         },
         "de": {
           "path": "site/translations/de/oriso-platform/coding-standards.mdx",
-          "sourceHash": "65e3237d71491aaa5384c7b56df395801cbfd8e0a585e3180dded8890ee05b15",
-          "reviewedAt": "2026-10-28"
+          "sourceHash": "c26054702b2fabbf2c00795937e5a16cdde80526896f07f38a6084f06e68d96a",
+          "reviewedAt": "2026-11-21"
         }
       }
     },
@@ -816,13 +816,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/configure-keycloak.mdx",
-          "sourceHash": "e6bb310d8d9b28527cdd5934fd3b4cca2a2ad9e528ff92596935ea28379962d7",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "22ffb05a2253dc03393e1f5355aa556afe3224463bee4f68af89bcd8227543e6",
+          "reviewedAt": "2026-11-21"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/configure-keycloak.mdx",
-          "sourceHash": "e6bb310d8d9b28527cdd5934fd3b4cca2a2ad9e528ff92596935ea28379962d7",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "22ffb05a2253dc03393e1f5355aa556afe3224463bee4f68af89bcd8227543e6",
+          "reviewedAt": "2026-11-21"
         }
       }
     },
@@ -862,13 +862,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-002-silent-room-membership-and-access-control-curtain.md",
-          "sourceHash": "b0bb76a6714688757f407e5e887297f5c6d899e4f03675b62501d3765f316c3d",
-          "reviewedAt": "2026-10-20"
+          "sourceHash": "078ccb147a0f3c6728406765588a10515f1184afb364747991f4e3c07ea0926b",
+          "reviewedAt": "2026-11-26"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-002-silent-room-membership-and-access-control-curtain.md",
-          "sourceHash": "b0bb76a6714688757f407e5e887297f5c6d899e4f03675b62501d3765f316c3d",
-          "reviewedAt": "2026-10-20"
+          "sourceHash": "078ccb147a0f3c6728406765588a10515f1184afb364747991f4e3c07ea0926b",
+          "reviewedAt": "2026-11-26"
         }
       }
     },
@@ -1184,13 +1184,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-016-team-besprechung-side-room-hard-close-at-accept.md",
-          "sourceHash": "d7d5b0646f752e26a97ecc1027bf16168a0b084aeb28d4c63f44d39b9e2912e9",
-          "reviewedAt": "2026-10-28"
+          "sourceHash": "83783d084cee7626fe5032fb6e7319def0f709213fdce59a9ea3075f6b41d216",
+          "reviewedAt": "2026-11-23"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-016-team-besprechung-side-room-hard-close-at-accept.md",
-          "sourceHash": "d7d5b0646f752e26a97ecc1027bf16168a0b084aeb28d4c63f44d39b9e2912e9",
-          "reviewedAt": "2026-10-28"
+          "sourceHash": "83783d084cee7626fe5032fb6e7319def0f709213fdce59a9ea3075f6b41d216",
+          "reviewedAt": "2026-11-23"
         }
       }
     },
@@ -1230,12 +1230,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-018-erstantwort-as-one-persisted-event-rendered-as-carimat-bubbles.md",
-          "sourceHash": "e9724228bfe039d54438bf30b6a9e4e37eadfab7a53c8c45e39c05461b28af95",
+          "sourceHash": "436b149705e51324ad394595c9a3acb3421a7abe0daee792bd8d8847f051d8a4",
           "reviewedAt": "2026-11-03"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-018-erstantwort-as-one-persisted-event-rendered-as-carimat-bubbles.md",
-          "sourceHash": "e9724228bfe039d54438bf30b6a9e4e37eadfab7a53c8c45e39c05461b28af95",
+          "sourceHash": "436b149705e51324ad394595c9a3acb3421a7abe0daee792bd8d8847f051d8a4",
           "reviewedAt": "2026-11-03"
         }
       }
@@ -1253,13 +1253,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-019-media-scanning-via-matrix-content-scanner-fail-closed.md",
-          "sourceHash": "aa74867ec3bb4c977bbcd72a78ba7fb32389a743394e68a9c405ada22625d329",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "48b3e46e2d3c7194127b8280c78275527f432dc9d5e5ff5a47fa4d9ed4cd5533",
+          "reviewedAt": "2026-12-01"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-019-media-scanning-via-matrix-content-scanner-fail-closed.md",
-          "sourceHash": "aa74867ec3bb4c977bbcd72a78ba7fb32389a743394e68a9c405ada22625d329",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "48b3e46e2d3c7194127b8280c78275527f432dc9d5e5ff5a47fa4d9ed4cd5533",
+          "reviewedAt": "2026-12-01"
         }
       }
     },
@@ -1276,13 +1276,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-020-scheduled-calls-secure-invitations-and-unified-contact-calendar.md",
-          "sourceHash": "4069bc7e91c834ebf2b5a3c16dc447a1b029cf23633458c878302c2a418505e1",
-          "reviewedAt": "2026-10-28"
+          "sourceHash": "2dbdac529826f917c22a7928dacf26d74231c841cc9ac401a1066d36d1af9670",
+          "reviewedAt": "2026-11-17"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-020-scheduled-calls-secure-invitations-and-unified-contact-calendar.md",
-          "sourceHash": "4069bc7e91c834ebf2b5a3c16dc447a1b029cf23633458c878302c2a418505e1",
-          "reviewedAt": "2026-10-28"
+          "sourceHash": "2dbdac529826f917c22a7928dacf26d74231c841cc9ac401a1066d36d1af9670",
+          "reviewedAt": "2026-11-17"
         }
       }
     },
@@ -1322,13 +1322,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-022-consent-gates-and-re-consent-in-counselling-sessions.md",
-          "sourceHash": "e17116ebfdd73c6a16d2c267c1c999e6aee91fd12c5a411b9a8eacd9def3da0b",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "40fb8b0b0be61ba86b01618cc17481b0b472abde26f4bade50da7a3ea9e5b772",
+          "reviewedAt": "2026-11-04"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-022-consent-gates-and-re-consent-in-counselling-sessions.md",
-          "sourceHash": "e17116ebfdd73c6a16d2c267c1c999e6aee91fd12c5a411b9a8eacd9def3da0b",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "40fb8b0b0be61ba86b01618cc17481b0b472abde26f4bade50da7a3ea9e5b772",
+          "reviewedAt": "2026-11-04"
         }
       }
     },
@@ -1437,13 +1437,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/README.md",
-          "sourceHash": "625e97f2c462da5c8a702fa79244b574e0d394ef565abcda85debe866f6794cc",
-          "reviewedAt": "2026-10-28"
+          "sourceHash": "31c9ae5a8cfdc49f0bce1fd8e4534e39f9e1a76b76f41ec64f890ef7b48d7fe4",
+          "reviewedAt": "2026-11-22"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/README.md",
-          "sourceHash": "625e97f2c462da5c8a702fa79244b574e0d394ef565abcda85debe866f6794cc",
-          "reviewedAt": "2026-10-28"
+          "sourceHash": "31c9ae5a8cfdc49f0bce1fd8e4534e39f9e1a76b76f41ec64f890ef7b48d7fe4",
+          "reviewedAt": "2026-11-22"
         }
       }
     },
@@ -1461,13 +1461,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/deploy-backend-services.mdx",
-          "sourceHash": "3a67584b2d38d9f37794f532e31eb55e2d63ff73f71876fc538db1031e51dfbb",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "afa6a2e69700ac7d665d9aac0e038fbf642e14d55fc2b4b2290741760de42119",
+          "reviewedAt": "2026-11-21"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/deploy-backend-services.mdx",
-          "sourceHash": "3a67584b2d38d9f37794f532e31eb55e2d63ff73f71876fc538db1031e51dfbb",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "afa6a2e69700ac7d665d9aac0e038fbf642e14d55fc2b4b2290741760de42119",
+          "reviewedAt": "2026-11-21"
         }
       }
     },
@@ -1481,7 +1481,7 @@
         "oriso-platform/deploy-frontend.mdx"
       ],
       "owner": "ORISO-Docs",
-      "lifecycle": "current",
+      "lifecycle": "archived",
       "translations": {
         "en": {
           "path": "site/translations/en/oriso-platform/deploy-frontend.mdx",
@@ -1505,7 +1505,7 @@
         "oriso-platform/deploy-infrastructure.mdx"
       ],
       "owner": "ORISO-Docs",
-      "lifecycle": "current",
+      "lifecycle": "archived",
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/deploy-infrastructure.mdx",
@@ -1529,7 +1529,7 @@
         "oriso-platform/deploy-matrix.mdx"
       ],
       "owner": "ORISO-Docs",
-      "lifecycle": "current",
+      "lifecycle": "archived",
       "translations": {
         "en": {
           "path": "site/translations/en/oriso-platform/deploy-matrix.mdx",
@@ -1553,7 +1553,7 @@
         "oriso-platform/deploy-monitoring.mdx"
       ],
       "owner": "ORISO-Docs",
-      "lifecycle": "current",
+      "lifecycle": "archived",
       "translations": {
         "en": {
           "path": "site/translations/en/oriso-platform/deploy-monitoring.mdx",
@@ -1577,7 +1577,7 @@
         "oriso-platform/deploy-nginx.mdx"
       ],
       "owner": "ORISO-Docs",
-      "lifecycle": "current",
+      "lifecycle": "archived",
       "translations": {
         "en": {
           "path": "site/translations/en/oriso-platform/deploy-nginx.mdx",
@@ -1601,7 +1601,7 @@
         "oriso-platform/dns-ssl.mdx"
       ],
       "owner": "ORISO-Docs",
-      "lifecycle": "current",
+      "lifecycle": "archived",
       "translations": {
         "en": {
           "path": "site/translations/en/oriso-platform/dns-ssl.mdx",
@@ -1625,7 +1625,7 @@
         "oriso-platform/initial-setup.mdx"
       ],
       "owner": "ORISO-Docs",
-      "lifecycle": "current",
+      "lifecycle": "archived",
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/initial-setup.mdx",
@@ -1649,7 +1649,7 @@
         "oriso-platform/install-software.mdx"
       ],
       "owner": "ORISO-Docs",
-      "lifecycle": "current",
+      "lifecycle": "archived",
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/install-software.mdx",
@@ -1673,7 +1673,7 @@
         "oriso-platform/network-firewall.mdx"
       ],
       "owner": "ORISO-Docs",
-      "lifecycle": "current",
+      "lifecycle": "archived",
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/network-firewall.mdx",
@@ -1701,13 +1701,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/overview.mdx",
-          "sourceHash": "63222c23c8f096390a8f902c5adc7d15ca3db0f5cbf7119dad535ffc7bb01842",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "08c9a90e448051d1d20d4691265fc64443e3fbc376778ab6c4661a2bbcaf66e0",
+          "reviewedAt": "2026-11-21"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/overview.mdx",
-          "sourceHash": "63222c23c8f096390a8f902c5adc7d15ca3db0f5cbf7119dad535ffc7bb01842",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "08c9a90e448051d1d20d4691265fc64443e3fbc376778ab6c4661a2bbcaf66e0",
+          "reviewedAt": "2026-11-21"
         }
       }
     },
@@ -1725,13 +1725,13 @@
       "translations": {
         "en": {
           "path": "site/translations/en/oriso-platform/post-deployment.mdx",
-          "sourceHash": "b7675d4d91f12417c5d6b0d54f3f6bdb235863c388f02d52a946c30a888103ea",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "72dcba49007a3b27c3d46ed087b1a2cc1efe2db8bbc6c481f298b47a1c6ec4b3",
+          "reviewedAt": "2026-11-21"
         },
         "de": {
           "path": "site/translations/de/oriso-platform/post-deployment.mdx",
-          "sourceHash": "b7675d4d91f12417c5d6b0d54f3f6bdb235863c388f02d52a946c30a888103ea",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "72dcba49007a3b27c3d46ed087b1a2cc1efe2db8bbc6c481f298b47a1c6ec4b3",
+          "reviewedAt": "2026-11-21"
         }
       }
     },
@@ -1745,17 +1745,17 @@
         "oriso-platform/quick-reference.mdx"
       ],
       "owner": "ORISO-Docs",
-      "lifecycle": "current",
+      "lifecycle": "archived",
       "translations": {
         "en": {
           "path": "site/translations/en/oriso-platform/quick-reference.mdx",
-          "sourceHash": "9308f1c787eb52d66ea18c5c9ccb9de18b0746726a6150f320e58a1dccb6bdec",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "f936854c872368fde365ae4ffa420898e4e476d3c512f5ad7e56fdfc941976c6",
+          "reviewedAt": "2026-11-21"
         },
         "de": {
           "path": "site/translations/de/oriso-platform/quick-reference.mdx",
-          "sourceHash": "9308f1c787eb52d66ea18c5c9ccb9de18b0746726a6150f320e58a1dccb6bdec",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "f936854c872368fde365ae4ffa420898e4e476d3c512f5ad7e56fdfc941976c6",
+          "reviewedAt": "2026-11-21"
         }
       }
     },
@@ -1769,7 +1769,7 @@
         "oriso-platform/security-hardening.mdx"
       ],
       "owner": "ORISO-Docs",
-      "lifecycle": "current",
+      "lifecycle": "archived",
       "translations": {
         "en": {
           "path": "site/translations/en/oriso-platform/security-hardening.mdx",
@@ -1797,13 +1797,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/setup-databases.mdx",
-          "sourceHash": "06024541142c49c38028c1d44fe991bc2f3d6a585012029dda7724e7a9dddd0a",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "54d0e75c82687de5c564483925a71223f29860443cadf9d3708d7d976e5831c0",
+          "reviewedAt": "2026-11-21"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/setup-databases.mdx",
-          "sourceHash": "06024541142c49c38028c1d44fe991bc2f3d6a585012029dda7724e7a9dddd0a",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "54d0e75c82687de5c564483925a71223f29860443cadf9d3708d7d976e5831c0",
+          "reviewedAt": "2026-11-21"
         }
       }
     },
@@ -1817,7 +1817,7 @@
         "oriso-platform/setup-kubernetes.mdx"
       ],
       "owner": "ORISO-Docs",
-      "lifecycle": "current",
+      "lifecycle": "archived",
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/setup-kubernetes.mdx",
@@ -1841,17 +1841,17 @@
         "oriso-platform/troubleshooting.mdx"
       ],
       "owner": "ORISO-Docs",
-      "lifecycle": "current",
+      "lifecycle": "archived",
       "translations": {
         "en": {
           "path": "site/translations/en/oriso-platform/troubleshooting.mdx",
-          "sourceHash": "2fabddae073015bb5622100aff5f2d6d7018a76864ccefb5df2d6fec1d97e8b1",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "a3615627284e745c916402bcee9bc3809665de2a3c23880665df01ef7876e1b2",
+          "reviewedAt": "2026-11-21"
         },
         "de": {
           "path": "site/translations/de/oriso-platform/troubleshooting.mdx",
-          "sourceHash": "2fabddae073015bb5622100aff5f2d6d7018a76864ccefb5df2d6fec1d97e8b1",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "a3615627284e745c916402bcee9bc3809665de2a3c23880665df01ef7876e1b2",
+          "reviewedAt": "2026-11-21"
         }
       }
     },
@@ -1865,7 +1865,7 @@
         "oriso-platform/verification-testing.mdx"
       ],
       "owner": "ORISO-Docs",
-      "lifecycle": "current",
+      "lifecycle": "archived",
       "translations": {
         "en": {
           "path": "site/translations/en/oriso-platform/verification-testing.mdx",
@@ -2134,13 +2134,13 @@
       "translations": {
         "en": {
           "path": "site/translations/en/product/features/live-chat.mdx",
-          "sourceHash": "3d7f5e56bda0d596c9bd4dcb898b67c8df5aaf0a16db52f8581ed34d603d0cb5",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "164130c23b6196fc8620d4d6c1616373335114788f72eb17606e27e3c08e87f2",
+          "reviewedAt": "2026-10-22"
         },
         "de": {
           "path": "site/translations/de/product/features/live-chat.mdx",
-          "sourceHash": "3d7f5e56bda0d596c9bd4dcb898b67c8df5aaf0a16db52f8581ed34d603d0cb5",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "164130c23b6196fc8620d4d6c1616373335114788f72eb17606e27e3c08e87f2",
+          "reviewedAt": "2026-10-22"
         }
       }
     },
@@ -2158,13 +2158,13 @@
       "translations": {
         "en": {
           "path": "site/translations/en/product/features/notifications.mdx",
-          "sourceHash": "ca5b1a0990ee52baed9f1515eaf2e03663bf9eb8dfd84f35114a4d5433319029",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "2443b187b68f6627a76e5c2071d35edfd16fb99665b4af441f2506a77ec2632b",
+          "reviewedAt": "2026-10-22"
         },
         "de": {
           "path": "site/translations/de/product/features/notifications.mdx",
-          "sourceHash": "ca5b1a0990ee52baed9f1515eaf2e03663bf9eb8dfd84f35114a4d5433319029",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "2443b187b68f6627a76e5c2071d35edfd16fb99665b4af441f2506a77ec2632b",
+          "reviewedAt": "2026-10-22"
         }
       }
     },
@@ -2472,6 +2472,150 @@
           "path": "site/translations/en/docs/platform/dpia-publication.md",
           "sourceHash": "cf1df70b2ec9ae6efa8e04f68fc7086633f296354bd24c522c92642f9485fc93",
           "reviewedAt": "2026-09-30"
+        }
+      }
+    },
+    {
+      "id": "product/features/legal-texts",
+      "source": "product/features/legal-texts.mdx",
+      "route": "produkt/core-features/legal-texts",
+      "aliases": [
+        "product/features/legal-texts",
+        "product/features/legal-texts.md",
+        "product/features/legal-texts.mdx"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "en": {
+          "path": "site/translations/en/product/features/legal-texts.mdx",
+          "sourceHash": "4b56d066ec996568b7bb6b3fa48a35323eee6b25d85f99de11cc6c3e505220b0",
+          "reviewedAt": "2026-10-22"
+        },
+        "de": {
+          "path": "site/translations/de/product/features/legal-texts.mdx",
+          "sourceHash": "4b56d066ec996568b7bb6b3fa48a35323eee6b25d85f99de11cc6c3e505220b0",
+          "reviewedAt": "2026-10-22"
+        }
+      }
+    },
+    {
+      "id": "product/features/feature-permissions",
+      "source": "product/features/feature-permissions.mdx",
+      "route": "produkt/core-features/feature-permissions",
+      "aliases": [
+        "product/features/feature-permissions",
+        "product/features/feature-permissions.md",
+        "product/features/feature-permissions.mdx"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "en": {
+          "path": "site/translations/en/product/features/feature-permissions.mdx",
+          "sourceHash": "de755c569be495b27b0dc714a55b8b8ae04a16dd50aff2ad0631067ba3ead755",
+          "reviewedAt": "2026-10-22"
+        },
+        "de": {
+          "path": "site/translations/de/product/features/feature-permissions.mdx",
+          "sourceHash": "de755c569be495b27b0dc714a55b8b8ae04a16dd50aff2ad0631067ba3ead755",
+          "reviewedAt": "2026-10-22"
+        }
+      }
+    },
+    {
+      "id": "product/features/invitations-onboarding",
+      "source": "product/features/invitations-onboarding.mdx",
+      "route": "produkt/core-features/invitations-onboarding",
+      "aliases": [
+        "product/features/invitations-onboarding",
+        "product/features/invitations-onboarding.md",
+        "product/features/invitations-onboarding.mdx"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "en": {
+          "path": "site/translations/en/product/features/invitations-onboarding.mdx",
+          "sourceHash": "31fee1d28c165ed7a0640ed4521fa24394feade484f067e8e6d2dbb5857a8564",
+          "reviewedAt": "2026-10-22"
+        },
+        "de": {
+          "path": "site/translations/de/product/features/invitations-onboarding.mdx",
+          "sourceHash": "31fee1d28c165ed7a0640ed4521fa24394feade484f067e8e6d2dbb5857a8564",
+          "reviewedAt": "2026-10-22"
+        }
+      }
+    },
+    {
+      "id": "product/features/team-consultation",
+      "source": "product/features/team-consultation.mdx",
+      "route": "produkt/core-features/team-consultation",
+      "aliases": [
+        "product/features/team-consultation",
+        "product/features/team-consultation.md",
+        "product/features/team-consultation.mdx"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "en": {
+          "path": "site/translations/en/product/features/team-consultation.mdx",
+          "sourceHash": "04f0db507ebd5f22967806b603f84374b673d64eb8eef084387c2f2cc4fe53d2",
+          "reviewedAt": "2026-10-22"
+        },
+        "de": {
+          "path": "site/translations/de/product/features/team-consultation.mdx",
+          "sourceHash": "04f0db507ebd5f22967806b603f84374b673d64eb8eef084387c2f2cc4fe53d2",
+          "reviewedAt": "2026-10-22"
+        }
+      }
+    },
+    {
+      "id": "product/features/training-tours",
+      "source": "product/features/training-tours.mdx",
+      "route": "produkt/core-features/training-tours",
+      "aliases": [
+        "product/features/training-tours",
+        "product/features/training-tours.md",
+        "product/features/training-tours.mdx"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "en": {
+          "path": "site/translations/en/product/features/training-tours.mdx",
+          "sourceHash": "71e05bb3ceb4d578cd4539c5c8a5b5ab8fcbff707f783f652849cf4e0f7d0ee5",
+          "reviewedAt": "2026-10-22"
+        },
+        "de": {
+          "path": "site/translations/de/product/features/training-tours.mdx",
+          "sourceHash": "71e05bb3ceb4d578cd4539c5c8a5b5ab8fcbff707f783f652849cf4e0f7d0ee5",
+          "reviewedAt": "2026-10-22"
+        }
+      }
+    },
+    {
+      "id": "product/features/encryption-keys",
+      "source": "product/features/encryption-keys.mdx",
+      "route": "produkt/core-features/encryption-keys",
+      "aliases": [
+        "product/features/encryption-keys",
+        "product/features/encryption-keys.md",
+        "product/features/encryption-keys.mdx"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "en": {
+          "path": "site/translations/en/product/features/encryption-keys.mdx",
+          "sourceHash": "c7a73ae6eae62abd5867b74669e12019b9ca577799c31b664ef32303d02dce33",
+          "reviewedAt": "2026-10-22"
+        },
+        "de": {
+          "path": "site/translations/de/product/features/encryption-keys.mdx",
+          "sourceHash": "c7a73ae6eae62abd5867b74669e12019b9ca577799c31b664ef32303d02dce33",
+          "reviewedAt": "2026-10-22"
         }
       }
     }
