@@ -84,7 +84,8 @@
               "docs/platform/overview",
               "docs/platform/install-and-run-locally",
               "docs/platform/local-development",
-              "docs/platform/architecture"
+              "docs/platform/architecture",
+              "oriso-platform/architecture/service-map"
             ]
           },
           {
@@ -177,7 +178,6 @@
               "oriso-platform/clone-repositories",
               "oriso-platform/setup-kubernetes",
               "oriso-platform/architecture/overview",
-              "oriso-platform/architecture/service-map",
               "oriso-platform/architecture/frontend",
               "oriso-platform/architecture/backend",
               "oriso-platform/architecture/data",

@@ -2481,6 +2481,34 @@
       "factsStatus": "source-only"
     },
     {
+      "id": "oriso-platform/architecture/service-map",
+      "route": "betrieb/architecture/service-map",
+      "aliases": [
+        "oriso-platform/architecture/service-map",
+        "oriso-platform/architecture/service-map.md",
+        "oriso-platform/architecture/service-map.mdx"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "source": "oriso-platform/architecture/service-map.mdx",
+      "sourceHash": "03d5f5e95c24cd2f3e3f5af772ba5e47b8db907d0f7e75f654cb192d0c0875e8",
+      "locales": {
+        "de": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {}
+        },
+        "en": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {}
+        }
+      },
+      "sourceRevision": "b53eaa3ffbb789fb1f2e1f118773bf589c39ff63",
+      "sourceState": "committed",
+      "factsStatus": "source-only"
+    },
+    {
       "id": "oriso-platform/backup-configuration",
       "route": "betrieb/operations/backup-configuration",
       "aliases": [
@@ -7267,8 +7295,8 @@
     }
   ],
   "coverage": {
-    "currentPages": 80,
-    "completePairs": 80,
+    "currentPages": 81,
+    "completePairs": 81,
     "missing": [],
     "stale": []
   }
