@@ -2326,13 +2326,13 @@
       "translations": {
         "en": {
           "path": "site/translations/en/product/roles-permissions.mdx",
-          "sourceHash": "9f144400c144ff7d99ca6c9bf157adc15d26481d6075a81620c8c2d09d0e3574",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "442335bcfc35c73bfcfcb1b9341af19e8989df97481b223b4d59cbb8cca0f0c9",
+          "reviewedAt": "2026-12-08"
         },
         "de": {
           "path": "site/translations/de/product/roles-permissions.mdx",
-          "sourceHash": "9f144400c144ff7d99ca6c9bf157adc15d26481d6075a81620c8c2d09d0e3574",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "442335bcfc35c73bfcfcb1b9341af19e8989df97481b223b4d59cbb8cca0f0c9",
+          "reviewedAt": "2026-12-08"
         }
       }
     },
