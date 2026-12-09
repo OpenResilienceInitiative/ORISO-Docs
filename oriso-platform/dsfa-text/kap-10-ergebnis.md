@@ -45,9 +45,14 @@ festzuhalten:
 8. **Entscheidung über den Medien-Prüf-Proxy** (Abschnitt 6.12): Solange kein automatisierter
    Scan aktiv ist, verbleibt ein mittleres Restrisiko, das in der Risikoanalyse als solches zu
    führen und gegenüber den Trägern transparent zu machen ist.
+9. **Termindaten** (Abschnitt 6.2.6): Umsetzung der beschlossenen Löschfristen (90 Tage nach
+   stattgefundenen, 30 Tage nach abgesagten Terminen) nach Klärung möglicher
+   Aufbewahrungspflichten mit dem Träger, vorherige Umstellung der Statistik auf Tageszähler sowie
+   Verschlüsselung von Beginn, Ende und Art mit einem Schlüssel außerhalb der Datenbank
+   (ADR-042). Bis dahin bleiben vergangene Termine unbefristet gespeichert.
 
 Nicht Gegenstand dieser DSFA sind Funktionen, die zwar entschieden, aber nicht ausgeliefert sind —
-insbesondere die Terminverwaltung (Abschnitt 6.2.6) und der Medien-Prüf-Proxy. Sie werden bei
+insbesondere der Medien-Prüf-Proxy. Sie werden bei
 Auslieferung durch Fortschreibung dieses Dokuments bewertet. Ebenso ist eine Aktivierung der
 Statistik-Ereignisveröffentlichung, der Push-Benachrichtigungen oder des geparkten Geräts jeweils
 vor Inbetriebnahme gesondert zu bewerten.
