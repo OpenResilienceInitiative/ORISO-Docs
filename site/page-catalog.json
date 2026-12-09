@@ -953,13 +953,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-007-live-chat-availability-and-liveness.md",
-          "sourceHash": "a73ae9a2dceed69b9824dda325b27f29c21b852dea3929917f8b5ce20992cd2a",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "9bb58b1b891fa4ec5cea30068fa5c715a4ff288f0fdd1afad538c34bf7809a3f",
+          "reviewedAt": "2026-12-07"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-007-live-chat-availability-and-liveness.md",
-          "sourceHash": "a73ae9a2dceed69b9824dda325b27f29c21b852dea3929917f8b5ce20992cd2a",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "9bb58b1b891fa4ec5cea30068fa5c715a4ff288f0fdd1afad538c34bf7809a3f",
+          "reviewedAt": "2026-12-07"
         }
       }
     },
@@ -1344,13 +1344,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-024-notification-matrix-two-lists-not-one-filtered.md",
-          "sourceHash": "b960c89d8c1513ca766ce9b6ad964dbd08afcb2111b36fe7a61dbe52e5b494cc",
-          "reviewedAt": "2026-10-07"
+          "sourceHash": "2410b972e3e57e0fbb58e05d86a2c0ca90edc8ed2f8b4b2c4cd6136469b326b7",
+          "reviewedAt": "2026-12-07"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-024-notification-matrix-two-lists-not-one-filtered.md",
-          "sourceHash": "b960c89d8c1513ca766ce9b6ad964dbd08afcb2111b36fe7a61dbe52e5b494cc",
-          "reviewedAt": "2026-10-07"
+          "sourceHash": "2410b972e3e57e0fbb58e05d86a2c0ca90edc8ed2f8b4b2c4cd6136469b326b7",
+          "reviewedAt": "2026-12-07"
         }
       }
     },
@@ -1413,13 +1413,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/README.md",
-          "sourceHash": "31c9ae5a8cfdc49f0bce1fd8e4534e39f9e1a76b76f41ec64f890ef7b48d7fe4",
-          "reviewedAt": "2026-11-22"
+          "sourceHash": "240f0b6b2b22579b91dab6064989a23559344f35b7ef50abfa0bfc292fc47efa",
+          "reviewedAt": "2026-12-09"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/README.md",
-          "sourceHash": "31c9ae5a8cfdc49f0bce1fd8e4534e39f9e1a76b76f41ec64f890ef7b48d7fe4",
-          "reviewedAt": "2026-11-22"
+          "sourceHash": "240f0b6b2b22579b91dab6064989a23559344f35b7ef50abfa0bfc292fc47efa",
+          "reviewedAt": "2026-12-09"
         }
       }
     },
@@ -2326,13 +2326,13 @@
       "translations": {
         "en": {
           "path": "site/translations/en/product/roles-permissions.mdx",
-          "sourceHash": "9f144400c144ff7d99ca6c9bf157adc15d26481d6075a81620c8c2d09d0e3574",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "442335bcfc35c73bfcfcb1b9341af19e8989df97481b223b4d59cbb8cca0f0c9",
+          "reviewedAt": "2026-12-08"
         },
         "de": {
           "path": "site/translations/de/product/roles-permissions.mdx",
-          "sourceHash": "9f144400c144ff7d99ca6c9bf157adc15d26481d6075a81620c8c2d09d0e3574",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "442335bcfc35c73bfcfcb1b9341af19e8989df97481b223b4d59cbb8cca0f0c9",
+          "reviewedAt": "2026-12-08"
         }
       }
     },
