@@ -16,4 +16,5 @@ zeigt den Weg einer Anfrage, mit Datei- und Zeilenangaben. Die Karte selbst ist 
 Quellen: READMEs, die API-Spezifikationen im `api/`-Ordner jedes Dienstes, Frontend-Komponenten und die
 Admin-Routen in `appConfig.ts`. Die Infrastruktur-Kästchen beschreiben die übliche Rolle der Komponente;
 die Verdrahtung pro Dienst wurde dort nicht im Code nachverfolgt. Ein CI-Check (`tools/service-map`)
-schlägt fehl, sobald ORISO-Helm einen Dienst ausrollt, der auf der Karte fehlt.
+vergleicht die Karte bei jeder Kartenänderung mit ORISO-Helm `main`; ein täglicher Lauf eröffnet ein Issue,
+wenn ORISO-Helm einen Dienst ausrollt, der auf der Karte fehlt.

@@ -15,4 +15,4 @@ the path a request takes, with file and line references.
 
 Sources: READMEs, the API specs in each service's `api/` folder, Frontend components and the Admin
 routes in `appConfig.ts`. Infrastructure boxes describe each component's usual role; per-service
-wiring there was not traced in code. A CI check (`tools/service-map`) fails as soon as ORISO-Helm deploys a service the map does not show.
+wiring there was not traced in code. A CI check (`tools/service-map`) compares the map with ORISO-Helm `main` whenever the map changes, and a daily run opens an issue when ORISO-Helm deploys a service the map does not show.

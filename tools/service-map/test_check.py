@@ -42,5 +42,35 @@ class ServiceMapCheck(unittest.TestCase):
         self.assertEqual(check.map_node_ids(html), {"user", "db"})
 
 
+REPO = Path(__file__).resolve().parents[2]
+
+
+class ServiceMapGuidance(unittest.TestCase):
+    """The drift task and the page must describe the workflow as it really runs."""
+
+    def test_drift_task_branches_off_dev(self):
+        workflow = (REPO / ".github/workflows/service-map-coverage.yml").read_text()
+        self.assertIn("branch off current dev", workflow)
+        self.assertNotIn("branch off main", workflow)
+
+    def test_pages_describe_scheduled_drift_detection(self):
+        pages = [
+            "oriso-platform/architecture/service-map.mdx",
+            "site/translations/en/oriso-platform/architecture/service-map.mdx",
+            "site/translations/de/oriso-platform/architecture/service-map.mdx",
+        ]
+        for page in pages:
+            text = (REPO / page).read_text()
+            with self.subTest(page=page):
+                self.assertNotIn("as soon as ORISO-Helm", text)
+                self.assertNotIn("sobald ORISO-Helm", text)
+
+    def test_supervision_journey_names_who_may_add_a_supervisor(self):
+        html = (REPO / "site/public/service-map/index.html").read_text()
+        step = html[html.index('id: "supervision"'):html.index('id: "handover"')]
+        self.assertIn("agency admin", step)
+        self.assertIn("supervision.restrict-add-to-assigned-consultant", step)
+
+
 if __name__ == "__main__":
     unittest.main()

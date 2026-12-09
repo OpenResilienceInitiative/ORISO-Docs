@@ -183,7 +183,7 @@ const J = [
     ["admin", "Before you start: create counsellor B in the same agency as A. Supervision must be switched on for the tenant and agency.", "Admin"],
     ["counsellor", "Counsellor A opens the chat on a desktop browser and chooses <b>Manage Supervisors</b> from the chat header menu. <code>SessionMenu.tsx:904</code>", "Counsellor A"],
     ["frontend", "A picks counsellor B and enters a reason, then clicks Add.", "Frontend"],
-    ["user", "Checks: not an anonymous session, the seeker hasn't switched supervision off, A is the assigned counsellor or from the same agency, and the feature is on. <code>SessionSupervisorFacade.java:143–178</code>", "UserService"],
+    ["user", "Checks: A may see this chat, it is not an anonymous session, the seeker hasn't switched supervision off, and the feature is on. A may add a supervisor because A is the assigned counsellor. An agency admin of the same agency may also do it (ADR-008). Any other counsellor of that agency may do it only while <code>supervision.restrict-add-to-assigned-consultant</code> is off, which is the default. <code>SessionSupervisorFacade.java:160–206, 1152–1202</code>", "UserService"],
     ["matrix", "B is added to the room as a read-only observer (power level 10). B can read but not post.", "Matrix"],
     ["counsellor", "Counsellor B opens the case and reads it. When A removes B, B loses access. A standing supervisor is attached automatically when a case is accepted.", "Counsellor B"] ] },
   { id: "handover", name: "Case handover", steps: [

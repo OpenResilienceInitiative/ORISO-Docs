@@ -84,7 +84,7 @@ jobs:
             '```text' \
             "$findings" \
             "" \
-            "Fix in OpenResilienceInitiative/ORISO-Docs, branch off main, one PR:" \
+            "Fix in OpenResilienceInitiative/ORISO-Docs, branch off current dev, one PR into dev:" \
             "1. Read the component's README and its folder in ORISO-Helm templates/." \
             "2. Add a box to site/public/service-map/index.html (const N), in the right layer," \
             "   with what / feat / how written like the existing boxes." \
