@@ -2481,6 +2481,34 @@
       "factsStatus": "source-only"
     },
     {
+      "id": "oriso-platform/architecture/service-map",
+      "route": "betrieb/architecture/service-map",
+      "aliases": [
+        "oriso-platform/architecture/service-map",
+        "oriso-platform/architecture/service-map.md",
+        "oriso-platform/architecture/service-map.mdx"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "source": "oriso-platform/architecture/service-map.mdx",
+      "sourceHash": "03d5f5e95c24cd2f3e3f5af772ba5e47b8db907d0f7e75f654cb192d0c0875e8",
+      "locales": {
+        "de": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {}
+        },
+        "en": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {}
+        }
+      },
+      "sourceRevision": null,
+      "sourceState": "working-copy",
+      "factsStatus": "source-only"
+    },
+    {
       "id": "oriso-platform/backup-configuration",
       "route": "betrieb/operations/backup-configuration",
       "aliases": [
@@ -2717,7 +2745,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-002-silent-room-membership-and-access-control-curtain.md",
-      "sourceHash": "de277fa51642e82467355b8bf34c26b31aacdb086f6e8a565c4a32924291c059",
+      "sourceHash": "078ccb147a0f3c6728406765588a10515f1184afb364747991f4e3c07ea0926b",
       "locales": {
         "de": {
           "available": true,
@@ -2746,7 +2774,9 @@
             "addendum-2026-10-14--optional-explanations-with-a-per-reason-policy": "addendum-2026-10-14--optional-explanations-with-a-per-reason-policy",
             "nachtrag-2026-10-14--optionale-erläuterungen-mit-einer-richtlinie-je-grund": "addendum-2026-10-14--optional-explanations-with-a-per-reason-policy",
             "amendment-2026-11-14--late-joiners-see-messages-from-their-join-onwards": "amendment-2026-11-14--late-joiners-see-messages-from-their-join-onwards",
-            "nachtrag-2026-11-14--späte-beitretende-sehen-nachrichten-ab-ihrem-beitritt": "amendment-2026-11-14--late-joiners-see-messages-from-their-join-onwards"
+            "nachtrag-2026-11-14--späte-beitretende-sehen-nachrichten-ab-ihrem-beitritt": "amendment-2026-11-14--late-joiners-see-messages-from-their-join-onwards",
+            "amendment-2026-11-25--three-explanation-levels-per-reason-default-off": "amendment-2026-11-25--three-explanation-levels-per-reason-default-off",
+            "nachtrag-2026-11-25--drei-stufen-für-die-erläuterung-je-grund-standard-aus": "amendment-2026-11-25--three-explanation-levels-per-reason-default-off"
           }
         },
         "en": {
@@ -2764,11 +2794,12 @@
             "implementation-notes-added-2026-07-30-after-905-made-§1-live": "implementation-notes-added-2026-07-30-after-905-made-§1-live",
             "addendum-2026-09-05--case-handover-gains-a-push-direction-no-third-consent-gate-no-room-clearing": "addendum-2026-09-05--case-handover-gains-a-push-direction-no-third-consent-gate-no-room-clearing",
             "addendum-2026-10-14--optional-explanations-with-a-per-reason-policy": "addendum-2026-10-14--optional-explanations-with-a-per-reason-policy",
-            "amendment-2026-11-14--late-joiners-see-messages-from-their-join-onwards": "amendment-2026-11-14--late-joiners-see-messages-from-their-join-onwards"
+            "amendment-2026-11-14--late-joiners-see-messages-from-their-join-onwards": "amendment-2026-11-14--late-joiners-see-messages-from-their-join-onwards",
+            "amendment-2026-11-25--three-explanation-levels-per-reason-default-off": "amendment-2026-11-25--three-explanation-levels-per-reason-default-off"
           }
         }
       },
-      "sourceRevision": "3a9da26117b80bfedbc129b33f7015a7efbf61a0",
+      "sourceRevision": "46c419dc420a3aba5d67cb70e5919c7c20704c90",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -3474,8 +3505,8 @@
           }
         }
       },
-      "sourceRevision": "329f0c3bb71f72740589b408dbd21bee1a183e8d",
-      "sourceState": "working-copy",
+      "sourceRevision": "8220d35f26800a088997c3badf31f057f5984d1a",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
@@ -3579,7 +3610,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-019-media-scanning-via-matrix-content-scanner-fail-closed.md",
-      "sourceHash": "aa74867ec3bb4c977bbcd72a78ba7fb32389a743394e68a9c405ada22625d329",
+      "sourceHash": "48b3e46e2d3c7194127b8280c78275527f432dc9d5e5ff5a47fa4d9ed4cd5533",
       "locales": {
         "de": {
           "available": true,
@@ -3594,7 +3625,19 @@
             "decision": "decision",
             "entscheidung": "decision",
             "consequences": "consequences",
-            "folgen": "consequences"
+            "folgen": "consequences",
+            "addendum-2026-12-01--e2ee-is-permanently-on-encrypted-media-via-key-forwarding": "addendum-2026-12-01--e2ee-is-permanently-on-encrypted-media-via-key-forwarding",
+            "nachtrag-2026-12-01--e2ee-ist-dauerhaft-aktiv-verschlüsselte-medien-über-schlüsselweitergabe": "addendum-2026-12-01--e2ee-is-permanently-on-encrypted-media-via-key-forwarding",
+            "changed-context": "changed-context",
+            "geänderter-kontext": "changed-context",
+            "mechanism": "mechanism",
+            "ablauf": "mechanism",
+            "hard-properties-pinned-by-unit-tests-in-the-frontend": "hard-properties-pinned-by-unit-tests-in-the-frontend",
+            "verbindliche-eigenschaften-durch-unit-tests-im-frontend-abgesichert": "hard-properties-pinned-by-unit-tests-in-the-frontend",
+            "trade-off-accepted": "trade-off-accepted",
+            "akzeptierter-zielkonflikt": "trade-off-accepted",
+            "still-open-not-covered-by-this-addendum": "still-open-not-covered-by-this-addendum",
+            "noch-offen-nicht-teil-dieses-nachtrags": "still-open-not-covered-by-this-addendum"
           }
         },
         "en": {
@@ -3605,11 +3648,17 @@
             "context": "context",
             "options": "options",
             "decision": "decision",
-            "consequences": "consequences"
+            "consequences": "consequences",
+            "addendum-2026-12-01--e2ee-is-permanently-on-encrypted-media-via-key-forwarding": "addendum-2026-12-01--e2ee-is-permanently-on-encrypted-media-via-key-forwarding",
+            "changed-context": "changed-context",
+            "mechanism": "mechanism",
+            "hard-properties-pinned-by-unit-tests-in-the-frontend": "hard-properties-pinned-by-unit-tests-in-the-frontend",
+            "trade-off-accepted": "trade-off-accepted",
+            "still-open-not-covered-by-this-addendum": "still-open-not-covered-by-this-addendum"
           }
         }
       },
-      "sourceRevision": "b02af4254a944f33fb24e11c82ab6b961e4ec01b",
+      "sourceRevision": "4c01f2fd217ee759fd67f9a4dea1107b242373ad",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -4039,11 +4088,11 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/README.md",
-      "sourceHash": "31c9ae5a8cfdc49f0bce1fd8e4534e39f9e1a76b76f41ec64f890ef7b48d7fe4",
+      "sourceHash": "2020d6850e1428985ebc28fb6b4556c56c6b8313e84f7c685dc957f40bbcda5a",
       "locales": {
         "de": {
           "available": true,
-          "translationState": "current",
+          "translationState": "stale",
           "sectionAliases": {
             "platform-adrs": "platform-adrs",
             "plattform-adrs": "platform-adrs",
@@ -4057,7 +4106,7 @@
         },
         "en": {
           "available": true,
-          "translationState": "current",
+          "translationState": "stale",
           "sectionAliases": {
             "platform-adrs": "platform-adrs",
             "decisions-authored-after-the-import": "decisions-authored-after-the-import",
@@ -4066,8 +4115,8 @@
           }
         }
       },
-      "sourceRevision": "87c3606c2a51c3240657e87426102890310b1308",
-      "sourceState": "working-copy",
+      "sourceRevision": "cab5f8d3b56d603d9d9c39aa6c313a591da7ae6f",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
@@ -5735,8 +5784,8 @@
           }
         }
       },
-      "sourceRevision": null,
-      "sourceState": "working-copy",
+      "sourceRevision": "a8c9b416dd1df395b155a436cc14c2070c9347e0",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
@@ -5780,8 +5829,8 @@
           }
         }
       },
-      "sourceRevision": null,
-      "sourceState": "working-copy",
+      "sourceRevision": "a8c9b416dd1df395b155a436cc14c2070c9347e0",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
@@ -6003,8 +6052,8 @@
           }
         }
       },
-      "sourceRevision": null,
-      "sourceState": "working-copy",
+      "sourceRevision": "a8c9b416dd1df395b155a436cc14c2070c9347e0",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
@@ -6054,8 +6103,8 @@
           }
         }
       },
-      "sourceRevision": null,
-      "sourceState": "working-copy",
+      "sourceRevision": "a8c9b416dd1df395b155a436cc14c2070c9347e0",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
@@ -6102,8 +6151,8 @@
           }
         }
       },
-      "sourceRevision": "a7e93a2b48a2d7f3b638d804a67d58e2f2210823",
-      "sourceState": "working-copy",
+      "sourceRevision": "a8c9b416dd1df395b155a436cc14c2070c9347e0",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
@@ -6153,8 +6202,8 @@
           }
         }
       },
-      "sourceRevision": "a7e93a2b48a2d7f3b638d804a67d58e2f2210823",
-      "sourceState": "working-copy",
+      "sourceRevision": "a8c9b416dd1df395b155a436cc14c2070c9347e0",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
@@ -6396,8 +6445,8 @@
           }
         }
       },
-      "sourceRevision": null,
-      "sourceState": "working-copy",
+      "sourceRevision": "a8c9b416dd1df395b155a436cc14c2070c9347e0",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
@@ -6444,8 +6493,8 @@
           }
         }
       },
-      "sourceRevision": null,
-      "sourceState": "working-copy",
+      "sourceRevision": "a8c9b416dd1df395b155a436cc14c2070c9347e0",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
@@ -7261,9 +7310,18 @@
     }
   ],
   "coverage": {
-    "currentPages": 80,
+    "currentPages": 81,
     "completePairs": 80,
     "missing": [],
-    "stale": []
+    "stale": [
+      {
+        "id": "oriso-platform/decisions/README",
+        "locale": "de"
+      },
+      {
+        "id": "oriso-platform/decisions/README",
+        "locale": "en"
+      }
+    ]
   }
 }
