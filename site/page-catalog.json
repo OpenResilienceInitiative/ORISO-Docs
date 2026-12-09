@@ -1413,12 +1413,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/README.md",
-          "sourceHash": "240f0b6b2b22579b91dab6064989a23559344f35b7ef50abfa0bfc292fc47efa",
+          "sourceHash": "acd1344a02c358b2b9823141fcdae6b286f64258277a32187205dae870978086",
           "reviewedAt": "2026-12-09"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/README.md",
-          "sourceHash": "240f0b6b2b22579b91dab6064989a23559344f35b7ef50abfa0bfc292fc47efa",
+          "sourceHash": "acd1344a02c358b2b9823141fcdae6b286f64258277a32187205dae870978086",
           "reviewedAt": "2026-12-09"
         }
       }

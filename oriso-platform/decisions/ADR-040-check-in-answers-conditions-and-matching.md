@@ -1,6 +1,6 @@
 # ADR-040: Check-in answers, conditional steps and matching by the Beratungsstelle's criteria
 
-- **Status:** Proposed for product and engineering review, 2 December 2026; updated 3 December 2026 with the matching by postcode and the validation contract (decisions 15 and 16).
+- **Status:** Proposed for product and engineering review, 2 December 2026; updated 3 December 2026 with the matching by postcode and the validation contract (decisions 15 and 16); updated 4 to 9 December 2026: the topic step stays first (decision 1), screens, question conditions and the account page (decisions 17 to 19), the screen after registration with uploaded pictures (decision 20) and several topics before the main one (decision 21).
 - **Date:** 2026-12-02
 - **Decision owners:** Björn Ludwig and Christine Bussian (technical product owners).
 - **Amends:** [ADR-036](ADR-036-configurable-conversation-modules-and-one-question-model.md) part E for the check-in of Mailberatung (`AGENCY_COUNSELLING`):
