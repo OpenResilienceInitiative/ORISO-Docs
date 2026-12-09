@@ -3006,7 +3006,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-007-live-chat-availability-and-liveness.md",
-      "sourceHash": "a73ae9a2dceed69b9824dda325b27f29c21b852dea3929917f8b5ce20992cd2a",
+      "sourceHash": "9bb58b1b891fa4ec5cea30068fa5c715a4ff288f0fdd1afad538c34bf7809a3f",
       "locales": {
         "de": {
           "available": true,
@@ -3025,7 +3025,9 @@
             "resolved-product-questions-frank-2026-06-28": "resolved-product-questions-frank-2026-06-28",
             "geklärte-produktfragen-frank-2026-06-28": "resolved-product-questions-frank-2026-06-28",
             "status--progress-2026-06-30": "status--progress-2026-06-30",
-            "stand-und-fortschritt-2026-06-30": "status--progress-2026-06-30"
+            "stand-und-fortschritt-2026-06-30": "status--progress-2026-06-30",
+            "amendment-2026-12-04--the-switch-in-the-navigation-rail-and-the-queue-rules-moved-to-adr-043": "amendment-2026-12-04--the-switch-in-the-navigation-rail-and-the-queue-rules-moved-to-adr-043",
+            "nachtrag-2026-12-04--der-schalter-in-der-navigationsleiste-die-warteschlangenregeln-in-adr-043": "amendment-2026-12-04--the-switch-in-the-navigation-rail-and-the-queue-rules-moved-to-adr-043"
           }
         },
         "en": {
@@ -3038,11 +3040,12 @@
             "considered-options-badge-gating": "considered-options-badge-gating",
             "consequences": "consequences",
             "resolved-product-questions-frank-2026-06-28": "resolved-product-questions-frank-2026-06-28",
-            "status--progress-2026-06-30": "status--progress-2026-06-30"
+            "status--progress-2026-06-30": "status--progress-2026-06-30",
+            "amendment-2026-12-04--the-switch-in-the-navigation-rail-and-the-queue-rules-moved-to-adr-043": "amendment-2026-12-04--the-switch-in-the-navigation-rail-and-the-queue-rules-moved-to-adr-043"
           }
         }
       },
-      "sourceRevision": "26c1323fae062c19f3e285cbd2920edf48688042",
+      "sourceRevision": "7fa0ea89647df846eb5f8e84254e7225cb730705",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -3948,7 +3951,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-024-notification-matrix-two-lists-not-one-filtered.md",
-      "sourceHash": "b960c89d8c1513ca766ce9b6ad964dbd08afcb2111b36fe7a61dbe52e5b494cc",
+      "sourceHash": "2410b972e3e57e0fbb58e05d86a2c0ca90edc8ed2f8b4b2c4cd6136469b326b7",
       "locales": {
         "de": {
           "available": true,
@@ -3969,7 +3972,9 @@
             "required-personal-consent-for-case-handover--decision-addendum-2026-10-08": "required-personal-consent-for-case-handover--decision-addendum-2026-10-08",
             "erforderliche-persönliche-zustimmung-zur-fallübergabe--entscheidung-vom-2026-10-08": "required-personal-consent-for-case-handover--decision-addendum-2026-10-08",
             "rejecting-an-ordinary-incoming-enquiry--decision-addendum-2026-10-08": "rejecting-an-ordinary-incoming-enquiry--decision-addendum-2026-10-08",
-            "gewöhnliche-eingegangene-beratungsanfrage-ablehnen--entscheidung-vom-2026-10-08": "rejecting-an-ordinary-incoming-enquiry--decision-addendum-2026-10-08"
+            "gewöhnliche-eingegangene-beratungsanfrage-ablehnen--entscheidung-vom-2026-10-08": "rejecting-an-ordinary-incoming-enquiry--decision-addendum-2026-10-08",
+            "no-appointment-times-in-the-feed-or-in-e-mails--decision-addendum-2026-12-04": "no-appointment-times-in-the-feed-or-in-e-mails--decision-addendum-2026-12-04",
+            "keine-terminzeiten-im-feed-oder-in-e-mails--entscheidungsnachtrag-vom-2026-12-04": "no-appointment-times-in-the-feed-or-in-e-mails--decision-addendum-2026-12-04"
           }
         },
         "en": {
@@ -3983,11 +3988,12 @@
             "consequences": "consequences",
             "ordinary-internal-counsellor-chat--implementation-addendum-2026-10-07": "ordinary-internal-counsellor-chat--implementation-addendum-2026-10-07",
             "required-personal-consent-for-case-handover--decision-addendum-2026-10-08": "required-personal-consent-for-case-handover--decision-addendum-2026-10-08",
-            "rejecting-an-ordinary-incoming-enquiry--decision-addendum-2026-10-08": "rejecting-an-ordinary-incoming-enquiry--decision-addendum-2026-10-08"
+            "rejecting-an-ordinary-incoming-enquiry--decision-addendum-2026-10-08": "rejecting-an-ordinary-incoming-enquiry--decision-addendum-2026-10-08",
+            "no-appointment-times-in-the-feed-or-in-e-mails--decision-addendum-2026-12-04": "no-appointment-times-in-the-feed-or-in-e-mails--decision-addendum-2026-12-04"
           }
         }
       },
-      "sourceRevision": "7377253568f53a7403f0c7262a933153b47b267c",
+      "sourceRevision": "7fa0ea89647df846eb5f8e84254e7225cb730705",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -4618,7 +4624,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-035-read-only-statistics-reader-role.md",
-      "sourceHash": "e342cc4f87599a93725a3001a375f9e37ef6d68f9b62a41bee57fce67abe58fd",
+      "sourceHash": "96ba9516b6165bccbb58dcdda14e05a1358ac60155fbb62d4673c7236f6aef5d",
       "locales": {
         "de": {
           "available": true,
@@ -4651,7 +4657,7 @@
           }
         }
       },
-      "sourceRevision": "e9b209ef0f56dedbe17ab616d94010887f27a5a6",
+      "sourceRevision": "0810dc6e5ef3b054950876fa284a08c595ae84ef",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -4955,6 +4961,209 @@
       "factsStatus": "source-only"
     },
     {
+      "id": "oriso-platform/decisions/ADR-043-live-chat-queue-presence-and-one-running-chat-per-counsellor",
+      "route": "decisions/adr-043",
+      "aliases": [
+        "oriso-platform/decisions/ADR-043-live-chat-queue-presence-and-one-running-chat-per-counsellor",
+        "oriso-platform/decisions/ADR-043-live-chat-queue-presence-and-one-running-chat-per-counsellor.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "source": "oriso-platform/decisions/ADR-043-live-chat-queue-presence-and-one-running-chat-per-counsellor.md",
+      "sourceHash": "d0a7d38656c5afda3f06509986cf940f474359c4a0e6f2318df9578fcdb0c6f1",
+      "locales": {
+        "de": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-043-live-chat-queue-presence-a-held-place-and-one-running-chat-per-counsellor": "adr-043-live-chat-queue-presence-a-held-place-and-one-running-chat-per-counsellor",
+            "adr-043-präsenz-in-der-live-chat-warteschlange-ein-gehaltener-platz-und-ein-laufender-chat-pro-beratender-person": "adr-043-live-chat-queue-presence-a-held-place-and-one-running-chat-per-counsellor",
+            "in-plain-words": "in-plain-words",
+            "in-einfachen-worten": "in-plain-words",
+            "context": "context",
+            "kontext": "context",
+            "decision": "decision",
+            "entscheidung": "decision",
+            "considered-options": "considered-options",
+            "erwogene-optionen": "considered-options",
+            "consequences": "consequences",
+            "folgen": "consequences",
+            "how-we-check-it": "how-we-check-it",
+            "wie-wir-es-prüfen": "how-we-check-it"
+          }
+        },
+        "en": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-043-live-chat-queue-presence-a-held-place-and-one-running-chat-per-counsellor": "adr-043-live-chat-queue-presence-a-held-place-and-one-running-chat-per-counsellor",
+            "in-plain-words": "in-plain-words",
+            "context": "context",
+            "decision": "decision",
+            "considered-options": "considered-options",
+            "consequences": "consequences",
+            "how-we-check-it": "how-we-check-it"
+          }
+        }
+      },
+      "sourceRevision": "7fa0ea89647df846eb5f8e84254e7225cb730705",
+      "sourceState": "committed",
+      "factsStatus": "source-only"
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours",
+      "route": "decisions/adr-044",
+      "aliases": [
+        "oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours",
+        "oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "source": "oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md",
+      "sourceHash": "81fa6657dd8416869b2f559a91812bad017b062022eb0ca887181a0b5df4c94d",
+      "locales": {
+        "de": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-044-finished-live-chats-sit-in-a-read-only-archive-and-are-deleted-48-hours-after-the-end": "adr-044-finished-live-chats-sit-in-a-read-only-archive-and-are-deleted-48-hours-after-the-end",
+            "adr-044-beendete-live-chats-liegen-in-einem-schreibgeschützten-archiv-und-werden-48-stunden-nach-dem-ende-gelöscht": "adr-044-finished-live-chats-sit-in-a-read-only-archive-and-are-deleted-48-hours-after-the-end",
+            "in-plain-words": "in-plain-words",
+            "in-einfachen-worten": "in-plain-words",
+            "context": "context",
+            "kontext": "context",
+            "decision": "decision",
+            "entscheidung": "decision",
+            "considered-options": "considered-options",
+            "erwogene-optionen": "considered-options",
+            "consequences": "consequences",
+            "folgen": "consequences",
+            "former-open-questions": "former-open-questions",
+            "frühere-offene-fragen": "former-open-questions",
+            "how-we-check-it": "how-we-check-it",
+            "wie-wir-es-prüfen": "how-we-check-it"
+          }
+        },
+        "en": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-044-finished-live-chats-sit-in-a-read-only-archive-and-are-deleted-48-hours-after-the-end": "adr-044-finished-live-chats-sit-in-a-read-only-archive-and-are-deleted-48-hours-after-the-end",
+            "in-plain-words": "in-plain-words",
+            "context": "context",
+            "decision": "decision",
+            "considered-options": "considered-options",
+            "consequences": "consequences",
+            "former-open-questions": "former-open-questions",
+            "how-we-check-it": "how-we-check-it"
+          }
+        }
+      },
+      "sourceRevision": "bbb8f3a3315313287cb18a4823478ad69e5faea1",
+      "sourceState": "committed",
+      "factsStatus": "source-only"
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor",
+      "route": "decisions/adr-045",
+      "aliases": [
+        "oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor",
+        "oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "source": "oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md",
+      "sourceHash": "9347fa1cd0780a2a2993de95c344cfbd98e7f6fef6cdaf9b69eb7f0fe2b378f9",
+      "locales": {
+        "de": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-045-across-tenants-only-the-directly-assigned-counsellor-reaches-an-anonymous-live-chat": "adr-045-across-tenants-only-the-directly-assigned-counsellor-reaches-an-anonymous-live-chat",
+            "adr-045-über-mandanten-hinweg-erreicht-nur-die-direkt-zugewiesene-beratende-person-einen-anonymen-live-chat": "adr-045-across-tenants-only-the-directly-assigned-counsellor-reaches-an-anonymous-live-chat",
+            "in-plain-words": "in-plain-words",
+            "in-einfachen-worten": "in-plain-words",
+            "context": "context",
+            "kontext": "context",
+            "decision": "decision",
+            "entscheidung": "decision",
+            "considered-options": "considered-options",
+            "erwogene-optionen": "considered-options",
+            "consequences": "consequences",
+            "folgen": "consequences",
+            "how-we-check-it": "how-we-check-it",
+            "wie-wir-es-prüfen": "how-we-check-it"
+          }
+        },
+        "en": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-045-across-tenants-only-the-directly-assigned-counsellor-reaches-an-anonymous-live-chat": "adr-045-across-tenants-only-the-directly-assigned-counsellor-reaches-an-anonymous-live-chat",
+            "in-plain-words": "in-plain-words",
+            "context": "context",
+            "decision": "decision",
+            "considered-options": "considered-options",
+            "consequences": "consequences",
+            "how-we-check-it": "how-we-check-it"
+          }
+        }
+      },
+      "sourceRevision": "7fa0ea89647df846eb5f8e84254e7225cb730705",
+      "sourceState": "committed",
+      "factsStatus": "source-only"
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-046-practice-area-real-screens-in-memory-backend-default-deny-network",
+      "route": "decisions/adr-046",
+      "aliases": [
+        "oriso-platform/decisions/ADR-046-practice-area-real-screens-in-memory-backend-default-deny-network",
+        "oriso-platform/decisions/ADR-046-practice-area-real-screens-in-memory-backend-default-deny-network.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "source": "oriso-platform/decisions/ADR-046-practice-area-real-screens-in-memory-backend-default-deny-network.md",
+      "sourceHash": "92de4ddc3ff356e8704c383fb3453e8de99103f3bc0e1194ddcc7ed072c21007",
+      "locales": {
+        "de": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-046-the-practice-area-runs-the-real-screens-on-an-in-memory-backend-behind-a-default-deny-network-guard": "adr-046-the-practice-area-runs-the-real-screens-on-an-in-memory-backend-behind-a-default-deny-network-guard",
+            "adr-046-der-übungsbereich-nutzt-die-echten-bildschirme-auf-einem-backend-im-arbeitsspeicher-hinter-einem-netzwerkschutz-der-standardmäßig-sperrt": "adr-046-the-practice-area-runs-the-real-screens-on-an-in-memory-backend-behind-a-default-deny-network-guard",
+            "in-plain-words": "in-plain-words",
+            "in-einfachen-worten": "in-plain-words",
+            "context": "context",
+            "kontext": "context",
+            "decision": "decision",
+            "entscheidung": "decision",
+            "considered-options": "considered-options",
+            "erwogene-optionen": "considered-options",
+            "consequences": "consequences",
+            "folgen": "consequences",
+            "how-we-check-it": "how-we-check-it",
+            "wie-wir-es-prüfen": "how-we-check-it"
+          }
+        },
+        "en": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-046-the-practice-area-runs-the-real-screens-on-an-in-memory-backend-behind-a-default-deny-network-guard": "adr-046-the-practice-area-runs-the-real-screens-on-an-in-memory-backend-behind-a-default-deny-network-guard",
+            "in-plain-words": "in-plain-words",
+            "context": "context",
+            "decision": "decision",
+            "considered-options": "considered-options",
+            "consequences": "consequences",
+            "how-we-check-it": "how-we-check-it"
+          }
+        }
+      },
+      "sourceRevision": "7fa0ea89647df846eb5f8e84254e7225cb730705",
+      "sourceState": "committed",
+      "factsStatus": "source-only"
+    },
+    {
       "id": "oriso-platform/decisions/README",
       "route": "decisions",
       "aliases": [
@@ -4964,7 +5173,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/README.md",
-      "sourceHash": "2020d6850e1428985ebc28fb6b4556c56c6b8313e84f7c685dc957f40bbcda5a",
+      "sourceHash": "a3f8be2804bc5dfaffa0753b72d695cc6f1be6b29015114d34a0ef22fd83816c",
       "locales": {
         "de": {
           "available": true,
@@ -4991,7 +5200,7 @@
           }
         }
       },
-      "sourceRevision": "cab5f8d3b56d603d9d9c39aa6c313a591da7ae6f",
+      "sourceRevision": "bbb8f3a3315313287cb18a4823478ad69e5faea1",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -7839,7 +8048,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "product/roles-permissions.mdx",
-      "sourceHash": "9f144400c144ff7d99ca6c9bf157adc15d26481d6075a81620c8c2d09d0e3574",
+      "sourceHash": "442335bcfc35c73bfcfcb1b9341af19e8989df97481b223b4d59cbb8cca0f0c9",
       "locales": {
         "de": {
           "available": true,
@@ -7905,7 +8114,7 @@
           }
         }
       },
-      "sourceRevision": "a7e93a2b48a2d7f3b638d804a67d58e2f2210823",
+      "sourceRevision": "0810dc6e5ef3b054950876fa284a08c595ae84ef",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -8186,8 +8395,8 @@
     }
   ],
   "coverage": {
-    "currentPages": 95,
-    "completePairs": 95,
+    "currentPages": 99,
+    "completePairs": 99,
     "missing": [],
     "stale": []
   }
