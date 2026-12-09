@@ -38,3 +38,59 @@ Verified on `OpenResilienceInitiative/ORISO-Frontend@dev` (2026-09-05):
 - **Always render all seven chips.** Rejected: five permanently inert chips on a typical feed, and "appointments" has no event types yet.
 - **Keep the preview read-only.** Chosen in the 2026-09-05 draft, reversed by product on 2026-10-21 (#1824): counsellors and advice seekers should be able to work from the Timeline. What the draft wanted to protect — no active view, no suppression of the Timeline's own events (#847), the active-item invariant — is kept as the rule in decision 2.
 - **Let "Mark all as read" also clear chat unread badges.** Rejected: crosses the Matrix boundary; read receipts are per-room facts owned by the room timeline.
+
+---
+
+## Addendum 2026-12-09 — event inventory, one card per call, detail pane, new events, render stability
+
+- **Status:** Accepted by Frank (product) on 2026-12-04 (decisions D1–D7, grilling session); recorded 2026-12-09. Decisions 1–3 above are unchanged.
+- **Evidence:** audit on `ORISO-Frontend@dev` 075cfbb94 and `ORISO-UserService@dev` d4bb35fdc, measured on dev.oriso.org as a counsellor (desktop 1440 and phone 390). Inventory: 49 event types in the descriptor registry (`src/components/notificationsCenter/eventDescriptors/registry.ts`), produced by UserService `EventNotificationService` and the call services (`MatrixCallLifecycleService`, `MatrixCallObservationService`).
+
+### Findings that triggered this addendum
+
+1. **Stale live cards.** A call writes separate rows (`call.invited`, `call.started`, then `call.ended` for attendees or `call.missed` for invitees). The client never folds them, so `call.started` keeps showing "Call ongoing · Join" after the call ended. On Dev all four `call.started` cards belonged to calls that already had an ended or missed row.
+2. **Flicker.** With nothing clicked, the 15 s poll re-renders the detail pane (6 commits and 6 node removals in 40 s). One click on a card swaps the detail pane 3–5 times between conversation preview and text detail within 450–1216 ms (82 React commits for one "Call ended" click). Causes in code:
+   - `mergeNotificationFeed` replaces every row object on each poll, with no equality check;
+   - the provider context value is a new object on every render, so every consumer re-renders;
+   - there is no memoisation of rows or descriptors;
+   - the preview gate shows the pane before its lookups settle, then swaps;
+   - the session lookup resets to null on a room change and remounts timeline and composer;
+   - marking read triggers an extra page-0 refetch;
+   - a session-key change resets the feed to empty.
+3. **Gaps.**
+   - 1:1 appointment descriptors exist with no writer.
+   - Five legacy `handover.*` descriptors have no writer; they were superseded by `case.handover.*`.
+   - Four operational e-mails have no feed event: enquiry assigned, direct enquiry, feedback, team change.
+   - Nine event types borrow a generic or another type's glyph.
+
+### Decisions
+
+- **D1 — One card per call.** The Timeline folds `call.invited`, `call.started`, `call.ended` and `call.missed` that share a `callId` into one card showing the latest state. "Beitreten" (join) appears only while the call is live. Afterwards the card shows "Verpasst · Zurückrufen" (missed · call back) or "Beendet · Dauer" (ended · duration). The rows in `event_notification` stay append-only; folding is a read-side projection.
+- **D2 — Scope of the live rule.** D1 applies to audio and video calls only for now. Group appointments (`group_chat.*`), knocking and the waiting room keep their current cards.
+- **D3 — 1:1 appointments enter the Timeline.** Four events get a UserService writer:
+  - "starts now", with "Beitreten";
+  - booked / moved / cancelled;
+  - a reminder ahead of time;
+  - the daily overview (`appointment.briefing`).
+  Payloads stay text-free (ADR-AT-01); data protection follows ADR-042.
+- **D4 — The detail pane always shows the chat.** For call events the conversation preview is shown as for any other conversation event. Joining happens through the chat's own call message, which carries "Beitreten" and opens the global call popup (`GroupCallWidget`). Only when there is no visible chat room does the pane show a dedicated full-pane "Beitreten" card. The Timeline never embeds a call iframe.
+- **D5 — Four new operational events for counsellors:** enquiry assigned, direct enquiry, feedback, team change. Each needs a UserService writer and a Frontend descriptor (family, icon, i18n, action target).
+- **D6 — Remove the legacy handover types.** The descriptors `handover.requested`, `handover.partial`, `handover.all_confirmed`, `handover.auto_confirmed` and `handover.denied` and their i18n are deleted. Old rows, if any, render through the generic fallback card.
+- **D7 — Own icons.** Every event that borrows a glyph or uses the generic one gets its own icon from the icon catalogue, with a Storybook story:
+  - knocking;
+  - appointment booked / moved / starts now;
+  - group chat opened / cancelled;
+  - chat ended;
+  - maintenance;
+  - deleted chat;
+  - topic duplicate.
+- **R — Render stability (engineering rule).** A poll that returns unchanged data MUST NOT change object identity or re-render rows or the detail pane. The provider value is memoised. Rows are memoised by id and update time. The detail pane decides between preview and text detail once its inputs have settled, and never flips back and forth for the same selection.
+
+### Consequences
+
+- Reviewers can test:
+  - after a call ends, its card shows ended or missed and no "Beitreten";
+  - clicking any card shows one stable pane;
+  - leaving the Timeline idle for a minute changes nothing on screen.
+- Backend work is needed for D3 and D5, and for an end-of-call signal if `callId` folding alone is not enough. Frontend work covers D1, D2, D4, D6, D7 and R.
+- Tracking: one ORISO-Frontend issue with a checkpoint per work package.
