@@ -953,13 +953,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-007-live-chat-availability-and-liveness.md",
-          "sourceHash": "a73ae9a2dceed69b9824dda325b27f29c21b852dea3929917f8b5ce20992cd2a",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "9bb58b1b891fa4ec5cea30068fa5c715a4ff288f0fdd1afad538c34bf7809a3f",
+          "reviewedAt": "2026-12-07"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-007-live-chat-availability-and-liveness.md",
-          "sourceHash": "a73ae9a2dceed69b9824dda325b27f29c21b852dea3929917f8b5ce20992cd2a",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "9bb58b1b891fa4ec5cea30068fa5c715a4ff288f0fdd1afad538c34bf7809a3f",
+          "reviewedAt": "2026-12-07"
         }
       }
     },
@@ -1344,13 +1344,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-024-notification-matrix-two-lists-not-one-filtered.md",
-          "sourceHash": "b960c89d8c1513ca766ce9b6ad964dbd08afcb2111b36fe7a61dbe52e5b494cc",
-          "reviewedAt": "2026-10-07"
+          "sourceHash": "2410b972e3e57e0fbb58e05d86a2c0ca90edc8ed2f8b4b2c4cd6136469b326b7",
+          "reviewedAt": "2026-12-07"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-024-notification-matrix-two-lists-not-one-filtered.md",
-          "sourceHash": "b960c89d8c1513ca766ce9b6ad964dbd08afcb2111b36fe7a61dbe52e5b494cc",
-          "reviewedAt": "2026-10-07"
+          "sourceHash": "2410b972e3e57e0fbb58e05d86a2c0ca90edc8ed2f8b4b2c4cd6136469b326b7",
+          "reviewedAt": "2026-12-07"
         }
       }
     },
@@ -1620,13 +1620,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-035-read-only-statistics-reader-role.md",
-          "sourceHash": "e342cc4f87599a93725a3001a375f9e37ef6d68f9b62a41bee57fce67abe58fd",
-          "reviewedAt": "2026-12-04"
+          "sourceHash": "96ba9516b6165bccbb58dcdda14e05a1358ac60155fbb62d4673c7236f6aef5d",
+          "reviewedAt": "2026-12-09"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-035-read-only-statistics-reader-role.md",
-          "sourceHash": "e342cc4f87599a93725a3001a375f9e37ef6d68f9b62a41bee57fce67abe58fd",
-          "reviewedAt": "2026-12-04"
+          "sourceHash": "96ba9516b6165bccbb58dcdda14e05a1358ac60155fbb62d4673c7236f6aef5d",
+          "reviewedAt": "2026-12-09"
         }
       }
     },
@@ -1746,6 +1746,98 @@
       }
     },
     {
+      "id": "oriso-platform/decisions/ADR-043-live-chat-queue-presence-and-one-running-chat-per-counsellor",
+      "source": "oriso-platform/decisions/ADR-043-live-chat-queue-presence-and-one-running-chat-per-counsellor.md",
+      "route": "decisions/adr-043",
+      "aliases": [
+        "oriso-platform/decisions/ADR-043-live-chat-queue-presence-and-one-running-chat-per-counsellor",
+        "oriso-platform/decisions/ADR-043-live-chat-queue-presence-and-one-running-chat-per-counsellor.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-043-live-chat-queue-presence-and-one-running-chat-per-counsellor.md",
+          "sourceHash": "d0a7d38656c5afda3f06509986cf940f474359c4a0e6f2318df9578fcdb0c6f1",
+          "reviewedAt": "2026-12-09"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-043-live-chat-queue-presence-and-one-running-chat-per-counsellor.md",
+          "sourceHash": "d0a7d38656c5afda3f06509986cf940f474359c4a0e6f2318df9578fcdb0c6f1",
+          "reviewedAt": "2026-12-09"
+        }
+      }
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours",
+      "source": "oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md",
+      "route": "decisions/adr-044",
+      "aliases": [
+        "oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours",
+        "oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md",
+          "sourceHash": "81fa6657dd8416869b2f559a91812bad017b062022eb0ca887181a0b5df4c94d",
+          "reviewedAt": "2026-12-09"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md",
+          "sourceHash": "81fa6657dd8416869b2f559a91812bad017b062022eb0ca887181a0b5df4c94d",
+          "reviewedAt": "2026-12-09"
+        }
+      }
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor",
+      "source": "oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md",
+      "route": "decisions/adr-045",
+      "aliases": [
+        "oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor",
+        "oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md",
+          "sourceHash": "9347fa1cd0780a2a2993de95c344cfbd98e7f6fef6cdaf9b69eb7f0fe2b378f9",
+          "reviewedAt": "2026-12-09"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md",
+          "sourceHash": "9347fa1cd0780a2a2993de95c344cfbd98e7f6fef6cdaf9b69eb7f0fe2b378f9",
+          "reviewedAt": "2026-12-09"
+        }
+      }
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-046-practice-area-real-screens-in-memory-backend-default-deny-network",
+      "source": "oriso-platform/decisions/ADR-046-practice-area-real-screens-in-memory-backend-default-deny-network.md",
+      "route": "decisions/adr-046",
+      "aliases": [
+        "oriso-platform/decisions/ADR-046-practice-area-real-screens-in-memory-backend-default-deny-network",
+        "oriso-platform/decisions/ADR-046-practice-area-real-screens-in-memory-backend-default-deny-network.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-046-practice-area-real-screens-in-memory-backend-default-deny-network.md",
+          "sourceHash": "92de4ddc3ff356e8704c383fb3453e8de99103f3bc0e1194ddcc7ed072c21007",
+          "reviewedAt": "2026-12-09"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-046-practice-area-real-screens-in-memory-backend-default-deny-network.md",
+          "sourceHash": "92de4ddc3ff356e8704c383fb3453e8de99103f3bc0e1194ddcc7ed072c21007",
+          "reviewedAt": "2026-12-09"
+        }
+      }
+    },
+    {
       "id": "oriso-platform/decisions/README",
       "source": "oriso-platform/decisions/README.md",
       "route": "decisions",
@@ -1758,13 +1850,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/README.md",
-          "sourceHash": "2020d6850e1428985ebc28fb6b4556c56c6b8313e84f7c685dc957f40bbcda5a",
-          "reviewedAt": "2026-12-07"
+          "sourceHash": "a3f8be2804bc5dfaffa0753b72d695cc6f1be6b29015114d34a0ef22fd83816c",
+          "reviewedAt": "2026-12-09"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/README.md",
-          "sourceHash": "2020d6850e1428985ebc28fb6b4556c56c6b8313e84f7c685dc957f40bbcda5a",
-          "reviewedAt": "2026-12-07"
+          "sourceHash": "a3f8be2804bc5dfaffa0753b72d695cc6f1be6b29015114d34a0ef22fd83816c",
+          "reviewedAt": "2026-12-09"
         }
       }
     },
@@ -2671,13 +2763,13 @@
       "translations": {
         "en": {
           "path": "site/translations/en/product/roles-permissions.mdx",
-          "sourceHash": "9f144400c144ff7d99ca6c9bf157adc15d26481d6075a81620c8c2d09d0e3574",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "442335bcfc35c73bfcfcb1b9341af19e8989df97481b223b4d59cbb8cca0f0c9",
+          "reviewedAt": "2026-12-08"
         },
         "de": {
           "path": "site/translations/de/product/roles-permissions.mdx",
-          "sourceHash": "9f144400c144ff7d99ca6c9bf157adc15d26481d6075a81620c8c2d09d0e3574",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "442335bcfc35c73bfcfcb1b9341af19e8989df97481b223b4d59cbb8cca0f0c9",
+          "reviewedAt": "2026-12-08"
         }
       }
     },

@@ -231,3 +231,15 @@ Local source checks and previews remain separate evidence. The same event may ap
 Requests, Conversations and Timeline; qualify its actual display and configured sound in
 each applicable context. A new rule suppressing optional mail after live receipt or sound
 is awaiting a product decision; this addendum does not authorize that policy.
+
+## No appointment times in the feed or in e-mails — decision addendum, 2026-12-04
+
+**Decision.** The notification feed and notification e-mails carry **ids, never the time** of an appointment. The appointment notice inside the conversation is an end-to-end encrypted Matrix message (ADR-004); the feed row and the e-mail are not encrypted, so a time there undoes that protection. The person signs in; the app then loads the time from the appointment itself (feed card and appointment view).
+
+- Feed parameters: `appointment.cancelled.absence` keeps `sessionId`, `appointmentId`, `reason`; `group_chat.opened`, `reminder` and `cancelled` keep `seriesId`, `occurrenceIndex`, `roomRef`, `callRoomId`, `isVideo`. Start and end times are not stored. Group-chat dedup keys without an occurrence index hold `t<sha256(seriesId|start)>`: a pseudonym, not a secret, since start times are guessable; a keyed hash would be separate database-protection work (ADR-042 leaves `event_notification` out).
+- E-mails (`termin`, `selbsthilfe-termin-*`, `calendar-move-proposal`, the absence cancellation): no date, time, type or place in subject, preheader or body; the button leads to sign-in.
+- Existing feed rows are cleaned by a one-way migration (`20261204_event_notification_strip_appointment_times_1874`).
+
+**Not covered here.** How long appointment times are kept in the database and whether they are encrypted there is [ADR-042](ADR-042-appointment-data-retention-and-field-encryption.md) (accepted 2026-12-04). An opt-in for detailed appointment e-mails was proposed in ORISO-UserService#1874 and is not decided.
+
+**Issue and PRs.** [ORISO-UserService#1874](https://github.com/OpenResilienceInitiative/ORISO-UserService/issues/1874); [ORISO-UserService#1875](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1875), [ORISO-Frontend#2832](https://github.com/OpenResilienceInitiative/ORISO-Frontend/pull/2832) (both open on 4 December 2026).

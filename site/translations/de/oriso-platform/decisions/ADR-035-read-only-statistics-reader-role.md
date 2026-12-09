@@ -10,6 +10,8 @@
 
 Manche Menschen müssen nur die Plattformstatistik lesen: ein Fördermittelgeber, die Zentrale, eine Evaluatorin. Bisher ließen sich ihnen die Zahlen nur zeigen, indem man sie zu Plattformadministratoren machte, und ein Plattformadministrator kann alles ändern. Dieser ADR ergänzt eine eigene Kontoart, den **Statistik-Leser**. Nur ein Plattformadministrator kann einen solchen anlegen, direkt im Admin. Die Person sieht das Statistik-Panel der Plattform, kann die Zahlen bis auf einen Träger und seine Beratungsstellen aufschlüsseln und die CSV herunterladen. Sie sieht nichts anderes und kann nichts ändern. Jede andere Seite und jede andere Anfrage wird vom Server abgelehnt, nicht nur im Admin ausgeblendet. 2FA ist Pflicht, bevor irgendeine Zahl angezeigt wird.
 
+**Einordnung im Rollenmodell (Frank, 2026-12-08):** Der Statistik-Leser ist eine eingeschränkte, schreibgeschützte Variante der Familie **Platform Admin**, keine sechste Rollenfamilie. ORISO behält seine fünf Familien (Platform Admin, Tenant Admin, Counselor Admin, Counselor, Client); eine Familie kann auf mehr als eine Keycloak-Rolle abgebildet werden, wie Tenant Admin mit `tenant-admin` und `single-tenant-admin`. Die unten beschriebene eigene Keycloak-Rolle ist der Weg, auf dem der Server diese Variante durchsetzt.
+
 ## Kontext
 
 Das Statistik-Panel der Plattform wird von `GET /useradmin/statistics/dashboard` (und `/tutorials`) in UserService bereitgestellt. Die CSV wird im Browser aus denselben Daten erzeugt, daher gibt es keinen Export-Endpunkt, der eigens geschützt werden müsste. Die Namen von Trägern und Beratungsstellen stammen aus Admin-Abfragen in TenantService und AgencyService, die auch deutlich mehr als Namen zurückgeben.

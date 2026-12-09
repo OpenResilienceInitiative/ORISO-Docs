@@ -10,6 +10,8 @@
 
 Some people only need to read the platform statistics: a funder, the head office, an evaluator. Until now the only way to show them the numbers was to make them platform admins, and a platform admin can change everything. This record adds a separate account type, the **Statistik-Leser**. Only a platform admin can create one, directly in the Admin. The person sees the platform statistics panel, can drill into a Träger and its Beratungsstellen, and can download the CSV. They see nothing else and cannot change anything. Every other page and every other request is refused by the server, not just hidden in the Admin. 2FA is mandatory before any number is shown.
 
+**Place in the role model (Frank, 2026-12-08):** the Statistik-Leser is a restricted, read-only variant of the **Platform Admin** family, not a sixth role family. ORISO keeps its five families (Platform Admin, Tenant Admin, Counselor Admin, Counselor, Client); a family may map to more than one Keycloak role, as Tenant Admin does with `tenant-admin` and `single-tenant-admin`. The separate Keycloak role below is how this variant is enforced on the server.
+
 ## Context
 
 The platform statistics panel is served by `GET /useradmin/statistics/dashboard` (and `/tutorials`) in UserService. The CSV is generated in the browser from the same data, so there is no export endpoint to protect separately. Names of Träger and Beratungsstellen come from admin lookups in TenantService and AgencyService that also return much more than names.
