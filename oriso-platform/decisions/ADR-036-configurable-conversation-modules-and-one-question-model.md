@@ -191,6 +191,8 @@ Grilled with Frank on 2026-11-16 in a separate session; this part records it, th
 
 ### E. Journeys (amendment, proposed 2026-11-18)
 
+> **Amended by [ADR-040](./ADR-040-check-in-answers-conditions-and-matching.md) (2026-12-02, proposed)** for the Mailberatung check-in: the topic step may move (15), check-in steps may carry a condition (24), each question says whether its answer goes to the counsellor, to anonymous statistics or nowhere (11, 22), and "Beratungsstelle wählen" matches by criteria the Beratungsstelle keeps instead of by the postcode alone (30). Everything else here stays.
+
 Frank's review of 2026-11-17 and his sketch of 2026-11-18 (`paths`): the registration part was too coarse. Topics must be reachable both in the registration and by link, with different questions; postcode and e-mail are building blocks, not switches; and the editor must see the advice seeker's way as a whole.
 
 23. **A journey is the way one person takes through one conversation type**, in three phases named after a flight:
