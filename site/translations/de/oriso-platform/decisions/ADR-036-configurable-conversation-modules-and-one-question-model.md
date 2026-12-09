@@ -5,7 +5,7 @@
 - **Nummer:** am 2026-11-17 von ADR-035 umnummeriert, weil ADR-035 (Leserolle nur für Statistiken, ORISO-Docs#272) zuerst zusammengeführt wurde.
 - **Entscheider:** Frank (Produkt) + KI (Engineering)
 - **Ändert:** ADR-018 Entscheidungen 1, 2, 5 und 6 (fester Baustein-Katalog, ein einziger freier Baustein, von der Plattform festgelegte Reihenfolge, kein Schalter für Sicherheits-Bausteine, Bearbeitung nur im Admin). ADR-018 Entscheidungen 3, 4 und 7–11 bleiben bestehen.
-- **Bezug:** ADR-018 (Erstantwort als ein persistiertes Ereignis), ADR-014 (Thema vor Einwilligung), ADR-029 / ADR-033-Entwurf (Direktlinks und Direkteinladung), ORISO-UserService#1565 (kein Plattformtext für „Wer liest mit“), ORISO-Admin#601 (Ebene der Beratungsstelle), ORISO-Frontend#825 (clientseitiger Auslöser), die Entscheidung zu Registrierungsfragen pro Thema (Teil C, aus einer separaten Grilling-Sitzung am 2026-11-16), Frontend `CircleSettingsView` / `GroupChatAuthorContentFields` (von Beratenden verfasster Begrüßungstext und Regeln pro Gruppe), Branches `feat/platform-greeting-override` (UserService) und `feat/platform-greeting-tab` (Admin)
+- **Bezug:** ADR-018 (Erstantwort als ein persistiertes Ereignis), ADR-014 (Thema vor Einwilligung), ADR-029 / ADR-033-Entwurf (Direktlinks und Direkteinladung), ORISO-UserService#1565 (kein Plattformtext für „Wer liest mit“), ORISO-Admin#601 (Ebene der Beratungsstelle), ORISO-Frontend#825 (clientseitiger Auslöser), die Entscheidung zu Registrierungsfragen pro Thema (Teil C, aus einer separaten Grilling-Sitzung am 2026-11-16), Frontend `CircleSettingsView` / `GroupChatAuthorContentFields` (von Berater:innen verfasster Begrüßungstext und Regeln pro Gruppe), Branches `feat/platform-greeting-override` (UserService) und `feat/platform-greeting-tab` (Admin)
 - **Anlass:** Während die Überschreibungen der festen Begrüßungstexte auf Plattform- und Beratungsstellenebene gebaut wurden, wünschte sich Frank:
   - ein konfigurierbares Modul statt fester Textplätze, getrennt pro Gesprächstyp;
   - Konfiguration sowohl im Frontend als auch im Admin;
@@ -20,7 +20,7 @@ ADR-018 hat die Erstantwort zu einem festen Katalog von Bausteinen mit einem fre
 - der Träger in TenantService `content.erstantwort*`;
 - Plattform und Beratungsstelle in UserService `erstantwort_text_override`, auf den oben genannten, nicht zusammengeführten Branches.
 
-Die Frontend-Komponente `ErstantwortSequence` legt das Layout fest im Code fest:
+Die Frontend-Komponente `ErstantwortSequence` legt das Layout im Code fest:
 
 - Begrüßung geöffnet;
 - FAQ-artige Fragen eingeklappt;
@@ -34,7 +34,7 @@ Gemessen auf `origin/dev` (2026-11-16) passen vier Dinge nicht:
    - Interne Gruppen (`INTERNAL_GROUP`) haben keine Begrüßung.
    - Der Code verzweigt nach `conversationType`, statt eine Konfiguration zu lesen.
 2. **Im Frontend gibt es bereits einen zweiten, unabhängigen Editor.**
-   - Wenn Beratende eine moderierte Gruppe anlegen oder bearbeiten (`CircleSettingsView`), schreiben sie einen Begrüßungstext und Regeln für genau dieses Gespräch (`hintMessageTranslations`, `groupChatRulesTranslations`), einschließlich maschineller Übersetzung.
+   - Wenn Berater:innen eine moderierte Gruppe anlegen oder bearbeiten (`CircleSettingsView`), schreiben sie einen Begrüßungstext und Regeln für genau dieses Gespräch (`hintMessageTranslations`, `groupChatRulesTranslations`), einschließlich maschineller Übersetzung.
    - Die letzte Konfiguration der Beratungsstelle wird als Vorgabe für die nächste Gruppe angeboten.
    - Das ist die spezifischste Ebene derselben Idee, und sie teilt nichts mit dem Admin-Editor.
 3. **Fragen sind verstreut oder fehlen.**
@@ -77,7 +77,7 @@ Gemessen auf `origin/dev` (2026-11-16) passen vier Dinge nicht:
    - Der **Admin** bearbeitet die Ebenen Plattform, Träger und Beratungsstelle, pro Gesprächstyp.
      - Jede Kachel eines Gesprächstyps zeigt zwei direkte Felder, **Begrüßung** (Eröffnungsnachricht) und **Abschließende Fragen**.
      - Eine Schaltfläche auf der Kachel öffnet den vollständigen Konfigurator als Dialog.
-   - Das **Frontend** bearbeitet die Gesprächsebene: ein bestimmtes Gespräch, das Beratende anlegen oder führen.
+   - Das **Frontend** bearbeitet die Gesprächsebene: ein bestimmtes Gespräch, das Berater:innen anlegen oder führen.
      - Gruppengespräche (`SELF_HELP`, heute `CircleSettingsView`) und Direkteinladungen (ADR-033-Entwurf) erhalten denselben Konfigurator, als Dialog aus ihrem Einstellungsbildschirm.
      - Er ist mit dem aufgelösten Modul der Beratungsstelle vorbefüllt, nicht wie heute mit der letzten Gruppe der Beratungsstelle.
      - Beratung durch eine Beratungsstelle und Live-Chat haben keine Gesprächsebene: Die Anfrage existiert, bevor es eine beratende Person gibt.
@@ -120,15 +120,15 @@ Gemessen auf `origin/dev` (2026-11-16) passen vier Dinge nicht:
 
     | Zeitpunkt | Wann | Konfiguriert auf | Zuständig für die Entscheidung |
     |---|---|---|---|
-    | **1. Registrierung** | vor dem Gespräch, während der Registrierung; nur Mailberatung | pro Thema und pro geheimem Link (Teil C) | dieses ADR, Teil C |
-    | **2. Während** | nach der ersten Anfrage, zu einem Zeitpunkt, den die bearbeitende Person aus plattformdefinierten Auslösern wählt, als Frageblock im Gesprächsmodul | pro Gesprächstyp und Ebene (Entscheidung 4) | dieses ADR |
-    | **3. Am Ende** | wenn das Gespräch oder die Beratung endet, als Nachbefragung | pro Gesprächstyp und Ebene, derselbe Konfigurator | dieses ADR; Auslöseoptionen legt die Plattform fest, wie in Entscheidung 7 |
+    | **1. Registrierung** | vor dem Gespräch, während der Registrierung; nur Mailberatung | pro Thema und pro geheimem Link (Teil C) | dieser ADR, Teil C |
+    | **2. Während** | nach der ersten Anfrage, zu einem Zeitpunkt, den die bearbeitende Person aus plattformdefinierten Auslösern wählt, als Frageblock im Gesprächsmodul | pro Gesprächstyp und Ebene (Entscheidung 4) | dieser ADR |
+    | **3. Am Ende** | wenn das Gespräch oder die Beratung endet, als Nachbefragung | pro Gesprächstyp und Ebene, derselbe Konfigurator | dieser ADR; Auslöseoptionen legt die Plattform fest, wie in Entscheidung 7 |
 
     - Editor-Komponente, Speicherformat und Übersetzungsweg sind für alle drei Zeitpunkte gemeinsam.
     - Nur der Zeitpunkt und sein Auslöser unterscheiden sich.
 
 11. **Antworten sind personenbezogene Daten in einem Kontext besonderer Kategorien; die Plattform sperrt sie nicht.**
-    - Frank, 2026-11-17, für alle drei Zeitpunkte: Die Plattform blockiert das Speichern von Antworten nicht bis zu einem DSFA-Eintrag; Datenschutz liegt in der Verantwortung des Betreibers / Trägers. Entscheidend ist, dass der Fragebogen ausgefüllt wird.
+    - Frank, 2026-11-17, für alle drei Zeitpunkte: Die Plattform macht das Speichern von Antworten nicht von einem DSFA-Eintrag abhängig; Datenschutz liegt in der Verantwortung des Betreibers / Trägers. Entscheidend ist, dass der Fragebogen ausgefüllt wird.
     - Zeitpunkt 1: Antworten werden nur vorübergehend gehalten, während die Person sich registriert, und nach Abschluss der Registrierung der zugeordneten Beratungsstelle zugewiesen.
     - Zeitpunkte 2 und 3: Antworten werden gespeichert, wenn sie gegeben werden, wie jeder andere Gesprächsinhalt.
     - **Anonym oder verknüpft ist eine Einstellung der Nachbefragung**, gewählt von der Stelle, die sie konfiguriert (Träger, Beratungsstelle), nicht von der Plattform festgelegt (Frank, 2026-11-17). Anonyme Antworten werden ohne die Gesprächs-ID gespeichert und nur aggregiert angezeigt; verknüpfte Antworten werden beim Gespräch angezeigt.
@@ -137,7 +137,7 @@ Gemessen auf `origin/dev` (2026-11-16) passen vier Dinge nicht:
 
 > **Geändert durch Teil E (2026-11-18, vorgeschlagen).** Reisen ersetzen den Fragebogen pro Thema, den Sichtbarkeitsschalter des Themas und den Postleitzahl-Schalter aus den Entscheidungen 15, 16, 17 und 19. Die Entscheidungen 13, 14, 18, 20 und 21 bleiben bestehen.
 
-Mit Frank am 2026-11-16 in einer separaten Sitzung gegrillt; dieser Teil hält das fest, es gibt kein separates ADR. Die Aufzeichnung mit dem gemessenen Stand auf `origin/dev` ist `registration-questions-per-topic.md` in den gemeinsamen Sitzungsnotizen.
+Mit Frank am 2026-11-16 in einer separaten Sitzung kritisch durchgesprochen; dieser Teil hält das Ergebnis fest, es gibt keinen separaten ADR. Das Protokoll mit dem gemessenen Stand auf `origin/dev` ist `registration-questions-per-topic.md` in den gemeinsamen Sitzungsnotizen.
 
 13. **Geltungsbereich: nur Mailberatung.**
     - Mailberatung ist der Gesprächstyp `AGENCY_COUNSELLING` — kein Thema, kein Beratungstyp.
@@ -147,7 +147,7 @@ Mit Frank am 2026-11-16 in einer separaten Sitzung gegrillt; dieser Teil hält d
     - **Zugang:**
       - auffindbar über die offizielle Suche, oder
       - ein **geheimer Link** zu einer oder mehreren Beratungsstellen „off the record“.
-      - Admins von Plattform, Träger und Beratungsstelle dürfen solche Links im Admin anlegen. Beratende verwenden fertige Links; sie bauen keine Fragebögen.
+      - Admins von Plattform, Träger und Beratungsstelle dürfen solche Links im Admin anlegen. Berater:innen verwenden fertige Links; sie bauen keine Fragebögen.
     - **Vor dem Gespräch (Zeitpunkt 1):**
       - immer: Benutzername und Passwort;
       - optional: E-Mail, Postleitzahl, weitere Fragen;
@@ -243,7 +243,7 @@ Franks Review vom 2026-11-17 und seine Skizze vom 2026-11-18 (`paths`): Der Regi
 
 32. **Funktionszugriff erlaubt Bausteine; die Reise platziert sie.** Schalter wie „Im Gespräch nach E-Mail fragen“ werden zu Berechtigungen („E-Mail-Baustein erlaubt“). Ob der Schritt vorkommt, entscheidet die Reise. Ein Schritt, dessen Baustein ausgeschaltet ist, bleibt in der Reise und wird übersprungen. Neue Berechtigung: **Der Träger erlaubt einer Beratungsstelle, An Bord und Ankunft selbst zu gestalten.**
 
-33. **„Alternative Beratung vorschlagen“ und ein manueller Auslöser.** Ein neuer Kernschritt an Bord: Beratende lösen ihn im Drei-Punkte-Menü des Gesprächs aus, und eine Nachricht wird gesendet. Dafür gibt es einen neuen Auslöser **„von der Beratung ausgelöst“** (manuell), auch nutzbar für „Umfrage jetzt schicken“. Auslöser: an Bord *mit der Begrüßung · nach der ersten Antwort · manuell*; bei der Ankunft *beim Schließen · manuell*. Das beantwortet die offene Frage 1 von ADR-036.
+33. **„Alternative Beratung vorschlagen“ und ein manueller Auslöser.** Ein neuer Kernschritt an Bord: Berater:innen lösen ihn im Drei-Punkte-Menü des Gesprächs aus, und eine Nachricht wird gesendet. Dafür gibt es einen neuen Auslöser **„von der Beratung ausgelöst“** (manuell), auch nutzbar für „Umfrage jetzt schicken“. Auslöser: an Bord *mit der Begrüßung · nach der ersten Antwort · manuell*; bei der Ankunft *beim Schließen · manuell*. Das beantwortet die offene Frage 1 von ADR-036.
 
 34. **Ein Schritt = eine Chatnachricht** (ändert ADR-018 Entscheidungen 3 und 11). An Bord und bei der Ankunft ist jeder Schritt **ein eigenes persistiertes Ereignis**, beim Senden eingefroren. Ein Frageschritt mit zwei Fragen bleibt eine Nachricht. Im Check-in ist ein Schritt ein **Bildschirm**, keine Nachricht. Die Garantien aus ADR-018 bleiben pro Ereignis bestehen: eingefrorene Worte, Live-Zustand, Carimat als Darstellungsidentität.
 
@@ -253,26 +253,26 @@ Franks Review vom 2026-11-17 und seine Skizze vom 2026-11-18 (`paths`): Der Regi
     - Zahleneingabe entfällt, außer für echte Zahlen wie das Alter.
     - Das **Info-Panel** bleibt eine eigene Schrittart mit Aspekten, die sich beim Antippen öffnen, getrennt vom Hinweis ohne Antwort: eine Nachricht statt einer Textwand oder fünf Nachrichten.
 
-36. **Ein Regel-Einstieg für jede Änderung** (Review vom 2026-11-18, ORISO-Admin#1566). Jede Änderung an einer Reise ist ein Befehl, der für einen Bearbeitungskontext (Ebene, ausgeschaltete Bausteine) von einer Funktion angewendet wird, die die geänderten Reisen oder eine benannte Ablehnung zurückgibt: *Phase einer höheren Ebene*, *nur Plattform*, *gegen die Regeln*. Kein Dialog ändert eine Reise selbst. Der Server wendet beim Speichern dieselben Regeln an (ORISO-UserService#1689). Regeln, die nur in Dialogen steckten, sind ins Modell gewandert: Schrittarten pro Phase, die Postleitzahl vor „Beratungsstelle wählen“ (verschoben oder wieder hinzugefügt), keine Registrierungsroute für einen Typ ohne eine solche.
+36. **Ein einziger Einstiegspunkt für die Regeln jeder Änderung** (Review vom 2026-11-18, ORISO-Admin#1566). Jede Änderung an einer Reise ist ein Befehl, der für einen Bearbeitungskontext (Ebene, ausgeschaltete Bausteine) von einer Funktion angewendet wird, die die geänderten Reisen oder eine benannte Ablehnung zurückgibt: *Phase einer höheren Ebene*, *nur Plattform*, *gegen die Regeln*. Kein Dialog ändert eine Reise selbst. Der Server wendet beim Speichern dieselben Regeln an (ORISO-UserService#1689). Regeln, die nur in Dialogen steckten, sind ins Modell gewandert: Schrittarten pro Phase, die Postleitzahl vor „Beratungsstelle wählen“ (verschoben oder wieder hinzugefügt), keine Registrierungsroute für einen Typ ohne eine solche.
 
 37. **Änderungen unterer Ebenen sind Schichten** (macht Entscheidung 29 konkret). Ein Träger oder eine Beratungsstelle speichert pro Plattform-Reise nur die Phasen, die er oder sie bearbeiten darf, als `{journeyId, level, ownerId, phases}`. Was eine Ebene sieht, ist die Plattform-Reise mit der Träger-Schicht darüber und der Beratungsstellen-Schicht darüber, **jeweils eine ganze Phase**. Eine Phase, die auf das zurückgesetzt wird, was die Ebene erbt, fällt aus ihrer Schicht heraus. Aktionen an Reisen (anlegen, kopieren, löschen, umbenennen), Ziele und der Schalter für anonyme Umfragen bleiben bei der Plattform. Folge: Sobald ein Träger eine eigene An-Bord-Phase hat, erreichen ihn spätere Plattformänderungen an dieser Phase nicht; ein Zusammenführen pro Schritt ist eine spätere Verfeinerung.
 
-38. **Die Version einer Frage folgt ihrer Bedeutung, nicht ihren Übersetzungen.** Bedeutung ist die deutsche Quelle von Beschriftung und Antworten (mit ihren IDs), der Typ, die Skala, `required` und „Etwas anderes …“; die Beschriftungen eines Bereichs zählen, eine Sternbewertung hat keine. Fragen werden über ihre eigene ID schrittübergreifend verfolgt, sodass das Aufteilen eines Schritts ihre Historie erhält. Kopien einer Reise erhalten neue IDs für Schritte und Fragen, beginnend mit Version 1.
+38. **Die Version einer Frage folgt ihrer Bedeutung, nicht ihren Übersetzungen.** Bedeutung ist die deutsche Quelle von Beschriftung und Antworten (mit ihren IDs), der Typ, die Skala, `required` und „Etwas anderes …“; die Beschriftungen einer Skala zählen dazu, eine Sternbewertung hat keine. Fragen werden über ihre eigene ID schrittübergreifend verfolgt, sodass das Aufteilen eines Schritts ihre Historie erhält. Kopien einer Reise erhalten neue IDs für Schritte und Fragen, beginnend mit Version 1.
 
 39. **Link-Adressen werden beim ersten Speichern festgelegt** und sind über alle Gesprächstypen eindeutig (ein `/l/`-Namensraum); das Umbenennen eines Links ändert keine veröffentlichte Adresse mehr. Themen, die gelöscht wurden, seit eine Reise gespeichert wurde, werden beim Laden der Reisen aus ihren Routen entfernt, und die bearbeitende Person wird informiert. Eine Themenvorauswahl, die nicht mehr erlaubt ist, wird verworfen, statt später zurückzukommen. Gruppen und die erste Live-Chat-Reise gelten auch ohne Route als erreichbar.
 
 40. **Bearbeitungen sind sicher gegen verspätete Antworten und versehentliche Klicks.** Maschinelle Übersetzungen und Begriffsvorschläge werden über den Pfad jedes Felds angewendet und nur auf Felder, die sich seit der Anfrage nicht geändert haben; Antworten für ein entferntes Feld, einen entfernten Schritt oder eine Sprache, die die bearbeitende Person verlassen hat, werden verworfen. Das Schließen eines Dialogs mit Änderungen über Escape, das X oder einen Klick daneben fragt „Änderungen verwerfen?“; „Abbrechen“ verwirft ohne Nachfrage. Das Schließen eines verschachtelten Dialogs gibt den Fokus an das Element zurück, das ihn geöffnet hat.
 
-41. **Der Check-in stellt eine Frage pro Bildschirm** (Frank, 2026-11-20; feste Regel). Wie viele Fragen ein Schritt auch hat, der Check-in zeigt sie einzeln, wie ein Fragebogen-Tool. Eine Antwort mit einem Tipp (eine Auswahlkarte, ein Stern) geht von selbst weiter; die nächste Frage gleitet von rechts herein, und „Zurück“ oder ein Wischen nach rechts geht zurück, um eine Antwort zu ändern. Im Check-in scrollt nichts, weder auf dem Desktop noch auf einem 390-px-Smartphone. Der nächste Teil der Registrierung (ihr „Weiter“ und der nächste Schritt des Steppers) wird erst aktiv, wenn jede erforderliche Frage des Schritts beantwortet ist. Hinweise wandern mit der Frage, vor der sie stehen. Im Chat (Flug, Ankunft) behält ein Schritt alle seine Fragen in einer Karte. Frontend: `JourneyQuestionPager` (ORISO-Frontend#2417).
+41. **Der Check-in stellt eine Frage pro Bildschirm** (Frank, 2026-11-20; feste Regel). Wie viele Fragen ein Schritt auch hat, der Check-in zeigt sie einzeln, wie ein Fragebogen-Tool. Eine Antwort mit einem einzigen Antippen (eine Auswahlkarte, ein Stern) geht von selbst weiter; die nächste Frage gleitet von rechts herein, und „Zurück“ oder ein Wischen nach rechts geht zurück, um eine Antwort zu ändern. Im Check-in scrollt nichts, weder auf dem Desktop noch auf einem 390-px-Smartphone. Der nächste Teil der Registrierung (ihr „Weiter“ und der nächste Schritt des Steppers) wird erst aktiv, wenn jede erforderliche Frage des Schritts beantwortet ist. Hinweise wandern mit der Frage, vor der sie stehen. Im Chat (Flug, Ankunft) behält ein Schritt alle seine Fragen in einer Karte. Frontend: `JourneyQuestionPager` (ORISO-Frontend#2417).
 
 42. **Die Erstantwort kommt aus der An-Bord-Phase der Reise** (Frank, 2026-11-24; ORISO-Admin#1660). Eine Änderung der Reise muss ändern, was die ratsuchende Person erhält; bisher wurde die An-Bord-Phase im Editor angezeigt, die Erstantwort kam aber weiterhin aus den separaten Begrüßungsseiten.
     - UserService löst die wirksame `AGENCY_COUNSELLING`-Reise für Thema und Beratungsstelle der Anfrage auf (Plattform-Reise mit den Träger- und Beratungsstellen-Schichten aus Entscheidung 37) und baut aus ihren An-Bord-Schritten, in ihrer Reihenfolge, eine Nutzlast der Version 2 (Entscheidung 8). Schritte mit dem Auslöser *mit der Begrüßung* (oder ohne Auslöser) kommen in die Erstantwort; Schritte mit *nach der ersten Antwort* und *manuell* nicht.
-    - Der Kernschritt „Begrüßung der Beratungsstelle" (Entscheidung 31) liefert die Abschnitte der heutigen Erstantwort: den wie bisher aufgelösten Begrüßungstext (Beratungsstelle ?? Träger ?? Plattform), „Wer liest mit", die Notrufnummern, den freien Hinweis und den Abschluss, jeweils als Nachrichten- oder Panel-Abschnitt. Der E-Mail-Baustein wird zum festen E-Mail-Modul und behält seine Erklärung. Die Einladung zum zweiten Faktor wird nicht gesendet, wie in Version 1 (Frank, 2026-10-14). Linkziele (Datenschutz, Impressum, von der bearbeitenden Person geschriebene Links) reisen als `links` neben dem reinen Text mit, sodass das Frontend sie als Links darstellt.
+    - Der Kernschritt „Begrüßung der Beratungsstelle“ (Entscheidung 31) liefert die Abschnitte der heutigen Erstantwort: den wie bisher aufgelösten Begrüßungstext (Beratungsstelle ?? Träger ?? Plattform), „Wer liest mit“, die Notrufnummern, den freien Hinweis und den Abschluss, jeweils als Nachrichten- oder Panel-Abschnitt. Der E-Mail-Baustein wird zum festen E-Mail-Modul und behält seine Erklärung. Die Einladung zum zweiten Faktor wird nicht gesendet, wie in Version 1 (Frank, 2026-10-14). Linkziele (Datenschutz, Impressum, von der bearbeitenden Person geschriebene Links) werden als `links` neben dem reinen Text mitgegeben, sodass das Frontend sie als Links darstellt.
     - Ein `panel`-Schritt liefert einen Panel-Abschnitt pro Aspekt (Titel, Text, geöffnet oder eingeklappt, Sicherheitsflag bleibt erhalten); ein `message`-Schritt liefert einen Nachrichtenabschnitt.
-    - Wird „Begrüßung der Beratungsstelle" entfernt und ein eigenes Panel hinzugefügt, ersetzt das die Begrüßung. Das ist der Demo-Weg des Editors: ein Panel anlegen, in die An-Bord-Phase ziehen, die alte Begrüßung entfernen, speichern.
+    - Wird „Begrüßung der Beratungsstelle“ entfernt und ein eigenes Panel hinzugefügt, ersetzt das die Begrüßung. Das ist der Demo-Weg des Editors: ein Panel anlegen, in die An-Bord-Phase ziehen, die alte Begrüßung entfernen, speichern.
     - **Ein Thema, das keine gespeicherte Reise erreicht, behält die heutige Nutzlast der Version 1, Byte für Byte.** Ebenso eine An-Bord-Phase, die nichts Eigenes sendet (fehlend, leer oder nur mit Schritten eines späteren Schnitts), und jeder Fehler beim Aufbau: Version 1 ist die bessere Erstantwort als eine, die nur die Notrufnummern enthält. Version 1 bleibt das Format, bis jede Installation eine Reise hat.
     - **Die Notrufnummern der Plattform werden immer gesendet** (ändert Entscheidung 6 für die Erstantwort). Geprüft wird der Inhalt, nicht das Sicherheitsflag: Sofern nicht bereits ein Sicherheitsabschnitt den Notfalltext der Plattform enthält, wird das Notfall-Panel der Plattform vor der ersten optionalen Aktion (E-Mail, Abschluss) eingefügt, wie in ADR-018. Ein eigenes Sicherheits-Panel („Ruf uns an“) oder der Abschnitt „keine personenbezogenen Daten senden“ ersetzt die Nummern daher nie; es ergänzt sie. Die Warnung des Editors bleibt; sie sagt der bearbeitenden Person, dass die Plattform ihre Nummern ergänzt. Tests schlagen fehl, wenn sich eine Erstantwort ohne die Notrufnummern der Plattform bauen lässt, einschließlich des teilweisen Entfernens (nur „keine personenbezogenen Daten“ behalten).
-    - **Bekannte Einschränkung: Speichern macht die Reise live.** Reisen haben keinen Entwurfszustand (Speicherung, Entscheidung 22); die nächste Registrierung nach dem Speichern verwendet die neuen Schritte. Solange es keinen Entwurf gibt, ändern Demos und Versuche auf Dev nur die Reise des U25-Demo-Themas „[U25] Suizidprävention".
+    - **Bekannte Einschränkung: Speichern macht die Reise live.** Reisen haben keinen Entwurfszustand (Speicherung, Entscheidung 22); die nächste Registrierung nach dem Speichern verwendet die neuen Schritte. Solange es keinen Entwurf gibt, ändern Demos und Versuche auf Dev nur die Reise des U25-Demo-Themas „[U25] Suizidprävention“.
     - Das Frontend stellt Version 2 im Gespräch mit `ErstantwortModuleSequence` dar; ein Schritt bleibt eine Nachricht (Entscheidung 34), sobald die Ereignisse pro Schritt gebaut sind, bis dahin ist die ganze An-Bord-Phase ein eingefrorenes Ereignis wie in ADR-018.
     - Bevor eine alte Begrüßungs- oder Erstantwortseite im Admin entfernt wird, erhält jedes Feld darauf einen benannten neuen Ort (einen Schritt, ein Panel oder eine Einstellung). Ein Feld ohne neues Zuhause behält seine Seite.
 
@@ -300,10 +300,10 @@ Franks Review vom 2026-11-17 und seine Skizze vom 2026-11-18 (`paths`): Der Regi
 
 ## Folgen
 
-- **Die zurückgehaltenen PRs für Überschreibungen auf Plattform- und Beratungsstellenebene landen zusammen mit dem Builder als ein PR-Set** (Frank, 2026-11-16). Ihre Speicherung, Zugriffsprüfungen (`AdminScope`) und ihr Übersetzungsablauf werden wiederverwendet; ihre Editoren mit festen Plätzen werden durch den Konfigurator ersetzt.
+- **Die zurückgehaltenen PRs für Überschreibungen auf Plattform- und Beratungsstellenebene werden zusammen mit dem Builder als ein PR-Set zusammengeführt** (Frank, 2026-11-16). Ihre Speicherung, Zugriffsprüfungen (`AdminScope`) und ihr Übersetzungsablauf werden wiederverwendet; ihre Editoren mit festen Plätzen werden durch den Konfigurator ersetzt.
 - **Storybook zuerst, in dieser Reihenfolge:**
   1. der gemeinsame Konfigurator: Kachel mit zwei Feldern, Dialog, Abschnittsliste, die vier Arten, Frageneditor, Zurücksetzen auf Prototyp, Sicherheitswarnung und ein Tab „Registrierung pro Thema“ (Stand auf Dev: nur Postleitzahl) — Desktop und Mobil;
-  2. das Frontend-`ErstantwortSequence`, das Nutzlasten der Version 2 einschließlich eines Frageblocks darstellt;
+  2. die Frontend-Komponente `ErstantwortSequence`, die Nutzlasten der Version 2 einschließlich eines Frageblocks darstellt;
   3. der Einstellungsdialog für Gruppen mit dem gemeinsamen Konfigurator.
 
   Die Backend-Arbeit beginnt, nachdem Frank die Stories freigegeben hat.
@@ -326,10 +326,10 @@ Franks Review vom 2026-11-17 und seine Skizze vom 2026-11-18 (`paths`): Der Regi
 
 ## Offene Fragen
 
-1. ~~**Auslöser der Nachbefragung:**~~ Entschieden in Entscheidung 33 (beim Schließen oder manuell durch Beratende). Ursprüngliche Frage: beim Schließen des Gesprächs, nach N Tagen ohne Nachrichten, von Beratenden von Hand gesendet oder alle drei?
+1. ~~**Auslöser der Nachbefragung:**~~ Entschieden in Entscheidung 33 (beim Schließen oder manuell durch Berater:innen). Ursprüngliche Frage: beim Schließen des Gesprächs, nach N Tagen ohne Nachrichten, von Berater:innen von Hand gesendet oder alle drei?
 2. **Live-Chat:** Braucht der Live-Chat doch eine Gesprächsebene, z. B. pro Live-Chat-Slot?
 3. **Registrierungsantworten:** Wie werden die heutigen `session_data` (Alter, Bundesland) und `session.postcode` in Antworten mit Frage-ID und Version migriert? Welche Live-Installationen verlangen heute Alter oder Bundesland?
-4. **Link für Beratende in der Mailberatung:** Heute gibt es ihn nur für den Live-Chat. Den Umfang mit dem Entwurf zur Direkteinladung (ADR-033) abstimmen.
+4. **Link für Berater:innen in der Mailberatung:** Heute gibt es ihn nur für den Live-Chat. Den Umfang mit dem Entwurf zur Direkteinladung (ADR-033) abstimmen.
 
 ## Verworfen
 
@@ -337,4 +337,4 @@ Franks Review vom 2026-11-17 und seine Skizze vom 2026-11-18 (`paths`): Der Regi
 - **Vererbung pro Abschnitt über Ebenen hinweg** (eine Beratungsstelle ändert ein Panel und erbt den Rest). Jedes Modul wäre eine Zusammenführung aus bis zu fünf Quellen, und keine bearbeitende Person könnte sehen, was tatsächlich gesendet wird.
 - **Ein Modul für alle Gesprächstypen mit Typfiltern pro Abschnitt.** Schwerer zu lesen als eine kurze Liste pro Typ, und interne Gruppen bräuchten einen Sonderfall „alles aus“.
 - **Getrennte Fragemechanismen für Registrierung, Erstantwort und Umfrage.** Drei Editoren, drei Antwortspeicher, drei DSFA-Einträge für denselben Vorgang, einer Person eine Frage zu stellen.
-- **Konfiguration nur im Admin.** Sie würde den Begrüßungstext und die Regeln pro Gruppe verwerfen, die Beratende bereits im Frontend schreiben.
+- **Konfiguration nur im Admin.** Sie würde den Begrüßungstext und die Regeln pro Gruppe verwerfen, die Berater:innen bereits im Frontend schreiben.

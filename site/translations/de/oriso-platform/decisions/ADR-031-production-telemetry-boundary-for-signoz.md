@@ -15,7 +15,7 @@ Die Ausgabe von Signalen in der Produktion und das öffentliche Routing bleiben 
 
 Die Routen für Oberfläche und Datenaufnahme bleiben standardmäßig privat. Bevor Betreiberzugriff geöffnet wird, werden auf Oberfläche und API namentliche Authentifizierung und Rollen mit minimalen Rechten durchgesetzt. Dienstidentitäten werden an ihre jeweiligen Jobs gebunden, und dieselbe Zugriffsgrenze wird für alle konfigurierten Routen nachgewiesen. Die Zugriffskontrollen gelten für gespeicherte Signale, Metadaten, Backups und wiederhergestellte Kopien. Die Härtung des Pre-Dev-Ingress in Helm #304 wird gesondert verfolgt und kann einen Testfall für externen Zugriff liefern. [Helm #304](https://github.com/OpenResilienceInitiative/ORISO-Helm/issues/304)
 
-Telemetrie ausgeschaltet zu lassen, erhält die aktuelle Produktionsgrenze, lässt Betreiber aber ohne Live-Diagnose. Gewöhnliche Dev-Telemetrie an eine private Instanz zu senden, würde die Diagnose verbessern, aber Freitext und Kennungen in ClickHouse und dessen Kopien gelangen lassen. Eine eingeschränkte Pipeline liefert aggregierte Diagnose um den Preis von weniger Detail und einer laufenden Testpflicht, sobald sich Collectors, Instrumentierung oder erlaubte Felder ändern.
+Telemetrie ausgeschaltet zu lassen, erhält die aktuelle Produktionsgrenze, lässt Betreiber aber ohne Live-Diagnose. Gewöhnliche Dev-Telemetrie an eine private Instanz zu senden, würde die Diagnose verbessern, aber Freitext und Kennungen in ClickHouse und dessen Kopien gelangen lassen. Eine eingeschränkte Pipeline liefert aggregierte Diagnose um den Preis von weniger Detail und einer laufenden Testpflicht, sobald sich Collector, Instrumentierung oder erlaubte Felder ändern.
 
 ## Vor der Aktivierung
 

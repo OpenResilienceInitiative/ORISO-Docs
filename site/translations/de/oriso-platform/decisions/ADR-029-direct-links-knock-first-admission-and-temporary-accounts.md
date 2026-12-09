@@ -12,12 +12,12 @@
 
 ## Kontext
 
-ADR-020 hat sichere Anrufeinladungen eingeführt. Zwei ihrer Regeln passen nicht mehr zu dem, was Beratende brauchen:
+ADR-020 hat sichere Anrufeinladungen eingeführt. Zwei ihrer Regeln passen nicht mehr zu dem, was Berater:innen brauchen:
 
 - **Einlass.** ADR-020 §2 besagt: „Eine gültige authentifizierte oder einmalige Identität tritt direkt ein.“ In der Praxis möchte eine beratende Person sehen, wer wartet, bevor ein Anruf beginnt, und ein geteilter Link kann Menschen erreichen, für die er nicht gedacht war.
 - **Einmalige Gäste.** ADR-020 §2 beschreibt eine „kurzlebige Identität“, die an eine Einladung gebunden ist. Als passwortloser Gast verstanden, funktioniert das nicht mit der Sicherheitsarchitektur von ORISO: Alle Teilnehmenden sind Keycloak-Benutzer mit einer Matrix-Identität und Megolm-Schlüsseln (ADR-004). Ohne echtes Konto kann der Gast keine Schlüssel halten, nicht zum Gespräch zurückkehren und nichts im Chat hinterlassen.
 
-Beratende haben außerdem nach Links gefragt, die sie wiederholt weitergeben können — auf einem Flyer, in einer E-Mail-Signatur, in einer Antwort — und die einen Chat oder Anruf mit ihnen persönlich starten. ADR-020 §7 verbietet, dass dauerhafte Links einen laufenden Raum erreichen. Diese ADR ersetzt diese Regeln.
+Berater:innen haben außerdem nach Links gefragt, die sie wiederholt weitergeben können — auf einem Flyer, in einer E-Mail-Signatur, in einer Antwort — und die einen Chat oder Anruf mit ihnen persönlich starten. ADR-020 §7 verbietet, dass dauerhafte Links einen laufenden Raum erreichen. Diese ADR ersetzt diese Regeln.
 
 ## Entscheidung
 
@@ -27,7 +27,7 @@ Eine beratende Person kann **Direktlinks** für drei Gesprächsarten erstellen: 
 
 - Ein Direktlink ist wiederverwendbar, bis die beratende Person ihn ausschaltet.
 - Jede Person, die ihn einlöst, erhält **ihr eigenes 1:1-Gespräch** mit dieser beratenden Person. Zwei Einlösende teilen sich nie einen Raum.
-- Das Gespräch landet **direkt bei der beratenden Person**, genauso wie beim Kontaktlink (`?cid=`). Es erscheint nie im Posteingang für Anfragen und wird nie anderen Beratenden angeboten.
+- Das Gespräch landet **direkt bei der beratenden Person**, genauso wie beim Kontaktlink (`?cid=`). Es erscheint nie im Posteingang für Anfragen und wird nie anderen Berater:innen angeboten.
 - Das Ausschalten eines Links stoppt neue Einlösungen. Bereits bestehende Gespräche sind vom Ausschalten des Links nicht betroffen; ihre Lebensdauer richtet sich nach §4.
 
 ### 2. Einlass: Anklopfen bei Anrufen, direkter Eintritt beim Chat
@@ -93,7 +93,7 @@ Eine Berechtigung **„Direkteinladung erlauben“** existiert pro Gesprächsart
 
 ## Folgen
 
-**Positiv:** Ein Linkmodell deckt Links zum Teilen von Anrufen und Direktlinks ab. Beratende bestimmen, wer einen Anruf betritt. Temporäre Konten passen in das bestehende Keycloak-/Matrix-/E2EE-Modell, daher ist kein besonderer Identitätspfad nötig. Die Aufbewahrung ist durch die Kennzeichnung für beide Seiten transparent.
+**Positiv:** Ein Linkmodell deckt Links zum Teilen von Anrufen und Direktlinks ab. Berater:innen bestimmen, wer einen Anruf betritt. Temporäre Konten passen in das bestehende Keycloak-/Matrix-/E2EE-Modell, daher ist kein besonderer Identitätspfad nötig. Die Aufbewahrung ist durch die Kennzeichnung für beide Seiten transparent.
 
 **Kosten / Risiko:** Die Bereinigung temporärer Konten wird zu einem geplanten, idempotenten Job mit als Momentaufnahme gespeicherten Lebensdauern. Anklopfen braucht eine Warteraum-Oberfläche und Aktionen zum Einlassen bzw. „Alle einlassen“ für die beratende Person. Der Modus „warnen und entscheiden lassen“ braucht eine für den Gast gespeicherte Entscheidung pro Gespräch. Ein Konto zu löschen und seine Nachrichten zu behalten, braucht eine festgelegte Anzeige für den früheren Absender.
 
@@ -138,7 +138,7 @@ Die Lebensdauern (§4), der Schalter zum Ausblenden des Passwortfelds (§3) und 
 Unter §5 Modus 2 („warnen und den Gast entscheiden lassen“, Einstellungswert `GUEST_DECIDES`) werden die Nachrichten eines Gastes, der die Frage nie beantwortet, zusammen mit dem Konto gelöscht, wie in Modus 1. Nachrichten werden nur nach einem ausdrücklichen „Behalten“ aufbewahrt. Bis dahin tragen sie die Kennzeichnung „wird gelöscht“.
 
 **9. Anklopf-Hinweise und „Alle einlassen“ beziehen sich auf den aktuellen Anruf.**
-Der Anklopf-Hinweis für die beratende Person zeigt nur das Anklopfen im gerade laufenden Anruf, nicht aus anderen Gesprächen oder früheren Anrufen. „Alle einlassen“ lässt nur die Personen ein, die bei diesem Anruf anklopfen.
+Der Anklopf-Hinweis für die beratende Person zeigt nur das Anklopfen im gerade laufenden Anruf, nicht das Anklopfen aus anderen Gesprächen oder früheren Anrufen. „Alle einlassen“ lässt nur die Personen ein, die bei diesem Anruf anklopfen.
 
 **10. Ein Anklopfen trägt den Anzeigenamen der Person.**
 Die beratende Person sieht, wer anklopft, am Anzeigenamen, den die Person eingegeben oder erhalten hat. Interne Kennungen werden nicht angezeigt.
@@ -147,7 +147,7 @@ Die beratende Person sieht, wer anklopft, am Anzeigenamen, den die Person eingeg
 Ist „Direkteinladung erlauben“ (§6) für jede Gesprächsart aus, die die beratende Person nutzen könnte, werden der Uhr-Eintrag „Meine Direktlinks“ und Einstellungen → „Meine Links“ nicht angezeigt. Das Ausblenden dient nur der Übersichtlichkeit; das Backend setzt die Berechtigung weiterhin bei Erstellung und Einlösung durch (§6).
 
 **12. Der öffentliche Kontext eines Links zum Teilen eines Anrufs behält agencyId, consultingTypeId und topicId (akzeptiertes Risiko).**
-Der öffentliche Kontext, den der Eingangsraum für einen Link zum Teilen eines Anrufs liest, bevor sich jemand anmeldet, behält `agencyId`, `consultingTypeId` und `topicId`. Der Eingangsraum braucht sie, um die richtigen Rechtstexte anzuzeigen und die Person bei der richtigen Beratungsstelle und dem richtigen Thema zu registrieren. Das ist ein akzeptiertes Risiko: Die Werte sind nur interne IDs, ohne Namen oder personenbezogene Daten, und der Link funktioniert nur, solange der Anruf läuft.
+Der öffentliche Kontext, den der Eingangsraum für einen Link zum Teilen eines Anrufs liest, bevor sich jemand anmeldet, behält `agencyId`, `consultingTypeId` und `topicId`. Der Eingangsraum braucht sie, um die richtigen Rechtstexte anzuzeigen und die Person bei der richtigen Beratungsstelle und dem richtigen Fachbereich zu registrieren. Das ist ein akzeptiertes Risiko: Die Werte sind nur interne IDs, ohne Namen oder personenbezogene Daten, und der Link funktioniert nur, solange der Anruf läuft.
 
 ## Änderung 2026-11-17 — Gastkontomodi, Konto behalten, Links für Gruppenanrufe
 

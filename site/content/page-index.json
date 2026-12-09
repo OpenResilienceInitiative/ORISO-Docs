@@ -4330,7 +4330,7 @@
           "translationState": "current",
           "sectionAliases": {
             "adr-030-activity-timeline--bulk-read-state-data-driven-family-filters-working-detail-preview": "adr-030-activity-timeline--bulk-read-state-data-driven-family-filters-working-detail-preview",
-            "adr-030-aktivitätszeitstrahl--gelesen-status-für-alle-datengetriebene-familienfilter-funktionierende-detailvorschau": "adr-030-activity-timeline--bulk-read-state-data-driven-family-filters-working-detail-preview",
+            "adr-030-aktivitätszeitstrahl--alles-auf-einmal-als-gelesen-markieren-datengetriebene-familienfilter-funktionierende-detailvorschau": "adr-030-activity-timeline--bulk-read-state-data-driven-family-filters-working-detail-preview",
             "context": "context",
             "kontext": "context",
             "decision": "decision",
@@ -4338,7 +4338,7 @@
             "consequences": "consequences",
             "folgen": "consequences",
             "alternatives-considered": "alternatives-considered",
-            "betrachtete-alternativen": "alternatives-considered"
+            "erwogene-alternativen": "alternatives-considered"
           }
         },
         "en": {
@@ -4415,7 +4415,7 @@
           "translationState": "current",
           "sectionAliases": {
             "adr-032-counsellor-calendar-module-and-external-calendar-sync": "adr-032-counsellor-calendar-module-and-external-calendar-sync",
-            "adr-032-kalendermodul-für-beratende-und-synchronisation-mit-externen-kalendern": "adr-032-counsellor-calendar-module-and-external-calendar-sync",
+            "adr-032-kalendermodul-für-beraterinnen-und-synchronisation-mit-externen-kalendern": "adr-032-counsellor-calendar-module-and-external-calendar-sync",
             "context": "context",
             "kontext": "context",
             "decision": "decision",
@@ -4441,7 +4441,7 @@
             "bounded-context-ownership": "bounded-context-ownership",
             "zuständigkeit-nach-bounded-context": "bounded-context-ownership",
             "considered-options-rejected": "considered-options-rejected",
-            "betrachtete-optionen-abgelehnt": "considered-options-rejected",
+            "erwogene-optionen-verworfen": "considered-options-rejected",
             "consequences": "consequences",
             "folgen": "consequences",
             "amendment-2026-11-17--sprechstunden-booking-approval-and-the-advice-seekers-booking-entry": "amendment-2026-11-17--sprechstunden-booking-approval-and-the-advice-seekers-booking-entry",
@@ -4923,7 +4923,7 @@
             "what-this-protects-against-and-what-not": "what-this-protects-against-and-what-not",
             "wovor-das-schützt-und-wovor-nicht": "what-this-protects-against-and-what-not",
             "considered-options-rejected": "considered-options-rejected",
-            "betrachtete-optionen-abgelehnt": "considered-options-rejected",
+            "erwogene-optionen-verworfen": "considered-options-rejected",
             "consequences": "consequences",
             "folgen": "consequences",
             "implementation-slices": "implementation-slices",

@@ -13,7 +13,7 @@ Der Config Wizard läuft weiterhin über eine Einladung, bevor das fertige Konto
 
 | Automatische Identität | Zuständigkeiten |
 | --- | --- |
-| Setup | Config Wizard, Zuteilung und Bereinigung von Einladungsreservierungen, kontrollierter Import von Beratenden |
+| Setup | Config Wizard, Zuteilung und Bereinigung von Einladungsreservierungen, kontrollierter Import von Beratern |
 | Kontoerstellung | Erstmalige Bereitstellung gewöhnlicher Konten und deren eigene unvollendete Versuche |
 | Kontoverwaltung | Autorisierte Pflege bestehender Konten, Verwaltung des zweiten Faktors, ausdrücklich beibehaltene Sitzungskompatibilität |
 | Mail | Zustellung, Versand von Benachrichtigungen und eine nachgewiesene, begrenzte SMTP-Steueroperation |
@@ -30,7 +30,7 @@ Die gewählte Gruppierung ändert, was ein Zugangsdatum kann. Ein Zweck-Claim un
 | US17: Das Zugangsdatum für den zweiten Faktor hat keine allgemeine Kontoverwaltungsbefugnis | OTP teilt ACCOUNT_ADMIN mit erlaubter Pflege/Löschung und Sitzungskompatibilität. Die wörtliche Isolation eines reinen OTP-Zugangsdatums ist abgelöst; sie darf nicht als bestandene C-Garantie gemeldet werden. | SETUP, ACCOUNT_CREATE, MAIL und RUNTIME bleiben OTP- und Kontoverwaltungsbefugnisse außerhalb ihrer erklärten Zuständigkeiten verwehrt. Erlaubte Konto-, Mensch- und Zielprüfungen bleiben erforderlich. Der genaue Nachweis von Empfängerzweck und Ziel für OTP sowie native Grenzen der Pflege sind OFFEN. |
 | US21: Der Leser von Präferenzen erhält keine Senderechte | Lesen von Präferenzen und Zustellung teilen sich MAIL. Das MAIL-Zugangsdatum hält absichtlich beide Fähigkeiten; die wörtliche Isolation eines reinen Lese-Zugangsdatums ist abgelöst. | Präferenzprojektionen bleiben minimal, Prüfungen von Mandant, Empfänger und Ziel bleiben bestehen, und die Befugnis zum Lesen von Präferenzen allein ist keine Zustellberechtigung. Die Durchsetzung des Operationszwecks und der koordinierte Nachweis für MAIL-Aufrufer und -Empfänger sind OFFEN. |
 
-Alle 38 IDs bleiben nachvollziehbar; diese beiden geänderten Klauseln heben die übrigen Sicherheits- oder Ablaufergebnisse nicht auf. Die Trennung von SMTP und Zustellung aus US22 ist ebenfalls eine ungelöste Produktionsgrenze: Der Vorschlag lehnt eine Steueranfrage ab, die nur ein Bearer-Token trägt, aber ein mitgehosteter Prozess, der MAIL-Zugangsdaten und den gemeinsamen Kontextschlüssel hält, kann begrenztes SMTP autorisieren. Eine ausdrückliche Annahme des Vertrauens in den gemeinsamen Prozess, der Nachweis des Empfängerzwecks und die Abnahme vom Quellcode bis zum Live-System bleiben OFFEN. Die angenommene Wahl von fünf Akteuren wird nicht wieder geöffnet, und es werden kein zusätzlicher Akteur, kein Signaturschlüssel und kein verworfener Konto-Provider eingeführt.
+Alle 38 IDs bleiben nachvollziehbar; diese beiden geänderten Klauseln heben die übrigen Sicherheits- oder Ablaufergebnisse nicht auf. Die Trennung von SMTP und Zustellung aus US22 ist ebenfalls eine ungelöste Produktionsgrenze: Der Vorschlag lehnt eine Steueranfrage ab, die nur ein Bearer-Token trägt, aber ein mitgehosteter Prozess, der MAIL-Zugangsdaten und den gemeinsamen Kontextschlüssel hält, kann begrenztes SMTP autorisieren. Eine ausdrückliche Annahme des Vertrauens in den gemeinsamen Prozess, der Nachweis des Empfängerzwecks und die Abnahme vom Quellcode bis zum Live-System bleiben OFFEN. Die angenommene Wahl von fünf Akteuren wird nicht wieder geöffnet, und es werden kein zusätzlicher Akteur, kein zusätzlicher Signaturschlüssel und kein verworfener Konto-Provider eingeführt.
 
 ## Native Kontorichtlinie und menschliche Gruppen
 
@@ -65,7 +65,7 @@ Realms/SMTP fine-grained permission resource types:400.
 These passing characterization tests prove a blocking native capability gap.
 ```
 
-Ein kleiner eigenständiger Empfänger nur für SMTP wird als nicht aktivierter Vorschlag unter 57/53 vorbereitet. Er würde nur die begrenzte SMTP-Darstellung, den exakten Mail-Akteur und den zweckgebundenen Kontext validieren; ein gewöhnliches Mail-Bearer-Token allein würde die Steueroperation nicht autorisieren. Er fügt keinen Konto-Provider hinzu. Seine positiven Tests an der Empfangsgrenze und eine ausdrückliche technische Freigabe sind erforderlich, bevor er für die Produktion paketiert oder Zugangsdaten gruppiert werden.
+Ein kleiner eigenständiger Empfänger nur für SMTP wird als nicht aktivierter Vorschlag unter 57/53 vorbereitet. Er würde nur die begrenzte SMTP-Darstellung, den exakten Mail-Akteur und den zweckgebundenen Kontext validieren; ein gewöhnliches Mail-Bearer-Token allein würde die Steueroperation nicht autorisieren. Er fügt keinen Konto-Provider hinzu. Seine positiven Tests an der Empfangsgrenze und eine ausdrückliche technische Freigabe sind erforderlich, bevor er für die Produktion paketiert wird oder Zugangsdaten gruppiert werden.
 
 Das derzeitige isolierte SMTP-Steuerzugangsdatum beizubehalten, ist der sichere bestehende Zustand. Es ist eine ausdrückliche vorübergehende Ausnahme von genau fünf Akteuren, kein verdeckt angenommener sechster Akteur. Das Team muss vor der Mail-Umstellung eine nachgewiesene begrenzte Grenze wählen oder eine angenommene Ausnahme festhalten.
 

@@ -1,16 +1,16 @@
-# ADR-032: Kalendermodul für Beratende und Synchronisation mit externen Kalendern
+# ADR-032: Kalendermodul für Berater:innen und Synchronisation mit externen Kalendern
 
 - **Status:** Angenommen — 2026-11-13 (Frank)
 - **Datum:** 2026-11-13
-- **Geändert:** 2026-11-17 — siehe [Änderung 2026-11-17](#amendment-2026-11-17--sprechstunden-booking-approval-and-the-advice-seekers-booking-entry) am Ende: Sprechstunden, automatische Annahme, Vorlauf in Tagen und Slotlänge in den Kalendereinstellungen; Buchungsanfragen in den Ansichten der Beratenden.
+- **Geändert:** 2026-11-17 — siehe [Änderung 2026-11-17](#amendment-2026-11-17--sprechstunden-booking-approval-and-the-advice-seekers-booking-entry) am Ende: Sprechstunden, automatische Annahme, Vorlauf in Tagen und Länge der Zeitfenster in den Kalendereinstellungen; Buchungsanfragen in den Ansichten der Berater:innen.
 - **Entscheider:** Frank (Produkt), Sitzung zur Verfeinerung des Kalenders
-- **Erweitert:** ADR-020 §4, §5 und §9 (einheitlicher Kontaktkalender, Verfügbarkeitsblocker, vertraulichkeitsneutrale externe Daten). ADR-020 bleibt in Kraft; diese Aufzeichnung entscheidet, *wie* der Kalender gebaut und synchronisiert wird.
+- **Erweitert:** ADR-020 §4, §5 und §9 (einheitlicher Kontaktkalender, Verfügbarkeitsblocker, vertraulichkeitsneutrale externe Daten). ADR-020 bleibt in Kraft; dieser ADR entscheidet, *wie* der Kalender gebaut und synchronisiert wird.
 - **Bezug:** ADR-012 (Gruppentermine, Future Timeline), ADR-029 (Direktlinks), ORISO-Frontend#974 (Epic), ORISO-Frontend#1050, ORISO-UserService#1000, ORISO-Frontend#2010 (cal.com-Buchung)
 - **Recherche:** Knowledge Core `03 - ORISO CC/40 - Analysis & Evidence/42 - Research/RESEARCH-2026-11-13-counsellor-calendar-and-sync.md` (Primärquellen, geprüft am 2026-11-13)
 
 ## Kontext
 
-Beratende brauchen einen echten Kalender (Tag, Woche, Monat, Liste) und einen Überblick über anstehende Termine, und sie möchten ihre ORISO-Termine in dem Kalender haben, den sie bereits nutzen: Google Calendar, Microsoft Outlook / 365 oder Apple Kalender.
+Berater:innen brauchen einen echten Kalender (Tag, Woche, Monat, Liste) und einen Überblick über anstehende Termine, und sie möchten ihre ORISO-Termine in dem Kalender haben, den sie bereits nutzen: Google Calendar, Microsoft Outlook / 365 oder Apple Kalender.
 
 Fakten, die die Entscheidung geprägt haben (Quellen in der Recherchedatei):
 
@@ -33,8 +33,8 @@ Der Kalender ist eine Funktion von ORISO-Frontend, gebaut auf den **MIT-Paketen 
 
 ### 2. Ansichten und Aktionen
 
-- **Beratende:** Tages-, Wochen-, Monats- und Listenansicht. Die Listenansicht ist der Überblick über „anstehende Termine“. Auf Smartphone-Breiten ist die Listenansicht der Standard.
-- Beratende **erstellen** einen Termin, indem sie eine freie Zeit auswählen (und das zugehörige Gespräch wählen), **verschieben** ihn per Ziehen (die ratsuchende Person wird wie bei jeder Terminänderung benachrichtigt) und erstellen **Verfügbarkeitsblocker** auf dieselbe Weise.
+- **Berater:innen:** Tages-, Wochen-, Monats- und Listenansicht. Die Listenansicht ist der Überblick über „anstehende Termine“. Auf Smartphone-Breiten ist die Listenansicht der Standard.
+- Berater:innen **erstellen** einen Termin, indem sie eine freie Zeit auswählen (und das zugehörige Gespräch wählen), **verschieben** ihn per Ziehen (die ratsuchende Person wird wie bei jeder Terminänderung benachrichtigt) und erstellen **Verfügbarkeitsblocker** auf dieselbe Weise.
 - **Ratsuchende** erhalten eine schreibgeschützte Kalenderansicht und die Liste ihrer eigenen Termine sowie den bestehenden Export „Zu meinem Kalender hinzufügen“ für einzelne Termine. Sie erhalten **keinen** Abonnementlink.
 
 ### 2a. Terminarten
@@ -43,12 +43,12 @@ Jeder 1:1-Termin hat eine von vier Arten, passend zu den bereits im Code vorhand
 
 ### 3. Teamansicht als eigener ORISO-Code, Sichtbarkeit durch den Träger festgelegt
 
-Beratende können die Kalender von Kolleginnen und Kollegen nebeneinander oder als Überlagerung anzeigen. Das wird als ORISO-Code auf dem MIT-Core gebaut (Spalten pro Person oder Farbebenen), nicht mit FullCalendar Premium.
+Berater:innen können die Kalender von Kolleginnen und Kollegen nebeneinander oder als Überlagerung anzeigen. Das wird als ORISO-Code auf dem MIT-Core gebaut (Spalten pro Person oder Farbebenen), nicht mit FullCalendar Premium.
 
 **Wer sichtbar ist**, folgt demselben Modell wie der interne Chat (`internalGroupChat.recipientScope`): Der Träger wählt in ORISO-Admin eine der Optionen
 - **Beratungsstelle** (Standard): Kolleginnen und Kollegen derselben Beratungsstelle;
-- **Träger**: alle Beratenden des Trägers;
-- **Plattform**: alle Beratenden auf der Plattform.
+- **Träger**: alle Berater:innen des Trägers;
+- **Plattform**: alle Berater:innen auf der Plattform.
 
 Die Einstellung liegt in ORISO-TenantService (`calendar.visibilityScope`, Beratungsstelle, wenn nicht gesetzt), verwendet dasselbe Admin-Steuerelement wie der Geltungsbereich des internen Chats und wird von ORISO-UserService durchgesetzt. Das Ausblenden einer Kollegin oder eines Kollegen im Frontend ist keine Durchsetzung.
 
@@ -66,7 +66,7 @@ Eine beratende Person kann die private ICS-Adresse ihres Outlook- oder Google-Ka
 
 ### 6. Nicht jetzt
 
-Eine Zwei-Wege-Synchronisation über die Google Calendar API, Microsoft Graph oder einen CalDAV-Server ist nicht im Umfang. Sie kann erneut betrachtet werden, wenn ein Träger sie verlangt; das bräuchte eine neue Entscheidung unter Einbeziehung der Datenschutzbeauftragten des Trägers.
+Eine Zwei-Wege-Synchronisation über die Google Calendar API, Microsoft Graph oder einen CalDAV-Server gehört nicht zum Umfang. Sie kann erneut geprüft werden, wenn ein Träger sie verlangt; das bräuchte eine neue Entscheidung unter Einbeziehung der Datenschutzbeauftragten des Trägers.
 
 ### 7. Lieferreihenfolge: Storybook zuerst, Abnahme per Durchklicken durch Frank, dann Backend
 
@@ -88,7 +88,7 @@ Alle oben genannten Teile sind P1 (Frank, 2026-11-13).
 | Kalenderansichten, Oberfläche zum Erstellen/Verschieben/Blockieren, Teamansicht, Oberfläche für Feed- und Importeinstellungen | ORISO-Frontend |
 | Entfernen der cal.com-Integration | ORISO-Frontend, ORISO-UserService, ORISO-Helm |
 
-## Betrachtete Optionen (abgelehnt)
+## Erwogene Optionen (verworfen)
 
 - **Selbst gehostetes Cal.com / cal.diy** — kein Open-Source-Produkt mehr; Hinweis auf nicht produktiven Einsatz; ein zweiter Stack und eine zweite Datenbank für eine Funktion, die ORISO bereits modelliert.
 - **Schedule-X** — Drag & Drop und der Ereignisdialog sind kostenpflichtig; keine dokumentierte Barrierefreiheit.
@@ -104,12 +104,12 @@ Alle oben genannten Teile sind P1 (Frank, 2026-11-13).
 
 **Positiv:** ein Stack, eine maßgebliche Quelle, keine kostenpflichtige Lizenz und keine Lizenzprüfung für die gewählten Teile. Ein Link erreicht alle drei großen Kalender. Externe Kalender erfahren nie, wer die ratsuchende Person ist. Der eingehende Import verhindert Buchungen in belegte Zeiten ohne OAuth.
 
-**Kosten / Risiko:** ICS-Abonnements aktualisieren sich langsam (Stunden), daher müssen Beratende ORISO als Live-Quelle behandeln. Eine durchgesickerte Feed-URL legt neutrale Zeitfenster offen, bis sie zurückgesetzt wird. Teamansicht, Verschieben per Ziehen und der Importjob sind ORISO-Code, der gebaut, getestet und gepflegt werden muss. Die Barrierefreiheit der FullCalendar-Ansichten muss mit Tastatur und Screenreader verifiziert werden (BITV 2.0); die Listenansicht ist die barrierefreie Ausweichlösung.
+**Kosten / Risiko:** ICS-Abonnements aktualisieren sich langsam (Stunden), daher müssen Berater:innen ORISO als die aktuelle Quelle behandeln. Eine durchgesickerte Feed-URL legt neutrale Zeitfenster offen, bis sie zurückgesetzt wird. Teamansicht, Verschieben per Ziehen und der Importjob sind ORISO-Code, der gebaut, getestet und gepflegt werden muss. Die Barrierefreiheit der FullCalendar-Ansichten muss mit Tastatur und Screenreader verifiziert werden (BITV 2.0); die Listenansicht ist die barrierefreie Ausweichlösung.
 
 ## Änderung 2026-11-17 — Sprechstunden, Buchungsfreigabe und der Buchungseinstieg für Ratsuchende
 
 - **Status:** Angenommen durch den Product Owner — Frank, 2026-11-17.
-- **Änderungen:** §2 (Aktionen und Ansichten der Beratenden, Buchungseinstieg für Ratsuchende) und die Bounded-Context-Tabelle. Die Buchungsregeln selbst werden in [ADR-020 Änderung 2026-11-17 — Selbstbuchung in Sprechstunden](ADR-020-scheduled-calls-secure-invitations-and-unified-contact-calendar.md#amendment-2026-11-17--self-booking-in-sprechstunden) entschieden; diese Änderung ordnet sie nur in das Kalendermodul ein.
+- **Änderungen:** §2 (Aktionen und Ansichten der Berater:innen, Buchungseinstieg für Ratsuchende) und die Bounded-Context-Tabelle. Die Buchungsregeln selbst werden in [ADR-020 Änderung 2026-11-17 — Selbstbuchung in Sprechstunden](ADR-020-scheduled-calls-secure-invitations-and-unified-contact-calendar.md#amendment-2026-11-17--self-booking-in-sprechstunden) entschieden; diese Änderung ordnet sie nur in das Kalendermodul ein.
 - **Issues:** [ORISO-Frontend#2287](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2287), [ORISO-Frontend#1050](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/1050)
 
 ### Kontext
@@ -118,8 +118,8 @@ Alle oben genannten Teile sind P1 (Frank, 2026-11-13).
 
 ### Entscheidung
 
-- **Kalendereinstellungen** enthalten die Sprechstunden der beratenden Person (wöchentliche Zeitfenster), automatische Annahme an/aus, den Vorlauf in Tagen (Standard 1) und die Slotlänge (30 oder 60 Minuten).
-- **Ansichten der Beratenden** zeigen Sprechstunden als Hintergrundebene und gebuchte Slots als gewöhnliche Termine ihrer Art (§2a). Buchungs**anfragen**, die eine Bestätigung brauchen, erscheinen als eigener Eintragszustand mit den Aktionen Bestätigen und Ablehnen.
+- **Kalendereinstellungen** enthalten die Sprechstunden der beratenden Person (wöchentliche Zeitfenster), automatische Annahme an/aus, den Vorlauf in Tagen (Standard 1) und die Länge der Zeitfenster (30 oder 60 Minuten).
+- **Ansichten der Berater:innen** zeigen Sprechstunden als Hintergrundebene und gebuchte Zeitfenster als gewöhnliche Termine ihrer Art (§2a). Buchungs**anfragen**, die eine Bestätigung brauchen, erscheinen als eigener Eintragszustand mit den Aktionen Bestätigen und Ablehnen.
 - **Ratsuchende** haben weiterhin keine buchbare Kalenderansicht. Sie buchen aus dem Gespräch heraus (der Termindialog der Anrufschaltflächen, ADR-020 Änderung 2026-11-17); die schreibgeschützte Ansicht aus §2 zeigt das Ergebnis.
 - Sprechstunden sind eine Einstellung der beratenden Person, kein Verfügbarkeitsblocker und keine Arbeitszeit; sie werden nicht im ICS-Feed exportiert (§4).
 
@@ -127,9 +127,9 @@ Alle oben genannten Teile sind P1 (Frank, 2026-11-13).
 
 **Positiv:** Ein Ort für alles, was eine beratende Person anbietet, in dem Kalender, den sie bereits nutzt.
 
-**Kosten / Risiko:** Ein neuer Einstellungsbereich und ein Anfragezustand im Storybook-first-Ablauf aus §7, von Frank vor der Anbindung abgenommen.
+**Kosten / Risiko:** Ein neuer Einstellungsbereich und ein Anfragezustand im Ablauf „Storybook zuerst“ aus §7, von Frank vor der Anbindung abgenommen.
 
 | Belang | Zuständig |
 |---|---|
-| Sprechstunden, Buchungseinstellungen, Berechnung freier Slots, Anfragen | ORISO-UserService |
+| Sprechstunden, Buchungseinstellungen, Berechnung freier Zeitfenster, Anfragen | ORISO-UserService |
 | Oberfläche für Einstellungen, Sprechstunden-Ebene, Bestätigen/Ablehnen von Anfragen, Buchungsdialog | ORISO-Frontend |

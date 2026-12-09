@@ -148,24 +148,24 @@ ADR-018; am selben Tag im Admin-Storybook gebaut (Stories 13–36).
 | # | Entscheidung | Im Prototyp |
 |---|---|---|
 | 1 | „Reise“; Check-in · An Bord · Ankunft mit Untertiteln; Hotel-Set als Alternative; Flugzeug-Icons bleiben; endgültige Wortwahl liegt bei Frank | alle deutschen Texte |
-| 2 | Beratungsstelle steht erst durch „Beratungsstelle wählen“ fest (oder durch eigenen Link/eigene Subdomain); ohne Postleitzahl: Liste der Beratungsstellen des Themas | Kernschritt, nicht entfernbar; Hinweis im Check-in |
+| 2 | Beratungsstelle steht nur durch „Beratungsstelle wählen“ fest (oder durch eigenen Link/eigene Subdomain); ohne Postleitzahl: Liste der Beratungsstellen des Themas | Kernschritt, nicht entfernbar; Hinweis im Check-in |
 | 3 | Untere Ebenen erhalten über die Registrierung die Reise der Plattform; sie ändern nur An Bord und Ankunft | Prop `level`; Check-in-Kachel unterhalb der Plattform gesperrt |
 | 4 | Begrüßung und Umfrage der Beratungsstelle als Kernschritte (Variante 3) | mitgelieferte Reisen verwenden sie |
 | 5 | Funktionszugriff erlaubt Bausteine; der Träger erlaubt einer Beratungsstelle, An Bord/Ankunft zu gestalten | Prop `blocked`; übersprungene Schritte markiert; neue Träger-Berechtigung nur im ADR |
 | 6 | „Alternative Beratung vorschlagen“ + manueller Auslöser | Kernschritt, fester manueller Auslöser; Ankunft: beim Schließen oder manuell |
 | 7 | Ein Schritt = eine Chatnachricht (ADR-018 geändert); Check-in-Schritt = Bildschirm | Schrittbeschriftung „Schritt n · Nachricht/Bildschirm“ |
 | 8 | „Etwas anderes …“; Skala −5 … +5 mit 0 = „normal“; keine Zahlenfelder außer für echte Zahlen; Info-Panel getrennt vom Hinweis | Frageneditor, Skalen-Voreinstellungen |
-| 9 | Funktionszugriff als einziger Ort | **Frank steht noch aus** |
+| 9 | Funktionszugriff als einziger Ort | **Entscheidung von Frank steht aus** |
 
 ### Durchgang durch einen Anwendungsfall: Ein Träger erweitert An Bord und Ankunft
 
 Der Sinn dieses Durchgangs ist die Reihenfolge, in der Dinge bekannt werden. Sie
 ist die Quelle der meisten zu erwartenden Fehler.
 
-1. Die **Plattform** führt *Reise #1 Standard* für die Mailberatung: Check-in Thema →
+1. Die **Plattform** behält *Reise #1 Standard* für die Mailberatung: Check-in Thema →
    Postleitzahl → Beratungsstelle wählen → Benutzername → Einwilligung → E-Mail; an Bord
    Anfrage → Begrüßung der Beratungsstelle → andere Beratung vorschlagen; Ankunft
-   Umfrage der Beratungsstelle. Alle Themen außer U25 führen `/registrierung` hierher.
+   Umfrage der Beratungsstelle. Bei allen Themen außer U25 führt `/registrierung` hierher.
 2. **Träger „Caritas Köln“** öffnet Funktionszugriff → Mailberatung → Reisen.
    Er sieht Reise #1 mit gesperrtem Check-in („Kommt von der Plattform“). An
    Bord ergänzt er nach der Begrüßung ein Info-Panel „Unsere Angebote vor Ort“
@@ -231,7 +231,7 @@ Frank bat darum, vor jedem Deployment alles zu reviewen. Ein unabhängiges Revie
 
 | Sub-Issue | Was | Stand |
 | --- | --- | --- |
-| ORISO-Admin#1566 | Ein Regel-Einstieg pro Ebene; Änderungen von Träger/Beratungsstelle als Schichten (Entscheidungen 36, 37) | gebaut, Tests pro Ebene |
+| ORISO-Admin#1566 | Ein Regeleintrag pro Ebene; Änderungen von Träger/Beratungsstelle als Schichten (Entscheidungen 36, 37) | gebaut, Tests pro Ebene |
 | ORISO-Admin#1567 | Vor dem Verwerfen nachfragen; Fokus kehrt zurück; Sprach-Tabs per Tastatur | gebaut |
 | ORISO-Admin#1568 | Versionen folgen der Bedeutung, nicht den Übersetzungen (Entscheidung 38) | gebaut |
 | ORISO-Admin#1569 | Verspätete Übersetzungs-/Vorschlagsantworten überschreiben nie neuere Bearbeitungen (Entscheidung 40) | gebaut |
@@ -263,12 +263,12 @@ Stunden im Editor verbringen.
 4. **Pakete pro Thema.** Ein Paket bündelt Bausteine für ein Thema („Schulden:
    Situation, Dringlichkeit, Rückblick“). Wird ein Thema auf eine Reise geroutet,
    wird sein Paket angeboten.
-5. **„Wo verwendet“ und Beförderung.** Jeder Baustein zeigt, wo er verwendet wird. Die
+5. **„Wo verwendet“ und Hochstufen.** Jeder Baustein zeigt, wo er verwendet wird. Die
    Plattform sieht Bausteine, die Träger breit teilen, und kann einen in den Plattformkatalog
-   befördern.
+   hochstufen.
 6. **Ein Steckbrief pro Baustein („Steckbrief“), wie in einem Shop** (Frank, 2026-11-18; der Steckbrief selbst ist gebaut, Eigentümer und Such-UI kommen mit der Bibliothek). Jeder Baustein in der Bibliothek zeigt: wer ihn gemacht hat (z. B. „Beratungsstelle Köln-Mitte“), wofür er da ist, was er bringt (z. B. „klärt die Dringlichkeit vor der ersten Antwort“), zu welcher Phase er passt, wie viele Fragen er hat, in welche Sprachen er übersetzt ist und wo er verwendet wird. Der Schrittdialog zeigt bereits „Über diesen Baustein“ mit dem Zweck; Eigentümer und Nutzen kommen mit der Bibliothek.
 7. **Standardumfragen für vergleichbare Statistiken.** Einige Plattform-Bausteine mit
-   festen Frage-IDs (Zufriedenheit, wie geht es dir jetzt −5 … +5). Dieselbe ID über
+   festen Frage-IDs (Zufriedenheit, wie geht es Ihnen jetzt −5 … +5). Dieselbe ID über
    Träger hinweg bedeutet, dass Antworten ohne Zuordnung aggregiert werden können.
 
 ### Offene Fragen für die Neugestaltung
@@ -323,7 +323,7 @@ Jeder Checkpoint ist ein reviewbarer Schritt. Die Reihenfolge von oben nach unte
   Migration bestätigen (ADR-036 offene Frage 3).
 - `InputChipPicker` setzte seine „+“-Schaltfläche direkt in `role="list"` (axe
   `aria-required-children`); auf dem Admin-Branch behoben, wodurch auch
-  mehr Onboarding-Stories für Beratende bestehen. Vier Onboarding-Stories schlagen weiterhin
+  mehr Onboarding-Stories für Berater:innen bestehen. Vier Onboarding-Stories schlagen weiterhin
   aus anderen Gründen fehl (Kontrast von Überschriften, antd-Select-Optionen).
 - Die Sprach-/Versions-Bedienelemente des gemeinsamen Rich-Text-Editors lösen axe
   `label-content-name-mismatch` sporadisch aus (etwa bei jedem dritten Lauf).

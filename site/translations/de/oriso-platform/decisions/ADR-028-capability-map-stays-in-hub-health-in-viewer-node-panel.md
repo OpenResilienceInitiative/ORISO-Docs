@@ -69,7 +69,7 @@ Upstream forken und die Karte als Ansicht in das Dashboard integrieren (dieselbe
 
 C wird vorerst abgelehnt.
 
-Warum nicht bei A aufhören: Im Viewer lesen Menschen Code-Fakten, daher fehlt Lesenden Health direkt daneben am meisten. Warum nicht C: Es kostet Wochen und bringt eine unbegrenzte Merge-Last für einen Gewinn (eine Oberfläche), den B in wenigen Tagen erreicht, und es folgt der Projektregel, nichts auszugeben, bevor es Belege gibt. Wir haben noch keine Belege dafür, dass Nutzende die Karte im Viewer brauchen.
+Warum nicht bei A aufhören: Im Viewer lesen Menschen Code-Fakten, daher fehlt Lesenden Health direkt daneben am meisten. Warum nicht C: Es kostet Wochen und bringt eine unbegrenzte Merge-Last für einen Gewinn (eine Oberfläche), den B in wenigen Tagen erreicht, und die Ablehnung folgt der Projektregel, erst dann Aufwand zu investieren, wenn es Belege gibt. Wir haben noch keine Belege dafür, dass Nutzende die Karte im Viewer brauchen.
 
 ## Stand des Prototyps
 
@@ -93,6 +93,6 @@ Früher von A zu B wechseln, wenn Health-Läufe existieren (#218 zusammengeführ
 
 ## Folgen
 
-- #224 ist mit dieser Aufzeichnung erfüllt. Ein Folgeticket für den B-Patch soll nach #218 eröffnet werden, blockiert durch #218.
+- #224 ist mit diesem ADR erfüllt. Ein Folgeticket für den B-Patch soll nach #218 eröffnet werden, blockiert durch #218.
 - Der Viewer-Abschnitt darf nur exportierte Laufdateien lesen und muss „keine Daten“ anzeigen, wenn keine existieren.
-- Diese ADR überprüfen, wenn sich der festgelegte Upstream-Stand ändert oder #218 umgesetzt ist.
+- Diesen ADR überprüfen, wenn sich der festgelegte Upstream-Stand ändert oder #218 umgesetzt ist.

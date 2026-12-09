@@ -26,7 +26,7 @@ Der Server braucht die Zeiten selbst. Zwölf der fünfzehn Abfragen in `SessionA
 - den Job für den Ablauf von Anfragen (jede Minute, ein `UPDATE … WHERE start_time <= now`);
 - den Abwesenheitsdurchlauf (stündlich), Verschiebungsvorschläge, die Gültigkeit von Direkteinladungen;
 - den neutralen ICS-Feed (30 Tage zurück, 180 voraus);
-- die Statistik für Beratende (stattgefundene und abgesagte Termine je Art und Zeitraum, CSV nach Tag, Woche oder Monat).
+- die Statistik für Berater:innen (stattgefundene und abgesagte Termine je Art und Zeitraum, CSV nach Tag, Woche oder Monat).
 
 Nichts löscht vergangene Termine. Eine Zeile verschwindet nur, wenn ihr Gespräch gelöscht wird (`ON DELETE CASCADE`). Im Frontend kann eine beratende Person unbegrenzt im Kalender zurückblättern, und die Statistik liest bis zu etwa 24 Monate.
 
@@ -38,15 +38,15 @@ Termine bleiben für ORISO-UserService lesbar. Eine Ende-zu-Ende-Verschlüsselun
 
 ### 2. Aufbewahrung: vergangene Termindaten werden gelöscht
 
-| Daten | Gelöscht nach |
+| Daten | Gelöscht |
 | --- | --- |
-| Stattgefundene 1:1-Termine (`SCHEDULED`) | 90 Tagen nach ihrem Ende |
-| Abgesagte und abgelehnte Termine, abgelehnte Anfragen | 30 Tagen nach ihrem Ende |
-| Verschiebungsvorschläge | mit ihrem Termin oder 30 Tagen nach der Entscheidung |
-| Kollegentermine und ihre Teilnehmenden | 90 Tagen nach ihrem Ende |
-| Blocker und importierte belegte Zeiten, einschließlich der Notiz | 30 Tagen nach ihrem Ende |
-| Zeilen im Mail-Postausgang für Gruppentermine | 30 Tagen nach dem Versand oder dem endgültigen Fehlschlag |
-| Zeilen zum Zustand einzelner Gruppentermine | 90 Tagen nach dem Termin; die Serie bleibt bestehen |
+| Stattgefundene 1:1-Termine (`SCHEDULED`) | 90 Tage nach ihrem Ende |
+| Abgesagte und abgelehnte Termine, abgelehnte Anfragen | 30 Tage nach ihrem Ende |
+| Verschiebungsvorschläge | mit ihrem Termin oder 30 Tage nach der Entscheidung |
+| Kollegentermine und ihre Teilnehmenden | 90 Tage nach ihrem Ende |
+| Blocker und importierte belegte Zeiten, einschließlich der Notiz | 30 Tage nach ihrem Ende |
+| Zeilen im Mail-Postausgang für Gruppentermine | 30 Tage nach dem Versand oder dem endgültigen Fehlschlag |
+| Zeilen zum Zustand einzelner Gruppentermine | 90 Tage nach dem Termin; die Serie bleibt bestehen |
 
 - Eine Zeile, deren Hinweis zum automatischen Ablehnen noch aussteht (`notice_pending`), bleibt erhalten, bis der Hinweis abgeholt wurde, höchstens 30 Tage.
 - Die Fristen gelten plattformweit. Eine Einstellung pro Träger kommt nur hinzu, wenn ein Träger einen Bedarf dafür dokumentiert.
@@ -55,7 +55,7 @@ Termine bleiben für ORISO-UserService lesbar. Eine Ende-zu-Ende-Verschlüsselun
 
 ### 3. Die Statistik wird zuerst auf Zähler umgestellt
 
-Vor dem ersten Löschlauf hört die Statistik für Beratende auf, Zeilen in `session_appointment` zu zählen. Eine neue Tabelle hält einen Zähler pro beratender Person, Tag (Europe/Berlin) und Art, aufgeteilt in stattgefunden und abgesagt. Der Zähler wird geschrieben, wenn ein Termin endet oder abgesagt wird. Bestehende Zeilen werden einmalig nachgetragen. Statistik-API und CSV bleiben unverändert. Fördermittelgeber und Berichte brauchen Zahlen, keine einzelnen Termine.
+Vor dem ersten Löschlauf hört die Statistik für Berater:innen auf, Zeilen in `session_appointment` zu zählen. Eine neue Tabelle hält einen Zähler pro beratender Person, Tag (Europe/Berlin) und Art, aufgeteilt in stattgefunden und abgesagt. Der Zähler wird geschrieben, wenn ein Termin endet oder abgesagt wird. Bestehende Zeilen werden einmalig nachgetragen. Statistik-API und CSV bleiben unverändert. Fördermittelgeber und Berichte brauchen Zahlen, keine einzelnen Termine.
 
 ### 4. Verschlüsselung von Beginn, Ende und Art auf Feldebene
 
@@ -92,16 +92,16 @@ Vor dem ersten Löschlauf mit echten Daten bestätigen die datenschutzbeauftragt
 | Schützt vor | Schützt **nicht** vor |
 | --- | --- |
 | einem Datenbank-Dump oder Backup, der die Plattform verlässt | einem Angreifer innerhalb des laufenden UserService (der Schlüssel liegt im Speicher) |
-| Zugriff allein auf die Datenbank (SQL-Konto, Datenbank-Oberfläche, Replikat) | einer Cluster-Administration, die Secrets lesen kann |
+| Zugriff allein auf die Datenbank (SQL-Konto, Datenbank-Oberfläche, Replikat) | einer Person mit Cluster-Administrationsrechten, die Secrets lesen kann |
 | der Offenlegung alter Termindaten überhaupt (Aufbewahrung) | Missbrauch über die normale API mit gültiger Anmeldung |
 | beiläufiger Offenlegung bei Supportarbeit | der Tatsache, dass ein Gespräch Termine hat, und wie viele: Zeilenanzahl und Status bleiben sichtbar |
 | | Kopien außerhalb von ORISO: bereits versendete E-Mails, die abonnierte Kalender-App der beratenden Person, Terminkarten im Chat |
 
-## Betrachtete Optionen (abgelehnt)
+## Erwogene Optionen (verworfen)
 
 - **Ende-zu-Ende-Verschlüsselung der Termine.** Sie entfernt die in Entscheidung 1 genannten Funktionen.
 - **Nur Dokumentation, dazu Festplatten- und Backup-Verschlüsselung.** Backups sind bereits mit age verschlüsselt. Festplattenverschlüsselung schützt nur vor gestohlenen Festplatten. Wer die Backup-Identität besitzt oder SQL-Zugriff hat, liest weiterhin jeden Termin im Klartext. Die Feldverschlüsselung hält ihren Schlüssel von beidem getrennt. Festplatten- und Backup-Verschlüsselung bleiben als Betriebsmaßnahmen, die diese Entscheidung ergänzen.
-- **Aufbewahrung ohne Verschlüsselung, Verschlüsselung später.** Das Produkt hat am 2026-12-04 entschieden, beides in einem Paket zu liefern.
+- **Aufbewahrung ohne Verschlüsselung, Verschlüsselung später.** Die Produktverantwortung hat am 2026-12-04 entschieden, beides in einem Paket zu liefern.
 - **Gröbere API-Daten statt Verschlüsselung.** Der eigene Kalender der beratenden Person, das Verschieben, das Bestätigen von Anfragen und der Sprung ins Gespräch brauchen genaue Zeiten, Art und Gespräch. Die Kollegenansicht ist bereits grob („belegt“).
 - **Ordnungserhaltende Verschlüsselung oder Tages-Buckets im Klartext.** Sie verraten die Reihenfolge oder das Datum selbst, was den Zweck verfehlt.
 

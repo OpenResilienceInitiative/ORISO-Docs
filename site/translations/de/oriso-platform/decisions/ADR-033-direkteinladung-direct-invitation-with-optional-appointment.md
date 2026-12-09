@@ -4,7 +4,7 @@
 - **Datum:** 2026-11-14
 - **Entscheidungsverantwortlich:** Frank Gerhardt (Product Owner)
 - **Ändert:** ADR-029 (Direktlinks werden zu Direkteinladungen; ein Link kann einen Termin tragen; ein Gast kann einem bestehenden Gespräch beitreten) und die Invariante aus ADR-020, dass eine Anrufeinladung keinen Zugriff auf den Verlauf des Ursprungsgesprächs gewährt (Entscheidung 4).
-- **Bezug:** ADR-020 (geplante Anrufe, sichere Einladungen), ADR-032 (Kalender für Beratende: Er zeigt diese Termine, ist aber nicht für den Einladungsablauf zuständig), ADR-002 und ADR-004 (Verlauf bei spätem Beitritt, siehe die Änderung in ADR-002), ADR-022 (Einwilligungs-Gates)
+- **Bezug:** ADR-020 (geplante Anrufe, sichere Einladungen), ADR-032 (Kalender für Berater:innen: Er zeigt diese Termine, ist aber nicht für den Einladungsablauf zuständig), ADR-002 und ADR-004 (Verlauf bei spätem Beitritt, siehe die Änderung in ADR-002), ADR-022 (Einwilligungs-Gates)
 - **Issues:** [ORISO-Frontend#2252](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2252), [ORISO-Frontend#2142](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2142), [ORISO-Frontend#1869](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/1869), Epic [ORISO-Frontend#585](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/585)
 
 ## In einfachen Worten
@@ -13,7 +13,7 @@ Bisher konnte eine beratende Person einen „Direktlink“ für ein Treffen erst
 
 ## Kontext
 
-Beratende erstellen einen Direktlink für ein bestimmtes Treffen, manchmal mit einer zweiten Person wie einer Dolmetscherin (Frank, Sprachnachricht 2026-11-13). ADR-029 gibt jeder Person, die einen Link öffnet, ein eigenes neues 1:1-Gespräch und ein temporäres Konto. `scheduled_at` am Link ([ORISO-Frontend#2142](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2142)) ist nur eine Beschriftung. ADR-032 entscheidet, wie Termine im Kalender angezeigt werden.
+Berater:innen erstellen einen Direktlink für ein bestimmtes Treffen, manchmal mit einer zweiten Person wie einer Dolmetscherin (Frank, Sprachnachricht 2026-11-13). ADR-029 gibt jeder Person, die einen Link öffnet, ein eigenes neues 1:1-Gespräch und ein temporäres Konto. `scheduled_at` am Link ([ORISO-Frontend#2142](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2142)) ist nur eine Beschriftung. ADR-032 entscheidet, wie Termine im Kalender angezeigt werden.
 
 ## Entscheidung
 
@@ -29,7 +29,7 @@ Beratende erstellen einen Direktlink für ein bestimmtes Treffen, manchmal mit e
 10. **Zeitpunkt:** Der Chat ist sofort nutzbar; der Warteraum für den Anruf öffnet **15 Minuten vor** Beginn.
 11. **Anklopfen:** ein Schalter, standardmäßig an, während des Anrufs änderbar (ADR-029 §2 bleibt der Standard).
 12. **Kalenderdatei:** „.ics — In Kalender eintragen“ jetzt; Erinnerungen später mit [ORISO-Frontend#974](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/974).
-13. **Dashboard:** eine Seite „Termine & Direkteinladungen“ mit zwei Abschnitten (mit Termin, nach Datum; ohne Termin, als die heutigen Kacheln) und einem gestalteten Zustand für leer und wenige Einträge. Storybook kommt zuerst.
+13. **Dashboard:** eine Seite „Termine & Direkteinladungen“ mit zwei Abschnitten (mit Termin, nach Datum; ohne Termin, wie die heutigen Kacheln) und einem gestalteten Zustand für leer und wenige Einträge. Storybook kommt zuerst.
 
 ### Gäste in einem bestehenden Gespräch
 
