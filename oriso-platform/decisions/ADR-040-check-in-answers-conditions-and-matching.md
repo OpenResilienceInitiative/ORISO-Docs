@@ -79,7 +79,7 @@ Building a real check-in for an addiction counselling installation shows four mo
 
     The platform admin and the admin of the centre's Träger edit them in the centre's settings. Whether a Träger lets its Beratungsstelle admins edit them is a cascading setting, like the other Funktionszugriff settings. A rule may refer to any question of the platform's registration journey, so a criterion never depends on a layer.
 12. **Nothing fits.** The platform chooses what is offered then: all centres of the topic near the postcode with a note (the default), or the centres of the topic without postcode areas (nationwide, online). A topic that has centres never leaves the person without one. The first cut builds the default only: the endpoint then returns all candidates and says so (`fallback`), and the Frontend shows the note.
-13. **Criteria follow the questions they read.** When a question or an option a rule refers to is removed, or its version changes, the centre's settings show the rule as outdated, and it does not hold until someone fixes it. A rule keeps the version of the question it was written for, and the matching request carries the current version of each question it sends answers for; since a change of the use raises the version (decision 5), it marks the rule outdated too (open question 4). Before the platform admin removes such a question or option, the Journeys dialog names the centres that use it; this warning is not in the first cut.
+13. **Criteria follow the questions they read.** When a question or an option a rule refers to is removed, or its version changes, the centre's settings show the rule as outdated, and it does not hold until someone fixes it. A rule keeps the version of the question it was written for, and the matching request carries the current version of each question it sends answers for; since a change of the use raises the version (decision 5), it marks the rule outdated too. Before the platform admin removes such a question or option, the Journeys dialog names the centres that use it; this warning is not in the first cut.
 
 ### Topic and centre before consent
 
@@ -105,7 +105,7 @@ The checks below are one contract. UserService applies them; the Admin's rules f
     - conditions are evaluated again against the stored journey; answers of skipped steps are dropped;
     - gender is one of female, male, diverse or not stated;
     - language is "any language" or a two-letter ISO 639-1 code; the federal state is one the state add-on offers;
-    - the age in years is a whole number from 1 to 120 (open question 3);
+    - the age in years is a whole number from 1 to 120;
     - a single choice or dropdown question takes at most one option; unknown option ids are dropped;
     - every required question the person saw has an answer with a known option or a text; a question hidden by its condition is not required, and an answer sent only for matching counts;
     - free text is kept only for free text questions, and for "Etwas anderes" when the question offers it and the person chose it; one text holds at most 2000 characters, a longer one is refused;
@@ -138,13 +138,6 @@ The checks below are one contract. UserService applies them; the Admin's rules f
 - **Matching in the Frontend.** It would make every centre's criteria public, and the server could not refuse a centre that does not fit.
 - **One of three uses per question.** "For the counsellor and for the statistics" is the common case for age and gender; two switches cover it.
 - **Saying on screen what happens to each answer.** The editor knows the context and can write it into the question; a fixed platform line would read the same on every question.
-
-## Open questions
-
-1. **Anonymity of the statistics rows.** Month, topic and Träger together with several answers may identify a person on a small Träger. Is the threshold of 5 in the views enough, or must the rows themselves be coarser (quarter instead of month, no Träger)? This needs the data protection officer before the rows are called anonymous.
-2. **Fallback for a chosen language.** When no fitting centre has a counsellor speaking the chosen language, should the language be dropped (all fitting centres with a note) or should the fallback of decision 12 apply?
-3. **Age range and age bands.** The registration takes an age in years from 1 to 120, while the existing age check of the registration allows 0 to 100. Which range applies, so both checks agree? And should the statistics keep the exact age, or bands (for example under 18, 18 to 26, 27 to 40, 41 to 60, over 60), which would also help open question 1?
-4. **A change of use and the centres' criteria.** Changing the use of a question raises its version (decision 5), which marks every criterion on that question as outdated (decision 13), although the options and their meaning are unchanged. Should a change of use leave the criteria valid, and only a change of the question or its options mark them?
 
 ## How we check it
 
