@@ -1,7 +1,7 @@
 name: Service map coverage
 
-# Fails when ORISO-Helm deploys a component the service map does not show.
-# Runs on map changes here, and daily, because new services land in ORISO-Helm.
+# Checks map changes against ORISO-Helm main, and runs daily to report (as an issue)
+# a component ORISO-Helm deploys that the service map does not show.
 on:
   pull_request:
     paths:
