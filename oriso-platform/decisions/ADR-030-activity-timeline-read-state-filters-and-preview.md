@@ -44,7 +44,7 @@ Verified on `OpenResilienceInitiative/ORISO-Frontend@dev` (2026-09-05):
 ## Addendum 2026-12-09 — event inventory, one card per call, detail pane, new events, render stability
 
 - **Status:** Accepted by Frank (product) on 2026-12-04 (decisions D1–D7, grilling session); recorded 2026-12-09. Decisions 1–3 above are unchanged.
-- **Evidence:** audit on `ORISO-Frontend@dev` 075cfbb94 and `ORISO-UserService@dev` d4bb35fdc, measured on dev.oriso.org as a counsellor (desktop 1440 and phone 390). Inventory: 49 event types in the descriptor registry (`src/components/notificationsCenter/eventDescriptors/registry.ts`), produced by UserService `EventNotificationService` and the call services (`MatrixCallLifecycleService`, `MatrixCallObservationService`).
+- **Evidence:** audit on `ORISO-Frontend@dev` 075cfbb94 and `ORISO-UserService@dev` d4bb35fdc, measured on the shared Dev environment as a counsellor (desktop 1440 and phone 390). Inventory: 49 event types in the descriptor registry (`src/components/notificationsCenter/eventDescriptors/registry.ts`), produced by UserService `EventNotificationService` and the call services (`MatrixCallLifecycleService`, `MatrixCallObservationService`).
 
 ### Findings that triggered this addendum
 
