@@ -1,6 +1,6 @@
 # ADR-039: One name for the advice seeker
 
-- **Status:** Accepted by the product owner, 1 December 2026. Decision 1, where it says there is no separate name next to the User-ID, is superseded by [ADR-041](ADR-041-generated-display-name-and-user-id-for-every-advice-seeker.md) (accepted 2 December 2026); decisions 3–6 stay valid.
+- **Status:** Accepted by the product owner, 1 December 2026. Decision 1, where it says there is no separate name next to the User-ID, is superseded by [ADR-041](ADR-041-generated-display-name-and-user-id-for-every-advice-seeker.md) (accepted 2 December 2026), which keeps decisions 3–6.
 - **Decision owner:** Frank Gerhardt (product owner). His words, 1 December 2026: the username and the animal name are to be merged into one and the same; the generator creates usernames, not animal names.
 - **Extends:** [ADR-038](ADR-038-one-user-id-rule-for-all-advice-seekers.md) (one User-ID rule; this ADR adds that the User-ID is also the only name and carries the animal).
 - **Supersedes:** the "call design S1" rule in Frontend code (`callIdentity.ts`) that called an advice seeker in a call by their animal; [ORISO-Frontend#1025](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/1025) as far as it asks that rolling the picture never touches the animal of the username.

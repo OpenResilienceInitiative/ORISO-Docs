@@ -3,7 +3,7 @@
 - **Status:** Accepted by the product owner, 2 December 2026.
 - **Decision owner:** Frank Gerhardt (product owner). Decisions taken 2 December 2026 in four explicit choices, plus the name-scheme answers to ORISO-Admin#1527 decision 11 the same day, recorded below.
 - **Extends:** [ADR-038](ADR-038-one-user-id-rule-for-all-advice-seekers.md) (one User-ID rule, guests recognised by registration type) and [ADR-029 §3](ADR-029-direct-links-knock-first-admission-and-temporary-accounts.md#3-temporary-accounts-always-have-a-username-and-a-password).
-- **Supersedes:** ADR-039 "One name for the advice seeker" (ORISO-Docs PR #296, not merged) decision 1, where it says there is no separate name next to the User-ID. ADR-039 decisions 3–6 (the picture follows the roll, anonymity unchanged) stay valid.
+- **Supersedes:** [ADR-039](ADR-039-one-name-for-the-advice-seeker.md) "One name for the advice seeker" decision 1, where it says there is no separate name next to the User-ID. ADR-039 decisions 3–6 (the picture follows the roll, anonymity unchanged) stay valid.
 - **Issues:** epic [ORISO-Frontend#2346](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2346), checkpoints 5 and 8 of [ORISO-Admin#1527](https://github.com/OpenResilienceInitiative/ORISO-Admin/issues/1527), [ORISO-UserService#1183](https://github.com/OpenResilienceInitiative/ORISO-UserService/issues/1183), [ORISO-Frontend#1025](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/1025), [ORISO-E2E#166](https://github.com/OpenResilienceInitiative/ORISO-E2E/issues/166).
 
 ## Context
