@@ -2504,8 +2504,8 @@
           "sectionAliases": {}
         }
       },
-      "sourceRevision": null,
-      "sourceState": "working-copy",
+      "sourceRevision": "50391200db01479d919a9bb480f4ed6a4118edf7",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
@@ -4121,8 +4121,8 @@
           }
         }
       },
-      "sourceRevision": "bbb8f3a3315313287cb18a4823478ad69e5faea1",
-      "sourceState": "working-copy",
+      "sourceRevision": "1be0c6d0319fe69dc2a0c35d6f9a5c12b7f98bb2",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
