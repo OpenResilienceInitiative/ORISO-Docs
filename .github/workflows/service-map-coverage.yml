@@ -7,12 +7,16 @@ on:
     paths:
       - "site/public/service-map/**"
       - "tools/service-map/**"
+      - "oriso-platform/architecture/service-map.mdx"
+      - "site/translations/*/oriso-platform/architecture/service-map.mdx"
       - ".github/workflows/service-map-coverage.yml"
   push:
     branches: [dev, main]
     paths:
       - "site/public/service-map/**"
       - "tools/service-map/**"
+      - "oriso-platform/architecture/service-map.mdx"
+      - "site/translations/*/oriso-platform/architecture/service-map.mdx"
       - ".github/workflows/service-map-coverage.yml"
   schedule:
     - cron: "17 5 * * *"
