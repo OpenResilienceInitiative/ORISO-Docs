@@ -2481,6 +2481,34 @@
       "factsStatus": "source-only"
     },
     {
+      "id": "oriso-platform/architecture/service-map",
+      "route": "betrieb/architecture/service-map",
+      "aliases": [
+        "oriso-platform/architecture/service-map",
+        "oriso-platform/architecture/service-map.md",
+        "oriso-platform/architecture/service-map.mdx"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "source": "oriso-platform/architecture/service-map.mdx",
+      "sourceHash": "ed1a8691ef69271432677e1b39202d49e920f21275c94a8b96af29d793783131",
+      "locales": {
+        "de": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {}
+        },
+        "en": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {}
+        }
+      },
+      "sourceRevision": null,
+      "sourceState": "working-copy",
+      "factsStatus": "source-only"
+    },
+    {
       "id": "oriso-platform/backup-configuration",
       "route": "betrieb/operations/backup-configuration",
       "aliases": [
@@ -4066,7 +4094,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/README.md",
-      "sourceHash": "a3f8be2804bc5dfaffa0753b72d695cc6f1be6b29015114d34a0ef22fd83816c",
+      "sourceHash": "52befc069acead5e4726ddfbff46a159b7b6784bcb5a5249ba6beb5a4057c2be",
       "locales": {
         "de": {
           "available": true,
@@ -4094,7 +4122,7 @@
         }
       },
       "sourceRevision": "bbb8f3a3315313287cb18a4823478ad69e5faea1",
-      "sourceState": "committed",
+      "sourceState": "working-copy",
       "factsStatus": "source-only"
     },
     {
@@ -6765,7 +6793,7 @@
           }
         }
       },
-      "sourceRevision": "2c1dc7579c697fd3561588e0b568925da52d64cb",
+      "sourceRevision": "b6e762a30fe1a3427c41b9200b3acf82412766ee",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -7288,8 +7316,8 @@
     }
   ],
   "coverage": {
-    "currentPages": 80,
-    "completePairs": 80,
+    "currentPages": 81,
+    "completePairs": 81,
     "missing": [],
     "stale": []
   }
