@@ -115,3 +115,8 @@ Both need a human to reconcile against the series imported here before they can 
 
 - [`ADR-042-appointment-data-retention-and-field-encryption.md`](ADR-042-appointment-data-retention-and-field-encryption.md)
   — accepted by the product owner 2026-12-04. Appointment data is not end-to-end encrypted; past appointments are deleted (90 days after a held appointment, 30 after cancellation) once statistics run on counters and the retention question is cleared with the data-protection officer and Caritas; start, end and kind are field-encrypted (AES-256-GCM, key outside the database). ADR-039 and ADR-040 are held by open PRs.
+
+- [`ADR-047-two-factor-authentication-optional-for-advice-seekers.md`](ADR-047-two-factor-authentication-optional-for-advice-seekers.md)
+  — accepted by the product owner 2026-12-10 (ORISO-Docs#322, finding 3). 2FA stays optional for advice seekers as an accepted risk; the app recommends it after the first enquiry. Mandatory for counsellors and admins, unchanged.
+- [`ADR-048-password-sealed-recovery-key-copy-accepted-risk.md`](ADR-048-password-sealed-recovery-key-copy-accepted-risk.md)
+  — accepted by the product owner 2026-12-10 (ORISO-Docs#322, finding 5). The password-sealed recovery-key copy (LOGIN_PASSWORD mode) stays; a server that captures passwords at login is an accepted risk; Träger with high protection needs choose RECOVERY_KEY. Extends Frontend ADR-019 (silent key backup), not this series' ADR-019.
