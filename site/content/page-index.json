@@ -4329,7 +4329,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-030-activity-timeline-read-state-filters-and-preview.md",
-      "sourceHash": "b6ad5673e2961949e4972291e15b2b155f5ee9426e0e1b364e89a3ba9ff34495",
+      "sourceHash": "56706d33ce677a4ccc692dbc60eee3092c57fa9ece2d4c4b361deb1896778082",
       "locales": {
         "de": {
           "available": true,
@@ -4344,7 +4344,15 @@
             "consequences": "consequences",
             "folgen": "consequences",
             "alternatives-considered": "alternatives-considered",
-            "erwogene-alternativen": "alternatives-considered"
+            "erwogene-alternativen": "alternatives-considered",
+            "addendum-2026-12-09--event-inventory-one-card-per-call-detail-pane-new-events-render-stability": "addendum-2026-12-09--event-inventory-one-card-per-call-detail-pane-new-events-render-stability",
+            "nachtrag-2026-12-09--ereignisinventar-eine-karte-pro-anruf-detailbereich-neue-ereignisse-renderstabilität": "addendum-2026-12-09--event-inventory-one-card-per-call-detail-pane-new-events-render-stability",
+            "findings-that-triggered-this-addendum": "findings-that-triggered-this-addendum",
+            "befunde-die-diesen-nachtrag-ausgelöst-haben": "findings-that-triggered-this-addendum",
+            "decisions": "decisions",
+            "entscheidungen": "decisions",
+            "consequences-1": "consequences-1",
+            "folgen-1": "consequences-1"
           }
         },
         "en": {
@@ -4355,11 +4363,15 @@
             "context": "context",
             "decision": "decision",
             "consequences": "consequences",
-            "alternatives-considered": "alternatives-considered"
+            "alternatives-considered": "alternatives-considered",
+            "addendum-2026-12-09--event-inventory-one-card-per-call-detail-pane-new-events-render-stability": "addendum-2026-12-09--event-inventory-one-card-per-call-detail-pane-new-events-render-stability",
+            "findings-that-triggered-this-addendum": "findings-that-triggered-this-addendum",
+            "decisions": "decisions",
+            "consequences-1": "consequences-1"
           }
         }
       },
-      "sourceRevision": "647de6c277087939d09fe8cc04dbab02abe3dbbb",
+      "sourceRevision": "189c4c3c2965f84b9424579fda82d364b2624cd4",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },

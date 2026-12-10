@@ -38,3 +38,59 @@ Verifiziert auf `OpenResilienceInitiative/ORISO-Frontend@dev` (2026-09-05):
 - **Immer alle sieben Chips anzeigen.** Abgelehnt: fünf dauerhaft wirkungslose Chips bei einem typischen Feed, und „Termine“ hat noch keine Ereignistypen.
 - **Die Vorschau schreibgeschützt lassen.** Im Entwurf vom 2026-09-05 gewählt, vom Produkt am 2026-10-21 umgekehrt (#1824): Berater:innen und Ratsuchende sollen aus dem Zeitstrahl heraus arbeiten können. Was der Entwurf schützen wollte — keine aktive Ansicht, keine Unterdrückung der eigenen Ereignisse des Zeitstrahls (#847), die Invariante des aktiven Elements — bleibt als Regel in Entscheidung 2 erhalten.
 - **„Alle als gelesen markieren“ auch Ungelesen-Badges im Chat löschen lassen.** Abgelehnt: überschreitet die Matrix-Grenze; Lesebestätigungen sind Fakten pro Raum, die dem Zeitverlauf des Raums gehören.
+
+---
+
+## Nachtrag 2026-12-09 — Ereignisinventar, eine Karte pro Anruf, Detailbereich, neue Ereignisse, Renderstabilität
+
+- **Status:** Angenommen von Frank (Produkt) am 2026-12-04 (Entscheidungen D1–D7, Grilling-Sitzung); festgehalten am 2026-12-09. Die Entscheidungen 1–3 oben bleiben unverändert.
+- **Belege:** Audit auf `ORISO-Frontend@dev` 075cfbb94 und `ORISO-UserService@dev` d4bb35fdc, gemessen in der gemeinsamen Dev-Umgebung als beratende Person (Desktop 1440 und Telefon 390). Inventar: 49 Ereignistypen in der Deskriptor-Registry (`src/components/notificationsCenter/eventDescriptors/registry.ts`), erzeugt von UserService `EventNotificationService` und den Anrufdiensten (`MatrixCallLifecycleService`, `MatrixCallObservationService`).
+
+### Befunde, die diesen Nachtrag ausgelöst haben
+
+1. **Veraltete Live-Karten.** Ein Anruf schreibt getrennte Zeilen (`call.invited`, `call.started`, dann `call.ended` für Teilnehmende oder `call.missed` für Eingeladene). Der Client fasst sie nie zusammen, daher zeigt `call.started` weiter „Anruf läuft · Beitreten“, nachdem der Anruf beendet ist. Auf Dev gehörten alle vier `call.started`-Karten zu Anrufen, die bereits eine Zeile „beendet“ oder „verpasst“ hatten.
+2. **Flackern.** Ohne jeden Klick rendert der 15-s-Poll den Detailbereich neu (6 Commits und 6 entfernte Knoten in 40 s). Ein Klick auf eine Karte wechselt den Detailbereich innerhalb von 450–1216 ms 3- bis 5-mal zwischen Gesprächsvorschau und Textdetail (82 React-Commits für einen Klick auf „Anruf beendet“). Ursachen im Code:
+   - `mergeNotificationFeed` ersetzt bei jedem Poll jedes Zeilenobjekt, ohne Gleichheitsprüfung;
+   - der Context-Wert des Providers ist bei jedem Rendern ein neues Objekt, daher rendert jeder Consumer neu;
+   - Zeilen und Deskriptoren werden nicht memoisiert;
+   - die Vorschau-Schranke zeigt den Bereich, bevor seine Abfragen feststehen, und wechselt dann;
+   - die Sitzungsabfrage springt bei einem Raumwechsel auf null zurück und montiert Zeitverlauf und Eingabefeld neu;
+   - das Als-gelesen-Markieren löst einen zusätzlichen Abruf von Seite 0 aus;
+   - ein Wechsel des Sitzungsschlüssels setzt den Feed auf leer zurück.
+3. **Lücken.**
+   - Für 1:1-Termine gibt es Deskriptoren, aber keinen Schreiber.
+   - Fünf alte `handover.*`-Deskriptoren haben keinen Schreiber; sie wurden durch `case.handover.*` abgelöst.
+   - Vier betriebliche E-Mails haben kein Feed-Ereignis: Anfrage zugewiesen, direkte Anfrage, Feedback, Teamwechsel.
+   - Neun Ereignistypen leihen sich ein generisches Symbol oder das eines anderen Typs.
+
+### Entscheidungen
+
+- **D1 — Eine Karte pro Anruf.** Der Zeitstrahl fasst `call.invited`, `call.started`, `call.ended` und `call.missed` mit derselben `callId` zu einer Karte mit dem jeweils neuesten Zustand zusammen. „Beitreten“ erscheint nur, solange der Anruf läuft. Danach zeigt die Karte „Verpasst · Zurückrufen“ oder „Beendet · Dauer“. Die Zeilen in `event_notification` werden weiterhin nur angehängt; das Zusammenfassen ist eine Projektion auf der Leseseite.
+- **D2 — Geltungsbereich der Live-Regel.** D1 gilt vorerst nur für Audio- und Videoanrufe. Gruppentermine (`group_chat.*`), Anklopfen und der Warteraum behalten ihre bisherigen Karten.
+- **D3 — 1:1-Termine kommen in den Zeitstrahl.** Vier Ereignisse bekommen einen Schreiber in UserService:
+  - „beginnt jetzt“, mit „Beitreten“;
+  - gebucht / verschoben / abgesagt;
+  - eine Erinnerung im Voraus;
+  - die Tagesübersicht (`appointment.briefing`).
+  Die Nutzdaten bleiben textfrei (ADR-AT-01); der Datenschutz folgt ADR-042.
+- **D4 — Der Detailbereich zeigt immer den Chat.** Für Anrufereignisse wird die Gesprächsvorschau gezeigt wie bei jedem anderen Gesprächsereignis. Beigetreten wird über die eigene Anrufnachricht des Chats, die „Beitreten“ trägt und das globale Anruf-Popup (`GroupCallWidget`) öffnet. Nur wenn es keinen sichtbaren Chatraum gibt, zeigt der Bereich eine eigene, bereichsfüllende „Beitreten“-Karte. Der Zeitstrahl bettet nie einen Anruf-iframe ein.
+- **D5 — Vier neue betriebliche Ereignisse für Berater:innen:** Anfrage zugewiesen, direkte Anfrage, Feedback, Teamwechsel. Jedes braucht einen Schreiber in UserService und einen Deskriptor im Frontend (Familie, Symbol, i18n, Aktionsziel).
+- **D6 — Die alten Handover-Typen entfernen.** Die Deskriptoren `handover.requested`, `handover.partial`, `handover.all_confirmed`, `handover.auto_confirmed` und `handover.denied` und ihre i18n werden gelöscht. Alte Zeilen, falls vorhanden, werden über die generische Ersatzkarte dargestellt.
+- **D7 — Eigene Symbole.** Jedes Ereignis, das sich ein Symbol leiht oder das generische nutzt, bekommt ein eigenes Symbol aus dem Symbolkatalog, mit einer Storybook-Story:
+  - Anklopfen;
+  - Termin gebucht / verschoben / beginnt jetzt;
+  - Gruppenchat eröffnet / abgesagt;
+  - Chat beendet;
+  - Wartung;
+  - gelöschter Chat;
+  - doppeltes Thema.
+- **R — Renderstabilität (technische Regel).** Ein Poll, der unveränderte Daten liefert, DARF weder die Objektidentität ändern noch Zeilen oder den Detailbereich neu rendern. Der Provider-Wert wird memoisiert. Zeilen werden nach ID und Aktualisierungszeit memoisiert. Der Detailbereich entscheidet zwischen Vorschau und Textdetail erst, wenn seine Eingaben feststehen, und wechselt für dieselbe Auswahl nie hin und her.
+
+### Folgen
+
+- Prüfende können testen:
+  - nach dem Ende eines Anrufs zeigt seine Karte „beendet“ oder „verpasst“ und kein „Beitreten“;
+  - ein Klick auf eine beliebige Karte zeigt einen stabilen Bereich;
+  - bleibt der Zeitstrahl eine Minute unberührt, ändert sich nichts auf dem Bildschirm.
+- Backend-Arbeit ist für D3 und D5 nötig, sowie für ein Signal zum Anrufende, falls das Zusammenfassen über `callId` allein nicht reicht. Frontend-Arbeit umfasst D1, D2, D4, D6, D7 und R.
+- Nachverfolgung: ein ORISO-Frontend-Issue mit einem Checkpoint pro Arbeitspaket.

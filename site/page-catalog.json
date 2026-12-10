@@ -1505,13 +1505,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-030-activity-timeline-read-state-filters-and-preview.md",
-          "sourceHash": "b6ad5673e2961949e4972291e15b2b155f5ee9426e0e1b364e89a3ba9ff34495",
-          "reviewedAt": "2026-12-04"
+          "sourceHash": "56706d33ce677a4ccc692dbc60eee3092c57fa9ece2d4c4b361deb1896778082",
+          "reviewedAt": "2026-12-10"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-030-activity-timeline-read-state-filters-and-preview.md",
-          "sourceHash": "b6ad5673e2961949e4972291e15b2b155f5ee9426e0e1b364e89a3ba9ff34495",
-          "reviewedAt": "2026-12-04"
+          "sourceHash": "56706d33ce677a4ccc692dbc60eee3092c57fa9ece2d4c4b361deb1896778082",
+          "reviewedAt": "2026-12-10"
         }
       }
     },
