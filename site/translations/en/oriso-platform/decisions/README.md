@@ -60,6 +60,8 @@ not its `_artifacts/` subfolder). The series was re-synchronised on 2026-08-17 f
 - `ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md` — proposed 2026-12-04. A finished or archived live chat is read-only in the Archiv tab and deleted at the latest 48 hours after the end. Archiving a running chat ends it for the guest; dearchiving returns it as DONE, read-only (product owner, 2026-12-09).
 - `ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md` — proposed 2026-12-04 (ORISO-UserService#1870). Across tenants, the directly assigned counsellor of an anonymous live chat may list, end and archive it; nobody else of that Träger reaches it.
 - `ADR-046-practice-area-real-screens-in-memory-backend-default-deny-network.md` — proposed 2026-12-04 (ORISO-Frontend#2545). Practice flows run the real screens on an in-memory backend behind a default-deny network guard.
+- `ADR-047-two-factor-authentication-optional-for-advice-seekers.md` — accepted by the product owner on 2026-12-10 (ORISO-Docs#322, finding 3): 2FA stays optional for advice seekers as an accepted risk; the app will recommend it after the first enquiry.
+- `ADR-048-password-sealed-recovery-key-copy-accepted-risk.md` — accepted by the product owner on 2026-12-10 (ORISO-Docs#322, finding 5): the password-sealed recovery-key copy stays; a server that captures passwords at login is an accepted risk; Träger with high protection needs choose RECOVERY_KEY for new accounts. Builds on Frontend ADR-019, not on this series' ADR-019.
 - Amendments 2026-12-04: ADR-007 (availability switch in the navigation rail), ADR-024 (no appointment times in the feed or in e-mails).
 
 - Amendments 2026-11-17 (ORISO-UserService#1662, ORISO-Frontend#2287): **ADR-029** — guest account
@@ -84,9 +86,10 @@ New decisions in this section are repository-owned records and are not part of t
   media flags, 019 = media scanning). When in doubt, the filename and the H1 title of the file in
   this directory are authoritative; they agree for all 26 records. See also
   `../dsfa-analysis/dsfa-alt-neu-vergleich.md` §3.
-- **The silent key backup / key recovery decision has no ADR file** — it is referred to as
-  "ADR-019" in project notes, but that number belongs to media scanning. A record still has to be
-  written; it must take the next free number, not 019.
+- **The silent key backup / key recovery decision is recorded in the Frontend repository** as
+  Frontend ADR-019 (`ORISO-Frontend/docs/architecture/adr-019-silent-key-backup-setup.md`,
+  proposed), not in this series. ADR-048 accepts its password-copy risk and lists moving it here
+  under the next free number, not 019, as a follow-up.
 - **`ADR-SECURITY-02-unified-crypto-boundary.md` lives in `ORISO-UserService/documentation/`** and
   is outside this numbering. It belongs into the canonical series; not moved here yet.
 
