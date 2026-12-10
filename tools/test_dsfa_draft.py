@@ -138,6 +138,18 @@ class ApprovalGateTests(unittest.TestCase):
   captured=(Path(__file__).resolve().parents[1]/archive).read_bytes()
   self.assertEqual(len(captured),58638)
   self.assertEqual(digest(captured),expected)
+ def test_archived_readme_chapter10_and_evidence_map_keep_their_hashes(self):
+  from dsfa_draft import digest
+  manifest=json.loads((self.root/'manifest.json').read_text())
+  snapshots=manifest['historicalSnapshotHashes']
+  base='oriso-platform/dsfa-text/'
+  archive=base+'drafts/2026-09-30-v5-draft/historical-source/'
+  expected={'README.md':'b0199e0549499f07e1d93030d3817466586646e2f7470a1e733a9b2a21f1be2b','kap-10-ergebnis.md':'0c889a7d1eed75b0919a2a61ace7d3f4c4e2764a8e56cf51a3467b75edafef26','evidence-map.yaml':'97c26fcb005a0d2fa389893b424a69a931cc6f9703613dc79eac5f5368e7d052'}
+  for name,value in expected.items():
+   with self.subTest(name=name):
+    self.assertNotIn(base+name,snapshots)
+    self.assertEqual(snapshots.get(archive+name),value)
+    self.assertEqual(digest((Path(__file__).resolve().parents[1]/(archive+name)).read_bytes()),value)
  def test_authoring_changes_are_allowed_but_archived_chapter_tampering_is_rejected(self):
   from dsfa_draft import validate_historical
   import shutil

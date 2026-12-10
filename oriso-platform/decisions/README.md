@@ -64,6 +64,13 @@ not its `_artifacts/` subfolder). The series was re-synchronised on 2026-08-17 f
 - [`ADR-039-one-name-for-the-advice-seeker.md`](ADR-039-one-name-for-the-advice-seeker.md)
   — accepted by the product owner 2026-12-01 (Dev acceptance finding V-W1). An advice seeker has one name, the generated username; the avatar animal is read from it (`wolf_…` → wolf) on every surface including calls; the generator generates only usernames; "Avatar" changes only colours. Extends ADR-038; supersedes the call's "called by their animal" rule.
 
+- Records from the live-chat work, proposed 2026-12-04 (ORISO-Frontend#2788, #2807, ORISO-UserService#1870); ADR-046 and the ADR-024 addendum came out of the same work but are not about live chat. ADR-039 to ADR-041 are held by open PRs (see ADR-042 below).
+  - [`ADR-043-live-chat-queue-presence-and-one-running-chat-per-counsellor.md`](ADR-043-live-chat-queue-presence-and-one-running-chat-per-counsellor.md) — awake and asleep guests, a place held for 15 minutes, FIFO among the awake, expired queue guests deleted, one running live chat per counsellor, one way to end. Amends ADR-007 decision 4.
+  - [`ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md`](ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md) — a finished or archived live chat is read-only in the Archiv tab and deleted at the latest 48 hours after the end; the server states the deletion date. Archiving a running chat ends it for the guest; dearchiving returns it as DONE, read-only (product owner, 2026-12-09).
+  - [`ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md`](ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md) — across tenants, the directly assigned counsellor of an anonymous live chat may list, end and archive it; nobody else of that Träger reaches it.
+  - [`ADR-046-practice-area-real-screens-in-memory-backend-default-deny-network.md`](ADR-046-practice-area-real-screens-in-memory-backend-default-deny-network.md) — practice flows run the real screens on an in-memory backend behind a default-deny network guard; the allowlist holds the tour progress, the token refresh and the live-chat heartbeat.
+  - Amendments the same day: **ADR-007** — the availability switch may sit in the navigation rail as a stored per-counsellor preference; queue order now in ADR-043. **ADR-024** — feed and notification e-mails carry ids, never appointment times (ORISO-UserService#1874).
+
 - Amendments 2026-11-17 (ORISO-UserService#1662, ORISO-Frontend#2287): **ADR-029** — guest account
   mode per link (delete after session, guests choose, permanent) with platform/Träger caps,
   keep-account by entry mode, no e-mail for temporary accounts, guest links for group calls.
@@ -104,3 +111,6 @@ they need manual reconciliation first:
 Both need a human to reconcile against the series imported here before they can be merged in.
 
 - `ADR-027-restricted-task-identities-and-keycloak-commands.md` — proposed 2026-10-07 under ORISO-Helm#367; additional bounded account/SMTP provider and task credential boundaries. Human technical approval remains open. Shared contract: `../contracts/technical-task-identities.md`.
+
+- [`ADR-042-appointment-data-retention-and-field-encryption.md`](ADR-042-appointment-data-retention-and-field-encryption.md)
+  — accepted by the product owner 2026-12-04. Appointment data is not end-to-end encrypted; past appointments are deleted (90 days after a held appointment, 30 after cancellation) once statistics run on counters and the retention question is cleared with the data-protection officer and Caritas; start, end and kind are field-encrypted (AES-256-GCM, key outside the database). ADR-039 to ADR-041 are held by open PRs.

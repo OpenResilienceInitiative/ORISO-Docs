@@ -205,3 +205,15 @@ Lokale Quellcodeprüfungen und Vorschauen bleiben getrennte Nachweise. Dasselbe 
 in Anfragen, Gesprächen und Timeline erscheinen; Anzeige und eingestellten Ton je zutreffendem
 Kontext prüfen. Eine neue Unterdrückung freiwilliger Mails nach Live-Empfang oder Ton wartet
 auf eine Produktentscheidung; dieser Nachtrag gibt diese Regel nicht frei.
+
+## Keine Terminzeiten im Feed oder in E-Mails — Entscheidungsnachtrag vom 2026-12-04
+
+**Entscheidung.** Der Benachrichtigungsfeed und die Benachrichtigungsmails enthalten **IDs, nie die Uhrzeit** eines Termins. Der Terminhinweis im Gespräch ist eine Ende-zu-Ende-verschlüsselte Matrix-Nachricht (ADR-004); Feedzeile und E-Mail sind nicht verschlüsselt, eine Uhrzeit dort hebt diesen Schutz auf. Die Person meldet sich an; die App lädt die Uhrzeit dann aus dem Termin selbst (Feedkarte und Terminansicht).
+
+- Feedparameter: `appointment.cancelled.absence` behält `sessionId`, `appointmentId`, `reason`; `group_chat.opened`, `reminder` und `cancelled` behalten `seriesId`, `occurrenceIndex`, `roomRef`, `callRoomId`, `isVideo`. Beginn und Ende werden nicht gespeichert. Deduplizierungsschlüssel von Gruppenchats ohne Terminindex enthalten `t<sha256(seriesId|start)>`: ein Pseudonym, kein Geheimnis, da Startzeiten erratbar sind; ein Hash mit Schlüssel wäre eigene Arbeit am Datenbankschutz (ADR-042 nimmt `event_notification` aus).
+- E-Mails (`termin`, `selbsthilfe-termin-*`, `calendar-move-proposal`, die Absage wegen Abwesenheit): kein Datum, keine Uhrzeit, keine Terminart und kein Ort in Betreff, Vorschauzeile oder Text; die Schaltfläche führt zur Anmeldung.
+- Bestehende Feedzeilen bereinigt eine einseitige Migration (`20261204_event_notification_strip_appointment_times_1874`).
+
+**Nicht hier geregelt.** Wie lange Terminzeiten in der Datenbank aufbewahrt werden und ob sie dort verschlüsselt sind, regelt [ADR-042](ADR-042-appointment-data-retention-and-field-encryption.md) (angenommen am 2026-12-04). Ein Opt-in für ausführliche Termin-E-Mails wurde in ORISO-UserService#1874 vorgeschlagen und ist nicht entschieden.
+
+**Issue und PRs.** [ORISO-UserService#1874](https://github.com/OpenResilienceInitiative/ORISO-UserService/issues/1874); [ORISO-UserService#1875](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1875), [ORISO-Frontend#2832](https://github.com/OpenResilienceInitiative/ORISO-Frontend/pull/2832) (beide am 4. Dezember 2026 offen).

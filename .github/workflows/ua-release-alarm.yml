@@ -1,0 +1,84 @@
+name: Understand release alarm
+
+# Makes a failed understand.oriso.org release loud (ORISO coordinator retro, 2 Dec 2026).
+# Reads the public refresh receipt that record-attempt in ua-public-site.yml writes, compares the
+# installed release with the latest ORISO-Helm release, and keeps ONE issue "understand.oriso.org
+# release not live" up to date: open it on failure, comment when the failure changes, comment
+# "Recovered" when the site is live again. It never closes the issue and never touches the server.
+# schedule and workflow_run only fire from the default branch (main); pull requests run a dry run.
+
+on:
+  workflow_run:
+    workflows: ['Understand public hub and source viewer']
+    types: [completed]
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths: ['tools/understand-anything/site/hub/release-alarm.mjs', '.github/workflows/ua-release-alarm.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: understand-release-alarm
+  cancel-in-progress: false
+
+jobs:
+  check:
+    # A release run is a repository_dispatch or workflow_dispatch run; push and PR runs of the site workflow publish nothing.
+    if: >-
+      github.event_name != 'workflow_run' ||
+      contains(fromJSON('["repository_dispatch","workflow_dispatch"]'), github.event.workflow_run.event)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - name: Unit tests
+        run: node --test tools/understand-anything/site/hub/test/release-alarm.test.mjs
+      - name: Check that the latest release is live
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: understand.oriso.org release not live
+          DRY_RUN: ${{ github.event_name == 'pull_request' }}
+          TRIGGER_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          TRIGGER_EVENT: ${{ github.event.workflow_run.event }}
+          TRIGGER_URL: ${{ github.event.workflow_run.html_url }}
+        run: |
+          set -euo pipefail
+          tmp="$RUNNER_TEMP/alarm"; mkdir -p "$tmp"
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          [ -n "$TRIGGER_URL" ] && run_url="$TRIGGER_URL (checked by $run_url)"
+          curl -fsS -m 20 https://understand.oriso.org/refresh-attempt.json -o "$tmp/receipt.json" || rm -f "$tmp/receipt.json"
+          latest=$(gh release view --repo OpenResilienceInitiative/ORISO-Helm --json tagName -q .tagName 2>/dev/null || true)
+          printf '{"conclusion":"%s","event":"%s"}' "$TRIGGER_CONCLUSION" "$TRIGGER_EVENT" > "$tmp/run.json"
+          # Only the bot's own issue and comments carry alarm state; text by people cannot silence it.
+          bot='select(.author.login == "github-actions" or .author.login == "app/github-actions" or .author.login == "github-actions[bot]")'
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$TITLE\" in:title" --json number,title,author --jq "[.[] | select(.title == \"$TITLE\") | $bot][0].number // empty")
+          if [ -n "$number" ]; then
+            gh issue view "$number" --repo "$GITHUB_REPOSITORY" --json number,body,comments --jq "{number, body, comments: [.comments[] | $bot | .body]}" > "$tmp/issue.json"
+          else echo '{}' > "$tmp/issue.json"; fi
+          node tools/understand-anything/site/hub/release-alarm.mjs --receipt "$tmp/receipt.json" --latest "$latest" --run "$tmp/run.json" --issue "$tmp/issue.json" --run-url "$run_url" > "$tmp/plan.json"
+          action=$(jq -r .action "$tmp/plan.json"); live=$(jq -r .live "$tmp/plan.json"); code=$(jq -r .errorCode "$tmp/plan.json")
+          jq -r .body "$tmp/plan.json" > "$tmp/body.md"
+          {
+            echo "### understand.oriso.org release check"
+            echo "- Live: **$live** (error code \`$code\`, latest release \`${latest:-unknown}\`)"
+            echo "- Alarm issue: ${number:-none}; action: \`$action\` (dry run: $DRY_RUN)"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$DRY_RUN" != "true" ]; then
+            case "$action" in
+              create) gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file "$tmp/body.md" ;;
+              comment) gh issue comment "$number" --repo "$GITHUB_REPOSITORY" --body-file "$tmp/body.md" ;;
+            esac
+          fi
+          if [ "$live" != "true" ]; then
+            echo "::error title=understand.oriso.org release not live::$code (installed vs latest ${latest:-unknown})"
+            [ "$DRY_RUN" = "true" ] || exit 1
+          fi
