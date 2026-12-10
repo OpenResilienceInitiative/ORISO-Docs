@@ -55,6 +55,9 @@ const COMPONENT_MAP = [
   [/<CardGroup[^>]*>/g, '<Cards>'], [/<\/CardGroup>/g, '</Cards>'],
   [/<AccordionGroup>/g, '<Accordions type="single">'], [/<\/AccordionGroup>/g, '</Accordions>'],
   [/<Frame[^>]*>/g, ''], [/<\/Frame>/g, ''],
+  // A literal <iframe> in MDX bypasses the components map, so a root-relative src would miss
+  // a preview's basePath. <SiteFrame> (components/mdx.tsx) adds the prefix.
+  [/<iframe\b/g, '<SiteFrame'],
 ];
 
 /**

@@ -84,7 +84,8 @@
               "docs/platform/overview",
               "docs/platform/install-and-run-locally",
               "docs/platform/local-development",
-              "docs/platform/architecture"
+              "docs/platform/architecture",
+              "oriso-platform/architecture/service-map"
             ]
           },
           {
