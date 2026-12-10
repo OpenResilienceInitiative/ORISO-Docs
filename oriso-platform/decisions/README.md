@@ -83,7 +83,7 @@ New decisions in this section are repository-owned records and are not part of t
 19-file import described above.
 
 - [`ADR-047-two-factor-authentication-optional-for-advice-seekers.md`](ADR-047-two-factor-authentication-optional-for-advice-seekers.md)
-  — accepted by the product owner 2026-12-10 (ORISO-Docs#322, finding 3). 2FA stays optional for advice seekers as an accepted risk; the app will recommend it after the first enquiry.
+  — accepted by the product owner 2026-12-10 (ORISO-Docs#322, finding 3). 2FA stays optional for advice seekers as an accepted risk; the app will recommend it from the next visit after the first enquiry.
 - [`ADR-048-password-sealed-recovery-key-copy-accepted-risk.md`](ADR-048-password-sealed-recovery-key-copy-accepted-risk.md)
   — accepted by the product owner 2026-12-10 (ORISO-Docs#322, finding 5). The password-sealed recovery-key copy (LOGIN_PASSWORD mode) stays; a server that captures passwords at login is an accepted risk; Träger with high protection needs choose RECOVERY_KEY for new accounts. Builds on Frontend ADR-019 (silent key backup, proposed), not on this series' ADR-019.
 
