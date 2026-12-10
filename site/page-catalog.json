@@ -707,6 +707,30 @@
       }
     },
     {
+      "id": "oriso-platform/architecture/service-map",
+      "source": "oriso-platform/architecture/service-map.mdx",
+      "route": "betrieb/architecture/service-map",
+      "aliases": [
+        "oriso-platform/architecture/service-map",
+        "oriso-platform/architecture/service-map.md",
+        "oriso-platform/architecture/service-map.mdx"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/architecture/service-map.mdx",
+          "sourceHash": "ed1a8691ef69271432677e1b39202d49e920f21275c94a8b96af29d793783131",
+          "reviewedAt": "2026-12-09"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/architecture/service-map.mdx",
+          "sourceHash": "ed1a8691ef69271432677e1b39202d49e920f21275c94a8b96af29d793783131",
+          "reviewedAt": "2026-12-09"
+        }
+      }
+    },
+    {
       "id": "oriso-platform/backup-configuration",
       "source": "oriso-platform/backup-configuration.mdx",
       "route": "betrieb/operations/backup-configuration",
@@ -1413,12 +1437,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/README.md",
-          "sourceHash": "837eb12a5dfef6816a8daaa1069efc684a82fcf2bf3e4912bf11416a49d45720",
+          "sourceHash": "b0eb4d0820c1caf557a49c497f312ddacddd246647ab83122e112486a54f1fe0",
           "reviewedAt": "2026-12-10"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/README.md",
-          "sourceHash": "837eb12a5dfef6816a8daaa1069efc684a82fcf2bf3e4912bf11416a49d45720",
+          "sourceHash": "b0eb4d0820c1caf557a49c497f312ddacddd246647ab83122e112486a54f1fe0",
           "reviewedAt": "2026-12-10"
         }
       }
