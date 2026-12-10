@@ -720,12 +720,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/architecture/service-map.mdx",
-          "sourceHash": "b00082e3f2ace620d458424a3a96f2a3d5e6e1ab9654c1d648879477d9d762fa",
+          "sourceHash": "ed1a8691ef69271432677e1b39202d49e920f21275c94a8b96af29d793783131",
           "reviewedAt": "2026-12-09"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/architecture/service-map.mdx",
-          "sourceHash": "b00082e3f2ace620d458424a3a96f2a3d5e6e1ab9654c1d648879477d9d762fa",
+          "sourceHash": "ed1a8691ef69271432677e1b39202d49e920f21275c94a8b96af29d793783131",
           "reviewedAt": "2026-12-09"
         }
       }
