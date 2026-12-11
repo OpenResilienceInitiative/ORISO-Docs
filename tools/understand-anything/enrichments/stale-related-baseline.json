@@ -1,0 +1,145 @@
+{
+  "about": "Known stale enrichment related paths (ratchet). check-enrichment-paths.mjs fails on any stale path not listed here and on any entry listed here that is no longer stale. Fix entries by updating the enrichment, then remove them; never add new ones by hand.",
+  "entries": [
+    {
+      "repository": "ORISO-Admin",
+      "owner": "concept:tenant-administration",
+      "path": "src/hooks/useTenantDataMutation.hook.ts"
+    },
+    {
+      "repository": "ORISO-Admin",
+      "owner": "concept:two-factor-authentication",
+      "path": "src/hooks/useTwoFactorSetupDeferral.hook.ts"
+    },
+    {
+      "repository": "ORISO-Admin",
+      "owner": "concept:two-factor-authentication",
+      "path": "src/utils/platformAdminTwoFactorGate.ts"
+    },
+    {
+      "repository": "ORISO-Admin",
+      "owner": "flow:platform-admin-creates-tenant",
+      "path": "src/api/tenant/addTenantData.ts"
+    },
+    {
+      "repository": "ORISO-Admin",
+      "owner": "flow:platform-admin-creates-tenant",
+      "path": "src/hooks/useTenantDataMutation.hook.ts"
+    },
+    {
+      "repository": "ORISO-AgencyService",
+      "owner": "flow:agency-deletion-purge",
+      "path": "src/main/java/de/caritas/cob/agencyservice/api/admin/validation/DeleteAgencyValidator.java"
+    },
+    {
+      "repository": "ORISO-ConsultingTypeService",
+      "owner": "concept:dpa-signing-mail",
+      "path": "src/main/java/de/caritas/cob/consultingtypeservice/api/controller/DpaSigningEmailController.java"
+    },
+    {
+      "repository": "ORISO-ConsultingTypeService",
+      "owner": "concept:dpa-signing-mail",
+      "path": "src/main/java/de/caritas/cob/consultingtypeservice/api/exception/SmtpSendException.java"
+    },
+    {
+      "repository": "ORISO-ConsultingTypeService",
+      "owner": "concept:dpa-signing-mail",
+      "path": "src/main/java/de/caritas/cob/consultingtypeservice/api/service/DpaSigningEmailService.java"
+    },
+    {
+      "repository": "ORISO-ConsultingTypeService",
+      "owner": "concept:dpa-signing-mail",
+      "path": "src/main/java/de/caritas/cob/consultingtypeservice/api/service/JakartaDpaMailTransport.java"
+    },
+    {
+      "repository": "ORISO-ConsultingTypeService",
+      "owner": "concept:tenant-context",
+      "path": "src/main/java/de/caritas/cob/consultingtypeservice/api/tenant/TenantAspect.java"
+    },
+    {
+      "repository": "ORISO-ConsultingTypeService",
+      "owner": "flow:dpa-signing-invitation",
+      "path": "src/main/java/de/caritas/cob/consultingtypeservice/api/controller/DpaSigningEmailController.java"
+    },
+    {
+      "repository": "ORISO-ConsultingTypeService",
+      "owner": "flow:dpa-signing-invitation",
+      "path": "src/main/java/de/caritas/cob/consultingtypeservice/api/exception/SmtpSendException.java"
+    },
+    {
+      "repository": "ORISO-ConsultingTypeService",
+      "owner": "flow:dpa-signing-invitation",
+      "path": "src/main/java/de/caritas/cob/consultingtypeservice/api/service/DpaMailSettings.java"
+    },
+    {
+      "repository": "ORISO-ConsultingTypeService",
+      "owner": "flow:dpa-signing-invitation",
+      "path": "src/main/java/de/caritas/cob/consultingtypeservice/api/service/DpaSigningEmailService.java"
+    },
+    {
+      "repository": "ORISO-ConsultingTypeService",
+      "owner": "flow:dpa-signing-invitation",
+      "path": "src/main/java/de/caritas/cob/consultingtypeservice/api/service/JakartaDpaMailTransport.java"
+    },
+    {
+      "repository": "ORISO-Frontend",
+      "owner": "concept:anonymous-asker-identity",
+      "path": "src/components/anonymousChat/AnonymousChat.tsx"
+    },
+    {
+      "repository": "ORISO-Frontend",
+      "owner": "concept:bookings-and-appointments",
+      "path": "src/api/apiGetAppointmentsServiceBookingEventsByUserId.ts"
+    },
+    {
+      "repository": "ORISO-Frontend",
+      "owner": "concept:bookings-and-appointments",
+      "path": "src/api/apiGetConsultantAppointments.ts"
+    },
+    {
+      "repository": "ORISO-Frontend",
+      "owner": "concept:bookings-and-appointments",
+      "path": "src/containers/bookings/booking.routes.ts"
+    },
+    {
+      "repository": "ORISO-Frontend",
+      "owner": "concept:bookings-and-appointments",
+      "path": "src/containers/bookings/components/BookingEvents/bookingEvents.tsx"
+    },
+    {
+      "repository": "ORISO-Helm",
+      "owner": "concept:keycloak-subchart-theme",
+      "path": "restore-keycloak-settings.sh"
+    },
+    {
+      "repository": "ORISO-SigNoz",
+      "owner": "concept:observability-stack",
+      "path": "DEPLOYMENT.md"
+    },
+    {
+      "repository": "ORISO-SigNoz",
+      "owner": "concept:service-monitors",
+      "path": "MONITORING-GUIDE.md"
+    },
+    {
+      "repository": "ORISO-UserService",
+      "owner": "concept:notification-and-branded-email",
+      "path": "src/main/java/de/caritas/cob/userservice/api/service/email/layout/BrandedEmailLayoutRenderer.java"
+    },
+    {
+      "repository": "ORISO-UserService",
+      "owner": "concept:statistics-and-audit",
+      "path": "src/main/java/de/caritas/cob/userservice/api/service/statistics/StatisticsService.java"
+    },
+    {
+      "repository": "ORISO-UserService",
+      "owner": "flow:anonymous-conversation",
+      "path": "src/main/java/de/caritas/cob/userservice/api/conversation/service/user/anonymous/AnonymousUserCreatorService.java"
+    },
+    {
+      "repository": "ORISO-UserService",
+      "owner": "flow:consultant-accepts-enquiry",
+      "path": "src/main/java/de/caritas/cob/userservice/api/service/statistics/event/AssignSessionStatisticsEvent.java"
+    }
+  ]
+}

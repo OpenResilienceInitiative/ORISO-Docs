@@ -1,6 +1,6 @@
 """Public activation transaction boundary; synthetic failures are not deployment evidence."""
-import unittest,tempfile,pathlib
-from activation import activate
+import unittest,tempfile,pathlib,subprocess
+from activation import activate,describe
 class ActivationTests(unittest.TestCase):
  def test_readback_failure_restores_preceding_complete_pointers_and_compose(self):
   with tempfile.TemporaryDirectory() as name:
@@ -19,3 +19,9 @@ class ActivationTests(unittest.TestCase):
    def install():current.symlink_to(new);raise ValueError('failed')
    with self.assertRaises(ValueError):activate([current],compose,root/'journal',install,lambda:None)
    self.assertFalse(current.exists());self.assertTrue(new.is_dir());self.assertEqual(compose.read_text(),'unchanged')
+ def test_failure_description_names_the_failed_command(self):
+  try:
+   try:raise subprocess.CalledProcessError(1,['bash','activate.sh'])
+   except subprocess.CalledProcessError as inner:raise ValueError('Activation rollback incomplete') from inner
+  except ValueError as error:text=describe(error)
+  self.assertEqual(text,"ValueError: Activation rollback incomplete <- command ['bash', 'activate.sh'] exited 1")
