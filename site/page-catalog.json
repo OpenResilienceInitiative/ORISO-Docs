@@ -1425,6 +1425,535 @@
       }
     },
     {
+      "id": "oriso-platform/decisions/ADR-014-amendment-2026-09-25-one-topic-per-agency-policy",
+      "source": "oriso-platform/decisions/ADR-014-amendment-2026-09-25-one-topic-per-agency-policy.md",
+      "route": "decisions/adr-014-amendment",
+      "aliases": [
+        "oriso-platform/decisions/ADR-014-amendment-2026-09-25-one-topic-per-agency-policy",
+        "oriso-platform/decisions/ADR-014-amendment-2026-09-25-one-topic-per-agency-policy.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-014-amendment-2026-09-25-one-topic-per-agency-policy.md",
+          "sourceHash": "14e117299cc86b1674d78f014795d0dd0e39051e395b12fe51b6352ff8b58e6c",
+          "reviewedAt": "2026-12-04"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-014-amendment-2026-09-25-one-topic-per-agency-policy.md",
+          "sourceHash": "14e117299cc86b1674d78f014795d0dd0e39051e395b12fe51b6352ff8b58e6c",
+          "reviewedAt": "2026-12-04"
+        }
+      }
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-027-restricted-task-identities-and-keycloak-commands",
+      "source": "oriso-platform/decisions/ADR-027-restricted-task-identities-and-keycloak-commands.md",
+      "route": "decisions/adr-027",
+      "aliases": [
+        "oriso-platform/decisions/ADR-027-restricted-task-identities-and-keycloak-commands",
+        "oriso-platform/decisions/ADR-027-restricted-task-identities-and-keycloak-commands.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-027-restricted-task-identities-and-keycloak-commands.md",
+          "sourceHash": "6ba6092bd9b52fd7a5e81ddbdcf129262ed7f6a165ff89c87b5fe405c50b4267",
+          "reviewedAt": "2026-12-04"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-027-restricted-task-identities-and-keycloak-commands.md",
+          "sourceHash": "6ba6092bd9b52fd7a5e81ddbdcf129262ed7f6a165ff89c87b5fe405c50b4267",
+          "reviewedAt": "2026-12-04"
+        }
+      }
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-028-capability-map-stays-in-hub-health-in-viewer-node-panel",
+      "source": "oriso-platform/decisions/ADR-028-capability-map-stays-in-hub-health-in-viewer-node-panel.md",
+      "route": "decisions/adr-028",
+      "aliases": [
+        "oriso-platform/decisions/ADR-028-capability-map-stays-in-hub-health-in-viewer-node-panel",
+        "oriso-platform/decisions/ADR-028-capability-map-stays-in-hub-health-in-viewer-node-panel.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-028-capability-map-stays-in-hub-health-in-viewer-node-panel.md",
+          "sourceHash": "ece79dcf0f7ecf2d844175a81db5d5387e927b8ca1945c5fd2c6a3ae9d27bbd7",
+          "reviewedAt": "2026-12-04"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-028-capability-map-stays-in-hub-health-in-viewer-node-panel.md",
+          "sourceHash": "ece79dcf0f7ecf2d844175a81db5d5387e927b8ca1945c5fd2c6a3ae9d27bbd7",
+          "reviewedAt": "2026-12-04"
+        }
+      }
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-029-direct-links-knock-first-admission-and-temporary-accounts",
+      "source": "oriso-platform/decisions/ADR-029-direct-links-knock-first-admission-and-temporary-accounts.md",
+      "route": "decisions/adr-029",
+      "aliases": [
+        "oriso-platform/decisions/ADR-029-direct-links-knock-first-admission-and-temporary-accounts",
+        "oriso-platform/decisions/ADR-029-direct-links-knock-first-admission-and-temporary-accounts.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-029-direct-links-knock-first-admission-and-temporary-accounts.md",
+          "sourceHash": "c75cd59d24a9d36142009987b915f2f81b111cb53c4e0418b4d65b259e588c6e",
+          "reviewedAt": "2026-12-04"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-029-direct-links-knock-first-admission-and-temporary-accounts.md",
+          "sourceHash": "c75cd59d24a9d36142009987b915f2f81b111cb53c4e0418b4d65b259e588c6e",
+          "reviewedAt": "2026-12-04"
+        }
+      }
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-030-activity-timeline-read-state-filters-and-preview",
+      "source": "oriso-platform/decisions/ADR-030-activity-timeline-read-state-filters-and-preview.md",
+      "route": "decisions/adr-030",
+      "aliases": [
+        "oriso-platform/decisions/ADR-030-activity-timeline-read-state-filters-and-preview",
+        "oriso-platform/decisions/ADR-030-activity-timeline-read-state-filters-and-preview.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-030-activity-timeline-read-state-filters-and-preview.md",
+          "sourceHash": "56706d33ce677a4ccc692dbc60eee3092c57fa9ece2d4c4b361deb1896778082",
+          "reviewedAt": "2026-12-10"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-030-activity-timeline-read-state-filters-and-preview.md",
+          "sourceHash": "56706d33ce677a4ccc692dbc60eee3092c57fa9ece2d4c4b361deb1896778082",
+          "reviewedAt": "2026-12-10"
+        }
+      }
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-031-production-telemetry-boundary-for-signoz",
+      "source": "oriso-platform/decisions/ADR-031-production-telemetry-boundary-for-signoz.md",
+      "route": "decisions/adr-031",
+      "aliases": [
+        "oriso-platform/decisions/ADR-031-production-telemetry-boundary-for-signoz",
+        "oriso-platform/decisions/ADR-031-production-telemetry-boundary-for-signoz.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-031-production-telemetry-boundary-for-signoz.md",
+          "sourceHash": "8fcf347c004b7a9b80f3fc468a338c3cb67bf9ca5226eb0d3cbb1791d53b8f6f",
+          "reviewedAt": "2026-12-04"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-031-production-telemetry-boundary-for-signoz.md",
+          "sourceHash": "8fcf347c004b7a9b80f3fc468a338c3cb67bf9ca5226eb0d3cbb1791d53b8f6f",
+          "reviewedAt": "2026-12-04"
+        }
+      }
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-032-counsellor-calendar-module-and-external-calendar-sync",
+      "source": "oriso-platform/decisions/ADR-032-counsellor-calendar-module-and-external-calendar-sync.md",
+      "route": "decisions/adr-032",
+      "aliases": [
+        "oriso-platform/decisions/ADR-032-counsellor-calendar-module-and-external-calendar-sync",
+        "oriso-platform/decisions/ADR-032-counsellor-calendar-module-and-external-calendar-sync.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-032-counsellor-calendar-module-and-external-calendar-sync.md",
+          "sourceHash": "1e73584e9acf93e8a09b8454e4b4199903cc4a9f234beb402259ae1e9e9cee8a",
+          "reviewedAt": "2026-12-04"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-032-counsellor-calendar-module-and-external-calendar-sync.md",
+          "sourceHash": "1e73584e9acf93e8a09b8454e4b4199903cc4a9f234beb402259ae1e9e9cee8a",
+          "reviewedAt": "2026-12-04"
+        }
+      }
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-033-direkteinladung-direct-invitation-with-optional-appointment",
+      "source": "oriso-platform/decisions/ADR-033-direkteinladung-direct-invitation-with-optional-appointment.md",
+      "route": "decisions/adr-033",
+      "aliases": [
+        "oriso-platform/decisions/ADR-033-direkteinladung-direct-invitation-with-optional-appointment",
+        "oriso-platform/decisions/ADR-033-direkteinladung-direct-invitation-with-optional-appointment.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-033-direkteinladung-direct-invitation-with-optional-appointment.md",
+          "sourceHash": "98fe4e6b0a8f144758d08ecf9620c2dc3d9389e1eb70abe176270dbaf1b9e125",
+          "reviewedAt": "2026-12-04"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-033-direkteinladung-direct-invitation-with-optional-appointment.md",
+          "sourceHash": "98fe4e6b0a8f144758d08ecf9620c2dc3d9389e1eb70abe176270dbaf1b9e125",
+          "reviewedAt": "2026-12-04"
+        }
+      }
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-034-addons-optional-services-with-their-own-ui",
+      "source": "oriso-platform/decisions/ADR-034-addons-optional-services-with-their-own-ui.md",
+      "route": "decisions/adr-034",
+      "aliases": [
+        "oriso-platform/decisions/ADR-034-addons-optional-services-with-their-own-ui",
+        "oriso-platform/decisions/ADR-034-addons-optional-services-with-their-own-ui.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-034-addons-optional-services-with-their-own-ui.md",
+          "sourceHash": "871bd3c19a3b7e079b5dc2dfb4e1aef383dff509947ea055e98852ef56eb49d9",
+          "reviewedAt": "2026-12-04"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-034-addons-optional-services-with-their-own-ui.md",
+          "sourceHash": "871bd3c19a3b7e079b5dc2dfb4e1aef383dff509947ea055e98852ef56eb49d9",
+          "reviewedAt": "2026-12-04"
+        }
+      }
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-035-read-only-statistics-reader-role",
+      "source": "oriso-platform/decisions/ADR-035-read-only-statistics-reader-role.md",
+      "route": "decisions/adr-035",
+      "aliases": [
+        "oriso-platform/decisions/ADR-035-read-only-statistics-reader-role",
+        "oriso-platform/decisions/ADR-035-read-only-statistics-reader-role.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-035-read-only-statistics-reader-role.md",
+          "sourceHash": "96ba9516b6165bccbb58dcdda14e05a1358ac60155fbb62d4673c7236f6aef5d",
+          "reviewedAt": "2026-12-09"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-035-read-only-statistics-reader-role.md",
+          "sourceHash": "96ba9516b6165bccbb58dcdda14e05a1358ac60155fbb62d4673c7236f6aef5d",
+          "reviewedAt": "2026-12-09"
+        }
+      }
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-036-configurable-conversation-modules-and-one-question-model",
+      "source": "oriso-platform/decisions/ADR-036-configurable-conversation-modules-and-one-question-model.md",
+      "route": "decisions/adr-036",
+      "aliases": [
+        "oriso-platform/decisions/ADR-036-configurable-conversation-modules-and-one-question-model",
+        "oriso-platform/decisions/ADR-036-configurable-conversation-modules-and-one-question-model.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-036-configurable-conversation-modules-and-one-question-model.md",
+          "sourceHash": "509464b979917ff714bb0351903c22c9aacb25c31f53a928bc4852b51cb54504",
+          "reviewedAt": "2026-12-04"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-036-configurable-conversation-modules-and-one-question-model.md",
+          "sourceHash": "509464b979917ff714bb0351903c22c9aacb25c31f53a928bc4852b51cb54504",
+          "reviewedAt": "2026-12-04"
+        }
+      }
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-036-delivery-plan",
+      "source": "oriso-platform/decisions/ADR-036-delivery-plan.md",
+      "route": "decisions/adr-036-delivery-plan",
+      "aliases": [
+        "oriso-platform/decisions/ADR-036-delivery-plan",
+        "oriso-platform/decisions/ADR-036-delivery-plan.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-036-delivery-plan.md",
+          "sourceHash": "8d98e6e3f75d767a441434779b5f90e1682c81f87b9a9b0541966eae41b98861",
+          "reviewedAt": "2026-12-04"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-036-delivery-plan.md",
+          "sourceHash": "8d98e6e3f75d767a441434779b5f90e1682c81f87b9a9b0541966eae41b98861",
+          "reviewedAt": "2026-12-04"
+        }
+      }
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-037-personal-display-and-colour-contract",
+      "source": "oriso-platform/decisions/ADR-037-personal-display-and-colour-contract.md",
+      "route": "decisions/adr-037",
+      "aliases": [
+        "oriso-platform/decisions/ADR-037-personal-display-and-colour-contract",
+        "oriso-platform/decisions/ADR-037-personal-display-and-colour-contract.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-037-personal-display-and-colour-contract.md",
+          "sourceHash": "e9b19641772769dd014731446d966f852df6325985e05461c05ba3b8797b00fd",
+          "reviewedAt": "2026-12-04"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-037-personal-display-and-colour-contract.md",
+          "sourceHash": "e9b19641772769dd014731446d966f852df6325985e05461c05ba3b8797b00fd",
+          "reviewedAt": "2026-12-04"
+        }
+      }
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-038-one-user-id-rule-for-all-advice-seekers",
+      "source": "oriso-platform/decisions/ADR-038-one-user-id-rule-for-all-advice-seekers.md",
+      "route": "decisions/adr-038",
+      "aliases": [
+        "oriso-platform/decisions/ADR-038-one-user-id-rule-for-all-advice-seekers",
+        "oriso-platform/decisions/ADR-038-one-user-id-rule-for-all-advice-seekers.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-038-one-user-id-rule-for-all-advice-seekers.md",
+          "sourceHash": "5293acb22fac3e008ec27ae43fa3282d4d0655f20f2b67f3fc488460917389ec",
+          "reviewedAt": "2026-12-10"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-038-one-user-id-rule-for-all-advice-seekers.md",
+          "sourceHash": "5293acb22fac3e008ec27ae43fa3282d4d0655f20f2b67f3fc488460917389ec",
+          "reviewedAt": "2026-12-10"
+        }
+      }
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-039-one-name-for-the-advice-seeker",
+      "source": "oriso-platform/decisions/ADR-039-one-name-for-the-advice-seeker.md",
+      "route": "decisions/adr-039",
+      "aliases": [
+        "oriso-platform/decisions/ADR-039-one-name-for-the-advice-seeker",
+        "oriso-platform/decisions/ADR-039-one-name-for-the-advice-seeker.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-039-one-name-for-the-advice-seeker.md",
+          "sourceHash": "5696277adc062f6192df5013f973ef676197e5babbcff17688a7be61536b8de4",
+          "reviewedAt": "2026-12-10"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-039-one-name-for-the-advice-seeker.md",
+          "sourceHash": "5696277adc062f6192df5013f973ef676197e5babbcff17688a7be61536b8de4",
+          "reviewedAt": "2026-12-10"
+        }
+      }
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-041-generated-display-name-and-user-id-for-every-advice-seeker",
+      "source": "oriso-platform/decisions/ADR-041-generated-display-name-and-user-id-for-every-advice-seeker.md",
+      "route": "decisions/adr-041",
+      "aliases": [
+        "oriso-platform/decisions/ADR-041-generated-display-name-and-user-id-for-every-advice-seeker",
+        "oriso-platform/decisions/ADR-041-generated-display-name-and-user-id-for-every-advice-seeker.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-041-generated-display-name-and-user-id-for-every-advice-seeker.md",
+          "sourceHash": "22339470abe4faba2e430a7589abcd219040bdcb941df61a432642d242be45a2",
+          "reviewedAt": "2026-12-10"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-041-generated-display-name-and-user-id-for-every-advice-seeker.md",
+          "sourceHash": "22339470abe4faba2e430a7589abcd219040bdcb941df61a432642d242be45a2",
+          "reviewedAt": "2026-12-10"
+        }
+      }
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-042-appointment-data-retention-and-field-encryption",
+      "source": "oriso-platform/decisions/ADR-042-appointment-data-retention-and-field-encryption.md",
+      "route": "decisions/adr-042",
+      "aliases": [
+        "oriso-platform/decisions/ADR-042-appointment-data-retention-and-field-encryption",
+        "oriso-platform/decisions/ADR-042-appointment-data-retention-and-field-encryption.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-042-appointment-data-retention-and-field-encryption.md",
+          "sourceHash": "f42fa7f79d3cf89cc8c95cc1f445bb0cf01d83903c4db42fc95ca4a793f87222",
+          "reviewedAt": "2026-12-07"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-042-appointment-data-retention-and-field-encryption.md",
+          "sourceHash": "f42fa7f79d3cf89cc8c95cc1f445bb0cf01d83903c4db42fc95ca4a793f87222",
+          "reviewedAt": "2026-12-07"
+        }
+      }
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-043-live-chat-queue-presence-and-one-running-chat-per-counsellor",
+      "source": "oriso-platform/decisions/ADR-043-live-chat-queue-presence-and-one-running-chat-per-counsellor.md",
+      "route": "decisions/adr-043",
+      "aliases": [
+        "oriso-platform/decisions/ADR-043-live-chat-queue-presence-and-one-running-chat-per-counsellor",
+        "oriso-platform/decisions/ADR-043-live-chat-queue-presence-and-one-running-chat-per-counsellor.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-043-live-chat-queue-presence-and-one-running-chat-per-counsellor.md",
+          "sourceHash": "d0a7d38656c5afda3f06509986cf940f474359c4a0e6f2318df9578fcdb0c6f1",
+          "reviewedAt": "2026-12-09"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-043-live-chat-queue-presence-and-one-running-chat-per-counsellor.md",
+          "sourceHash": "d0a7d38656c5afda3f06509986cf940f474359c4a0e6f2318df9578fcdb0c6f1",
+          "reviewedAt": "2026-12-09"
+        }
+      }
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours",
+      "source": "oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md",
+      "route": "decisions/adr-044",
+      "aliases": [
+        "oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours",
+        "oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md",
+          "sourceHash": "81fa6657dd8416869b2f559a91812bad017b062022eb0ca887181a0b5df4c94d",
+          "reviewedAt": "2026-12-09"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md",
+          "sourceHash": "81fa6657dd8416869b2f559a91812bad017b062022eb0ca887181a0b5df4c94d",
+          "reviewedAt": "2026-12-09"
+        }
+      }
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor",
+      "source": "oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md",
+      "route": "decisions/adr-045",
+      "aliases": [
+        "oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor",
+        "oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md",
+          "sourceHash": "9347fa1cd0780a2a2993de95c344cfbd98e7f6fef6cdaf9b69eb7f0fe2b378f9",
+          "reviewedAt": "2026-12-09"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md",
+          "sourceHash": "9347fa1cd0780a2a2993de95c344cfbd98e7f6fef6cdaf9b69eb7f0fe2b378f9",
+          "reviewedAt": "2026-12-09"
+        }
+      }
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-046-practice-area-real-screens-in-memory-backend-default-deny-network",
+      "source": "oriso-platform/decisions/ADR-046-practice-area-real-screens-in-memory-backend-default-deny-network.md",
+      "route": "decisions/adr-046",
+      "aliases": [
+        "oriso-platform/decisions/ADR-046-practice-area-real-screens-in-memory-backend-default-deny-network",
+        "oriso-platform/decisions/ADR-046-practice-area-real-screens-in-memory-backend-default-deny-network.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-046-practice-area-real-screens-in-memory-backend-default-deny-network.md",
+          "sourceHash": "92de4ddc3ff356e8704c383fb3453e8de99103f3bc0e1194ddcc7ed072c21007",
+          "reviewedAt": "2026-12-09"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-046-practice-area-real-screens-in-memory-backend-default-deny-network.md",
+          "sourceHash": "92de4ddc3ff356e8704c383fb3453e8de99103f3bc0e1194ddcc7ed072c21007",
+          "reviewedAt": "2026-12-09"
+        }
+      }
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-047-two-factor-authentication-optional-for-advice-seekers",
+      "source": "oriso-platform/decisions/ADR-047-two-factor-authentication-optional-for-advice-seekers.md",
+      "route": "decisions/adr-047",
+      "aliases": [
+        "oriso-platform/decisions/ADR-047-two-factor-authentication-optional-for-advice-seekers",
+        "oriso-platform/decisions/ADR-047-two-factor-authentication-optional-for-advice-seekers.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-047-two-factor-authentication-optional-for-advice-seekers.md",
+          "sourceHash": "63a0bc80a5da31767fdc62710e00a36f5ce34771fd67de304b965763876fc91e",
+          "reviewedAt": "2026-12-11"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-047-two-factor-authentication-optional-for-advice-seekers.md",
+          "sourceHash": "63a0bc80a5da31767fdc62710e00a36f5ce34771fd67de304b965763876fc91e",
+          "reviewedAt": "2026-12-11"
+        }
+      }
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk",
+      "source": "oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk.md",
+      "route": "decisions/adr-048",
+      "aliases": [
+        "oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk",
+        "oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk.md",
+          "sourceHash": "56bec18aaa2a79b92fe2437759a8a06de98a67addc02c06c668a66c463d6bc62",
+          "reviewedAt": "2026-12-11"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk.md",
+          "sourceHash": "56bec18aaa2a79b92fe2437759a8a06de98a67addc02c06c668a66c463d6bc62",
+          "reviewedAt": "2026-12-11"
+        }
+      }
+    },
+    {
       "id": "oriso-platform/decisions/README",
       "source": "oriso-platform/decisions/README.md",
       "route": "decisions",
