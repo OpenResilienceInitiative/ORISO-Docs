@@ -1,0 +1,82 @@
+# ADR-049: Eine Archiv-Pipeline, einstellbare Löschregeln und ein einheitliches Protokollmuster
+
+- **Status:** Angenommen durch den Product Owner. Entscheidungen D1–D4 am 2026-12-11 ([Runde 1](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2926#issuecomment-7620835592)); Entscheidungen D5–D8 am selben Tag ([Runde 2](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2926#issuecomment-7621869972)), übermittelt durch die koordinierende Sitzung. Die Werte der Voreinstellungen (D7) sind Vorschläge und warten auf die rechtliche Prüfung.
+- **Datum:** 2026-12-11
+- **Entscheidungsverantwortlich:** Frank Gerhardt (Product Owner)
+- **Ändert:** [ADR-044](ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md) Entscheidungen 2 und 3 (die festen 48 Stunden werden zum Live-Chat-Wert aus D7, Voreinstellung 48 h; der Dialog für Gäste zeigt den eingestellten Wert). ADR-044 Entscheidung 8 bleibt bestehen.
+- **Bezug:** [ADR-044](ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md) (Live-Chat 48 h), [ADR-016](ADR-016-team-besprechung-side-room-hard-close-at-accept.md) (Archiv der Teambesprechung), [ADR-029 §4](ADR-029-direct-links-knock-first-admission-and-temporary-accounts.md) (Lebensdauer temporärer Konten), [ADR-042](ADR-042-appointment-data-retention-and-field-encryption.md) (Aufbewahrung von Terminen), DSFA §6.18
+- **Issues und PRs:** [ORISO-Frontend#2974](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2974) (Sicherheitsfenster, Kundenanforderung vom 10. Dez.), [ORISO-Admin#1368](https://github.com/OpenResilienceInitiative/ORISO-Admin/issues/1368) (Protokoll-Tabs), [ORISO-Admin#1367](https://github.com/OpenResilienceInitiative/ORISO-Admin/issues/1367) (Änderungsverlauf), [ORISO-Frontend#2469](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2469) und [ORISO-Admin#1754](https://github.com/OpenResilienceInitiative/ORISO-Admin/issues/1754) (Anmeldung), Plan in [ORISO-Frontend#2926](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2926#issuecomment-7623290669)
+
+## In einfachen Worten
+
+In ORISO wird nichts mehr direkt gelöscht. Jede Löschung legt das Gespräch zuerst ins Archiv. Dort kann es nur gelesen werden und trägt ein Löschdatum. Ein einziger Job löscht es von dort und schreibt das Löschprotokoll. Löscht eine ratsuchende Person ihr Konto oder einen einzelnen Chat, kann die beratende Person ihn noch für eine einstellbare Zeit lesen (standardmäßig 14 Tage). So kann sie den Fall außerhalb von ORISO dokumentieren. Die ratsuchende Person erfährt die genaue Zeit, bevor sie bestätigt.
+
+Alle Löschregeln stehen in einer Karte „Löschen“ in den globalen Einstellungen, gegliedert in Konten, Chats nach Art, Archiv und Anmeldung. Zwei Voreinstellungen („DSGVO-konform“, „KDG-konform“) setzen alle Werte auf einmal, und jeder Wert lässt sich danach von Hand ändern. Jeder Wert zeigt, seit wann er gilt und wen eine Änderung betrifft. Jede Änderung wird protokolliert. Alle Protokoll-Tabs haben dieselbe Filterleiste und dieselben Spalten.
+
+## Kontext
+
+- Der Kunde (Daniel, 10. Dez. 2026, Staging) hat ein Konto einer ratsuchenden Person gelöscht. Der Chat der beratenden Person verschwand sofort, übrig blieb nur „Dieser Chat wurde gelöscht“ mit einer Schaltfläche „Archivieren“.
+- Die Ursache liegt im Frontend, nicht im Backend. `DELETE /users/account` startet bereits ein Lesefenster (`deletion.readOnlyWindow.hours`, Standard 48, `READ_ONLY_SAFEGUARD`), und die Sitzungen bleiben bis zur nächtlichen endgültigen Löschung bestehen. Das Frontend blendet jede Sitzung aus, deren `user.deleted` wahr ist. Der Schreibschutz wird nirgends durchgesetzt: Die beratende Person bleibt im Matrix-Raum und könnte weiter schreiben.
+- `DELETE /users/sessions/{id}` löscht einen einzelnen Chat sofort, ohne Fenster und ohne Archivschritt. Heute ruft keine Oberfläche für Ratsuchende diesen Endpunkt auf.
+- Das Fenster ist eine Umgebungsvariable. Die übrigen Löschwerte sind auf vier Karten und zwei Dienste (UserService, TenantService) verteilt. Nur die Sitzungsrichtlinie und die Statistik-Einstellungen haben einen Änderungsverlauf. Auf einer Karte gilt „nur für neu angelegte Personen“, auf der nächsten eine andere Regel.
+- Die Protokoll-Tabs unterscheiden sich: Nur Add-ons hat Datums- und Trägerfilter. Fallübergaben lief auf der antd-Tabelle und zeigt Logins, wo ein Anzeigename fehlt.
+
+## Entscheidung
+
+**D1 – Lesefenster, nachdem eine ratsuchende Person gelöscht hat.** Das Fenster ist von 1 Minute bis 30 Tage einstellbar. Es gilt gleich für das Löschen des Kontos und für das Löschen eines einzelnen Chats. Während des Fensters kann die beratende Person lesen, aber nicht schreiben, bearbeiten oder antworten. Sie erhält einen Hinweis mit dem Enddatum. Die ratsuchende Person sieht das wirksame Fenster vor und nach dem Bestätigen in einem Standarddialog (`M3Dialog`) („in 1 Minute“, „nach 14 Tagen“).
+
+**D2 – Wen eine Änderung betrifft.** Eine Änderung an einer Einstellung, die Beratende, Admins oder andere Mitarbeitende betrifft, gilt sofort für alle. Eine Änderung an einer Einstellung, die Ratsuchende betrifft, gilt nur für das, was nach dem Speichern beginnt (neue Konten, neue Gespräche, neue Löschungen). Was bereits läuft, behält seinen Wert. Jeder Wert zeigt „Gilt seit … · sofort für Beratende“ oder „Gilt seit … · für neue Ratsuchende“. Für Zusagen von vor dieser Entscheidung gibt es keinen Sonderfall: Es zählt der eingestellte Wert der Chat-Art, und der Dialog zeigt ihn an.
+
+**D3 – Wiederherstellen aus dem Archiv.** Die zugewiesene beratende Person und die ratsuchende Person dürfen ein Gespräch aus dem Archiv zurückholen, solange das Konto der ratsuchenden Person besteht. Einen Chat, den die ratsuchende Person gelöscht hat, kann nur sie selbst zurücknehmen, und nur während des Fensters; die beratende Person kann ihn lesen, aber nicht wiederherstellen. Ist das Konto gelöscht, kann niemand das Gespräch wiederherstellen; der Versuch zeigt einen Fehlerdialog. Live-Chats behalten ADR-044 Entscheidung 8: Die beratende Person darf einen beendeten Live-Chat weiterhin aus dem Archiv holen, obwohl das Gastkonto schon gelöscht ist; er bleibt beendet und schreibgeschützt, und sein Löschdatum verschiebt sich nicht. Jedes andere Gespräch folgt **„Wiederherstellen setzt die Frist zurück“** (Frank, 11. Dez. 2026: „Beginnt neu“, wie es #1879 für das Archiv bereits tut): Das Wiederherstellen löscht das Löschdatum, und wird das Gespräch später erneut archiviert oder gelöscht, beginnt das volle Fenster ab diesem neuen Zeitpunkt, nicht ab dem Ende des ersten.
+
+**D4 – Wer welches Protokoll sieht.** Die Plattform-Admin sieht jedes Protokoll. Eine Träger-Admin sieht Fallübergaben, Fallteilung, Inaktivität, Add-ons und Einstellungsänderungen für den eigenen Träger. Eine Beratungsstellen-Admin sieht Fallübergaben und Fallteilung für die eigenen Beratungsstellen. Das Löschprotokoll ist nur für Plattform-Admins. Alle Admin-Rollen können die globalen Einstellungen und ihren Änderungsverlauf lesen, damit sie die Regeln ihrer bzw. ihrem Datenschutzbeauftragten zeigen können.
+
+**D5 – Anmeldezeile für Admins.** Die Anmeldeeinstellungen erhalten neben Ratsuchenden und Beratenden eine dritte Gruppe „Admins“. Sie hat eine eigene Leerlaufzeit (Standard 30 Minuten). „Angemeldet bleiben“ ist standardmäßig aus und erlaubt eingeschaltet 1–30 Tage.
+
+**D6 – „Angemeldet bleiben“ widerrufen.** Ausschalten oder ein niedrigeres Maximum beendet längere Anmeldungen bei Beratenden und Admins sofort. Ratsuchende behalten ihre laufende Anmeldung, bis sie endet (D2).
+
+**D7 – Werte je Chat-Art, mit Voreinstellungen.** Lesefenster und Aufbewahrung werden je Chat-Art eingestellt: Mail Beratung, Live Chat (Voreinstellung 48 h), Gesprächskreis und Interne Gruppenchats. Jede hat ein eigenes Feld mit vorausgewähltem Wert. Zwei Voreinstellungen setzen alle Werte auf einmal, und jeder Wert bleibt danach änderbar:
+
+| Einstellung | DSGVO-konform | KDG-konform |
+|---|---|---|
+| Inaktive Konten: Ratsuchende / Beratende / andere Mitarbeitende | 12 / 12 / 12 Monate | 6 / 6 / 6 Monate |
+| Registriert, nie geschrieben | 24 h | 24 h |
+| Temporäre Gastkonten: nach dem Gespräch / höchstens / Chat ohne Aktivität | 15 min / 24 h / 30 Tage | 5 min / 12 h / 14 Tage |
+| Mail Beratung: Lesefenster nach dem Löschen / archiviertes Gespräch löschen nach | 14 Tage / 12 Monate | 7 Tage / 6 Monate |
+| Live Chat: löschen nach dem Ende | 48 h | 24 h |
+| Gesprächskreis: löschen nach dem letzten Termin / Lesefenster | 30 Tage / 14 Tage | 14 Tage / 7 Tage |
+| Interne Gruppenchats: archivierte Besprechung löschen nach | 90 Tage | 30 Tage |
+| Hinweis „Gelöschte:r Ratsuchende:r“ | 30 Tage | 14 Tage |
+| Abmeldung nach Inaktivität: Ratsuchende / Beratende / Admins | 30 / 30 / 30 min | 15 / 15 / 15 min |
+| „Angemeldet bleiben“: Ratsuchende / Beratende / Admins | an, 30 Tage / an, 30 Tage / aus | an, 7 Tage / aus / aus |
+
+Diese Werte sind Vorschläge. Die bzw. der Datenschutzbeauftragte und die Caritas prüfen sie, bevor eine Umgebung mit Daten echter Personen eine Voreinstellung nutzt.
+
+**D8 – Aufbau.** Die globalen Einstellungen erhalten eine große Karte „Löschen“ nach dem Muster der Seite Funktionszugriff (`TileSections`): Abschnitte Konten, Chats nach Art, Archiv und Anmeldung, jede Unterkarte mit einer verständlichen Beschreibung, ihrem Wert, ihrer D2-Angabe und einem Link zu Details und Verlauf. Nur Storybook-Komponenten.
+
+**Archivprinzip (aus der Anforderung, Teil jeder Entscheidung oben).** Jede Löschung läuft über das Archiv, auch mit einem Fenster von einer Minute. Im Archiv ist das Gespräch für alle schreibgeschützt. Ein einziger Job löscht aus dem Archiv, wenn das Datum fällig ist, und schreibt das Löschprotokoll.
+
+**Protokollmuster.** Jeder Protokoll-Tab nutzt dieselbe Filterleiste (Von/Bis, Träger, Beratungsstelle, Art, Zurücksetzen), die Storybook-`DataTable` und, wo sinnvoll, dieselben Spalten: Zeit, Träger, Beratungsstelle, wer, betroffene Person, Änderung. Personen erscheinen mit Anzeigenamen, nie mit Login oder E-Mail. Jede Änderung an einer globalen Einstellung wird mit wer, wann und alt → neu protokolliert. Fallübergaben und Fallteilung bleiben getrennte Tabs: Der erste protokolliert Übergabeanfragen je Fall, der zweite die Änderung des Fallteilungsmodells einer Beratungsstelle.
+
+## Betrachtete Optionen
+
+- **D1:** standardmäßig 48 Stunden (verworfen: zu kurz für die Dokumentation), oder verschiedene Fenster für Konto- und Chat-Löschung (verworfen: schwerer zu erklären).
+- **D2:** „nur neu angelegte Personen“ für alles (verworfen: eine Änderung braucht Monate, bis sie wirkt); alle sofort (verworfen: bricht, was Ratsuchenden zugesagt wurde).
+- **D3:** nur die beratende Person stellt wieder her (verworfen: würde den Löschwunsch der ratsuchenden Person übergehen); niemand stellt wieder her (verworfen: kein Rückgängigmachen nach einem Fehler).
+- **D6:** sofort für jede Gruppe (für Ratsuchende nach D2 verworfen); nie für laufende Anmeldungen (verworfen: ein Sicherheitsschalter muss wirken).
+- **D7:** ein Fenster für jede Chat-Art (verworfen: der Product Owner will jede Art einzeln einstellen können).
+
+## Folgen
+
+- Die Daten der ratsuchenden Person bleiben länger als heute (standardmäßig 14 Tage statt 48 Stunden). DSFA §6.18 und der Löschdialog ändern sich mit der Umsetzung.
+- Der Schreibschutz während des Fensters wird in Matrix durchgesetzt (Power Levels), nicht nur in der Oberfläche.
+- Das Löschen eines einzelnen Chats wird für die ratsuchende Person während des Fensters umkehrbar.
+- Werte wandern aus Umgebungsvariablen in gespeicherte Einstellungen mit Verlauf; die Dienste lesen sie zur Laufzeit.
+- Der Widerruf von „Angemeldet bleiben“ braucht Keycloak, um Sitzungen je Gruppe zu beenden, und die Realm-Grenzen müssen den höchsten eingestellten Wert erlauben.
+
+## Wie wir es prüfen
+
+- UserService: Tests für Beginn und Ende des Fensters je Chat-Art, durchgesetzten Schreibschutz (kein Senden, kein Bearbeiten), Löschen nur aus dem Archiv, Rücknahme durch die ratsuchende Person, das volle Fenster erneut nach einer Wiederherstellung und einer neuen Löschung, `409` beim Wiederherstellen nach Kontolöschung, den D2-Stand und das Änderungsprotokoll.
+- Frontend: Stories für die Leseansicht der beratenden Person mit Enddatum, die Dialoge der ratsuchenden Person mit dem wirksamen Fenster und den Fehlerdialog beim Wiederherstellen.
+- Admin: Stories für die Karte „Löschen“ (Voreinstellungen, D2-Angaben, nur lesend für Nicht-Plattform-Admins) und für jeden Protokoll-Tab mit der gemeinsamen Filterleiste.
+- Auf Dev: Eine ratsuchende Person löscht ihr Konto mit einem Fenster von 1 Minute. Die beratende Person liest den Chat, kann nicht schreiben und sieht ihn nach dem Fenster verschwinden.

@@ -1851,13 +1851,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md",
-          "sourceHash": "81fa6657dd8416869b2f559a91812bad017b062022eb0ca887181a0b5df4c94d",
-          "reviewedAt": "2026-12-09"
+          "sourceHash": "d73a1b874143689579686b8d211fa834f250f2dd307dafb606614e0f37b10041",
+          "reviewedAt": "2026-12-11"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md",
-          "sourceHash": "81fa6657dd8416869b2f559a91812bad017b062022eb0ca887181a0b5df4c94d",
-          "reviewedAt": "2026-12-09"
+          "sourceHash": "d73a1b874143689579686b8d211fa834f250f2dd307dafb606614e0f37b10041",
+          "reviewedAt": "2026-12-11"
         }
       }
     },
@@ -1949,6 +1949,29 @@
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk.md",
           "sourceHash": "56bec18aaa2a79b92fe2437759a8a06de98a67addc02c06c668a66c463d6bc62",
+          "reviewedAt": "2026-12-11"
+        }
+      }
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern",
+      "source": "oriso-platform/decisions/ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern.md",
+      "route": "decisions/adr-049",
+      "aliases": [
+        "oriso-platform/decisions/ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern",
+        "oriso-platform/decisions/ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern.md",
+          "sourceHash": "51f9657279a3831a95abd4260b1c7ef2f8fd434aaf0c989bcd0cea2761ba4fe2",
+          "reviewedAt": "2026-12-11"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern.md",
+          "sourceHash": "51f9657279a3831a95abd4260b1c7ef2f8fd434aaf0c989bcd0cea2761ba4fe2",
           "reviewedAt": "2026-12-11"
         }
       }
