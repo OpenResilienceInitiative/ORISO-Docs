@@ -16,6 +16,8 @@ import {
   validateSummaryFile,
 } from "./lib/summary-coverage.mjs";
 import { existsSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { staleRelatedPaths, treeExists } from "./lib/enrichment-paths.mjs";
 
 const CORE =
   process.env.UA_CORE ??
@@ -279,6 +281,23 @@ if (walkthroughs.nodes.length) {
   ];
 }
 graph.metadata ??= {};
+// Stale-enrichment evidence: related paths that no longer exist in the analysed source. The
+// gate itself is check-enrichment-paths.mjs (CI); here the release graph records and prints them.
+// Best effort: this is evidence only, so a build image without git must not fail the release.
+if (process.env.UA_SOURCE_ROOT && existsSync(`${process.env.UA_SOURCE_ROOT}/.git`)) {
+  try {
+    const files = execFileSync("git", ["-c", "core.quotePath=false", "-C", process.env.UA_SOURCE_ROOT, "ls-files"], {
+      encoding: "utf8",
+      maxBuffer: 64 << 20,
+    }).split("\n").filter(Boolean);
+    const stale = staleRelatedPaths(enr, treeExists(files));
+    graph.metadata.staleEnrichmentPaths = stale;
+    for (const { owner, path } of stale)
+      console.warn(`STALE enrichment related path: ${owner} -> ${path}`);
+  } catch (error) {
+    console.warn(`Stale enrichment check skipped: ${error.message}`);
+  }
+}
 graph.metadata.semanticCoverage = {
   sourceCurrent: 0,
   stale: 0,

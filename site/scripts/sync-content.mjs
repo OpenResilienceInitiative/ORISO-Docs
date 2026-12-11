@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, existsSync
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { makeLinkRewriter } from './catalog/link-rewriter.mjs';
-import { buildPageIndex, mergeCatalog, sourceHash, validateFullCurrent, sectionAliases } from './page-catalog.mjs';
+import { buildPageIndex, mergeCatalog, sourceHash, validateFullCurrent, validateDecisionsCatalogued, decisionSourcePattern, sectionAliases } from './page-catalog.mjs';
 import { sourceEvidence } from './catalog/source-evidence.mjs';
 import { nginxRedirectMap } from './catalog/redirect-map.mjs';
 import { parse as parseYaml } from 'yaml';
@@ -182,6 +182,7 @@ function syncCatalogDocs() {
   const catalogPath = join(site, 'page-catalog.json');
   const editorialCatalog = JSON.parse(readUtf8(catalogPath));
   const catalog = mergeCatalog(editorialCatalog, generatedPages);
+  validateDecisionsCatalogued(editorialCatalog, readdirSync(SRC_ADR));
   const cfg = JSON.parse(readUtf8(join(repo, 'docs.json')));
   const lifecycle = new Map();
   for (const tab of cfg.navigation.tabs) for (const group of tab.groups ?? [])
@@ -306,7 +307,7 @@ function syncCatalogDocs() {
 // Die DSFA lebt als eigenständiges Dokument auf understand.oriso.org/legal/dsfa/ und wird
 // hier bewusst NICHT gerendert — diese Site trägt die Entwickler- und Produktdokumentation.
 rmSync(join(OUT_DOCS, 'legal'), { recursive: true, force: true });
-const adrCount = readdirSync(SRC_ADR).filter(name => /^ADR-\d{3}-.*\.md$/.test(name)).length;
+const adrCount = readdirSync(SRC_ADR).filter(name => decisionSourcePattern.test(name)).length;
 syncCatalogDocs();
 const assets = copyDocsAssets();
 
