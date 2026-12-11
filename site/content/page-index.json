@@ -2504,8 +2504,8 @@
           "sectionAliases": {}
         }
       },
-      "sourceRevision": null,
-      "sourceState": "working-copy",
+      "sourceRevision": "50391200db01479d919a9bb480f4ed6a4118edf7",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
@@ -4928,8 +4928,8 @@
           }
         }
       },
-      "sourceRevision": "a77db3a9da0a77ae52a9b2a2a0a15469be699c53",
-      "sourceState": "working-copy",
+      "sourceRevision": "3ca16612e0567adfd9540a1014fbb60ec7e17ec2",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
@@ -4975,8 +4975,8 @@
           }
         }
       },
-      "sourceRevision": null,
-      "sourceState": "working-copy",
+      "sourceRevision": "1be0c6d0319fe69dc2a0c35d6f9a5c12b7f98bb2",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
@@ -5025,8 +5025,8 @@
           }
         }
       },
-      "sourceRevision": null,
-      "sourceState": "working-copy",
+      "sourceRevision": "1be0c6d0319fe69dc2a0c35d6f9a5c12b7f98bb2",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
@@ -5301,6 +5301,112 @@
       "factsStatus": "source-only"
     },
     {
+      "id": "oriso-platform/decisions/ADR-047-two-factor-authentication-optional-for-advice-seekers",
+      "route": "decisions/adr-047",
+      "aliases": [
+        "oriso-platform/decisions/ADR-047-two-factor-authentication-optional-for-advice-seekers",
+        "oriso-platform/decisions/ADR-047-two-factor-authentication-optional-for-advice-seekers.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "source": "oriso-platform/decisions/ADR-047-two-factor-authentication-optional-for-advice-seekers.md",
+      "sourceHash": "63a0bc80a5da31767fdc62710e00a36f5ce34771fd67de304b965763876fc91e",
+      "locales": {
+        "de": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-047-two-factor-authentication-stays-optional-for-advice-seekers-accepted-risk": "adr-047-two-factor-authentication-stays-optional-for-advice-seekers-accepted-risk",
+            "adr-047-die-zwei-faktor-anmeldung-bleibt-für-ratsuchende-freiwillig-akzeptiertes-risiko": "adr-047-two-factor-authentication-stays-optional-for-advice-seekers-accepted-risk",
+            "in-plain-words": "in-plain-words",
+            "in-einfachen-worten": "in-plain-words",
+            "context": "context",
+            "kontext": "context",
+            "decision": "decision",
+            "entscheidung": "decision",
+            "accepted-risk": "accepted-risk",
+            "akzeptiertes-risiko": "accepted-risk",
+            "considered-options": "considered-options",
+            "erwogene-optionen": "considered-options",
+            "consequences": "consequences",
+            "folgen": "consequences",
+            "follow-up": "follow-up",
+            "folgeaufgaben": "follow-up"
+          }
+        },
+        "en": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-047-two-factor-authentication-stays-optional-for-advice-seekers-accepted-risk": "adr-047-two-factor-authentication-stays-optional-for-advice-seekers-accepted-risk",
+            "in-plain-words": "in-plain-words",
+            "context": "context",
+            "decision": "decision",
+            "accepted-risk": "accepted-risk",
+            "considered-options": "considered-options",
+            "consequences": "consequences",
+            "follow-up": "follow-up"
+          }
+        }
+      },
+      "sourceRevision": "ee4ca8d475e55330e6ec59ad73fd916cbb222da4",
+      "sourceState": "committed",
+      "factsStatus": "source-only"
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk",
+      "route": "decisions/adr-048",
+      "aliases": [
+        "oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk",
+        "oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "source": "oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk.md",
+      "sourceHash": "56bec18aaa2a79b92fe2437759a8a06de98a67addc02c06c668a66c463d6bc62",
+      "locales": {
+        "de": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-048-password-sealed-copy-of-the-recovery-key-on-the-server-accepted-risk": "adr-048-password-sealed-copy-of-the-recovery-key-on-the-server-accepted-risk",
+            "adr-048-mit-dem-passwort-versiegelte-kopie-des-wiederherstellungsschlüssels-auf-dem-server-akzeptiertes-risiko": "adr-048-password-sealed-copy-of-the-recovery-key-on-the-server-accepted-risk",
+            "in-plain-words": "in-plain-words",
+            "in-einfachen-worten": "in-plain-words",
+            "context": "context",
+            "kontext": "context",
+            "decision": "decision",
+            "entscheidung": "decision",
+            "accepted-risks": "accepted-risks",
+            "akzeptierte-risiken": "accepted-risks",
+            "considered-options": "considered-options",
+            "erwogene-optionen": "considered-options",
+            "consequences": "consequences",
+            "folgen": "consequences",
+            "follow-up": "follow-up",
+            "folgeaufgaben": "follow-up"
+          }
+        },
+        "en": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-048-password-sealed-copy-of-the-recovery-key-on-the-server-accepted-risk": "adr-048-password-sealed-copy-of-the-recovery-key-on-the-server-accepted-risk",
+            "in-plain-words": "in-plain-words",
+            "context": "context",
+            "decision": "decision",
+            "accepted-risks": "accepted-risks",
+            "considered-options": "considered-options",
+            "consequences": "consequences",
+            "follow-up": "follow-up"
+          }
+        }
+      },
+      "sourceRevision": "9ba798c2f0899715e504c0f009f4728d216133ba",
+      "sourceState": "committed",
+      "factsStatus": "source-only"
+    },
+    {
       "id": "oriso-platform/decisions/README",
       "route": "decisions",
       "aliases": [
@@ -5310,7 +5416,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/README.md",
-      "sourceHash": "52befc069acead5e4726ddfbff46a159b7b6784bcb5a5249ba6beb5a4057c2be",
+      "sourceHash": "b0eb4d0820c1caf557a49c497f312ddacddd246647ab83122e112486a54f1fe0",
       "locales": {
         "de": {
           "available": true,
@@ -5337,8 +5443,8 @@
           }
         }
       },
-      "sourceRevision": "bbb8f3a3315313287cb18a4823478ad69e5faea1",
-      "sourceState": "working-copy",
+      "sourceRevision": "b379eb23fadfec18b0820dc07dbde20c9aa56eaa",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
@@ -8532,8 +8638,8 @@
     }
   ],
   "coverage": {
-    "currentPages": 102,
-    "completePairs": 102,
+    "currentPages": 104,
+    "completePairs": 104,
     "missing": [],
     "stale": []
   }

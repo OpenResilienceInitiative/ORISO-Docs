@@ -1908,6 +1908,52 @@
       }
     },
     {
+      "id": "oriso-platform/decisions/ADR-047-two-factor-authentication-optional-for-advice-seekers",
+      "source": "oriso-platform/decisions/ADR-047-two-factor-authentication-optional-for-advice-seekers.md",
+      "route": "decisions/adr-047",
+      "aliases": [
+        "oriso-platform/decisions/ADR-047-two-factor-authentication-optional-for-advice-seekers",
+        "oriso-platform/decisions/ADR-047-two-factor-authentication-optional-for-advice-seekers.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-047-two-factor-authentication-optional-for-advice-seekers.md",
+          "sourceHash": "63a0bc80a5da31767fdc62710e00a36f5ce34771fd67de304b965763876fc91e",
+          "reviewedAt": "2026-12-11"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-047-two-factor-authentication-optional-for-advice-seekers.md",
+          "sourceHash": "63a0bc80a5da31767fdc62710e00a36f5ce34771fd67de304b965763876fc91e",
+          "reviewedAt": "2026-12-11"
+        }
+      }
+    },
+    {
+      "id": "oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk",
+      "source": "oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk.md",
+      "route": "decisions/adr-048",
+      "aliases": [
+        "oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk",
+        "oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk.md",
+          "sourceHash": "56bec18aaa2a79b92fe2437759a8a06de98a67addc02c06c668a66c463d6bc62",
+          "reviewedAt": "2026-12-11"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk.md",
+          "sourceHash": "56bec18aaa2a79b92fe2437759a8a06de98a67addc02c06c668a66c463d6bc62",
+          "reviewedAt": "2026-12-11"
+        }
+      }
+    },
+    {
       "id": "oriso-platform/decisions/README",
       "source": "oriso-platform/decisions/README.md",
       "route": "decisions",
