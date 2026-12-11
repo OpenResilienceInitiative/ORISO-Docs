@@ -8,6 +8,9 @@
   Organisationsnamen in Entscheidung 4.
 - **Änderung:** 2026-10-02 — Frank hat entschieden, dass E-Mail-Farben derselben Design-Token-Logik folgen
   wie das Web-Frontend; das ersetzt Entscheidung 3 (siehe die Änderung weiter unten).
+- **Änderung:** 2026-12-11 — Frank hat entschieden, dass auch Benachrichtigungs-Mails Name und Logo
+  des Trägers tragen, und nimmt in Kauf, dass ein Betreff auf dem Sperrbildschirm den Träger nennt
+  (siehe die Änderung weiter unten).
 - **Entscheider:** Frank (Produkt) + KI (Engineering)
 - **Bezug:** `ADR-010` (plattformgesteuerte Freigabeliste für das Erscheinungsbild pro Mandant); `ADR-024`
   (Benachrichtigungsmatrix); `ADR-025` (Ersatz des Upstream-Mailpfads); EPIC `ORISO-Frontend#828`;
@@ -254,8 +257,10 @@ kein Nachrichtentext, wie bisher.
 Umsetzung: ORISO-UserService `NotificationMailComposer`, `AdviceSeekerReplyEmailService`,
 `InternalChatEmailService` und `FeedbackMessageEmailService` überschreiben `platformName` nicht mehr.
 Die Anbieterzeile im Fuß nennt die eigene Organisation des Trägers, wie in anderen Träger-Mails
-(`OrisoEmailBrand.valuesForTenantMail`). Gespeicherte Trägernamen werden HTML-dekodiert und von
-Steuerzeichen bereinigt, bevor sie in einen Betreff gelangen.
+(`OrisoEmailBrand.valuesForTenantMail`; `TenantEmailBrandValues` im Composer). Gespeicherte
+Trägernamen werden HTML-dekodiert und von Steuerzeichen bereinigt, bevor sie in einen Betreff gelangen.
+
+Implementierungsstand: zum Zeitpunkt dieser Änderung nicht auf `dev`; offen als ORISO-UserService#1934.
 
 ## Folgen
 

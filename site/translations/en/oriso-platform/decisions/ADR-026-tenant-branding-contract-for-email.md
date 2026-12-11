@@ -7,6 +7,8 @@
   for installation; this supersedes the organisation-name fallback in decision 4.
 - **Amendment:** 2026-10-02 — Frank chose that mail colours follow the same design-token
   logic as the web frontend; this supersedes decision 3 (see the amendment below).
+- **Amendment:** 2026-12-11 — Frank chose that notification mails carry the Träger's name and
+  logo too, accepting that a lock-screen subject names the Träger (see the amendment below).
 - **Deciders:** Frank (product) + AI (engineering)
 - **Related:** `ADR-010` (platform-controlled per-tenant appearance allowlist); `ADR-024`
   (notification matrix); `ADR-025` (replacing the upstream mail path); EPIC `ORISO-Frontend#828`;
@@ -238,8 +240,10 @@ topic, counsellor name, case reference or message text, as before.
 Implementation: ORISO-UserService `NotificationMailComposer`, `AdviceSeekerReplyEmailService`,
 `InternalChatEmailService` and `FeedbackMessageEmailService` no longer overwrite `platformName`.
 The offered-by line in the footer names the Träger's own organisation, as in other Träger
-mails (`OrisoEmailBrand.valuesForTenantMail`). Stored Träger names are HTML-decoded and stripped of
-control characters before they go into a subject.
+mails (`OrisoEmailBrand.valuesForTenantMail`; `TenantEmailBrandValues` in the composer). Stored
+Träger names are HTML-decoded and stripped of control characters before they go into a subject.
+
+Implementation status: not on `dev` at the time of this amendment; open as ORISO-UserService#1934.
 
 ## Consequences
 
