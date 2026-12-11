@@ -123,3 +123,7 @@ Both need a human to reconcile against the series imported here before they can 
 
 - [`ADR-042-appointment-data-retention-and-field-encryption.md`](ADR-042-appointment-data-retention-and-field-encryption.md)
   — accepted by the product owner 2026-12-04. Appointment data is not end-to-end encrypted; past appointments are deleted (90 days after a held appointment, 30 after cancellation) once statistics run on counters and the retention question is cleared with the data-protection officer and Caritas; start, end and kind are field-encrypted (AES-256-GCM, key outside the database). ADR-040 is held by an open PR.
+
+- [`ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern.md`](ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern.md)
+  — accepted by the product owner 2026-12-11 (ORISO-Frontend#2926). Every deletion goes through the read-only archive; the read window after an advice seeker deletes is configurable per chat type (default 14 days); one "Löschen" card with DSGVO/KDG presets (values pending legal review); counsellor-side changes apply at once, advice-seeker-side changes only to what starts afterwards; one filter bar and column set for every log tab.
+
