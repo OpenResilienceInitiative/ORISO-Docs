@@ -222,6 +222,25 @@ UserService, so it needs its own decision.
 Implementation status: not implemented on `dev` at the time of this amendment. UserService's
 generated TenantService client does not yet carry `accent` and `signal`.
 
+## Amendment — the Träger's name and logo in notification mails too (accepted 2026-12-11)
+
+Frank decided on 11 Dec (ORISO-Frontend#2926, decision B) that notification mails carry the
+Träger's name and logo like every other Träger mail. This covers the advice seeker's "new message"
+and "enquiry accepted" mails, the add-on notice, and the counsellors' internal-chat and feedback
+notices. Until now these mails replaced the Träger's name with the platform name
+(`offeringName`), in the subject ("Neue Nachricht auf …") and in the header wordmark.
+
+**Trade-off, accepted by Frank:** the subject can show on a lock screen or a shared device. It now
+tells anyone who sees it which Träger the person is in contact with, and so possibly which kind of
+help they seek (see the advice-seeker context in ADR-024). The mail body stays case-neutral: no
+topic, counsellor name, case reference or message text, as before.
+
+Implementation: ORISO-UserService `NotificationMailComposer`, `AdviceSeekerReplyEmailService`,
+`InternalChatEmailService` and `FeedbackMessageEmailService` no longer overwrite `platformName`.
+The offered-by line in the footer names the Träger's own organisation, as in other Träger
+mails (`OrisoEmailBrand.valuesForTenantMail`). Stored Träger names are HTML-decoded and stripped of
+control characters before they go into a subject.
+
 ## Consequences
 
 - Catalogue mails become tenant-branded once decision 1 lands; on `dev` today only invite mails are.

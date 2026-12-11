@@ -236,6 +236,27 @@ Frontend, Admin und UserService und braucht deshalb eine eigene Entscheidung.
 Implementierungsstand: zum Zeitpunkt dieser Änderung auf `dev` nicht implementiert. Der generierte
 TenantService-Client von UserService enthält `accent` und `signal` noch nicht.
 
+## Änderung — Name und Logo des Trägers auch in Benachrichtigungs-Mails (angenommen 2026-12-11)
+
+Frank hat am 11. Dezember entschieden (ORISO-Frontend#2926, Entscheidung B), dass
+Benachrichtigungs-Mails Name und Logo des Trägers tragen wie jede andere Träger-Mail. Das betrifft die
+Mails „Neue Nachricht“ und „Anfrage angenommen“ an Ratsuchende, den Add-on-Hinweis sowie die
+Hinweise zu internen Chats und Feedback an Beratende. Bisher ersetzten diese Mails den Namen des
+Trägers durch den Plattformnamen (`offeringName`), im Betreff („Neue Nachricht auf …“) und in der
+Wortmarke im Kopf.
+
+**Abwägung, von Frank angenommen:** Der Betreff kann auf einem Sperrbildschirm oder einem geteilten
+Gerät sichtbar sein. Er zeigt jetzt allen, die ihn sehen, mit welchem Träger die Person in Kontakt
+steht, und damit womöglich, welche Art von Hilfe sie sucht (siehe den Kontext Ratsuchender in
+ADR-024). Der Mail-Text bleibt fallneutral: kein Thema, kein Name der Beratung, keine Fallnummer und
+kein Nachrichtentext, wie bisher.
+
+Umsetzung: ORISO-UserService `NotificationMailComposer`, `AdviceSeekerReplyEmailService`,
+`InternalChatEmailService` und `FeedbackMessageEmailService` überschreiben `platformName` nicht mehr.
+Die Anbieterzeile im Fuß nennt die eigene Organisation des Trägers, wie in anderen Träger-Mails
+(`OrisoEmailBrand.valuesForTenantMail`). Gespeicherte Trägernamen werden HTML-dekodiert und von
+Steuerzeichen bereinigt, bevor sie in einen Betreff gelangen.
+
 ## Folgen
 
 - Katalog-E-Mails erhalten das Mandantenbranding, sobald Entscheidung 1 umgesetzt ist. Auf `dev` gilt das derzeit nur für Einladungs-E-Mails.
