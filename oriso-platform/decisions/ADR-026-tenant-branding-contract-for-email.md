@@ -237,7 +237,9 @@ topic, counsellor name, case reference or message text, as before.
 
 Implementation: ORISO-UserService `NotificationMailComposer`, `AdviceSeekerReplyEmailService`,
 `InternalChatEmailService` and `FeedbackMessageEmailService` no longer overwrite `platformName`.
-The offered-by line in the footer keeps the platform name.
+The offered-by line in the footer names the Träger's own organisation, as in other Träger
+mails (`OrisoEmailBrand.valuesForTenantMail`). Stored Träger names are HTML-decoded and stripped of
+control characters before they go into a subject.
 
 ## Consequences
 
