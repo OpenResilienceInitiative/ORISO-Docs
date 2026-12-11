@@ -88,6 +88,8 @@ New decisions in this section are repository-owned records and are not part of t
   — accepted by the product owner 2026-12-10 (ORISO-Docs#322, finding 3). 2FA stays optional for advice seekers as an accepted risk; the app will recommend it from the next visit after the first enquiry.
 - [`ADR-048-password-sealed-recovery-key-copy-accepted-risk.md`](ADR-048-password-sealed-recovery-key-copy-accepted-risk.md)
   — accepted by the product owner 2026-12-10 (ORISO-Docs#322, finding 5). The password-sealed recovery-key copy (LOGIN_PASSWORD mode) stays; a server that captures passwords at login is an accepted risk; Träger with high protection needs choose RECOVERY_KEY for new accounts. Builds on Frontend ADR-019 (silent key backup, proposed), not on this series' ADR-019.
+- [`ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern.md`](ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern.md)
+  — accepted by the product owner 2026-12-11 (ORISO-Frontend#2926). Every deletion goes through the read-only archive; the read window after an advice seeker deletes is configurable per chat type (default 14 days); one "Löschen" card with DSGVO/KDG presets (values pending legal review); counsellor-side changes apply at once, advice-seeker-side changes only to what starts afterwards; one filter bar and column set for every log tab. Makes the 48 hours of ADR-044 the Live Chat default.
 
 ## Known issues
 
@@ -123,7 +125,3 @@ Both need a human to reconcile against the series imported here before they can 
 
 - [`ADR-042-appointment-data-retention-and-field-encryption.md`](ADR-042-appointment-data-retention-and-field-encryption.md)
   — accepted by the product owner 2026-12-04. Appointment data is not end-to-end encrypted; past appointments are deleted (90 days after a held appointment, 30 after cancellation) once statistics run on counters and the retention question is cleared with the data-protection officer and Caritas; start, end and kind are field-encrypted (AES-256-GCM, key outside the database). ADR-040 is held by an open PR.
-
-- [`ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern.md`](ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern.md)
-  — accepted by the product owner 2026-12-11 (ORISO-Frontend#2926). Every deletion goes through the read-only archive; the read window after an advice seeker deletes is configurable per chat type (default 14 days); one "Löschen" card with DSGVO/KDG presets (values pending legal review); counsellor-side changes apply at once, advice-seeker-side changes only to what starts afterwards; one filter bar and column set for every log tab.
-
