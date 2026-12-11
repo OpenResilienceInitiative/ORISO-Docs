@@ -1943,12 +1943,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk.md",
-          "sourceHash": "0ffdfa92c94c556f522dda4d8525ea52bf1d706056f87a17d280451c8ec3356d",
+          "sourceHash": "ddc07de63c51d35fe91c5c1743c0b70643aecb8e000d279583686840ced7e65b",
           "reviewedAt": "2026-12-11"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk.md",
-          "sourceHash": "0ffdfa92c94c556f522dda4d8525ea52bf1d706056f87a17d280451c8ec3356d",
+          "sourceHash": "ddc07de63c51d35fe91c5c1743c0b70643aecb8e000d279583686840ced7e65b",
           "reviewedAt": "2026-12-11"
         }
       }

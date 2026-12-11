@@ -13,7 +13,7 @@ To read encrypted conversations again on a new device, a person needs their reco
 - **Login password:** ORISO keeps a copy of the recovery key on the server, locked with the person's password, so they don't have to keep anything extra.
 - **Recovery key:** the person keeps a separate key, and the password alone opens nothing.
 
-The password copy is safe against a stolen database as long as the password is strong; short, old or weak passwords can be guessed offline (accepted risk 2). It is not safe against someone who controls the ORISO server software and captures passwords at login. We accept that risk. Without the copy, advice seekers who come only a few times would lose their history whenever they changed device. Träger with high protection needs choose "recovery key" for new accounts. This is an existing setting and needs no development, but it does not change accounts that already exist.
+The password copy is safe against a stolen database as long as the password is strong; short, pre-policy or weak passwords can be guessed offline (accepted risk 2). It is not safe against someone who controls the ORISO server software and captures passwords at login. We accept that risk. Without the copy, advice seekers who come only a few times would lose their history whenever they changed device. Träger with high protection needs choose "recovery key" for new accounts. This is an existing setting and needs no development, but it does not change accounts that already exist.
 
 ## Context
 
@@ -35,7 +35,7 @@ The password copy is safe against a stolen database as long as the password is s
 **1. A server that captures passwords.** An attacker controls the frontend that ORISO serves, or Keycloak, and records passwords at login. With a captured password and read access to the Synapse account data, they can open the sealed copy and decrypt that account's history from any device.
 
 - *Example where the risk materialises:* an attacker with server access deploys a modified frontend bundle or Keycloak that logs passwords for a week. They then read the account data from the Synapse database and decrypt the histories of every LOGIN_PASSWORD account that signed in that week. This includes people who never sign in again: the attacker uses their own device and does not need the victim's.
-- *Example where it does not:* a Synapse backup or database dump is stolen on its own. Offline guessing would need to break PBKDF2 with 500,000 iterations per password guess. For a strong password of 16 or more characters that is impractical; for a password that is shorter, older than the policy or weak, it is not (accepted risk 2).
+- *Example where it does not:* a Synapse backup or database dump is stolen on its own. Offline guessing would need to break PBKDF2 with 500,000 iterations per password guess. For a strong password of 16 or more characters that is impractical. Weak or pre-policy passwords fall under risk 2.
 
 How the two modes differ, stated precisely: a modified frontend running on a person's own device can read that device's stored keys in **either** mode, and with them the history held on that device. What LOGIN_PASSWORD adds is access from anywhere. The password alone opens the full key backup, so the attacker does not need the person's device, and the person does not have to sign in again after the attack. RECOVERY_KEY removes that addition. It does not protect against a modified frontend in general.
 
