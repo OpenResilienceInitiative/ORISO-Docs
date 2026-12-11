@@ -16,7 +16,8 @@
   (Benachrichtigungsmatrix); `ADR-025` (Ersatz des Upstream-Mailpfads); EPIC `ORISO-Frontend#828`;
   `ORISO-Frontend#862` (diese Entscheidung); `ORISO-TenantService#154` (Akzentfeld);
   `ORISO-TenantService#269` und `ORISO-UserService#1229` (an den Mandanten gebundene Logo-Route, zusammengeführt
-  am 2026-09-22)
+  am 2026-09-22); `ORISO-Frontend#2926` (Entscheidung B, 2026-12-11) und `ORISO-UserService#1934`
+  (Trägername in Benachrichtigungs-Mails)
 - **Geltungsbereich:** Welche Markenwerte ausgehende E-Mails verwenden, woher sie kommen und was passiert,
   wenn sie fehlen oder unbrauchbar sind; der datierte Nachtrag unten legt außerdem fest, wem der
   Sender-Transport gehört.
@@ -269,6 +270,9 @@ Implementierungsstand: zum Zeitpunkt dieser Änderung nicht auf `dev`; offen als
   ein Feld. Bis eines existiert, verwendet Deutsch überall die formelle Variante; `de-du` ist nur in Storybook erreichbar.
 - Eine Trägerfarbe wird nicht mehr abgelehnt, weil sie hell ist (Änderung 2026-10-02); nur ein ungültiger
   oder nahezu grauer Wert führt zum Rückfall, und der Rückfall wird protokolliert.
+- Der Betreff einer Benachrichtigung nennt den Träger (Änderung 2026-12-11). Auf einem Sperrbildschirm
+  oder einem geteilten Gerät kann das zeigen, mit welchem Träger und damit mit welcher Art von Hilfe eine
+  Person in Kontakt steht. Frank hat das angenommen; der Mail-Text bleibt fallneutral.
 - `ADR-010` regelt, was ein Träger am Erscheinungsbild der Anwendung ändern darf; diese ADR regelt, was
   davon in einer E-Mail ankommt. Bei Widersprüchen gilt die engere Regel: Ein Wert, den ADR-010 in der
   Anwendung erlaubt, kann aus den beiden oben genannten Gründen in einer E-Mail weiterhin abgelehnt werden.

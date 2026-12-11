@@ -14,7 +14,8 @@
   (notification matrix); `ADR-025` (replacing the upstream mail path); EPIC `ORISO-Frontend#828`;
   `ORISO-Frontend#862` (this decision); `ORISO-TenantService#154` (the accent field);
   `ORISO-TenantService#269` and `ORISO-UserService#1229` (tenant-pinned logo route, merged
-  2026-09-22)
+  2026-09-22); `ORISO-Frontend#2926` (decision B, 2026-12-11) and `ORISO-UserService#1934`
+  (Träger name in notification mails)
 - **Scope:** which brand values an outgoing mail uses, where they come from, and what happens when
   they are absent or unusable; the dated addendum below also fixes sender transport ownership.
 
@@ -253,6 +254,9 @@ Implementation status: not on `dev` at the time of this amendment; open as ORISO
   reachable only in Storybook.
 - A Träger colour is no longer rejected for being light (amendment 2026-10-02); only an invalid or
   near-grey value falls back, and the fallback is logged.
+- A notification subject names the Träger (amendment 2026-12-11). On a lock screen or a shared
+  device this can show which Träger, and so which kind of help, a person is in contact with. Frank
+  accepted this; the mail body stays case-neutral.
 - `ADR-010` governs what a Träger may change in the app's appearance; this ADR governs what of that
   reaches a mail. Where they disagree, the narrower rule wins — a value that ADR-010 allows in the app
   may still be refused in a mail, for the two reasons above.

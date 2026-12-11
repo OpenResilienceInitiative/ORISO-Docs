@@ -1414,12 +1414,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-026-tenant-branding-contract-for-email.md",
-          "sourceHash": "bf67e438bdc60ba990f5d1e1a574cac55eeedbb9ad872a662bd476f1fd6e148a",
+          "sourceHash": "b1aa35dbc982880ef1e0bfc30ab6b2cdff27cb9e3d21d71680495105f19d632d",
           "reviewedAt": "2026-12-11"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-026-tenant-branding-contract-for-email.md",
-          "sourceHash": "bf67e438bdc60ba990f5d1e1a574cac55eeedbb9ad872a662bd476f1fd6e148a",
+          "sourceHash": "b1aa35dbc982880ef1e0bfc30ab6b2cdff27cb9e3d21d71680495105f19d632d",
           "reviewedAt": "2026-12-11"
         }
       }
