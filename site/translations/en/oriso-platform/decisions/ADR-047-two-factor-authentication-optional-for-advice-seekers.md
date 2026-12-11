@@ -3,7 +3,7 @@
 - **Status:** Accepted by the product owner — 2026-12-10 (Frank, option B in [ORISO-Frontend#2926](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2926#issuecomment-7580388570); timing option C the same day, [comment](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2926#issuecomment-7583230249))
 - **Date:** 2026-12-10
 - **Decision owner:** Frank Gerhardt (product owner)
-- **Related:** ADR-013 (2FA via the vendored OTP config SPI), ADR-018 (anonymous live chat without e-mail), ADR-035 (mandatory 2FA for the statistics reader)
+- **Related:** ADR-013 (2FA via the vendored OTP config SPI), ADR-018 (Erstantwort; its decision 9 keeps e-mail, 2FA and credential saving voluntary), ADR-035 (mandatory 2FA for the statistics reader)
 - **Issue:** [ORISO-Docs#322](https://github.com/OpenResilienceInitiative/ORISO-Docs/issues/322) (security finding 3)
 
 ## In plain words
@@ -21,7 +21,7 @@ Advice seekers may set up a second factor at sign-in, but they do not have to, a
   - Advice seekers have no such flag at all.
 - Helm allows advice seekers to set up 2FA on Dev and Prod (`otpAllowedForUsers: "true"`). Without Helm, the UserService default is `false`.
 - Methods: a TOTP app (6 digits, 30 s) and an e-mail code (6 digits, 15 minutes, at most three failed attempts).
-- The DSFA states the rule ("Für Ratsuchende ist die Einrichtung optional", chapter 6.5) but gives no reason. No ADR recorded it until now.
+- The DSFA states the rule ("Für Ratsuchende ist die Einrichtung optional", chapter 6.5) but gives no reason. ADR-018 decision 9 already keeps 2FA voluntary for advice seekers, but records no risk analysis; this record adds it.
 - There is no per-Träger or per-topic switch to require 2FA.
 - The versioned realm sets `passwordPolicy: length(16)`. The DSFA notes that the realm file is imported only on first start, so this policy is not proven on the live systems. A policy also does not apply to passwords set before it existed.
 
