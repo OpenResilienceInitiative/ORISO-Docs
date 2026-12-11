@@ -84,6 +84,11 @@ not its `_artifacts/` subfolder). The series was re-synchronised on 2026-08-17 f
 New decisions in this section are repository-owned records and are not part of the unchanged
 19-file import described above.
 
+- [`ADR-047-two-factor-authentication-optional-for-advice-seekers.md`](ADR-047-two-factor-authentication-optional-for-advice-seekers.md)
+  — accepted by the product owner 2026-12-10 (ORISO-Docs#322, finding 3). 2FA stays optional for advice seekers as an accepted risk; the app will recommend it from the next visit after the first enquiry.
+- [`ADR-048-password-sealed-recovery-key-copy-accepted-risk.md`](ADR-048-password-sealed-recovery-key-copy-accepted-risk.md)
+  — accepted by the product owner 2026-12-10 (ORISO-Docs#322, finding 5). The password-sealed recovery-key copy (LOGIN_PASSWORD mode) stays; a server that captures passwords at login is an accepted risk; Träger with high protection needs choose RECOVERY_KEY for new accounts. Builds on Frontend ADR-019 (silent key backup, proposed), not on this series' ADR-019.
+
 ## Known issues
 
 - **ADR-014 numbering collision — resolved 2026-08-08 (ORISO-Docs#73):** the media-scanning
@@ -96,9 +101,10 @@ New decisions in this section are repository-owned records and are not part of t
   media flags, 019 = media scanning). When in doubt, the filename and the H1 title of the file in
   this directory are authoritative; they agree for all 26 records. See also
   `../dsfa-analysis/dsfa-alt-neu-vergleich.md` §3.
-- **The silent key backup / key recovery decision has no ADR file** — it is referred to as
-  "ADR-019" in project notes, but that number belongs to media scanning. A record still has to be
-  written; it must take the next free number, not 019.
+- **The silent key backup / key recovery decision is recorded in the Frontend repository** as
+  Frontend ADR-019 (`ORISO-Frontend/docs/architecture/adr-019-silent-key-backup-setup.md`,
+  proposed), not in this series. ADR-048 accepts its password-copy risk and lists moving it here
+  under the next free number, not 019, as a follow-up.
 - **`ADR-SECURITY-02-unified-crypto-boundary.md` lives in `ORISO-UserService/documentation/`** and
   is outside this numbering. It belongs into the canonical series; not moved here yet.
 
