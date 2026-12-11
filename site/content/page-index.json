@@ -5349,8 +5349,8 @@
           }
         }
       },
-      "sourceRevision": null,
-      "sourceState": "working-copy",
+      "sourceRevision": "ee4ca8d475e55330e6ec59ad73fd916cbb222da4",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
@@ -5402,8 +5402,8 @@
           }
         }
       },
-      "sourceRevision": null,
-      "sourceState": "working-copy",
+      "sourceRevision": "9ba798c2f0899715e504c0f009f4728d216133ba",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
@@ -5443,8 +5443,8 @@
           }
         }
       },
-      "sourceRevision": "1be0c6d0319fe69dc2a0c35d6f9a5c12b7f98bb2",
-      "sourceState": "working-copy",
+      "sourceRevision": "b379eb23fadfec18b0820dc07dbde20c9aa56eaa",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
