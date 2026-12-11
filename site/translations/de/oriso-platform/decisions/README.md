@@ -61,3 +61,6 @@ Zwei weitere lokale ADR-Sammlungen wurden bewusst ausgeschlossen, weil sie zuers
 Beide müssen von einem Menschen mit der hier importierten Reihe abgeglichen werden, bevor sie aufgenommen werden können.
 
 - `ADR-027-restricted-task-identities-and-keycloak-commands.md` — vorgeschlagen am 2026-10-07 im Rahmen von ORISO-Helm#367; zusätzlicher begrenzter Provider für Konto- und SMTP-Befehle sowie getrennte Zugangsdaten je technischer Aufgabe. Die technische Freigabe durch einen Menschen steht noch aus. Gemeinsamer Vertrag: `../contracts/technical-task-identities.md`.
+
+- [`ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern.md`](ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern.md)
+  — vom Product Owner am 2026-12-11 angenommen (ORISO-Frontend#2926). Jede Löschung läuft über das nur lesbare Archiv; die Lesefrist nach einer Löschung durch Ratsuchende ist je Gesprächsart einstellbar (Voreinstellung 14 Tage); eine Karte „Löschen“ mit den Vorfiltern DSGVO und KDG (Werte vor rechtlicher Prüfung); Änderungen für Beratende gelten sofort, für Ratsuchende nur für das, was danach beginnt; eine gemeinsame Filterleiste und Spaltenfolge für alle Protokolle.

@@ -1437,13 +1437,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/README.md",
-          "sourceHash": "b0eb4d0820c1caf557a49c497f312ddacddd246647ab83122e112486a54f1fe0",
-          "reviewedAt": "2026-12-10"
+          "sourceHash": "4c38ebd689a5dfdbc9fec83c8c80150f5edf9a338afeee9ec9cddfd320a79a93",
+          "reviewedAt": "2026-12-11"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/README.md",
-          "sourceHash": "b0eb4d0820c1caf557a49c497f312ddacddd246647ab83122e112486a54f1fe0",
-          "reviewedAt": "2026-12-10"
+          "sourceHash": "4c38ebd689a5dfdbc9fec83c8c80150f5edf9a338afeee9ec9cddfd320a79a93",
+          "reviewedAt": "2026-12-11"
         }
       }
     },

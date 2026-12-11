@@ -106,3 +106,6 @@ they need manual reconciliation first:
 Both need a human to reconcile against the series imported here before they can be merged in.
 
 - `ADR-027-restricted-task-identities-and-keycloak-commands.md` — proposed 2026-10-07 under ORISO-Helm#367; additional bounded account/SMTP provider and task credential boundaries. Human technical approval remains open. Shared contract: `../contracts/technical-task-identities.md`.
+
+- [`ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern.md`](ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern.md)
+  — accepted by the product owner 2026-12-11 (ORISO-Frontend#2926). Every deletion goes through the read-only archive; the read window after an advice seeker deletes is configurable per chat type (default 14 days); one "Löschen" card with DSGVO/KDG presets (values pending legal review); counsellor-side changes apply at once, advice-seeker-side changes only to what starts afterwards; one filter bar and column set for every log tab.
