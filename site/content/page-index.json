@@ -5310,7 +5310,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-047-two-factor-authentication-optional-for-advice-seekers.md",
-      "sourceHash": "63a0bc80a5da31767fdc62710e00a36f5ce34771fd67de304b965763876fc91e",
+      "sourceHash": "66f91a830d300ad9efe66ba3f898a5b012bb10dc5fb1cf2a9c4ce2e6561721f7",
       "locales": {
         "de": {
           "available": true,
@@ -5349,7 +5349,7 @@
           }
         }
       },
-      "sourceRevision": "ee4ca8d475e55330e6ec59ad73fd916cbb222da4",
+      "sourceRevision": "8a2f3c29c5de5916f812fe0140fb949a663c9803",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -5363,7 +5363,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk.md",
-      "sourceHash": "56bec18aaa2a79b92fe2437759a8a06de98a67addc02c06c668a66c463d6bc62",
+      "sourceHash": "ddc07de63c51d35fe91c5c1743c0b70643aecb8e000d279583686840ced7e65b",
       "locales": {
         "de": {
           "available": true,
@@ -5402,7 +5402,7 @@
           }
         }
       },
-      "sourceRevision": "9ba798c2f0899715e504c0f009f4728d216133ba",
+      "sourceRevision": "7d2b5798aaf499a1573e97875ab5b9ae9477afd0",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },

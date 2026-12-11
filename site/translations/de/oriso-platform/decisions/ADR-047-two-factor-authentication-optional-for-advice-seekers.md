@@ -3,7 +3,7 @@
 - **Status:** Angenommen durch den Product Owner — 2026-12-10 (Frank, Option B in [ORISO-Frontend#2926](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2926#issuecomment-7580388570); Zeitpunkt-Option C am selben Tag, [Kommentar](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2926#issuecomment-7583230249))
 - **Datum:** 2026-12-10
 - **Entscheidungsverantwortlich:** Frank Gerhardt (Product Owner)
-- **Bezug:** ADR-013 (2FA über das mitgelieferte OTP-Config-SPI), ADR-018 (anonymer Live-Chat ohne E-Mail), ADR-035 (verpflichtende 2FA für den Statistik-Leser)
+- **Bezug:** ADR-013 (2FA über das mitgelieferte OTP-Config-SPI), ADR-018 (Erstantwort; ihre Entscheidung 9 hält E-Mail, 2FA und das Speichern von Zugangsdaten freiwillig), ADR-035 (verpflichtende 2FA für den Statistik-Leser)
 - **Issue:** [ORISO-Docs#322](https://github.com/OpenResilienceInitiative/ORISO-Docs/issues/322) (Sicherheitsbefund 3)
 
 ## In einfachen Worten
@@ -21,7 +21,7 @@ Ratsuchende können bei der Anmeldung einen zweiten Faktor einrichten, müssen e
   - Ratsuchende haben überhaupt kein solches Flag.
 - Helm erlaubt Ratsuchenden auf Dev und Prod, 2FA einzurichten (`otpAllowedForUsers: "true"`). Ohne Helm ist der Standardwert im UserService `false`.
 - Verfahren: eine TOTP-App (6 Ziffern, 30 s) und ein E-Mail-Code (6 Ziffern, 15 Minuten, höchstens drei Fehlversuche).
-- Die DSFA nennt die Regel („Für Ratsuchende ist die Einrichtung optional“, Kapitel 6.5), aber keinen Grund. Bisher hielt kein ADR sie fest.
+- Die DSFA nennt die Regel („Für Ratsuchende ist die Einrichtung optional“, Kapitel 6.5), aber keinen Grund. ADR-018 Entscheidung 9 hält 2FA für Ratsuchende bereits freiwillig, enthält aber keine Risikoanalyse; dieser ADR ergänzt sie.
 - Es gibt keinen Schalter pro Träger oder pro Thema, um 2FA verpflichtend zu machen.
 - Der versionierte Realm setzt `passwordPolicy: length(16)`. Die DSFA vermerkt, dass die Realm-Datei nur beim ersten Start importiert wird; diese Richtlinie ist auf den Live-Systemen also nicht nachgewiesen. Eine Richtlinie gilt außerdem nicht für Passwörter, die vor ihr gesetzt wurden.
 
