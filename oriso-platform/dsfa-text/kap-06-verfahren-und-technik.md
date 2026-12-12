@@ -726,7 +726,32 @@ den Protokollbestand.
 vorbereitet; der Export ist im Auslieferungsstand **standardmäßig und in der Produktivumgebung
 deaktiviert**. In der Vorabumgebung werden ausschließlich Metriken exportiert, keine
 Ablaufverfolgungen. Vor einer Aktivierung ist zu prüfen, ob Ablaufverfolgungen Pfade mit
-Kennungen tragen; Aufbewahrung und Zugriffsschutz der Beobachtungsplattform sind festzulegen.
+Kennungen tragen; die Aufbewahrung der Beobachtungsplattform ist festzulegen. Ihren Zugriffsschutz
+beschreibt der folgende Absatz.
+
+**Betriebsoberflächen.** Neben der Anwendung bestehen Oberflächen für Betrieb und Entwicklung. Im
+Auslieferungsstand sind sie wie folgt geschützt:
+
+- *Oberfläche der Beobachtungsplattform (SigNoz):* standardmäßig nicht installiert. In der
+  Produktivkonfiguration ist zusätzlich ihr öffentlicher Zugang abgeschaltet; erreichbar ist sie
+  dann nur über eine lokale Portweiterleitung mit Zugang zum Cluster und eine Anmeldung an der
+  Plattform selbst.
+- *Statusübersicht der Dienste (Health Dashboard):* standardmäßig nur mit Anmeldung
+  (HTTP-Basisauthentifizierung) erreichbar; die Auslieferung bricht ab, wenn das dafür nötige
+  Geheimnis fehlt. Ein Betrieb ohne Anmeldung ist nur im öffentlichen Modus zulässig, der das
+  Verzeichnis der Container-Abbilder, die Dienstadressen und die Rohdaten der Zustandsprüfung
+  zurückhält.
+- *Komponentendokumentation (Storybook):* standardmäßig abgeschaltet und in der
+  Produktivkonfiguration nicht aktiviert; bei Aktivierung ist die Basisauthentifizierung zwingend.
+  Sie enthält ausschließlich Beispieldaten.
+- Eine Verwaltungsoberfläche für den Zwischenspeicher (Redis Commander) und eine eigene Statusseite
+  früherer Bereitstellungen sind im Auslieferungsstand nicht mehr enthalten.
+
+In der Entwicklungsumgebung sind Statusübersicht und Komponentendokumentation nach Entscheidung
+des Produktverantwortlichen vom 25.11.2026 bewusst ohne Anmeldung erreichbar; sie zeigen dort nur
+Dienstnamen und Betriebszustand bzw. Beispieldaten. **Maßnahme:** Wo die Oberfläche der
+Beobachtungsplattform öffentlich erreichbar ist, ist sie zusätzlich zur Anmeldung an der
+Plattform auf Ebene des Zugangs zu schützen (Anmeldung, Adressfreigabe oder Abschaltung).
 
 **Fehlermeldungen aus dem Browser.** Die Anwendung kann Fehlermeldungen aus dem Browser an den
 Server melden (Meldungstext, aufgerufene Adresse, Browserkennung, Aufrufkette, Korrelationskennung,
