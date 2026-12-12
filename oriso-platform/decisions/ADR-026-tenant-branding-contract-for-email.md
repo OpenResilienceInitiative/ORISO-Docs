@@ -231,7 +231,13 @@ Frank decided on 11 Dec (ORISO-Frontend#2926, decision B) that notification mail
 Träger's name and logo like every other Träger mail. This covers the advice seeker's "new message"
 and "enquiry accepted" mails, the add-on notice, and the counsellors' internal-chat and feedback
 notices. Until now these mails replaced the Träger's name with the platform name
-(`offeringName`), in the subject ("Neue Nachricht auf …") and in the header wordmark.
+(`offeringName`), in the subject (then "Neue Nachricht auf …") and in the header wordmark.
+
+**Subject wording (Frank, 12 Dec, ORISO-Frontend#2926):** the subject reads `Neue Nachricht bei
+<Trägername>` — "bei", not "auf" and not "von". The other languages use their equivalent of
+"at/with the organisation": en "New message at …", fr "Nouveau message chez …", ru "Новое сообщение
+в …", tr "… bünyesinde yeni mesaj"; ti keeps "ሓድሽ መልእኽቲ ኣብ …", which already means "at". This
+applies to `neue-nachricht-beratung`, `rueckmeldung` and `mitteilung` in every tone.
 
 **Trade-off, accepted by Frank:** the subject can show on a lock screen or a shared device. It now
 tells anyone who sees it which Träger the person is in contact with, and so possibly which kind of

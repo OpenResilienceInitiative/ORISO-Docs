@@ -246,8 +246,15 @@ Frank hat am 11. Dezember entschieden (ORISO-Frontend#2926, Entscheidung B), das
 Benachrichtigungs-Mails Name und Logo des Trägers tragen wie jede andere Träger-Mail. Das betrifft die
 Mails „Neue Nachricht“ und „Anfrage angenommen“ an Ratsuchende, den Add-on-Hinweis sowie die
 Hinweise zu internen Chats und Feedback an Beratende. Bisher ersetzten diese Mails den Namen des
-Trägers durch den Plattformnamen (`offeringName`), im Betreff („Neue Nachricht auf …“) und in der
-Wortmarke im Kopf.
+Trägers durch den Plattformnamen (`offeringName`), im Betreff (damals „Neue Nachricht auf …“) und
+in der Wortmarke im Kopf.
+
+**Wortlaut des Betreffs (Frank, 12. Dezember, ORISO-Frontend#2926):** Der Betreff lautet `Neue
+Nachricht bei <Trägername>` — „bei“, nicht „auf“ und nicht „von“. Die anderen Sprachen verwenden ihre
+Entsprechung von „bei der Organisation“: en „New message at …“, fr „Nouveau message chez …“, ru
+„Новое сообщение в …“, tr „… bünyesinde yeni mesaj“; ti behält „ሓድሽ መልእኽቲ ኣብ …“, das bereits
+„bei“ bedeutet. Das gilt für `neue-nachricht-beratung`, `rueckmeldung` und `mitteilung` in jeder
+Tonalität.
 
 **Abwägung, von Frank angenommen:** Der Betreff kann auf einem Sperrbildschirm oder einem geteilten
 Gerät sichtbar sein. Er zeigt jetzt allen, die ihn sehen, mit welchem Träger die Person in Kontakt
