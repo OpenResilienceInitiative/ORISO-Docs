@@ -772,9 +772,17 @@ bestehen folgende Verfahren:
   Räume), Sitzungen und deren Zusatzdaten, Themenzuordnungen, Supervisionszuordnungen,
   Fallübergabe-Anträge, Agenturzuordnungen, den Eintrag in der Pseudonym-Registrierung, mobile
   Gerätekennungen und schließlich den Kontodatensatz. Eine Aussetzung der Löschung ist für
-  drei bis höchstens zwölf Monate möglich und wird mit Grund dokumentiert.
+  drei bis höchstens zwölf Monate möglich und wird mit Grund dokumentiert. Beschlossen und noch
+  nicht umgesetzt (ADR-049): Das lesende Schutzfenster wird je Gesprächsart einstellbar (eine
+  Minute bis 30 Tage, Voreinstellung für die Mail-Beratung 14 Tage, vorbehaltlich rechtlicher
+  Prüfung) und gilt auch, wenn Ratsuchende nur einen einzelnen Chat löschen. In dieser Zeit können Beratende den Verlauf lesen und extern dokumentieren, aber
+  nicht schreiben. Jede Löschung führt zuerst ins Archiv und wird von dort vollzogen. Löschungen
+  wegen Inaktivität oder nach Ablauf einer Aufbewahrungsfrist beginnen kein Lesefenster, sondern
+  erfolgen am Fälligkeitstag (Abschnitt 6.18.1). Das Fälligkeitsdatum steht mit dem Löschantrag
+  fest; vor der Umstellung beantragte Löschungen behalten die zugesagten 48 Stunden.
 - **Anonyme Konten.** Deaktivierung nach 360 Minuten Inaktivität, Löschung nach 2 820 Minuten
-  (47 Stunden), jeweils stündlich geprüft.
+  (47 Stunden), jeweils stündlich geprüft. Ein beendeter Live-Chat ist damit spätestens nach
+  48 Stunden gelöscht; diese Obergrenze ist der zugesagte Wert (ADR-044, ADR-049).
 - **Gruppenchats.** Abgelaufene Gruppenchats werden minütlich geprüft und deaktiviert.
 - **Termine.** Unbeantwortete Terminanfragen werden zu ihrem Beginn automatisch abgelehnt. Eine
   Löschfrist für vergangene Termine besteht noch nicht; sie werden mit dem Beratungsgespräch
