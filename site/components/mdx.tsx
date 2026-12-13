@@ -6,6 +6,14 @@ import { Step, Steps } from 'fumadocs-ui/components/steps';
 import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
 import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 import { Mermaid } from '@/components/mermaid';
+import { basePath } from '@/lib/shared';
+import type { ComponentProps } from 'react';
+
+/** An iframe whose root-relative src follows the site's basePath, like Next links do. */
+function SiteFrame({ src, ...props }: ComponentProps<'iframe'>) {
+  const prefixed = typeof src === 'string' && src.startsWith('/') && !src.startsWith('//') ? `${basePath}${src}` : src;
+  return <iframe src={prefixed} {...props} />;
+}
 
 export function getMDXComponents(components?: MDXComponents) {
   return {
@@ -13,6 +21,7 @@ export function getMDXComponents(components?: MDXComponents) {
     // ```mermaid fences are turned into <Mermaid/> by scripts/sync-content.mjs — the sources keep
     // the fence so that GitHub renders the same diagram natively.
     Mermaid,
+    SiteFrame,
     // Entsprechungen der Mintlify-Komponenten aus der Alt-Doku (siehe scripts/sync-content.mjs)
     Callout,
     Card,
