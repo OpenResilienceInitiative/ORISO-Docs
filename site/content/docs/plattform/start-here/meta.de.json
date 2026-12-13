@@ -2,6 +2,7 @@
   "title": "Hier beginnen",
   "pages": [
     "[Lokale Entwicklung](/de/plattform/platform-flows/local-development)",
+    "[Service-Karte](/de/betrieb/architecture/service-map)",
     "architecture",
     "install-and-run-locally",
     "overview"

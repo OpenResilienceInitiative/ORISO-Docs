@@ -3,7 +3,7 @@
 The existing release workflow serializes activations. The operator must also keep
 these bindings single-writer. Immutable generations and artifacts are preserved.
 """
-import argparse,json,os,pathlib,subprocess,hashlib,stat
+import argparse,json,os,pathlib,subprocess,hashlib,stat,sys
 
 def activate(links,compose,journal,install,restart_previous):
  links=[pathlib.Path(p) for p in links];compose=pathlib.Path(compose);journal=pathlib.Path(journal)
@@ -40,6 +40,16 @@ def activate(links,compose,journal,install,restart_previous):
   except BaseException:record('rollback-blocked');raise ValueError('Activation rollback incomplete; operator inspection required')
   raise
 
+def describe(error):
+ """One line per exception in the chain; a failed command names its argv and exit code."""
+ parts=[];seen=set()
+ while error is not None and id(error) not in seen:
+  seen.add(id(error))
+  if isinstance(error,subprocess.CalledProcessError):parts.append(f'command {error.cmd!r} exited {error.returncode}')
+  else:parts.append(f'{type(error).__name__}: {error}')
+  error=error.__cause__ or error.__context__
+ return ' <- '.join(parts)
+
 if __name__=='__main__':
  parser=argparse.ArgumentParser();parser.add_argument('--link',action='append',required=True);parser.add_argument('--compose',required=True);parser.add_argument('--journal',required=True);parser.add_argument('--bindings',required=True);parser.add_argument('command',nargs=argparse.REMAINDER);args=parser.parse_args()
  try:
@@ -48,4 +58,7 @@ if __name__=='__main__':
   command=args.command[1:] if args.command[:1]==['--'] else args.command
   if not command:raise ValueError('Explicit activation command required')
   activate(args.link,args.compose,args.journal,lambda:subprocess.run(command,check=True),lambda:subprocess.run(['docker','compose','-f',args.compose,'up','-d','--force-recreate',*services],check=True))
- except BaseException:raise SystemExit('Understand activation failed; retained journal records rollback state for operator inspection')
+ except BaseException as error:
+  # Name the cause in the run log: the bare exit used to hide which step failed (v2.0.17, v2.0.19).
+  print('Understand activation failed: '+describe(error),file=sys.stderr,flush=True)
+  raise SystemExit('Understand activation failed; retained journal records rollback state for operator inspection')
