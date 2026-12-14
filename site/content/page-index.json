@@ -8291,7 +8291,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "product/roles-permissions.mdx",
-      "sourceHash": "442335bcfc35c73bfcfcb1b9341af19e8989df97481b223b4d59cbb8cca0f0c9",
+      "sourceHash": "cf23a961f996d0bdc2e03c421318692137d1cfb17d7a020747122998ea91bcad",
       "locales": {
         "de": {
           "available": true,
@@ -8357,7 +8357,7 @@
           }
         }
       },
-      "sourceRevision": "0810dc6e5ef3b054950876fa284a08c595ae84ef",
+      "sourceRevision": "48893a3c44e273790354002a48b6a6ca4c9a41ec",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
