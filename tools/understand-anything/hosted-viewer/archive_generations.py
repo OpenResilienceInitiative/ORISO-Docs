@@ -14,27 +14,51 @@ def _sha256(stream):
 def _target(link,target):
     return (pathlib.Path(link).parent/target).resolve()
 
+def _layout(link,live):
+    # Source: root/current -> root/generations/x. Runtime: root/{current,previous} -> root/release-x.
+    # Static and hub: root/{current,previous} -> root/releases/x.
+    return {link.parent,live.parent}|({live.parent.parent} if live.parent.name=='releases' else set())
+
 def protected(link,journals):
-    """Return (live, rollbacks) for one current link; refuse while any activation needs inspection."""
+    """Return (live, kept) for one current link; refuse while any activation or install needs inspection."""
     link=pathlib.Path(link)
     if not link.is_symlink():raise ValueError(f'{link} must be the link to the live generation')
+    live=_target(link,os.readlink(link))
     committed=[]
-    for state in pathlib.Path(journals).glob('*/state.json'):
+    for attempt in sorted(pathlib.Path(journals).iterdir()):
+        state=attempt/'state.json'
+        if not state.is_file():raise ValueError(f'Activation {attempt.name} has no state; inspect it before archiving')
         record=json.loads(state.read_text())
         if record.get('state')=='committed':committed.append((state.stat().st_mtime,record))
         elif record.get('state')!='rolled-back':
-            raise ValueError(f'Activation {state.parent.name} is {record.get("state")}; inspect it before archiving')
+            raise ValueError(f'Activation {attempt.name} is {record.get("state")}; inspect it before archiving')
     if not committed:raise ValueError('No committed activation journal; the rollback generation is unknown')
-    pointers=max(committed,key=lambda item:item[0])[1]['pointers']
-    matches=[p for p in pointers if os.path.normpath(p['path'])==os.path.normpath(str(link))]
-    if len(matches)!=1:raise ValueError(f'The last committed activation does not record {link}; pass the same path as the workflow')
-    rollbacks={_target(link,matches[0]['target'])} if matches[0]['target'] else set()
-    return _target(link,os.readlink(link)),rollbacks
+    rollback=None;recorded=False
+    # A rerun of the same release reuses the live generation; its rollback is the one before that.
+    for _,record in sorted(committed,key=lambda item:item[0],reverse=True):
+        matches=[p for p in record['pointers'] if os.path.normpath(p['path'])==os.path.normpath(str(link))]
+        if len(matches)>1:raise ValueError(f'Activation journal records {link} twice; inspect it before archiving')
+        if not matches:continue
+        recorded=True
+        if matches[0]['target'] and _target(link,matches[0]['target'])!=live:
+            rollback=_target(link,matches[0]['target']);break
+    if not recorded:raise ValueError(f'No committed activation records {link}; pass the same path as the workflow')
+    kept={live}|({rollback} if rollback else set())
+    for directory in _layout(link,live):
+        for entry in directory.iterdir():
+            if entry.name.endswith(('.pending','.staging')):raise ValueError(f'{entry} is left from an interrupted install; inspect it before archiving')
+            # previous and any other link the installers keep point at generations they still use.
+            if entry.is_symlink():kept.add(entry.resolve())
+    return live,kept
 
-def candidates(live,keep):
+def candidates(live,kept,never):
     """Sibling generation directories of the live one; hidden entries are staging or install trees."""
+    def holds(tree,path):
+        path=path.resolve()
+        return path==tree or tree in path.parents
     return sorted(p for p in live.parent.iterdir()
-                  if p.is_dir() and not p.is_symlink() and not p.name.startswith('.') and p.resolve() not in keep)
+                  if p.is_dir() and not p.is_symlink() and not p.name.startswith('.') and p.resolve() not in kept
+                  and not any(holds(p.resolve(),n) for n in never))
 
 def same_volume(a,b):
     return os.stat(a).st_dev==os.stat(b).st_dev
@@ -84,18 +108,18 @@ def size_mib(tree):
     return blocks*512//(1024*1024)
 
 def run(link,journals,destination,apply,out=print):
-    destination=pathlib.Path(destination)
-    live,rollbacks=protected(link,journals)
+    destination=pathlib.Path(destination);never=[pathlib.Path(link),pathlib.Path(journals),destination]
+    live,kept=protected(link,journals)
     if not destination.is_dir():raise ValueError(f'Archive directory {destination} must exist')
     if same_volume(destination,live.parent):raise ValueError('Archive directory is on the generation volume; archiving would free no space')
     out(f'keep live      {live.name}')
-    for rollback in sorted(rollbacks):out(f'keep rollback  {rollback.name}')
-    for tree in candidates(live,{live,*rollbacks}):
+    for tree in sorted(kept-{live}):out(f'keep           {tree.name}')
+    for tree in candidates(live,kept,never):
         if not apply:
             out(f'would archive  {tree.name} ({size_mib(tree)} MiB)');continue
         # Re-read the pointers per tree: an activation started meanwhile must not lose its rollback.
-        live,rollbacks=protected(link,journals)
-        if tree.resolve() in {live,*rollbacks}:raise ValueError(f'{tree.name} became live or rollback; stopping')
+        live,kept=protected(link,journals)
+        if tree.resolve() in kept:raise ValueError(f'{tree.name} became live or rollback; stopping')
         out(f'archived       {tree.name} -> {archive_tree(tree,destination)}')
 
 if __name__=='__main__':
