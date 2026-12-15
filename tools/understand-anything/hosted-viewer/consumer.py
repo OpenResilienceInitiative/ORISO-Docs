@@ -4,8 +4,22 @@ sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
 from bundle.contract import validate
 POLICY=pathlib.Path(__file__).resolve().parents[2]/'truth-chain/public-repositories.json'
 def clone_public(repository,sha,target):
-    subprocess.run(['git','clone','--quiet','--no-checkout','https://github.com/OpenResilienceInitiative/'+repository,str(target)],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-    subprocess.run(['git','-C',str(target),'checkout','--quiet','--detach',sha],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+    # Retained releases need a clean detached tree, not every branch and tag.
+    url='https://github.com/OpenResilienceInitiative/'+repository
+    def git(command,*args):
+        try:
+            subprocess.run(['git',command,*args],cwd=target,check=True,
+                           stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,env={**os.environ,'LC_ALL':'C'})
+        except subprocess.CalledProcessError as error:
+            # Measure before the staging tree is removed. Never print raw Git stderr.
+            reason=' (no space left on device)' if b'No space left on device' in error.stderr else ''
+            free=shutil.disk_usage(target).free//(1024*1024)
+            raise RuntimeError(f'{repository}: git {command} failed (exit {error.returncode}){reason}, {free} MiB free on source volume') from None
+    pathlib.Path(target).mkdir()
+    git('init','--quiet')
+    git('fetch','--quiet','--depth=1','--no-tags',url,sha)
+    git('checkout','--quiet','--detach',sha)
+
 def install_sources(generation,source_root,clone=clone_public):
     generation=pathlib.Path(generation);source_root=pathlib.Path(source_root)
     validate(generation)
