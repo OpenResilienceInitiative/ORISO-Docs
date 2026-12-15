@@ -26,6 +26,11 @@ class ConsumerTests(unittest.TestCase):
     fs.f_favail=99000
     check_capacity(parent)
     self.assertEqual((parent.parent/'current').resolve(),old.resolve())
+   # An active link outside the generations directory is not a source generation to measure.
+   outside=parent.parent/'elsewhere';outside.mkdir()
+   (parent.parent/'current').unlink();(parent.parent/'current').symlink_to(outside)
+   with self.assertRaisesRegex(ValueError,'must belong'):
+    check_capacity(parent)
 
  def test_public_checkout_fetches_only_the_pinned_release_without_history_or_tags(self):
   import os
@@ -60,7 +65,7 @@ class ConsumerTests(unittest.TestCase):
    with patch.dict(os.environ,{'GIT_CONFIG_COUNT':'1',
            'GIT_CONFIG_KEY_0':f'url.{root.as_uri()}/PRIVATE_SENTINEL/.insteadOf',
            'GIT_CONFIG_VALUE_0':'https://github.com/OpenResilienceInitiative/'}):
-    with self.assertRaisesRegex(RuntimeError,r'ORISO-Frontend.*fetch.*exit 128.*[0-9]+ MiB free') as error:
+    with self.assertRaisesRegex(RuntimeError,r'ORISO-Frontend.*fetch.*exit 128.*[0-9]+ MiB and [0-9]+ inodes free') as error:
      clone_public('ORISO-Frontend','a'*40,root/'installed')
    self.assertNotIn('PRIVATE_SENTINEL',str(error.exception))
 
@@ -95,6 +100,12 @@ class ConsumerTests(unittest.TestCase):
    manifest_path=gen/'manifest.json';original=manifest_path.read_text();tampered=json.loads(original);tampered['release']['sha256']='b'*64;manifest_path.write_text(json.dumps(tampered))
    with self.assertRaisesRegex(Exception,'release'):install_sources(gen,temp/'tampered-install',refuse_clone)
    self.assertFalse((temp/'tampered-install').exists());manifest_path.write_text(original)
+   # Low capacity stops a release before any download or staging directory.
+   from unittest.mock import patch
+   from types import SimpleNamespace
+   with patch('consumer.os.statvfs',return_value=SimpleNamespace(f_bavail=0,f_frsize=4096,f_files=1000,f_favail=0)):
+    with self.assertRaisesRegex(RuntimeError,'Source capacity before staging'):install_sources(gen,temp/'full-install',refuse_clone)
+   self.assertEqual(list((temp/'full-install/generations').iterdir()),[]);self.assertFalse((temp/'full-install/current').exists())
    def clone(name,revision,target):shutil.copytree(repo,target)
    root=temp/'installed';result=install_sources(gen,root,clone);self.assertEqual((root/'current').resolve(),result.resolve());self.assertEqual((result/'ORISO-UserService/source.txt').read_text(),'synthetic source')
    self.assertTrue((result/'graph-generation/manifest.json').is_file())

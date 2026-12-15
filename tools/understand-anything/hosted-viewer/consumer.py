@@ -13,8 +13,10 @@ def clone_public(repository,sha,target):
         except subprocess.CalledProcessError as error:
             # Measure before the staging tree is removed. Never print raw Git stderr.
             reason=' (no space left on device)' if b'No space left on device' in error.stderr else ''
-            free=shutil.disk_usage(target).free//(1024*1024)
-            raise RuntimeError(f'{repository}: git {command} failed (exit {error.returncode}){reason}, {free} MiB free on source volume') from None
+            # Inode exhaustion also reports "No space left on device", so show both.
+            fs=os.statvfs(target)
+            raise RuntimeError(f'{repository}: git {command} failed (exit {error.returncode}){reason}, '
+                               f'{fs.f_bavail*fs.f_frsize//(1024*1024)} MiB and {fs.f_favail} inodes free on source volume') from None
     pathlib.Path(target).mkdir()
     git('init','--quiet')
     git('fetch','--quiet','--depth=1','--no-tags',url,sha)

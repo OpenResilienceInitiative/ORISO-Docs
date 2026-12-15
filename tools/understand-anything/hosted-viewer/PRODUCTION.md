@@ -29,7 +29,7 @@ Repeat for the exact approved paths in `viewer-routes.json`. Validate nginx befo
 
 The consumer validates the complete bundle and public sources, installs exact clean detached checkouts, and refuses tracked, untracked or ignored changes. It installs a content-addressed static artifact, builds the image from the exact locked Node digest, binds readonly source/runtime/static mounts and runs the production service on each existing container port. Python3+git are installed in the container; Git trusts only the explicit mounted public repository roots. It never runs Vite. Source previews reuse sourceLocation, require graph membership and node/path identity, validate aggregate repository/fullSHA identity, reject escapes and changed checkouts, and limit text to 1 MiB.
 
-Each new source checkout fetches only the pinned commit at depth one without tags. There is no full-history fallback. On Git failure the log reports the repository, operation, exit code and free space on the source volume before staging cleanup. Git stderr stays private.
+Each new source checkout fetches only the pinned commit at depth one without tags. There is no full-history fallback. On Git failure the log reports the repository, operation, exit code, free space and free inodes on the source volume before staging cleanup. Git stderr stays private.
 
 For a new source generation the installer estimates capacity from allocated file blocks and entries in the active checkout, plus 512 MiB and 4,096 inodes for temporary files and host activity. The first install uses the reserve alone. This is an early warning and cannot predict repository growth. An existing verified generation can be reused without staging. The installer never purges rollback data.
 
