@@ -31,6 +31,19 @@ The consumer validates the complete bundle and public sources, installs exact cl
 
 The activation transaction snapshots all four current links (runtime, source, static, hub) and the existing Compose bytes. Installation and actual public manifest/metadata/source/graph readbacks run inside that boundary. On failure it restores the preceding pointers and Compose and recreates only approved viewer services. Immutable trees remain preserved. The private mode 0600 journal records committed, rolled-back or rollback-blocked state; a blocked rollback requires operator inspection. GitHub release concurrency serializes these runs. The operator must keep these bindings single-writer and inspect an interrupted journal before retrying.
 
+## Archival of inactive generations
+
+Every release adds a complete generation and the installer never removes one, so the volumes fill up release by release. The v2.0.20 install failed on 8 December 2026 with 77 MB left (ORISO-Docs#318). The policy is to keep the live generation and its rollback, plus free space for at least one more full generation. Before each release, the operator archives everything else to another volume with `archive_generations.py`:
+
+```sh
+python3 tools/understand-anything/hosted-viewer/archive_generations.py \
+  --link "$UNDERSTAND_SOURCE_ROOT/current" \
+  --journals "$UNDERSTAND_HUB_ROOT/activation-attempts" \
+  --archive /path/on/another/volume
+```
+
+Run it for each of the four current links, passing each `--link` exactly as the workflow does. Without `--apply` it only lists what it would keep and archive; review that list first. The rollback is the target that the newest committed activation journal records for that link. The script refuses while any journal is `activating` or `rollback-blocked`, when no committed journal exists, and when the archive directory is on the same volume. Each tree becomes `<name>.tar.gz` plus a `.sha256` file and is removed only after every file in the archive matches the tree. To restore one, check the hash and extract it into the generations directory. Never run it during a release.
+
 ## Failure receipts and public readback
 
 A separate job records preflight, generation, installation or readback failure, including a safe attempt id/time, attempted version/revision and the hub's last installed generation. Only allowlisted codes are published; raw errors, event bodies, tokens and stacks are never copied. Failure to access the operator host/receipt binding means the public receipt is unavailable; it does not establish success. The hub keeps installed release/source data visible beside the receipt, or labels unavailable status explicitly. Generation age alone does not establish release mismatch. Retained released generations may restart with full integrity/provenance checks even when old; a new installation retains the normal freshness gate.
