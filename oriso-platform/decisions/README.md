@@ -61,6 +61,18 @@ not its `_artifacts/` subfolder). The series was re-synchronised on 2026-08-17 f
 
 - [`ADR-038-one-user-id-rule-for-all-advice-seekers.md`](ADR-038-one-user-id-rule-for-all-advice-seekers.md)
   — proposed 2026-11-21 (ORISO-UserService#1697, ORISO-Frontend#2347). One User-ID rule for every advice seeker, guests included: names from the guest identity catalog, guests recognised by registration type instead of the `anon_`/`Anonymous-` prefix, one creation path, legacy names kept, a CI guard against new prefix checks. Extends ADR-029 §3.
+- [`ADR-039-one-name-for-the-advice-seeker.md`](ADR-039-one-name-for-the-advice-seeker.md)
+  — accepted by the product owner 2026-12-01 (Dev acceptance finding V-W1). An advice seeker has one name, the generated username; the avatar animal is read from it (`wolf_…` → wolf) on every surface including calls; the generator generates only usernames; "Avatar" changes only colours. Extends ADR-038; supersedes the call's "called by their animal" rule. Decision 1 (no separate name next to the User-ID) is superseded by ADR-041.
+
+- [`ADR-041-generated-display-name-and-user-id-for-every-advice-seeker.md`](ADR-041-generated-display-name-and-user-id-for-every-advice-seeker.md)
+  — accepted by the product owner 2026-12-02 (ORISO-Frontend#2346, ORISO-Admin#1527 checkpoint 8). One roll gives a readable display name (spaces allowed, no number, not unique — "Blaue Raute") and a unique User-ID shown underneath, both read-only once the account exists; only the Frontend rolls, UserService rejects a missing name; no `anon_`/"Anonymous" anywhere; free typing stays an off-by-default Träger option. Extends ADR-038; supersedes ADR-039 decision 1.
+
+- Records from the live-chat work, proposed 2026-12-04 (ORISO-Frontend#2788, #2807, ORISO-UserService#1870); ADR-046 and the ADR-024 addendum came out of the same work but are not about live chat. ADR-040 is held by an open PR (see ADR-042 below).
+  - [`ADR-043-live-chat-queue-presence-and-one-running-chat-per-counsellor.md`](ADR-043-live-chat-queue-presence-and-one-running-chat-per-counsellor.md) — awake and asleep guests, a place held for 15 minutes, FIFO among the awake, expired queue guests deleted, one running live chat per counsellor, one way to end. Amends ADR-007 decision 4.
+  - [`ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md`](ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md) — a finished or archived live chat is read-only in the Archiv tab and deleted at the latest 48 hours after the end; the server states the deletion date. Archiving a running chat ends it for the guest; dearchiving returns it as DONE, read-only (product owner, 2026-12-09).
+  - [`ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md`](ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md) — across tenants, the directly assigned counsellor of an anonymous live chat may list, end and archive it; nobody else of that Träger reaches it.
+  - [`ADR-046-practice-area-real-screens-in-memory-backend-default-deny-network.md`](ADR-046-practice-area-real-screens-in-memory-backend-default-deny-network.md) — practice flows run the real screens on an in-memory backend behind a default-deny network guard; the allowlist holds the tour progress, the token refresh and the live-chat heartbeat.
+  - Amendments the same day: **ADR-007** — the availability switch may sit in the navigation rail as a stored per-counsellor preference; queue order now in ADR-043. **ADR-024** — feed and notification e-mails carry ids, never appointment times (ORISO-UserService#1874).
 
 - Amendments 2026-11-17 (ORISO-UserService#1662, ORISO-Frontend#2287): **ADR-029** — guest account
   mode per link (delete after session, guests choose, permanent) with platform/Träger caps,
@@ -71,6 +83,11 @@ not its `_artifacts/` subfolder). The series was re-synchronised on 2026-08-17 f
 
 New decisions in this section are repository-owned records and are not part of the unchanged
 19-file import described above.
+
+- [`ADR-047-two-factor-authentication-optional-for-advice-seekers.md`](ADR-047-two-factor-authentication-optional-for-advice-seekers.md)
+  — accepted by the product owner 2026-12-10 (ORISO-Docs#322, finding 3). 2FA stays optional for advice seekers as an accepted risk; the app will recommend it from the next visit after the first enquiry.
+- [`ADR-048-password-sealed-recovery-key-copy-accepted-risk.md`](ADR-048-password-sealed-recovery-key-copy-accepted-risk.md)
+  — accepted by the product owner 2026-12-10 (ORISO-Docs#322, finding 5). The password-sealed recovery-key copy (LOGIN_PASSWORD mode) stays; a server that captures passwords at login is an accepted risk; Träger with high protection needs choose RECOVERY_KEY for new accounts. Builds on Frontend ADR-019 (silent key backup, proposed), not on this series' ADR-019.
 
 ## Known issues
 
@@ -84,9 +101,10 @@ New decisions in this section are repository-owned records and are not part of t
   media flags, 019 = media scanning). When in doubt, the filename and the H1 title of the file in
   this directory are authoritative; they agree for all 26 records. See also
   `../dsfa-analysis/dsfa-alt-neu-vergleich.md` §3.
-- **The silent key backup / key recovery decision has no ADR file** — it is referred to as
-  "ADR-019" in project notes, but that number belongs to media scanning. A record still has to be
-  written; it must take the next free number, not 019.
+- **The silent key backup / key recovery decision is recorded in the Frontend repository** as
+  Frontend ADR-019 (`ORISO-Frontend/docs/architecture/adr-019-silent-key-backup-setup.md`,
+  proposed), not in this series. ADR-048 accepts its password-copy risk and lists moving it here
+  under the next free number, not 019, as a follow-up.
 - **`ADR-SECURITY-02-unified-crypto-boundary.md` lives in `ORISO-UserService/documentation/`** and
   is outside this numbering. It belongs into the canonical series; not moved here yet.
 
@@ -104,4 +122,4 @@ Both need a human to reconcile against the series imported here before they can 
 - `ADR-027-restricted-task-identities-and-keycloak-commands.md` — proposed 2026-10-07 under ORISO-Helm#367; additional bounded account/SMTP provider and task credential boundaries. Human technical approval remains open. Shared contract: `../contracts/technical-task-identities.md`.
 
 - [`ADR-042-appointment-data-retention-and-field-encryption.md`](ADR-042-appointment-data-retention-and-field-encryption.md)
-  — accepted by the product owner 2026-12-04. Appointment data is not end-to-end encrypted; past appointments are deleted (90 days after a held appointment, 30 after cancellation) once statistics run on counters and the retention question is cleared with the data-protection officer and Caritas; start, end and kind are field-encrypted (AES-256-GCM, key outside the database). ADR-039 to ADR-041 are held by open PRs.
+  — accepted by the product owner 2026-12-04. Appointment data is not end-to-end encrypted; past appointments are deleted (90 days after a held appointment, 30 after cancellation) once statistics run on counters and the retention question is cleared with the data-protection officer and Caritas; start, end and kind are field-encrypted (AES-256-GCM, key outside the database). ADR-040 is held by an open PR.
