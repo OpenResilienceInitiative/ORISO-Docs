@@ -68,7 +68,9 @@ Kalenderprogramme enthält nur „ORISO-Termin“ und die Zeit, keine Namen und 
 
 Gespeichert werden je Termin das Beratungsgespräch, Beginn, Ende, Status und Art. Gespeichert
 werden außerdem Verschiebe-Vorschläge, Termine zwischen Beratenden und Abwesenheiten mit einer
-optionalen Notiz. Gesprächsinhalte enthält ein Termin nicht. Die Termindaten sind **nicht
+optionalen Notiz. Hinzu kommen Freitexte, die von Hand eingegeben werden: der Grund eines
+Verschiebe-Vorschlags, Name und Notiz einer Direkteinladung und der Titel eines Gruppentermins.
+Gesprächsinhalte enthält ein Termin nicht. Die Termindaten sind **nicht
 Ende-zu-Ende-verschlüsselt**: Der Server braucht die Zeiten für Kalender, freie Zeiten, den
 Schutz vor Doppelbuchungen, Erinnerungen, das automatische Ablehnen unbeantworteter Anfragen,
 Abwesenheiten, das Kalender-Abonnement und die Statistik. Terminhinweise im Gespräch selbst
@@ -86,6 +88,11 @@ Verschlüsselung schützt gegen reinen Datenbankzugriff und abgeflossene Sicheru
 nicht gegen einen kompromittierten Anwendungsdienst. Dass es zu einem Gespräch Termine gibt,
 bleibt erkennbar. Bis zur Umsetzung sind beide Punkte als Maßnahmen geführt (Abschnitt 6.18,
 Kapitel 10). Termine von Gruppenchats sind in Abschnitt 6.2.3 beschrieben.
+
+Umgesetzt ist seit UserService v2.0.21 die Verschlüsselung der genannten Freitexte sowie von
+Beginn, Ende und Art der Gruppentermine, mit demselben Verfahren und Schlüssel (ADR-042,
+Nachtrag 2026-12-15). Für Name und Notiz einer Direkteinladung und für Gruppentermine ist noch
+keine Löschfrist festgelegt; sie bleiben gespeichert, solange der Link oder der Termin besteht.
 
 ## 6.3 Registrierung, Anonymität und Pseudonymität der Ratsuchenden
 

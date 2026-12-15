@@ -6,6 +6,7 @@
 - **Geltungsbereich:** ORISO-UserService, ORISO-Frontend
 - **Ersetzt:** keine
 - **Ersetzt durch:** keine
+- **Geändert:** 2026-12-15: Freitexte und Gruppentermine werden ebenfalls verschlüsselt, siehe [Nachtrag 2026-12-15](#nachtrag-2026-12-15--freitexte-und-gruppentermine-werden-ebenfalls-verschlüsselt) am Ende (ORISO-UserService#1947).
 - **Gate:** Kein Löschlauf in einer Umgebung mit Daten echter Menschen, bevor die datenschutzbeauftragte Person und die Caritas die unten beschriebene Aufbewahrungsfrage beantwortet haben (Entscheidung 6).
 - **Bezug:** [ADR-020](ADR-020-scheduled-calls-secure-invitations-and-unified-contact-calendar.md) (Termine, Kontaktkalender), [ADR-032](ADR-032-counsellor-calendar-module-and-external-calendar-sync.md) (Kalendermodul, ICS-Feed, Import belegter Zeiten), [ADR-033](ADR-033-direkteinladung-direct-invitation-with-optional-appointment.md) (Direkteinladung mit Termin), DSFA §6.2.6 (`oriso-platform/dsfa-text/kap-06-verfahren-und-technik.md`), Analyse `oriso-platform/dsfa-analysis/dsfa-deepdive-termine.md`.
 
@@ -130,3 +131,17 @@ Vor dem ersten Löschlauf mit echten Daten bestätigen die datenschutzbeauftragt
 5. **Umschreiben der Abfragen:** Filtern im Speicher, Buchungssperre pro beratender Person, Jobs für Ablauf von Anfragen und Abwesenheit, Blindindex für idempotentes Anlegen. Die Nebenläufigkeitstests für Doppelbuchungen bleiben grün.
 6. **Frontend:** Kalenderhinweis zum gelöschten Verlauf, „letzter Termin am / n Termine“ im Gespräch, Aufräumen lokaler Erinnerungen.
 7. **DSFA und Verzeichnisse:** §6.2.6, das Löschkonzept (Anlage 2) und das Verzeichnis von Verarbeitungstätigkeiten werden aktualisiert, sobald die Schritte 1–5 live sind.
+
+## Nachtrag 2026-12-15 — Freitexte und Gruppentermine werden ebenfalls verschlüsselt
+
+Entscheidung 4 wird durch ORISO-UserService#1947 erweitert, ausgeliefert mit UserService v2.0.21. Diese Freitexte geben Menschen selbst ein, sie können also Namen oder Gründe enthalten. Sie werden jetzt mit demselben Verfahren, denselben zugeordneten Daten, demselben Datenschlüssel des Mandanten und derselben Schlüsselversion verschlüsselt gespeichert wie die Zeiten:
+
+- `calendar_move_proposal.reason`;
+- `agency_invite_link.name` und `agency_invite_link.notes` (Direkteinladungen, ADR-033);
+- `calendar_group_appointment.title` sowie Beginn, Ende und Art. Gruppentermine im Kalender kamen nach Entscheidung 4 hinzu und waren nicht erfasst. Ihre Abfragen wählen jetzt nach Eigentümer aus und filtern die Zeiten im Speicher, wie die Abfragen für 1:1-Termine.
+
+- **Zugeordnete Daten bei Direkteinladungen.** Die Datenbank vergibt `agency_invite_link.id` erst beim Einfügen, beim Verschlüsseln gibt es sie also noch nicht. Jeder Link erhält stattdessen eine zufällige `crypto_row_id`, die als zugeordnete Daten gebunden wird.
+- **Klartextspalten.** Der Hintergrundjob verschlüsselt bestehende Zeilen und leert deren Klartextspalten; gelesen wird aus den verschlüsselten Spalten. Die Klartextspalten selbst entfallen in einem späteren Release.
+- **Aufbewahrung.** Verschiebe-Vorschläge folgen Entscheidung 2. Für Name und Notiz einer Direkteinladung und für Gruppentermine gibt es noch keine Frist: Sie bleiben gespeichert, solange der Link oder der Gruppentermin besteht. Die Frist wird gesondert entschieden (ORISO-UserService#1947).
+
+1:1-Termine haben keinen gespeicherten Titel (das Frontend bildet ihn), daher ändert sich sonst nichts. Die Zeiten von Gruppenserien in `chat` bleiben unverschlüsselt, wie in Entscheidung 4 festgelegt.
