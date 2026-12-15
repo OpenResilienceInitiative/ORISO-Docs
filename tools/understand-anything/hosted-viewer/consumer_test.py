@@ -4,6 +4,29 @@ from bundle_contract_test import fixture
 from bundle.contract import seal
 from consumer import install_sources,clone_public
 class ConsumerTests(unittest.TestCase):
+ def test_capacity_checks_available_blocks_and_inodes_before_staging(self):
+  from consumer import check_capacity
+  from unittest.mock import patch
+  from types import SimpleNamespace
+  with tempfile.TemporaryDirectory() as name:
+   parent=pathlib.Path(name)/'generations'
+   parent.mkdir()
+   old=parent/'previous'
+   old.mkdir()
+   (old/'asset').write_bytes(b'x'*10000)
+   (parent.parent/'current').symlink_to(old)
+   fs=SimpleNamespace(f_bavail=77*1024**2,f_frsize=1,f_files=100000,f_favail=99000)
+   with patch('consumer.os.statvfs',return_value=fs):
+    with self.assertRaisesRegex(RuntimeError,'77 MiB free'):
+     check_capacity(parent)
+    fs.f_bavail=8*1024**3
+    fs.f_favail=1
+    with self.assertRaisesRegex(RuntimeError,'inodes'):
+     check_capacity(parent)
+    fs.f_favail=99000
+    check_capacity(parent)
+    self.assertEqual((parent.parent/'current').resolve(),old.resolve())
+
  def test_public_checkout_fetches_only_the_pinned_release_without_history_or_tags(self):
   import os
   from unittest.mock import patch

@@ -20,6 +20,30 @@ def clone_public(repository,sha,target):
     git('fetch','--quiet','--depth=1','--no-tags',url,sha)
     git('checkout','--quiet','--detach',sha)
 
+def check_capacity(parent):
+    """Estimate a full staging tree from the active release without following nested links."""
+    current=parent.parent/'current'
+    blocks=entries=0
+    if current.is_symlink():
+        previous=current.resolve(strict=True)
+        if previous.parent!=parent.resolve():
+            raise ValueError('Active generation must belong to the source generations directory')
+        def fail(error):
+            raise error
+        for directory,dirs,files in os.walk(previous,onerror=fail):
+            entries+=len(dirs)+len(files)
+            for name in files:
+                blocks+=os.lstat(os.path.join(directory,name)).st_blocks
+    fs=os.statvfs(parent)
+    mib=1024**2
+    # Keep temporary pack files and unrelated host writes outside the staging estimate.
+    budget=blocks*512+512*mib
+    free=fs.f_bavail*fs.f_frsize
+    if free<budget or (fs.f_files and fs.f_favail<entries+4096):
+        raise RuntimeError(f'Source capacity before staging: {free//mib} MiB free, '
+                           f'{(budget+mib-1)//mib} MiB estimated, {fs.f_favail} free inodes, '
+                           f'{entries+4096} estimated. Expand storage or archive inactive releases.')
+
 def install_sources(generation,source_root,clone=clone_public):
     generation=pathlib.Path(generation);source_root=pathlib.Path(source_root)
     validate(generation)
@@ -35,6 +59,7 @@ def install_sources(generation,source_root,clone=clone_public):
             repo=target/source['repository']
             if subprocess.check_output(['git','-C',str(repo),'rev-parse','HEAD'],text=True).strip()!=source['sourceSHA'] or subprocess.check_output(['git','-C',str(repo),'status','--porcelain','--ignored'],text=True).strip():raise ValueError('Immutable source checkout changed')
     else:
+        check_capacity(target.parent)
         stage=pathlib.Path(tempfile.mkdtemp(prefix='.sources-',dir=target.parent))
         try:
             for source in manifest['sources']:
