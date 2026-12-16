@@ -89,6 +89,15 @@ test('actual canonical-source and locale output drift fail before artifact gener
  for(const locale of ['de','en'])fs.writeFileSync(path.join(hub,locale+'.html'),renderFeatures(data,locale));fs.writeFileSync(path.join(hub,'index.html'),renderFeatures(data,'de'));
  for(const f of data.features.filter(f=>f.hubPage))fs.writeFileSync(path.join(hub,f.id.split('/').pop()+'.html'),renderFeaturePage(f));
  assert.equal(validateSources(temp).features.length,17);
+ const repeatedSource = path.join(temp,data.features[0].source), reviewedBytes = fs.readFileSync(repeatedSource);
+ const commitSource = () => {
+  execFileSync('git',['-C',temp,'add','--',repeatedSource]);
+  execFileSync('git',['-C',temp,'-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','Source history fixture']);
+ };
+ fs.appendFileSync(repeatedSource,'\nTemporary source edit\n');commitSource();
+ assert.throws(()=>validateSources(temp),/Stale hub source binding/);
+ fs.writeFileSync(repeatedSource,reviewedBytes);commitSource();
+ assert.equal(validateSources(temp).features.length,17);
  fs.appendFileSync(path.join(hub,'notifications.html'),'changed');assert.throws(()=>validateSources(temp),/Hub feature page differs/);fs.writeFileSync(path.join(hub,'notifications.html'),renderFeaturePage(data.features.find(f=>f.id==='product/features/notifications')));
  fs.writeFileSync(path.join(hub,'orphan.html'),'x');assert.throws(()=>validateSources(temp),/without catalogue entry/);fs.rmSync(path.join(hub,'orphan.html'));
  fs.appendFileSync(path.join(temp,data.features[0].source),'changed');assert.throws(()=>validateSources(temp),/Stale hub source binding/);copy(data.features[0].source);
