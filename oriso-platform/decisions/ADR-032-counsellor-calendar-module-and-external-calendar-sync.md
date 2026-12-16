@@ -41,7 +41,7 @@ The calendar is an ORISO-Frontend feature built on the **MIT packages of FullCal
 
 Every 1:1 appointment has one of four kinds, matching the `location` values already in the code: **on-site** (In der Beratungsstelle, `IN_PERSON`), **video** (`VIDEO_CALL`/`LINK`), **phone** (`PHONE_CALL`/`USER_PHONE`) and **chat** (`CHAT`). The kind sets colour, icon and the start action in the calendar ("Video-Call starten", "Anruf starten", "Chat öffnen"; on-site shows the address of the counselling centre and has no start action). Group dates and availability blockers are separate entry types, not kinds.
 
-### 3. Team view as ORISO's own code, visibility set by the Träger
+### 3. Team view as ORISO's own code, visibility set by the provider
 
 Counsellors can show colleagues' calendars side by side or as overlays. This is built as ORISO code on top of the MIT core (per-person columns or colour layers), not with FullCalendar Premium.
 

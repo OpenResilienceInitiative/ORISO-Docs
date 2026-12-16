@@ -157,7 +157,7 @@ amendment; built in the Admin Storybook the same day (stories 13–36).
 | 8 | „Etwas anderes …“; scale −5 … +5 with 0 = „normal“; no number fields except real numbers; info panel separate from hint | question editor, scale presets |
 | 9 | Funktionszugriff as the only place | **pending Frank** |
 
-### Use case walk-through: a Träger extends on board and arrival
+### Use case walk-through: a provider extends on board and arrival
 
 The point of this walk-through is the order in which things become known. It
 is the source of most bugs to expect.

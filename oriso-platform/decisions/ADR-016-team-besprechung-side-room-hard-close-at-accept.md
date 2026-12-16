@@ -1,4 +1,4 @@
-# ADR-016: Team-Besprechung — separate side room per open enquiry, hard close at acceptance
+# ADR-016: Team chat for an open enquiry and its lifecycle after acceptance
 
 - **Status:** Accepted — Frank, 2026-07-18 (grill-with-docs session)
 - **Date:** 2026-07-18
@@ -13,7 +13,7 @@ Counsellor teams want to coordinate on an incoming enquiry ("who takes this, wha
 
 ## Decision
 
-1. **Team-Besprechung = a separate Matrix room attached to one open Agency-Counselling enquiry**, generalizing the ADR-008 side-room principle to the pre-assignment phase. Guardrail (hard rule): **team coordination never happens in the client's room — not even "hidden".**
+1. **Team chat = a separate Matrix room attached to one open Agency-Counselling enquiry**, generalizing the ADR-008 side-room principle to the pre-assignment phase. Guardrail (hard rule): **team coordination never happens in the client's room — not even "hidden".**
 2. **Hard close at acceptance.** The moment the enquiry is accepted, the Besprechung is archived — it is *not* carried into the active case. Post-acceptance coordination uses the existing mechanisms: **Supervision** (read-only accompaniment) or **Case Handover** (co-access/takeover). This keeps three cleanly separated coordination tools instead of one blurry one.
 3. **Archive re-access is read-only** (hard rule); access rules stay loose for now (team members may look without a co-access ceremony); retention rides the existing archive auto-deletion — no new TTL mechanism.
 4. **Participation right = enquiry visibility right.** Exactly the counsellors who can see (and could accept) the enquiry may discuss; no new permission layer. A tenant-level feature toggle guards the whole feature.
@@ -34,9 +34,9 @@ Counsellor teams want to coordinate on an incoming enquiry ("who takes this, wha
 
 ## Addendum 2026-09-05: §3 was wrong — there is no archive auto-deletion; a dedicated purge run replaces it
 
-**Correction.** §3 says retention "rides the existing archive auto-deletion — no new TTL mechanism". That claim was never true. Verified against `ORISO-UserService` (`dev`, September 2026): archiving a Team-Besprechung (`TeamDiscussionFacade.archiveDiscussion`) only flips `team_discussion.discussion_status` to `ARCHIVED`, stamps `archive_date` and raises the room's `events_default` power level so nobody can post. Nothing is ever deleted — the repository had no delete operation, and the Matrix room kept everything the team wrote about the advice seeker, in plain text, for as long as the homeserver existed. The DPIA lists the retention period for these rooms as "planned, not yet implemented".
+**Correction.** §3 says retention "rides the existing archive auto-deletion — no new TTL mechanism". That claim was never true. Verified against `ORISO-UserService` (`dev`, September 2026): archiving a team chat (`TeamDiscussionFacade.archiveDiscussion`) only flips `team_discussion.discussion_status` to `ARCHIVED`, stamps `archive_date` and raises the room's `events_default` power level so nobody can post. Nothing is ever deleted — the repository had no delete operation, and the Matrix room kept everything the team wrote about the advice seeker, in plain text, for as long as the homeserver existed. The DPIA lists the retention period for these rooms as "planned, not yet implemented".
 
-**Decision.** A dedicated, scheduled purge run is the retention mechanism for Team-Besprechung rooms (ORISO-UserService #1116, parent KDG epic #1010):
+**Decision.** A dedicated, scheduled purge run is the retention mechanism for team chat rooms (ORISO-UserService #1116, parent KDG epic #1010):
 
 - **Full purge, not a status change.** After the retention period the Matrix room is purged through the Synapse admin API, then the `team_discussion` row and its `team_discussion_participant` records are deleted in one transaction.
 - **Start of the period:** `archive_date`, and only `ARCHIVED` discussions are eligible. An `OPEN` discussion is never purged by this run: `team_discussion` carries no activity signal, so "open" means "not archived", not "abandoned", and purging by creation date would delete a room still in use (review on UserService #1122). A truly abandoned enquiry is covered from the other side — when its session is deleted, the deletion workflow purges the discussion and its room (UserService #1118). Should an explicit abandonment rule be wanted later, it is an additive `last_activity_date` signal, not a change to this one.

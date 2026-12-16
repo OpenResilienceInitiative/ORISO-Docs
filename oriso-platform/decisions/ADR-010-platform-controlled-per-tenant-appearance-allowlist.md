@@ -40,7 +40,7 @@ SuperAdmin identity: `useUserRoles.hook.ts:39` — `AgencyAdmin && TenantAdmin &
 
 ## Consequences
 
-**Positive:** small, mostly-additive change — no DB migration (JSON field), reuses the existing global-controls service/endpoint and the existing `appearance` boolean the FE already consumes; the FE change is essentially `readOnly → hidden` plus one new SuperAdmin page; the section "returns" for allowlisted provider. **Negative / cost:** the meaning of the existing global `appearance` boolean changes from "global on/off" to "computed per served tenant from the allowlist" — any current consumer expecting the global semantics must be checked; SuperAdmin must curate the list; a tenant newly removed from the list loses the section on next load.
+**Positive:** small, mostly-additive change — no DB migration (JSON field), reuses the existing global-controls service/endpoint and the existing `appearance` boolean the FE already consumes; the FE change is essentially `readOnly → hidden` plus one new SuperAdmin page; the section "returns" for allowlisted providers. **Negative / cost:** the meaning of the existing global `appearance` boolean changes from "global on/off" to "computed per served tenant from the allowlist" — any current consumer expecting the global semantics must be checked; SuperAdmin must curate the list; a tenant newly removed from the list loses the section on next load.
 
 ## Testing (what this needs)
 

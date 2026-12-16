@@ -101,7 +101,7 @@ where `${...}` can invoke object methods.
    deployment configuration (`LegalLinksProvider` / `settings.legalLinks`) and the backend does not
    know them.
 
-6. **Token syntax is `{{key}}`, never Freemarker `${key}`.** provider-authored text must never pass
+6. **Token syntax is `{{key}}`, never Freemarker `${key}`.** Provider-authored text must never pass
    through Freemarker: `${...}` can call object methods there, which makes tenant-authored content a
    template-injection surface. A plain `{{key}}` replacement cannot do that by construction. The
    product consequently carries two dialects — `${}` for the existing DPP placeholders
