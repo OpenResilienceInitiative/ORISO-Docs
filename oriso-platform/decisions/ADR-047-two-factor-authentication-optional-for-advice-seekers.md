@@ -22,7 +22,7 @@ Advice seekers may set up a second factor at sign-in, but they do not have to, a
 - Helm allows advice seekers to set up 2FA on Dev and Prod (`otpAllowedForUsers: "true"`). Without Helm, the UserService default is `false`.
 - Methods: a TOTP app (6 digits, 30 s) and an e-mail code (6 digits, 15 minutes, at most three failed attempts).
 - The DSFA states the rule ("Für Ratsuchende ist die Einrichtung optional", chapter 6.5) but gives no reason. ADR-018 decision 9 already keeps 2FA voluntary for advice seekers, but records no risk analysis; this record adds it.
-- There is no per-Träger or per-topic switch to require 2FA.
+- There is no per-provider or per-topic switch to require 2FA.
 - The versioned realm sets `passwordPolicy: length(16)`. The DSFA notes that the realm file is imported only on first start, so this policy is not proven on the live systems. A policy also does not apply to passwords set before it existed.
 
 ## Decision
@@ -52,13 +52,13 @@ Also accepted: until the live password policy is verified, older or shorter pass
 |---|---|---|
 | A. Keep optional, document only | ½ day | People would not learn that the option exists |
 | **B. A plus an in-app recommendation** | 1–2 days | **Chosen**. Timing: on a later visit (option C of the timing question), not right after the enquiry and not as an inline block in the first answer |
-| C. Required per Träger or topic | 1–2 weeks (tenant setting, Admin, UserService, Frontend) | Can deter exactly the people the service is for. Revisit if a Träger asks, for example in violence protection |
+| C. Required per provider or topic | 1–2 weeks (tenant setting, Admin, UserService, Frontend) | Can deter exactly the people the service is for. Revisit if a provider asks, for example in violence protection |
 | D. Required for everyone | — | Every advice seeker, anonymous ones included, would need an authenticator app or a mailbox before the first conversation. That ends low-threshold access |
 
 ## Consequences
 
 - DSFA chapter 6.5 should cite this ADR for the sentence on optional 2FA.
-- If a Träger with high protection needs asks for mandatory 2FA, option C becomes a new decision that amends this ADR.
+- If a provider with high protection needs asks for mandatory 2FA, option C becomes a new decision that amends this ADR.
 - Review this decision when the password policy changes.
 
 ## Follow-up

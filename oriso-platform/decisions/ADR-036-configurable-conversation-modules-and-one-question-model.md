@@ -17,7 +17,7 @@
 
 ADR-018 made the Erstantwort a fixed catalogue of Bausteine with one free text and a platform-owned order. Only the Admin edits it, and there per text field:
 
-- the Träger in TenantService `content.erstantwort*`;
+- the provider in TenantService `content.erstantwort*`;
 - platform and centre in UserService `erstantwort_text_override`, on the unmerged branches above.
 
 The Frontend `ErstantwortSequence` hard-codes the layout:
@@ -74,7 +74,7 @@ Measured on `origin/dev` (2026-11-16), four things do not fit:
 
    `Conversation ?? Beratungsstelle ?? Träger ?? Plattform ?? shipped prototype`
 
-   - **Admin** edits the platform, Träger and Beratungsstelle levels, per conversation type.
+   - **Admin** edits the platform, provider and counselling centre levels, per conversation type.
      - Each conversation-type tile shows two direct fields, **Begrüßung** (opening message) and **Abschließende Fragen** (closing questions).
      - A button on the tile opens the full configurator as a dialog.
    - **Frontend** edits the conversation level: one specific conversation a counsellor creates or runs.
@@ -128,10 +128,10 @@ Measured on `origin/dev` (2026-11-16), four things do not fit:
     - Only the moment and its trigger differ.
 
 11. **Answers are personal data in a special-category context; the platform does not gate them.**
-    - Frank, 2026-11-17, for all three moments: the platform does not block storing answers behind a DSFA entry; data protection is the operator's / Träger's responsibility. What matters is that the questionnaire gets filled in.
-    - Moment 1: answers are held only temporarily while the person registers and are assigned to the matched Beratungsstelle once registration completes.
+    - Frank, 2026-11-17, for all three moments: the platform does not block storing answers behind a DSFA entry; data protection is the operator's / provider's responsibility. What matters is that the questionnaire gets filled in.
+    - Moment 1: answers are held only temporarily while the person registers and are assigned to the matched counselling centre once registration completes.
     - Moments 2 and 3: answers are stored when given, like any conversation content.
-    - **Anonymous or linked is a setting of the follow-up survey**, chosen by whoever configures it (Träger, Beratungsstelle), not fixed by the platform (Frank, 2026-11-17). Anonymous answers are stored without the conversation id and only shown aggregated; linked answers are shown at the conversation.
+    - **Anonymous or linked is a setting of the follow-up survey**, chosen by whoever configures it (provider, counselling centre), not fixed by the platform (Frank, 2026-11-17). Anonymous answers are stored without the conversation id and only shown aggregated; linked answers are shown at the conversation.
 
 ### C. Moment 1: registration questions per topic (Mailberatung)
 
@@ -146,8 +146,8 @@ Grilled with Frank on 2026-11-16 in a separate session; this part records it, th
 14. **Four building blocks of Mailberatung.**
     - **Access:**
       - findable through the official search, or
-      - a **secret link** to one or more Beratungsstellen "off the record".
-      - Platform, Träger and Beratungsstelle admins may create such links in the Admin. Counsellors use finished links; they do not build questionnaires.
+      - a **secret link** to one or more counselling centres "off the record".
+      - Platform, provider and counselling centre admins may create such links in the Admin. Counsellors use finished links; they do not build questionnaires.
     - **Before the conversation (moment 1):**
       - always: user name and password;
       - optional: e-mail, postcode, further questions;
@@ -157,20 +157,20 @@ Grilled with Frank on 2026-11-16 in a separate session; this part records it, th
 
 15. **The topic decides; one official questionnaire per topic.**
     - Questions are configured per topic; the platform admin creates topics.
-    - The official registration has exactly one questionnaire per topic. What it asks applies to everyone; the Beratungsstelle is matched as today. It may hold more than one question once the topic's Beratungsstellen agree.
+    - The official registration has exactly one questionnaire per topic. What it asks applies to everyone; the counselling centre is matched as today. It may hold more than one question once the topic's counselling centres agree.
     - A topic without its own setting inherits the **platform default**. On Caritas installations that default is: postcode on, everything else off.
     - The topic replaces the consulting type's `registration.mandatoryFields.age/state` for Mailberatung. Before the switch, the age/state requirements centres have today are migrated into their topics, so no question silently disappears.
-    - A topic can be hidden from the normal registration ("link only"). Example: U25 has supervision, and Caritas wants one Fachbereich per Beratungsstelle, so U25 may be its own hidden topic.
+    - A topic can be hidden from the normal registration ("link only"). Example: U25 has supervision, and Caritas wants one department per counselling centre, so U25 may be its own hidden topic.
     - Required or optional is set per question; in the first step the postcode is required when it is on.
 
 16. **First step: one question on/off per topic, platform level only.**
     - On Dev the only switchable question is the postcode.
-    - Without a postcode, the person sees the list of Beratungsstellen for the topic and chooses one. A nationwide contact point is possible as the topic's fallback Beratungsstelle in the access settings.
-    - The full configurator (up to ~20 steps) and Träger / Beratungsstelle levels follow once subdomains are done.
+    - Without a postcode, the person sees the list of counselling centres for the topic and chooses one. A nationwide contact point is possible as the topic's fallback counselling centre in the access settings.
+    - The full configurator (up to ~20 steps) and provider / counselling centre levels follow once subdomains are done.
 
 17. **Secret links (Mailberatung, like live chat).**
     - Special flows exist only through a link that must be shared. A topic has one official questionnaire plus any number of link questionnaires.
-    - A link preselects one Beratungsstelle and one or more topics.
+    - A link preselects one counselling centre and one or more topics.
     - It says whether the postcode is asked.
     - It may carry its own questionnaire and greeting with its own rules. Example: U25 — not in the official search, asks for age, has its own greeting.
     - **One questionnaire, three visibilities** instead of a precedence chain: a questionnaire is shown (a) in the official registration and in additional links, (b) in a link only, or (c) in the topic's official registration only. Case (c) needs no duplicate link.
@@ -198,7 +198,7 @@ Frank's review of 2026-11-17 and his sketch of 2026-11-18 (`paths`): the registr
     - **Flight** — once the person is in: the enquiry, the greeting, questions on the way (moment 2).
     - **Arrival** — after the counselling: looking back and rating (moment 3).
 
-    **Wording (Frank, 2026-11-18; final choice still Frank's).** The German Admin calls a journey **„Reise“** throughout. The phases are **Check-in · An Bord · Ankunft**, each with a subtitle (*Bei der Registrierung · Während der Beratung · Nach der Beratung*). „Vorflug“ is not used. The plane icons stay. For Träger that dislike the flight image, an alternative set is **hotel**: Check-in · Aufenthalt · Check-out. The code keeps `departure`, `flight`, `arrival`.
+    **Wording (Frank, 2026-11-18; final choice still Frank's).** The German Admin calls a journey **„Reise“** throughout. The phases are **Check-in · An Bord · Ankunft**, each with a subtitle (*Bei der Registrierung · Während der Beratung · Nach der Beratung*). „Vorflug“ is not used. The plane icons stay. For providers that dislike the flight image, an alternative set is **hotel**: Check-in · Aufenthalt · Check-out. The code keeps `departure`, `flight`, `arrival`.
 
     The three moments of part B become the three phases of one journey. Group conversations (`SELF_HELP`, `INTERNAL_GROUP`) have no departure: nobody registers into a group through a journey.
 
@@ -216,7 +216,7 @@ Frank's review of 2026-11-17 and his sketch of 2026-11-18 (`paths`): the registr
     - A core element or add-on occurs **once per journey**; the editor offers the ones already used as "used".
     - **Must** steps (user name and password, consent) keep their place and cannot be removed; they are marked with a lock and the word "Pflicht", not by colour alone.
     - The enquiry cannot be removed, but may move within the flight.
-    - Without a postcode step, the person picks the Beratungsstelle from the topic's list (decision 16 still applies to that path).
+    - Without a postcode step, the person picks the counselling centre from the topic's list (decision 16 still applies to that path).
     - Every step carries its own translation state (languages checked, machine-translated, missing) and a "translate with AI" action.
 
 25. **Routes lead onto a journey; the topics behind them are its destinations.**
@@ -231,17 +231,17 @@ Frank's review of 2026-11-17 and his sketch of 2026-11-18 (`paths`): the registr
 
 28. **Name and icon of a conversation type** (realises decision 21). The platform admin renames each type in all seven languages and uploads its icon as SVG in three variants: outline 200, outline 400, filled. Stored in the global configuration. Only the platform may change it; the SVG is checked for scripts, event handlers, external references and size before it is stored, and shown through `<img>` only.
 
-29. **Who owns journeys: platform first, Träger and Beratungsstelle later** (Frank, 2026-11-18).
-    - The goal is that Träger and Beratungsstelle can own journeys too. The first step is tested at platform level only.
+29. **Who owns journeys: platform first, provider and counselling centre later** (Frank, 2026-11-18).
+    - The goal is that providers and counselling centres can own journeys too. The first step is tested at platform level only.
     - Storage keeps a scope per journey from the start (`PLATFORM`, `TENANT`, `AGENCY`, as for modules in decision 22), so the later levels need no migration.
-    - **What lower levels may change (precised the same day):** through the normal registration, Träger and Beratungsstelle get the **platform's journey**, chosen by topic. They may change **on board and arrival** only, never the check-in. A check-in of their own exists only with a **link or subdomain of their own**.
+    - **What lower levels may change (precised the same day):** through the normal registration, providers and counselling centres get the **platform's journey**, chosen by topic. They may change **on board and arrival** only, never the check-in. A check-in of their own exists only with a **link or subdomain of their own**.
     - Their changes resolve like the modules of part A: `Beratungsstelle ?? Träger ?? Plattform`, per platform journey.
 
-30. **When the Beratungsstelle is fixed** (Frank, 2026-11-18). The postcode often returns several centres. The centre is fixed only by the core step **„Beratungsstelle wählen“**, or earlier by a link or subdomain of its own. Without a postcode (U25) the step shows the **list of the topic's centres**, which today's registration does not have and must be built. The step cannot be removed; a link or subdomain that preselects a centre skips it. Because the centre is unknown during the check-in, nothing in the check-in can depend on Träger or Beratungsstelle — the reason for decision 29.
+30. **When the counselling centre is fixed** (Frank, 2026-11-18). The postcode often returns several centres. The centre is fixed only by the core step **„Beratungsstelle wählen“**, or earlier by a link or subdomain of its own. Without a postcode (U25) the step shows the **list of the topic's centres**, which today's registration does not have and must be built. The step cannot be removed; a link or subdomain that preselects a centre skips it. Because the centre is unknown during the check-in, nothing in the check-in can depend on provider or counselling centre — the reason for decision 29.
 
 31. **Greeting and survey are building blocks** (variant 3; answers open question 2 of part E). The conversation module of part A becomes the core step **„Begrüßung der Beratungsstelle“** on board, resolved `Gruppe ?? Beratungsstelle ?? Träger ?? Plattform`. Likewise **„Umfrage der Beratungsstelle“** at arrival. The shipped journeys place both; a journey may add steps of its own around them. The text overrides of the first slice (ORISO-UserService#1680) stay usable as the content of these steps.
 
-32. **Funktionszugriff allows building blocks; the journey places them.** Switches such as „Im Gespräch nach E-Mail fragen“ become permissions („E-Mail-Baustein erlaubt“). Whether the step occurs is the journey's decision. A step whose building block is switched off stays in the journey and is skipped. New permission: **the Träger allows a Beratungsstelle to shape on board and arrival itself.**
+32. **Funktionszugriff allows building blocks; the journey places them.** Switches such as „Im Gespräch nach E-Mail fragen“ become permissions („E-Mail-Baustein erlaubt“). Whether the step occurs is the journey's decision. A step whose building block is switched off stays in the journey and is skipped. New permission: **the provider allows a counselling centre to shape on board and arrival itself.**
 
 33. **„Alternative Beratung vorschlagen“ and a manual trigger.** A new core step on board: the counsellor triggers it in the conversation's three-dot menu, and a message is sent. For this there is a new trigger **„von der Beratung ausgelöst“** (manual), also usable for „Umfrage jetzt schicken“. Triggers: on board *with the greeting · after the first reply · manual*; at arrival *on close · manual*. This answers ADR-036 open question 1.
 
@@ -255,7 +255,7 @@ Frank's review of 2026-11-17 and his sketch of 2026-11-18 (`paths`): the registr
 
 36. **One rule entry for every change** (review of 2026-11-18, ORISO-Admin#1566). Every change to a journey is a command applied for an editing context (level, building blocks switched off) by one function that returns the changed journeys or a named refusal: *phase of a higher level*, *platform only*, *against the rules*. No dialog changes a journey on its own. The server runs the same rules when it stores (ORISO-UserService#1689). Rules that were only in dialogs moved into the model: step kinds per phase, the postcode before „Beratungsstelle wählen“ (moved or added back), no registration route for a type without one.
 
-37. **Lower-level changes are layers** (makes decision 29 concrete). A Träger or Beratungsstelle stores, per platform journey, only the phases it may edit, as `{journeyId, level, ownerId, phases}`. What a level sees is the platform journey with the Träger layer on top and the Beratungsstelle layer on top of that, **a whole phase at a time**. A phase put back to what the level inherits drops out of its layer. Journey actions (create, copy, delete, rename), destinations and the anonymous-survey switch stay with the platform. Consequence: once a Träger has its own on-board phase, later platform changes to that phase do not reach it; a per-step merge is a later refinement.
+37. **Lower-level changes are layers** (makes decision 29 concrete). A provider or counselling centre stores, per platform journey, only the phases it may edit, as `{journeyId, level, ownerId, phases}`. What a level sees is the platform journey with the provider layer on top and the counselling centre layer on top of that, **a whole phase at a time**. A phase put back to what the level inherits drops out of its layer. Journey actions (create, copy, delete, rename), destinations and the anonymous-survey switch stay with the platform. Consequence: once a provider has its own on-board phase, later platform changes to that phase do not reach it; a per-step merge is a later refinement.
 
 38. **A question's version follows its meaning, not its translations.** Meaning is the German source of label and answers (with their ids), the type, the scale, `required` and „Etwas anderes …“; a range's labels count, a star rating has none. Questions are tracked by their own id across steps, so splitting a step keeps their history. Copies of a journey get new ids for steps and questions, starting at version 1.
 
@@ -266,10 +266,10 @@ Frank's review of 2026-11-17 and his sketch of 2026-11-18 (`paths`): the registr
 41. **The check-in asks one question per screen** (Frank, 2026-11-20; fixed rule). However many questions a step has, the check-in shows one at a time, like a questionnaire tool. A one-tap answer (a choice card, a star) moves on by itself; the next question slides in from the right, and „Zurück“ or a swipe to the right goes back to change an answer. Nothing scrolls in the check-in, on desktop or on a 390 px phone. The next part of the registration (its „Weiter“ and the next step of the stepper) becomes active only once every required question of the step is answered. Hints travel with the question they stand before. In the chat (flight, arrival) a step keeps all its questions in one card. Frontend: `JourneyQuestionPager` (ORISO-Frontend#2417).
 
 42. **The first reply comes from the journey's on-board phase** (Frank, 2026-11-24; ORISO-Admin#1660). Changing the journey must change what the advice seeker receives; until now the on-board phase was shown in the editor but the first reply still came from the separate greeting pages.
-    - UserService resolves the effective `AGENCY_COUNSELLING` journey for the enquiry's topic and Beratungsstelle (platform journey with the Träger and Beratungsstelle layers of decision 37) and builds a version-2 payload (decision 8) from its on-board steps, in their order. Steps with the trigger *with the greeting* (or none) go into the first reply; *after the first reply* and *manual* steps do not.
-    - The core step „Begrüßung der Beratungsstelle" (decision 31) contributes the sections of today's first reply: the greeting text resolved as before (Beratungsstelle ?? Träger ?? Plattform), „Wer liest mit", the emergency numbers, the free notice and the closing, each as a message or panel section. The e-mail Baustein becomes the fixed e-mail module and keeps its explanation. The second-factor invitation is not sent, as in version 1 (Frank, 2026-10-14). Link targets (privacy, imprint, links the editor wrote) travel as `links` beside the plain text, so the Frontend draws them as links.
+    - UserService resolves the effective `AGENCY_COUNSELLING` journey for the enquiry's topic and counselling centre (platform journey with the provider and counselling centre layers of decision 37) and builds a version-2 payload (decision 8) from its on-board steps, in their order. Steps with the trigger *with the greeting* (or none) go into the first reply; *after the first reply* and *manual* steps do not.
+    - The core step „Begrüßung der counselling centre" (decision 31) contributes the sections of today's first reply: the greeting text resolved as before (Beratungsstelle ?? Träger ?? Plattform), „Wer liest mit", the emergency numbers, the free notice and the closing, each as a message or panel section. The e-mail Baustein becomes the fixed e-mail module and keeps its explanation. The second-factor invitation is not sent, as in version 1 (Frank, 2026-10-14). Link targets (privacy, imprint, links the editor wrote) travel as `links` beside the plain text, so the Frontend draws them as links.
     - A `panel` step contributes one panel section per aspect (title, text, open or collapsed, safety flag kept); a `message` step contributes one message section.
-    - Removing „Begrüßung der Beratungsstelle" and adding an own panel replaces the greeting. This is the editor's demo path: create a panel, drag it into the on-board phase, remove the old greeting, save.
+    - Removing „Begrüßung der counselling centre" and adding an own panel replaces the greeting. This is the editor's demo path: create a panel, drag it into the on-board phase, remove the old greeting, save.
     - **A topic that no stored journey reaches keeps today's version-1 payload, byte for byte.** So does an on-board phase that sends nothing of its own (missing, empty, or only steps of a later slice), and any error while building: version 1 is the better first reply than one holding only the emergency numbers. Version 1 stays the format until every installation has a journey.
     - **The platform emergency numbers are always sent** (amends decision 6 for the first reply). The check is on the content, not on the safety flag: unless a safety section already carries the platform's emergency text, the platform emergency panel is added before the first optional action (e-mail, closing), as in ADR-018. An own safety panel ("Ruf uns an") or the "send no personal data" section therefore never replaces the numbers; it adds to them. The editor's warning stays; it tells the editor that the platform adds its numbers. Tests fail when a first reply without the platform emergency numbers can be built, including the partial removal (only "no personal data" kept).
     - **Known limitation: saving makes the journey live.** Journeys have no draft state (Storage, decision 22); the next registration after a save uses the new steps. Until a draft exists, demos and trials on Dev only change the journey of the U25 demo topic „[U25] Suizidprävention".
@@ -283,7 +283,7 @@ Frank's review of 2026-11-17 and his sketch of 2026-11-18 (`paths`): the registr
 3. Which add-ons exist at the start? Frank answered „Alter,“ on 2026-11-18; whether that means age only or the list was cut off is to be confirmed.
 4. Final wording (flight or hotel set, subtitles) — Frank.
 5. The separate Journeys section next to Funktionszugriff: proposal is that Funktionszugriff is the only place and the section stays Storybook-only — Frank's confirmation pending.
-6. Reuse across levels (pooling steps and surveys between Träger and Beratungsstellen): see the ideas in the delivery plan.
+6. Reuse across levels (pooling steps and surveys between providers and counselling centres): see the ideas in the delivery plan.
 
 ### D. Storage
 
@@ -292,11 +292,11 @@ Frank's review of 2026-11-17 and his sketch of 2026-11-18 (`paths`): the registr
     - Scopes: `PLATFORM`, `TENANT`, `AGENCY`, `CONVERSATION`.
     - Migration so that nothing an editor saved is lost:
       - The text-override rows from the first platform/centre slice become an `AGENCY_COUNSELLING` module at the matching level.
-      - Träger content in TenantService `content.erstantwort*` is migrated the same way.
+      - provider content in TenantService `content.erstantwort*` is migrated the same way.
       - Group welcome texts and rules (`hintMessageTranslations`, `groupChatRulesTranslations`) become conversation-level `SELF_HELP` modules: a message plus a "rules" panel.
     - Question definitions are part of the module JSON.
     - Answers go in their own table keyed by conversation (empty for an anonymous survey), question id and question version.
-    - **Journeys** (part E): one row per (scope, scope id, journey id) holding versioned JSON. A `PLATFORM` row holds the whole journey; `TENANT` and `AGENCY` rows hold the layer of decision 37 (the phases that level changed). Writes carry the version read and are refused with 409 when someone else saved meanwhile. Ids of journeys, steps and questions and link slugs are issued by the server (ORISO-UserService#1689). Registration answers are held client-side until registration completes and are then stored with the enquiry for the matched Beratungsstelle (decision 11).
+    - **Journeys** (part E): one row per (scope, scope id, journey id) holding versioned JSON. A `PLATFORM` row holds the whole journey; `TENANT` and `AGENCY` rows hold the layer of decision 37 (the phases that level changed). Writes carry the version read and are refused with 409 when someone else saved meanwhile. Ids of journeys, steps and questions and link slugs are issued by the server (ORISO-UserService#1689). Registration answers are held client-side until registration completes and are then stored with the enquiry for the matched counselling centre (decision 11).
 
 ## Consequences
 
@@ -311,9 +311,9 @@ Frank's review of 2026-11-17 and his sketch of 2026-11-18 (`paths`): the registr
   1. Postcode on/off per topic at platform level. Needs a field on the topic, so it depends on the topic-defaults work, branch `feat/topic-defaults-seed-override`.
   2. Stepper design.
   3. Registration as moment 1 in the shared configurator.
-  4. Secret links for Mailberatung (created by platform, Träger and Beratungsstelle admins; inbox label per link; topics hidden from normal registration).
+  4. Secret links for Mailberatung (created by platform, provider and counselling centre admins; inbox label per link; topics hidden from normal registration).
   5. Names and icons of the conversation types.
-  6. Träger / Beratungsstelle levels after subdomains.
+  6. Provider / counselling centre levels after subdomains.
 - **Translation:**
   - Admin uses the TenantService translate endpoint.
   - A centre-only admin cannot call it (`AUTHORIZATION_UPDATE_TENANT`). They publish untranslated, and missing languages fall back as in ADR-018 decision 8.

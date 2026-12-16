@@ -49,7 +49,7 @@ Appointments stay readable by ORISO-UserService. End-to-end encryption would rem
 | Group occurrence state rows | 90 days after the occurrence; the series stays |
 
 - A row whose auto-decline notice is still pending (`notice_pending`) is kept until the notice is claimed, for at most 30 days.
-- The periods are platform-wide. A per-Träger setting is added only when a Träger documents a need for it.
+- The periods are platform-wide. A per-provider setting is added only when a provider documents a need for it.
 - The deletion is a daily, idempotent, replica-safe job with a dry-run mode that logs counts per table, never content.
 - After a database restore, the job runs before the service accepts traffic. MariaDB backups are logical dumps per schema, encrypted with age ([Configure backups](../backup-configuration.mdx), `ORISO-Helm/scripts/backup_mariadb.py`, isolated-restore runbook). Their retention period is not documented yet. Operations sets it, and deleted appointments are gone for good only after it ends.
 
@@ -85,7 +85,7 @@ Times in `event_notification` are removed from the stored parameters by separate
 
 ### 6. Legal check before deleting
 
-Before the first deletion run with real data, the data-protection officer and Caritas confirm that no counselling field or funding condition requires ORISO itself to keep individual appointment records. A documentation duty for the Träger's case file does not cover ORISO's appointment rows. If a field needs longer retention, the periods for that field are changed here by amendment before deletion starts. Counters (decision 3) and encryption (decision 4) do not wait for this answer.
+Before the first deletion run with real data, the data-protection officer and Caritas confirm that no counselling field or funding condition requires ORISO itself to keep individual appointment records. A documentation duty for the provider's case file does not cover ORISO's appointment rows. If a field needs longer retention, the periods for that field are changed here by amendment before deletion starts. Counters (decision 3) and encryption (decision 4) do not wait for this answer.
 
 ## What this protects against, and what not
 
