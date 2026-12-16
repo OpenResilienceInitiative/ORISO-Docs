@@ -121,6 +121,28 @@ class PublicCliTests(unittest.TestCase):
         self.assertEqual(status["semanticCoverage"], {})
         self.assertIn("structuralAnalyzedAt", status)
 
+    def test_graph_query_is_bounded_and_reads_the_repo_and_platform_graphs_only(self):
+        self.assertEqual(self.pull().returncode, 0)
+        generation = (self.cache / "current").resolve()
+        (generation / "ORISO-Supergraph/.understand-anything/knowledge-graph.json").write_text("unused")
+
+        result = self.pull("--query", "a.ts", "--limit", "2", "--verify")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        context = json.loads(result.stdout)
+        self.assertEqual(context["generationId"], generation.name)
+        self.assertEqual(context["sourceVerification"], "VALID-CURRENT-SOURCE")
+        self.assertEqual({hit["graph"] for hit in context["hits"]}, {"ORISO-Test", "ORISO-Platform"})
+        first = next(hit for hit in context["hits"] if hit["graph"] == "ORISO-Test")
+        self.assertEqual(first["node"]["sourceRevision"], self.sha)
+        self.assertEqual(first["relations"][0]["node"]["name"], "b.ts")
+
+        platform = generation / "ORISO-Platform/.understand-anything/knowledge-graph.json"
+        original = platform.read_bytes()
+        platform.write_bytes(original.replace(b"a.ts", b"b.ts", 1))
+        invalid = self.pull("--query", "a.ts", "--generation", generation)
+        self.assertNotEqual(invalid.returncode, 0)
+        self.assertIn("checksum mismatch", invalid.stderr)
+
     def test_verified_json_status_identifies_one_immutable_source_checked_snapshot(
         self,
     ):

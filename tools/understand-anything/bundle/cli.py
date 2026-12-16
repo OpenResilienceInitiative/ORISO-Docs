@@ -16,6 +16,7 @@ import urllib.parse
 import urllib.request
 import uuid
 from .contract import ContractError, MAX_FILE, read_json, require, validate, write_json
+from .context import PLATFORM, load_context_manifest, query_context
 from .pipeline import REPOS, fetch_source, refresh, run, normalize_ref
 from .storage import pull, rollback
 
@@ -271,6 +272,9 @@ def pull_main(argv):
         help="print validated cached status JSON; --verify checks current source separately",
     )
     parser.add_argument("--platform-only", action="store_true")
+    parser.add_argument("--query", metavar="TERMS", help="return a bounded JSON excerpt from the local generation")
+    parser.add_argument("--generation", type=Path, help="query an explicitly selected local generation directory")
+    parser.add_argument("--limit", type=int, choices=range(1, 13), default=8, help="maximum graph matches (default: 8)")
     parser.add_argument("--allow-different-checkout", action="store_true")
     parser.add_argument("--migrate-legacy", action="store_true")
     parser.add_argument(
@@ -279,6 +283,10 @@ def pull_main(argv):
     parser.add_argument("--rollback", action="store_true")
     parser.add_argument("--ref")
     args = parser.parse_args(argv)
+    require(not args.generation or args.query is not None, "--generation requires --query")
+    if args.query is not None:
+        require(not (args.path or args.status_json or args.rollback or args.migrate_legacy or args.unlock),
+                "--query is a read-only JSON operation")
     repository, name = repo_context()
     fetch, channel = download(args)
     cache = (
@@ -303,6 +311,18 @@ def pull_main(argv):
         print(
             f'ROLLED-BACK {manifest["generationId"]}; source freshness must be reverified'
         )
+        return 0
+    if args.query is not None:
+        content_root = (args.generation or (cache / "current")).resolve(strict=True)
+        manifest, sources = load_context_manifest(content_root)
+        scopes = [PLATFORM] if args.platform_only else [name, PLATFORM]
+        verification = None
+        if args.verify:
+            source = sources.get(name)
+            require(source is not None, f"repository absent from generation: {name}")
+            verification = source_status(manifest, repository, name, args.ref or source["ref"], args.allow_different_checkout)
+        checkout = run(["git", "-C", str(repository), "rev-parse", "HEAD"], timeout=10)
+        print(query_context(content_root, manifest, sources, scopes, args.query, args.limit, verification, checkout))
         return 0
     if args.path or args.status_json or args.verify:
         content_root = (cache / "current").resolve(strict=True)

@@ -1,5 +1,5 @@
 diff --git a/understand-anything-plugin/packages/dashboard/src/App.tsx b/understand-anything-plugin/packages/dashboard/src/App.tsx
-index a190a7e..0f4433f 100644
+index 6ac2604..16c385a 100644
 --- a/understand-anything-plugin/packages/dashboard/src/App.tsx
 +++ b/understand-anything-plugin/packages/dashboard/src/App.tsx
 @@ -1,5 +1,7 @@
@@ -11,15 +11,15 @@ index a190a7e..0f4433f 100644
  import { validateGraph } from "@understand-anything/core/schema";
  import type { GraphIssue } from "@understand-anything/core/schema";
  import { useDashboardStore } from "./store";
-@@ -51,6 +53,7 @@ function shouldShowOnboarding(): boolean {
-   if (typeof window === "undefined") return false;
-   const params = new URLSearchParams(window.location.search);
+@@ -56,6 +58,7 @@ function shouldShowOnboarding(): boolean {
    if (params.get("onboard") === "force") return true;
+   // Embeds (the homepage hero) open straight onto the graph.
+   if (params.get("onboard") === "off") return false;
 +  if (parseNodeParam(window.location.search)) return false;
    return window.localStorage.getItem(ONBOARDING_DISMISSED_KEY) !== "1";
  }
  
-@@ -121,6 +124,9 @@ function Dashboard({ accessToken }: { accessToken: string }) {
+@@ -133,6 +136,9 @@ function Dashboard({ accessToken }: { accessToken: string }) {
    const setGraph = useDashboardStore((s) => s.setGraph);
    const setDomainGraph = useDashboardStore((s) => s.setDomainGraph);
    const setDiffOverlay = useDashboardStore((s) => s.setDiffOverlay);
@@ -29,7 +29,7 @@ index a190a7e..0f4433f 100644
    const [loadError, setLoadError] = useState<string | null>(null);
    const [graphIssues, setGraphIssues] = useState<GraphIssue[]>([]);
    const [graphFreshness, setGraphFreshness] =
-@@ -259,9 +265,23 @@ function Dashboard({ accessToken }: { accessToken: string }) {
+@@ -272,9 +278,23 @@ function Dashboard({ accessToken }: { accessToken: string }) {
        .catch(() => {});
    }, [setDomainGraph]);
  
