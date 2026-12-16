@@ -1348,7 +1348,7 @@ function drawHow(){
   var c = de() ? [
    ['Quellen der Karte','Die Karte verbindet Fähigkeiten, Graphknoten, bekannte Implementierungs- und Teststellen sowie Planungsdaten aus GitHub.'],
    ['Feature-Beschreibungen','Verfügbare Feature-Seiten sind im jeweiligen Block verlinkt. Prüfe die Beschreibung und die verknüpften Quellen, wenn du ein Feature weiterentwickelst.'],
-   ['Veröffentlichter Stand','Hub und Viewer werden für einen Plattform-Release aus dessen Quellrevisionen erstellt. Graph-Links öffnen den passenden Knoten, wenn die Zuordnung vorliegt.']
+   ['Graph-Veröffentlichung','Hub und Viewer werden für einen Plattform-Release aus dessen Quellrevisionen erstellt. Graph-Links öffnen den passenden Knoten, wenn die Zuordnung vorliegt.']
   ] : [
    ['Map sources','The map connects capabilities, graph nodes, known implementation and test references, and GitHub planning data.'],
    ['Feature descriptions','Available feature pages are linked from their blocks. Check the description and its linked sources before changing a feature.'],

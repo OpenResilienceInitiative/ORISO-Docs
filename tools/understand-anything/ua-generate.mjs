@@ -120,7 +120,23 @@ for (const f of files) {
   } catch { skipped++; continue; }
   const lines = content.split("\n").length;
   let analysis = null;
-  try { analysis = registry.analyzeFile(f, content); } catch (e) { throw new Error(`Source analysis failed for ${f}`, { cause: e }); }
+  try {
+    analysis = registry.analyzeFile(f, content);
+  } catch (error) {
+    // Test resources can intentionally contain invalid JSON to exercise rejection paths.
+    // Keep the file discoverable as a fixture without extracting configuration from it.
+    if (!(error instanceof SyntaxError) || !/^src\/test\/resources\/.*\.json$/i.test(f)) {
+      throw new Error(`Source analysis failed for ${f}`, { cause: error });
+    }
+    builder.addNonCodeFileWithAnalysis(f, {
+      summary: `JSON test fixture (${lines} lines). The JSON parser rejected this resource.`,
+      tags: ["test-fixture"],
+      complexity: complexityFor(lines),
+      nodeType: "config",
+    });
+    analyzed++;
+    continue;
+  }
 
   if (CODE_RE.test(f) && analysis) {
     codeCount++; codeFiles.push(f);

@@ -74,13 +74,25 @@ function glossaryArtifact(root,generation,manifest) {
  const sourceBindings=authored.sourceBindings.map(binding=>binding.path?.startsWith('tools/understand-anything/glossary/sources/')?{...binding,href:'/glossary/sources/'+path.basename(binding.path)}:binding);
  return {...authored,report:{...report,sourceBindings,graphMappings}};
 }
+function matchesFeatureRevision(root, feature) {
+ const options = {cwd:root, stdio:['ignore','pipe','pipe']};
+ if (!/^[a-f0-9]{40}$/.test(feature.sourceRevision)) return false;
+ try {
+  // The same reviewed page can arrive on dev and main through different merges.
+  execFileSync('git', ['merge-base','--is-ancestor',feature.sourceRevision,'HEAD'], options);
+  const pinned = execFileSync('git', ['show',`${feature.sourceRevision}:${feature.source}`], options);
+  return hash(pinned) === feature.sourceHash;
+ } catch {
+  return false;
+ }
+}
 export function validateSources(root){
  const hub=path.join(root,'tools/understand-anything/site/hub'),data=JSON.parse(fs.readFileSync(path.join(hub,'features/catalog.json')));
  for(const f of data.features){
   if(!/^product\/features\/[a-z-]+\.mdx$/.test(f.source)||hash(fs.readFileSync(path.join(root,f.source)))!==f.sourceHash)throw Error('Stale hub source binding: '+f.id);
   const page=JSON.parse(fs.readFileSync(path.join(root,'site/page-catalog.json'))).pages.find(p=>p.id===f.id);if(!page||page.route!==f.route)throw Error('Hub canonical route differs: '+f.id);
   for(const locale of ['de','en']){const binding=page.translations[locale];if(!binding||binding.sourceHash!==f.sourceHash)throw Error('Hub translation binding stale: '+f.id+'/'+locale);const text=fs.readFileSync(path.join(root,binding.path),'utf8');for(const [key,stored] of [['title',f[locale].title],['description',f[locale].summary]]){const match=text.match(new RegExp('^'+key+':\\s*"(.*?)"\\s*$','m'));if(!match||match[1]!==stored)throw Error('Hub locale summary differs: '+f.id+'/'+locale);}}
-  const revision=execFileSync('git',['log','-1','--format=%H','--',f.source],{cwd:root,encoding:'utf8'}).trim();if(revision!==f.sourceRevision)throw Error('Stale hub source revision: '+f.id);
+  if(!matchesFeatureRevision(root,f))throw Error('Stale hub source revision: '+f.id);
  }
  for(const locale of ['de','en'])if(fs.readFileSync(path.join(hub,`features/${locale}.html`),'utf8')!==renderFeatures(data,locale))throw Error('Hub renderer output differs: '+locale);
  if(fs.readFileSync(path.join(hub,'features/index.html'),'utf8')!==renderFeatures(data,'de'))throw Error('Hub renderer output differs: index');
