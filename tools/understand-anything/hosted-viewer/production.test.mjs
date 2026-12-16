@@ -22,8 +22,9 @@ test('production HTTP serves a sealed build and exact compressed graph bytes, wi
  const home=await fetch(origin);assert.equal(home.status,200);assert.match(await home.text(),/\/user-service\/assets\/view.js/);
  assert.equal((await fetch(origin+'assets/view.js')).status,200);
  const graphBytes=fs.readFileSync(path.join(sourceRoot,'graph-generation/ORISO-UserService/.understand-anything/knowledge-graph.json'));
- const plain=await raw(origin+'knowledge-graph.json');assert.equal(plain.status,200);assert.deepEqual(plain.body,graphBytes);
- const zipped=await raw(origin+'knowledge-graph.json',{'Accept-Encoding':'gzip'});assert.equal(zipped.headers['content-encoding'],'gzip');assert.deepEqual(gunzipSync(zipped.body),graphBytes);assert.ok(zipped.body.length<graphBytes.length);
+ const plain=await raw(origin+'knowledge-graph.json');assert.equal(plain.status,200);assert.deepEqual(plain.body,graphBytes);assert.equal(Number(plain.headers['content-length']),graphBytes.length);
+ const zipped=await raw(origin+'knowledge-graph.json',{'Accept-Encoding':'gzip'});assert.equal(zipped.headers['content-encoding'],'gzip');assert.deepEqual(gunzipSync(zipped.body),graphBytes);assert.ok(zipped.body.length<graphBytes.length);assert.equal(zipped.headers.etag,plain.headers.etag);
+ const head=await fetch(origin+'knowledge-graph.json',{method:'HEAD',headers:{'Accept-Encoding':'identity'}});assert.equal(Number(head.headers.get('content-length')),graphBytes.length);assert.equal((await head.arrayBuffer()).byteLength,0);
  const browser=await fetch(origin+'knowledge-graph.json');assert.deepEqual(Buffer.from(await browser.arrayBuffer()),graphBytes);
  assert.equal((await fetch(origin+'file-content.json?path=source.txt&nodeId=one')).status,200);
  assert.equal((await fetch(origin+'file-content.json?path=untracked.txt')).status,404);

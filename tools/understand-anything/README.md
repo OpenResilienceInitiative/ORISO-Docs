@@ -32,11 +32,10 @@ required source, build, validation or transfer leaves the last complete generati
 `current` is a symlink to an immutable generation; readers resolve it once and fetch that
 specific generation. `previous` preserves a complete rollback package.
 
-The producer tracks `dev` for all listed repositories except ORISO-E2E, ORISO-Infra and
-ORISO-SigNoz, which use `main` because they have no Dev branch. The exact inventory is in
-`bundle/pipeline.py`; archived repositories still have to fetch successfully. No cached ref
-is silently substituted after a failed fetch. Source checkout files are never reset by the
-producer: analysis runs in detached snapshots.
+The public producer uses the exact tag and full commit of each repository in the
+published release manifest. Branch-based generations are available for local source
+inspection. The producer requires all declared sources to fetch successfully and analyses
+them in detached snapshots.
 
 ## Install a producer and consumer together
 
@@ -64,42 +63,37 @@ Older personal plugin caches can remain installed as historical tools; the ORISO
 must use this release. Hosted deployment must omit `--profile`; it installs runtime tooling only.
 Do not point ORISO workflows at a generic unpatched prebuilt viewer.
 
-## Build and verify on PreDev
+## Release publication
 
-```bash
-TOOLING=/opt/oriso-understand/toolchain/current/tooling
-bash "$TOOLING/ua-refresh.sh" refresh --base /opt/oriso-understand \
-  --tools "$TOOLING" --publish-root /opt/oriso-understand/published
-bash "$TOOLING/ua-refresh.sh" verify --base /opt/oriso-understand \
-  --publish-root /opt/oriso-understand/published
-```
+ORISO-Helm dispatches `platform-release-published` after publishing a stable platform
+release and its exact source manifest. Docs builds and verifies the graph generation
+from those tags and full SHAs. The graph refresh workflow publishes attested archives.
+The public-site workflow activates the hub and viewer and reads the new generation back
+from `understand.oriso.org`. Manual publication uses the same published release contract.
+The scheduled release alarm checks publication freshness. See [release inputs](bundle/RELEASE-INPUTS.md)
+and [hosted production](hosted-viewer/PRODUCTION.md).
 
-`ua-node` runs the locked image; `UA_NATIVE_NODE=1` is an explicit local-development option.
-`UA_CORE` can select a test core, while installed releases derive the pinned core path.
-`UA_MOUNT_ROOT` controls the Docker filesystem mount; `UA_BASE` is the graph input root and
-must not be confused with the mount root. Aggregate tools write only to explicit staging
-outputs. The retired overlay command fails with migration instructions. The old nightly
-entrypoint delegates to the same atomic producer.
-
-The observed PreDev schedule is **17 minutes past every second hour** (`17 */2 * * *`),
-plus manually requested runs. The former “on-demand/no cron” description was wrong.
-`understand.oriso.org` is a separate historical nightly dashboard channel; its status does
-not prove the PreDev delivery channel is current. A root workspace graph dated May 2026 is
-historical orientation, even if a remote generation was built successfully today.
+`ua-node` runs the locked image. `UA_NATIVE_NODE=1` selects native Node for local development.
+`UA_CORE` can select a test core. Installed releases derive the pinned core path.
+`UA_MOUNT_ROOT` controls the Docker filesystem mount. `UA_BASE` is the graph input root.
+Aggregate tools write to explicit staging outputs. The producer's
+`--max-old-space-size=2048` sets the Node heap limit during aggregate generation.
+The former PreDev schedule and nightly refresh are historical.
 
 ## Pull and use the graph
 
 Run inside the relevant Git checkout:
 
 ```bash
-ua-pull
-ua-pull --verify
+ua-pull --query "case handover"
+ua-pull --query "case handover" --platform-only --limit 5
+ua-pull --generation /path/to/installed/release-generation --query "case handover"
 ua-pull --path
 ua-pull --platform-only --path
 ua-dashboard --platform-only
 ```
 
-The default SSH channel is `predev:/opt/oriso-understand/published`; override it with
+The legacy default SSH channel is `predev:/opt/oriso-understand/published`; override it with
 `ORISO_UA_SSH_ALIAS` and `ORISO_UA_REMOTE_ROOT`. HTTPS uses `--via-https <base>` and optional
 `ORISO_UA_AUTH` from the environment; credentials are never written to manifests or logs.
 `--from <store>` is the offline transport used by integration tests.
@@ -110,6 +104,13 @@ backs up existing graph files, clears old hiding flags, and records a cache poin
 Git's resolved `info/exclude` path, so linked worktrees work too. Historical graph files are
 kept intact. A different checkout must be accepted deliberately with
 `--allow-different-checkout`; its status is `VALID-DIFFERENT-CHECKOUT`, never “fresh Dev”.
+
+The query checks the selected repo and Platform graph checksums and returns up to eight
+matches by default. Direct relationships, claim status, release and source revisions fit
+within 12 KiB of JSON. Add `--verify` to fetch the source ref and compare it with the
+current checkout. For feature work, start with the capability and reviewed flow, follow
+its implementation and test references, and verify the acceptance criteria, ADRs and
+changed code.
 
 `--verify` fetches the expected source ref and checks the full SHA; an unavailable origin is
 a failed verification. `--path` resolves an already validated cached generation for consumers;

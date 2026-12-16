@@ -1,6 +1,6 @@
 ---
 title: "Wie wir die Dokumentation verlässlich halten: Understand Anything"
-description: "Ein automatisch erneuerter Wissensgraph je Repository und ein serviceübergreifender Plattformgraph: ihr Aufbau, Nutzen und die Ableitung von Dokumentationsseiten."
+description: "Quellstand und Einsatz der veröffentlichten Repository- und Plattformgraphen für Dokumentation und Feature-Arbeit."
 ---
 
 # Wie wir die Dokumentation verlässlich halten: Understand Anything
@@ -49,7 +49,9 @@ flowchart LR
 
 ## Was uns das bringt
 
-**Ein aktuelles Strukturbild.** Die Graphen werden automatisch neu erstellt. Die Übersicht liegt daher höchstens einige Stunden hinter dem verfolgten Branch. Vor dem Schreiben einer Seite muss niemand an eine manuelle Neuerstellung denken.
+**Quellbelege für jeden Plattform-Release.** Die öffentlichen Graphen folgen dem
+stabilen Plattform-Release und seinen festgelegten Repository-Tags und Commits.
+Der Hub nennt die installierte Generation. Prüfe neuere Änderungen direkt im Checkout.
 
 **Ein Blick über Servicegrenzen.** Die interessanten Fehler entstehen zwischen Repositories. Der Plattformgraph zeigt diese Verbindungen ausdrücklich und macht auch die *fehlenden* Verbindungen sichtbar:
 
@@ -94,7 +96,7 @@ Für Beiträge gilt daher eine einfache Regel: **Behaupte nichts, das du nicht v
 
 - Der Graph ordnet Aufrufe anhand wörtlicher Pfadübereinstimmungen zu. Zur Laufzeit zusammengesetzte Aufrufe oder Vorlagen mit Parametern im Pfad bleiben „unbestätigt“, statt eine `calls`-Kante zu erzeugen — derzeit 44. Eine fehlende Kante beweist keinen fehlenden Aufruf.
 - Endpunkte werden aus OpenAPI-Verträgen und Spring-Annotationen ermittelt. Eine anders registrierte Route erscheint nicht.
-- Die Repository-Graphen verfolgen einen Integrationsbranch. Dieser kann etwas vor oder hinter deinem ausgecheckten Branch liegen.
+- Jeder veröffentlichte Repository-Graph beschreibt die Revision des Plattform-Releases. Ein Entwicklungs-Checkout kann neuere Änderungen enthalten.
 - Der Graph beschreibt Struktur, nicht Verhalten. Er zeigt, dass `AgencyService` den `TenantService` aufruft. Ob der Aufruf korrekt ist, zeigt er nicht.
 
 ## Weiterführendes

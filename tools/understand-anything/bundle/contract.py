@@ -717,16 +717,20 @@ def seal(root, sources, generation_id=None, now=None, expected_refs=None, releas
     return manifest
 
 
-def validate(root, now=None, max_age=86400, expected_refs=None):
-    root = Path(root).resolve(strict=True)
-    now = now or now_utc()
-    manifest = read_json(root / "manifest.json")
-    sources = envelope(manifest, now, max_age, expected_refs)
+def validate_release_evidence(manifest, sources):
     if 'release' in manifest:
         from .release_inputs import validate_lock,canonical_bytes
         record=manifest['release'];require(isinstance(record,dict) and record.get('evidenceScope')=='published-github-release-and-source-refs' and record.get('publishedAt'),'verified published release evidence required')
         lock=validate_lock(record.get('lock'));require(record.get('sha256')==hashlib.sha256(canonical_bytes(lock)).hexdigest(),'release lock hash mismatch')
         require({s['repository']:(s['ref'],s['sourceSHA']) for s in lock['sources']}=={n:(s['ref'],s['sourceSHA']) for n,s in sources.items()},'release source vector mismatch')
+
+
+def validate(root, now=None, max_age=86400, expected_refs=None):
+    root = Path(root).resolve(strict=True)
+    now = now or now_utc()
+    manifest = read_json(root / "manifest.json")
+    sources = envelope(manifest, now, max_age, expected_refs)
+    validate_release_evidence(manifest, sources)
     files = manifest.get("files")
     require(isinstance(files, list) and files, "files required")
     listed = set()

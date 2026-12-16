@@ -14,7 +14,8 @@ Public dashboards: **[understand.oriso.org](https://understand.oriso.org/)**
 
 ## What it is
 
-Two layers of graph, built by different means and useful for different questions.
+Repository graphs describe local code. The Platform graph connects services and
+business flows. The ORISO Supergraph aggregates repository detail for the dashboard.
 
 ```mermaid
 flowchart LR
@@ -62,9 +63,9 @@ Callers, Data, and Decisions & Docs.
 
 ## What we get out of it
 
-**A fresh structural picture.** The graphs are rebuilt automatically, not on demand, so
-"the map" is at most a couple of hours behind the branch it tracks. Nobody has to
-remember to regenerate anything before writing a page.
+**Source evidence for each platform release.** Public graph publication follows the
+stable platform release and its exact repository tags and commits. The hub identifies
+the installed generation. Verify newer changes directly in the checkout.
 
 **Cross-service sight lines.** The interesting bugs live between repositories. The
 platform graph makes those edges explicit and, more usefully, makes the *missing* edges
@@ -134,8 +135,8 @@ makes it true.
   proof of absence of a call.
 - Endpoints are extracted from the OpenAPI contracts and from Spring annotations. A route
   registered by neither will not appear.
-- The per-repository graphs track an integration branch, which may be slightly ahead of
-  or behind the branch you have checked out.
+- Each released graph describes the exact revision in the platform release. Your
+  development checkout can contain later changes.
 - The graph describes structure, not behaviour. It will tell you that
   `AgencyService` calls `TenantService`; it will not tell you whether the call is
   correct.

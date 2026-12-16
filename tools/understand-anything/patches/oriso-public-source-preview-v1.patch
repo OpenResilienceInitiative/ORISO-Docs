@@ -1,6 +1,84 @@
+diff --git a/understand-anything-plugin/packages/dashboard/src/App.tsx b/understand-anything-plugin/packages/dashboard/src/App.tsx
+index f366ba1..6ac2604 100644
+--- a/understand-anything-plugin/packages/dashboard/src/App.tsx
++++ b/understand-anything-plugin/packages/dashboard/src/App.tsx
+@@ -76,7 +76,8 @@ function dataUrl(fileName: string, token: string | null): string {
+     const base = import.meta.env.BASE_URL || "/";
+     return `${base.endsWith("/") ? base : `${base}/`}${fileName}`;
+   }
+-  const path = `/${fileName}`;
++  const base = window.location.pathname.replace(/[^/]+\.html$/, "");
++  const path = `${base.endsWith("/") ? base : `${base}/`}${fileName}`;
+   return token ? `${path}?token=${encodeURIComponent(token)}` : path;
+ }
+ 
+diff --git a/understand-anything-plugin/packages/dashboard/src/components/CodeViewer.tsx b/understand-anything-plugin/packages/dashboard/src/components/CodeViewer.tsx
+index 7b8d126..c3d87d8 100644
+--- a/understand-anything-plugin/packages/dashboard/src/components/CodeViewer.tsx
++++ b/understand-anything-plugin/packages/dashboard/src/components/CodeViewer.tsx
+@@ -26,7 +26,7 @@ interface SourceFile {
+ type SourceState =
+   | { status: "idle" | "loading"; source: null; error: null }
+   | { status: "loaded"; source: SourceFile; error: null }
+-  | { status: "error"; source: null; error: string };
++  | { status: "error" | "unavailable"; source: null; error: string };
+ 
+ // Module-level cache so the sidebar and modal CodeViewer instances (and
+ // repeat opens) share one /code-lessons.json fetch. Only successful loads are
+@@ -62,9 +62,11 @@ function fetchCodeLessons(token: string): Promise<CodeLessons | null> {
+   return lessonsPromise;
+ }
+ 
+-function fileContentUrl(filePath: string, token: string): string {
+-  const params = new URLSearchParams({ token, path: filePath });
+-  return `/file-content.json?${params.toString()}`;
++function fileContentUrl(filePath: string, token: string, nodeId: string): string {
++  const params = new URLSearchParams({ token, path: filePath, nodeId });
++  const base = window.location.pathname.replace(/[^/]+\.html$/, "");
++  const directory = base.endsWith("/") ? base : `${base}/`;
++  return `${directory}file-content.json?${params.toString()}`;
+ }
+ 
+ function fallbackLanguage(filePath: string | undefined): string {
+@@ -273,10 +275,13 @@ export default function CodeViewer({
+     setState({ status: "loading", source: null, error: null });
+     setLessonHighlight(null);
+ 
+-    fetch(fileContentUrl(node.filePath, accessToken), { signal: controller.signal })
++    fetch(fileContentUrl(node.filePath, accessToken, node.id), { signal: controller.signal })
+       .then(async (res) => {
+-        const data = (await res.json()) as SourceFile | { error?: string };
++        const data = (await res.json()) as SourceFile | { error?: string; errorCode?: string };
+         if (!res.ok) {
++          if ("errorCode" in data && ["SOURCE_UNAVAILABLE_REPO", "SOURCE_NOT_FILE", "SOURCE_TOO_LARGE", "SOURCE_BINARY"].includes(data.errorCode || "")) {
++            setState({status:"unavailable",source:null,error:"This public graph does not include a text source preview for this node."}); return;
++          }
+           throw new Error("error" in data && data.error ? data.error : "Source unavailable");
+         }
+         setState({ status: "loaded", source: data as SourceFile, error: null });
+@@ -291,7 +296,7 @@ export default function CodeViewer({
+       });
+ 
+     return () => controller.abort();
+-  }, [accessToken, node?.filePath]);
++  }, [accessToken, node?.filePath, node?.id]);
+ 
+   const lesson = node?.filePath ? lessons?.files[node.filePath] ?? null : null;
+   const cloudSource = node?.filePath ? cloudSourceUrl(CLOUD, node.filePath, node.lineRange) : null;
+@@ -433,6 +438,8 @@ export default function CodeViewer({
+             <div className="p-5 text-sm text-text-muted">{t.codeViewer.loading}</div>
+           )}
+ 
++          {state.status === "unavailable" && (<div role="status" className="p-5 text-sm text-text-muted">{state.error}</div>)}
++
+           {state.status === "error" && (
+             <div className="p-5">
+               <div className="rounded-lg border border-border-subtle bg-elevated p-4">
+diff --git a/understand-anything-plugin/packages/dashboard/vite.config.ts b/understand-anything-plugin/packages/dashboard/vite.config.ts
+index 1ed9ba1..8a9756d 100644
 --- a/understand-anything-plugin/packages/dashboard/vite.config.ts
 +++ b/understand-anything-plugin/packages/dashboard/vite.config.ts
-@@ -5,6 +5,7 @@
+@@ -5,6 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
  import path from "path";
  import fs from "fs";
  import crypto from "crypto";
@@ -8,7 +86,7 @@
  import type { IncomingMessage, ServerResponse } from "http";
  import {
    getGraphFreshnessBatch,
-@@ -42,43 +43,6 @@
+@@ -42,43 +43,6 @@ function projectRootFromGraphFile(candidate: string): string {
    return path.dirname(path.dirname(candidate));
  }
  
@@ -52,7 +130,7 @@
  
  function detectLanguage(filePath: string): string {
    const ext = path.extname(filePath).slice(1).toLowerCase();
-@@ -118,8 +82,8 @@
+@@ -118,8 +82,8 @@ function sendJson(res: import("http").ServerResponse, statusCode: number, payloa
    res.end(JSON.stringify(payload));
  }
  
@@ -63,7 +141,7 @@
  }
  
  function readSourceFile(url: URL) {
-@@ -143,21 +107,14 @@
+@@ -143,21 +107,14 @@ function readSourceFile(url: URL) {
      return rejectFileRequest("No knowledge graph found. Run /understand first.", 404);
    }
  
@@ -93,7 +171,7 @@
  
    let stat: fs.Stats;
    try {
-@@ -166,20 +123,20 @@
+@@ -166,20 +123,20 @@ function readSourceFile(url: URL) {
      return rejectFileRequest("File not found", 404);
    }
  
@@ -118,70 +196,21 @@
        content,
        sizeBytes: buffer.byteLength,
        lineCount: content.length === 0 ? 0 : content.split(/\r\n|\n|\r/).length,
---- a/understand-anything-plugin/packages/dashboard/src/components/CodeViewer.tsx
-+++ b/understand-anything-plugin/packages/dashboard/src/components/CodeViewer.tsx
-@@ -23,11 +23,13 @@
- type SourceState =
-   | { status: "idle" | "loading"; source: null; error: null }
-   | { status: "loaded"; source: SourceFile; error: null }
--  | { status: "error"; source: null; error: string };
--
--function fileContentUrl(filePath: string, token: string): string {
--  const params = new URLSearchParams({ token, path: filePath });
--  return `/file-content.json?${params.toString()}`;
-+  | { status: "error" | "unavailable"; source: null; error: string };
-+
-+function fileContentUrl(filePath: string, token: string, nodeId: string): string {
-+  const params = new URLSearchParams({ token, path: filePath, nodeId });
-+  const base = window.location.pathname.replace(/[^/]+\.html$/, "");
-+  const directory = base.endsWith("/") ? base : `${base}/`;
-+  return `${directory}file-content.json?${params.toString()}`;
- }
- 
- function fallbackLanguage(filePath: string | undefined): string {
-@@ -164,10 +166,13 @@
-     const controller = new AbortController();
-     setState({ status: "loading", source: null, error: null });
- 
--    fetch(fileContentUrl(node.filePath, accessToken), { signal: controller.signal })
-+    fetch(fileContentUrl(node.filePath, accessToken, node.id), { signal: controller.signal })
-       .then(async (res) => {
--        const data = (await res.json()) as SourceFile | { error?: string };
-+        const data = (await res.json()) as SourceFile | { error?: string; errorCode?: string };
-         if (!res.ok) {
-+          if ("errorCode" in data && ["SOURCE_UNAVAILABLE_REPO", "SOURCE_NOT_FILE", "SOURCE_TOO_LARGE", "SOURCE_BINARY"].includes(data.errorCode || "")) {
-+            setState({status:"unavailable",source:null,error:"This public graph does not include a text source preview for this node."}); return;
-+          }
-           throw new Error("error" in data && data.error ? data.error : "Source unavailable");
-         }
-         setState({ status: "loaded", source: data as SourceFile, error: null });
-@@ -182,7 +187,7 @@
-       });
- 
-     return () => controller.abort();
--  }, [accessToken, node?.filePath]);
-+  }, [accessToken, node?.filePath, node?.id]);
- 
-   const highlightedRange = useMemo(() => {
-     if (!node?.lineRange) return null;
-@@ -265,6 +270,8 @@
-         {state.status === "loading" && (
-           <div className="p-5 text-sm text-text-muted">{t.codeViewer.loading}</div>
-         )}
-+
-+        {state.status === "unavailable" && (<div role="status" className="p-5 text-sm text-text-muted">{state.error}</div>)}
- 
-         {state.status === "error" && (
-           <div className="p-5">
---- a/understand-anything-plugin/packages/dashboard/src/App.tsx
-+++ b/understand-anything-plugin/packages/dashboard/src/App.tsx
-@@ -70,7 +70,8 @@
-     const base = import.meta.env.BASE_URL || "/";
-     return `${base.endsWith("/") ? base : `${base}/`}${fileName}`;
+@@ -216,7 +173,7 @@ function readGraphMetadata(graphFile: string): GraphFreshnessInput {
+ export async function readGraphFreshness() {
+   const graphFile = findGraphFile("knowledge-graph.json");
+   if (!graphFile) {
+-    return rejectFileRequest("No knowledge graph found. Run /understand first.", 404);
++    return { statusCode: 404, payload: { error: "No knowledge graph found. Run /understand first." } };
    }
--  const path = `/${fileName}`;
-+  const base = window.location.pathname.replace(/[^/]+\.html$/, "");
-+  const path = `${base.endsWith("/") ? base : `${base}/`}${fileName}`;
-   return token ? `${path}?token=${encodeURIComponent(token)}` : path;
- }
  
+   const domainGraphFile = path.join(path.dirname(graphFile), "domain-graph.json");
+@@ -228,7 +185,7 @@ export async function readGraphFreshness() {
+       ? readGraphMetadata(domainGraphFile)
+       : undefined;
+   } catch {
+-    return rejectFileRequest("Failed to read graph file", 500);
++    return { statusCode: 500, payload: { error: "Failed to read graph file" } };
+   }
+ 
+   const projectRoot = projectRootFromGraphFile(graphFile);

@@ -1,0 +1,40 @@
+/* Shared hub and map chrome, using the warm accent and fonts of the graph viewer. */
+:root {
+  --brand: #825022;
+  --brand-deep: #64390f;
+  --brand-wash: #f7ede1;
+  --brand-line: #d7bb9c;
+  --paper: #fbf9f7;
+  --card: #ffffff;
+  --sunken: #f3efeb;
+  --line: #e4ddd7;
+  --on-brand: #ffffff;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root[data-theme="dark"] {
+  --brand: #d4a574;
+  --brand-deep: #e8c49a;
+  --brand-wash: #352719;
+  --brand-line: #61482e;
+  --paper: #0a0a0a;
+  --card: #111111;
+  --sunken: #1a1a1a;
+  --line: #3a3027;
+  --on-brand: #1c1b1b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --brand: #d4a574;
+    --brand-deep: #e8c49a;
+    --brand-wash: #352719;
+    --brand-line: #61482e;
+    --paper: #0a0a0a;
+    --card: #111111;
+    --sunken: #1a1a1a;
+    --line: #3a3027;
+    --on-brand: #1c1b1b;
+  }
+}
