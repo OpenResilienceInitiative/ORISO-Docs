@@ -1742,7 +1742,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "docs/platform/understand-anything.md",
-      "sourceHash": "9fbf8b9743b7d5f776db645c2406652af8df51657e16ae3ac4093367e9789d38",
+      "sourceHash": "df8216310584827e8810ff6dedd136faa016cdc8d6364ce9c840dfcbea04a796",
       "locales": {
         "de": {
           "available": true,
@@ -1778,7 +1778,7 @@
           }
         }
       },
-      "sourceRevision": "c8dd52928ab0e32b4e6aaf26b293a6ccea80ed0d",
+      "sourceRevision": "d33cb700da0910e14f7914a39bf948b53ec46526",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },

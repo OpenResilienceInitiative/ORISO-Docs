@@ -33,6 +33,12 @@ The activation transaction snapshots all four current links (runtime, source, st
 
 ## Failure receipts and public readback
 
+The activation job reports per-viewer container memory in the Actions summary. It reads
+the cgroup peak since container start and memory in use at HTTP readiness in MiB.
+These counters capture the startup peak, including memory charged to the cgroup for
+page cache. The job reports unavailable counters explicitly and proceeds with the
+existing HTTP and public readback checks.
+
 A separate job records preflight, generation, installation or readback failure, including a safe attempt id/time, attempted version/revision and the hub's last installed generation. Only allowlisted codes are published; raw errors, event bodies, tokens and stacks are never copied. Failure to access the operator host/receipt binding means the public receipt is unavailable; it does not establish success. The hub keeps installed release/source data visible beside the receipt, or labels unavailable status explicitly. Generation age alone does not establish release mismatch. Retained released generations may restart with full integrity/provenance checks even when old; a new installation retains the normal freshness gate.
 
 Readback verifies the public immutable hub manifest and all hub file hashes, every viewer's complete generation/source metadata, the aggregate source vector and one indexed committed source preview per viewer. It also requires negotiated gzip and hashes the **decoded original graph bytes**. The service caches gzip as a transport encoding; graph identifiers, provenance and sealed bytes are unchanged. Compression is not proof of responsiveness or public delivery.

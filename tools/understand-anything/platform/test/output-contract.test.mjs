@@ -54,6 +54,10 @@ test("actual platform CLI output has the complete versioned consumer envelope", 
       if (repo === "ORISO-UserService") graph.nodes.push({
         id: "endpoint:/appointments", type: "endpoint", name: "GET /appointments", filePath: "api/appointmentservice.yaml", summary: "Unrelated own spec with colliding basename", tags: [], complexity: "simple"
       });
+      if (repo === "ORISO-Frontend") graph.nodes.push({
+        id: "file:src/components/notifications/Fixture.tsx", type: "file", name: "Fixture.tsx",
+        filePath: "src/components/notifications/Fixture.tsx", summary: "", tags: [], complexity: "simple"
+      });
       writeFileSync(join(dir, "knowledge-graph.json"), JSON.stringify(graph));
       writeFileSync(
         join(dir, "meta.json"),
@@ -83,6 +87,11 @@ test("actual platform CLI output has the complete versioned consumer envelope", 
     for (const key of ["nodes", "edges", "layers", "tour"])
       assert.ok(Array.isArray(graph[key]), key);
     assert.deepEqual(graph.project.sourceCommits, sourceCommits);
+    const notifications = graph.nodes.find((node) => node.id === "capability:notifications");
+    assert.equal(notifications.metadata.featureSlug, "notifications");
+    assert.deepEqual(graph.metadata.capabilityCoverage, { files: 1, unmatched: 0 });
+    assert.ok(graph.edges.some((edge) => edge.type === "contains" && edge.source === notifications.id &&
+      edge.target === "ORISO-Frontend::folder:src/components/notifications"));
     assert.ok(
       graph.nodes.every(
         (n) =>
