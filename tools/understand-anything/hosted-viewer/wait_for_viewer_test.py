@@ -28,7 +28,7 @@ class WaitForViewerTests(unittest.TestCase):
     def test_reads_peak_and_current_from_the_started_container(self, command):
         command.side_effect = ['viewer-id\n', '52428800\n83886080\n']
         self.assertEqual(memory_at_readiness('compose.yml', 'platform'), (83886080, 52428800, 'v2'))
-        self.assertEqual(command.call_args.args,
+        self.assertEqual(command.call_args.args[0],
                          ('docker', 'exec', 'viewer-id', 'cat',
                           '/sys/fs/cgroup/memory.current', '/sys/fs/cgroup/memory.peak'))
 

@@ -59,14 +59,15 @@ parser can infer.
 **The platform graph** sits on top and answers the questions a single repository cannot.
 It is deliberately slim and high-signal: **17 services, 372 endpoint nodes, 126 database
 tables and 74 documents**, connected by `exposes`, `consumes`, `calls`, `owns`, `governs`
-and `deploys` edges. Its six layers are Services, API Endpoints, Frontend Callers, Admin
+and `deploys` edges. Its layers include Services, Capabilities, API Endpoints, Frontend Callers, Admin
 Callers, Data, and Decisions & Docs.
 
 ## What we get out of it
 
 **Source evidence for each platform release.** Graph publication follows the stable
 platform release and its exact repository tags and commits. The hub identifies the
-installed generation. Work on later commits should verify the changed source directly.
+installed generation. The nightly development build supplies a separate graph artifact
+for newer commits.
 
 **Cross-service sight lines.** The interesting bugs live between repositories. The
 platform graph makes those edges explicit and, more usefully, makes the *missing* edges
