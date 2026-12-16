@@ -10,7 +10,7 @@
 ## Context
 
 Topic/Category CRUD already exists (`ORISO-ConsultingTypeService` `TopicEntity`/`TopicGroupEntity`, `ORISO-Admin` `pages/Topics`), but:
-- It is gated to `UserRole.TenantAdmin` and its `tenant_id` column, even though Topics are conceptually **global** (one unique subject, not partitioned per tenant) — the per-agency variation is the **legal text** (Department, ADR-003), not the Topic identity. This mismatch created the false impression that "each Träger has its own topics."
+- It is gated to `UserRole.TenantAdmin` and its `tenant_id` column, even though Topics are conceptually **global** (one unique subject, not partitioned per tenant) — the per-agency variation is the **legal text** (Department, ADR-003), not the Topic identity. This mismatch created the false impression that "each provider has its own topics."
 - Translation of Topic names only happens via hand-written SQL migrations (`0011_add_english_topic_names`, `JSON_SET`/`JSON_EXTRACT` on the existing `name` JSON column) — there is no admin-facing translation UI or completeness check.
 - Topic/Category icons are hardcoded frontend assets with inconsistent shape treatment (some round, some square) — no upload mechanism.
 - `ADR-006`'s `conversation_type` has four fixed, structurally distinct values (Agency Counselling / Live Chat / Internal Group Chat / Self-Help Group) with no admin-editable display label or translation.
@@ -37,7 +37,7 @@ Existing infrastructure this decision deliberately reuses rather than replacing:
 
 ## Alternatives considered
 
-- **Keep per-tenant Topic catalogs as today:** rejected — perpetuates the "each Träger has its own topics" confusion and multiplies translation effort per tenant instead of once, globally.
+- **Keep per-tenant Topic catalogs as today:** rejected — perpetuates the "each provider has its own topics" confusion and multiplies translation effort per tenant instead of once, globally.
 - **A dedicated professional translation-management integration instead of an LLM/OpenRouter key:** rejected for now — heavier integration than needed for a "demo-quality" starting draft; not precluded later, since the API-key field is provider-agnostic in shape.
 - **Let Platform-Admin define wholly new conversation types:** rejected for this decision — that collides with the still-undecided, much larger `ADR-001` "toggleable modality module" proposal and is explicitly out of scope here.
 

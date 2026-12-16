@@ -38,7 +38,7 @@ Constraints shaping the decision: a hard **June 30** feature deadline (live chat
 - Full control of UX, theming and **accessibility** (font scaling, contrast, focus, keyboard, screen-reader) for vulnerable users.
 - Hit June 30 without a half-finished rebuild reaching the demo.
 - Stop reinventing what the SDK gives for free — but adopt it safely, not in the deadline week.
-- The chat carries the platform's domain model (agency/Träger, topic, queue/waiting-room, anonymous sessions) that a generic messenger does not.
+- The chat carries the platform's domain model (agency/provider, topic, queue/waiting-room, anonymous sessions) that a generic messenger does not.
 
 ## Decision
 

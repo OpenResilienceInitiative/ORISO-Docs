@@ -22,7 +22,7 @@
 
 Three mechanisms decided what a mail looked like, and they disagreed.
 
-1. **`email.brand.*` Spring properties** — per environment, not per Träger. Every Träger on a
+1. **`email.brand.*` Spring properties** — per environment, not per provider. Every provider on a
    multi-tenant environment sent mail with the same organisation name and logo.
 2. **`EmailBrandingResolver`** — real TenantService theming, but used only by the invite and DPA
    path.
@@ -48,13 +48,13 @@ Two consequences follow that a web-side branding contract does not have to think
 
    The reason is not tidiness. An image in an e-mail is fetched by the recipient's client at the
    moment of reading, from wherever the URL points — which tells a third party that this person
-   opened this mail, at this time, from this address. A Träger logo on a foreign CDN turns every
+   opened this mail, at this time, from this address. A provider logo on a foreign CDN turns every
    counselling mail into a tracking pixel. The Keycloak theme generator carries the same guard, so
    an absent logo leaves no gap in the layout rather than a broken image.
 
 3. **A brand colour that cannot carry white text is rejected.** The button label is white. Contrast
    is measured against white; below 4.5:1 the ORISO primary is used instead and a warning is logged.
-   This will reject colours that some Träger use in print — that is the intended outcome, and it is
+   This will reject colours that some providers use in print — that is the intended outcome, and it is
    a conversation to have with them rather than a rule to soften. Text and border colours are
    derived from the accepted colour, never stored separately.
 
@@ -71,7 +71,7 @@ Two consequences follow that a web-side branding contract does not have to think
 
 5. **Branding is resolved fresh per mail, with a short cache.** Tenant data is read through
    `getRestrictedTenantDataFresh` behind a ten-second TTL cache, bounded to 1000 entries, negatives
-   cached too. A Träger who changes their logo does not wait for a deployment; a digest batch does
+   cached too. A provider that changes their logo does not wait for a deployment; a digest batch does
    not hammer TenantService.
 
 ## Historical implementation status (measured on `dev`, 2026-09-22)
@@ -82,8 +82,8 @@ does not assert today's source, deployment, or received-mail state.
 | Decision | State on `dev` |
 |---|---|
 | 1. One resolver | **Not implemented.** Two mechanisms remain in ORISO-UserService. `OrisoEmailBrand` (password reset, magic-link sign-in, welcome, supervisor-added) still reads `email.brand.*` properties and takes the SMTP `emailThemeColor` as primary colour; it has no TenantService wiring and no `valuesForTenant`. `EmailBrandingResolver` (TenantService theming, properties `email.branding.name` / `email.branding.logo-url`) is used only by the invite path through `InviteFrameMailRenderer`. |
-| 2. First-party origin only | **Not implemented.** What is on `dev` since 2026-09-22: a stored (non-URL) Träger logo resolves to `<app.base.url>/service/tenant/public/branding/{tenantId}/logo` (`ORISO-UserService#1229`), served by the new TenantService route `GET /tenant/public/branding/{tenantId}/{asset}` with `asset` = `logo` or `favicon` (`ORISO-TenantService#269`): no authentication, no cookies, 404 for an unknown tenant, and it never fetches an external image. The tenant id in the path picks the tenant, so the route cannot hand out another Träger's image by host resolution. **But** an absolute tenant logo URL is still used as-is, on any origin, and so is the platform `email.branding.logo-url`. The tracking-pixel risk named above therefore still exists for Träger whose logo is an external URL. `#1229` states explicitly that it does not adopt the origin rule. |
-| 3. Contrast against white | **Implemented on the catalogue path only.** `OrisoEmailBrand` rejects a colour below 4.5:1 against white, falls back to the ORISO primary and logs a warning. The invite path (`EmailBrandingResolver` with `EmailColors`) does not reject; it derives readable foreground colours from whatever `primaryColor` the Träger set. |
+| 2. First-party origin only | **Not implemented.** What is on `dev` since 2026-09-22: a stored (non-URL) provider logo resolves to `<app.base.url>/service/tenant/public/branding/{tenantId}/logo` (`ORISO-UserService#1229`), served by the new TenantService route `GET /tenant/public/branding/{tenantId}/{asset}` with `asset` = `logo` or `favicon` (`ORISO-TenantService#269`): no authentication, no cookies, 404 for an unknown tenant, and it never fetches an external image. The tenant id in the path picks the tenant, so the route cannot hand out another provider's image by host resolution. **But** an absolute tenant logo URL is still used as-is, on any origin, and so is the platform `email.branding.logo-url`. The tracking-pixel risk named above therefore still exists for providers whose logo is an external URL. `#1229` states explicitly that it does not adopt the origin rule. |
+| 3. Contrast against white | **Implemented on the catalogue path only.** `OrisoEmailBrand` rejects a colour below 4.5:1 against white, falls back to the ORISO primary and logs a warning. The invite path (`EmailBrandingResolver` with `EmailColors`) does not reject; it derives readable foreground colours from whatever `primaryColor` the provider set. |
 | 4. No empty organisation line | **Implemented** on both paths: each has a name fallback down to `ORISO`, and imprint and privacy URLs are synthesised. Since `#1229`, a tenant base URL without a host (empty subdomain) is rejected, so the footer falls back to the application base URL instead of `https://.<host>`. |
 | 5. Fresh read, ten-second cache | **Not implemented.** `EmailBrandingResolver` on `dev` reads `getRestrictedTenantData`, which sits behind the general Spring tenant cache, not `getRestrictedTenantDataFresh`. The TTL-bounded variant exists only on branch `origin/email-v2.1`. |
 
@@ -96,7 +96,7 @@ behind the fallbacks:
 |---|---|
 | `theming.accent` (the light accent) | **In the TenantService API on `dev`** (`ORISO-TenantService#154` closed). UserService does not read it yet — `EmailBrandingResolver` still documents it as missing — so mail still renders light-only. |
 | `theming.secondaryColor` | in the schema, but ORISO-Admin writes `null` on every theming save, so effectively absent. (Not re-measured 2026-09-22.) |
-| Sender identity per Träger | absent. `smtpFrom` is per environment, so on a multi-Träger environment every Träger sends from the same address. (Not re-measured 2026-09-22.) |
+| Sender identity per provider | absent. `smtpFrom` is per environment, so on a multi-provider environment every provider sends from the same address. (Not re-measured 2026-09-22.) |
 | Organisation address and contact line | absent — currently synthesised or omitted. |
 | Imprint and privacy URLs | not fields; hard-coded `/impressum` and `/datenschutz` appended to a base URL (confirmed in `EmailBrandingResolver` on `dev`). |
 
@@ -110,7 +110,7 @@ Frank chose the explicit server mode proposed in
 [ORISO-Frontend#1562](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/1562).
 This extends the branding contract to the sender the recipient sees. It supersedes the
 conflicting no-platform-fallback assumption in ORISO-TenantService#240 **only when the
-Träger explicitly uses platform mode**.
+provider explicitly uses platform mode**.
 
 1. **The platform server has one owner: deployment configuration.** Its host, port,
    encryption mode, sender and credentials come from the same deployed configuration for
@@ -119,7 +119,7 @@ Träger explicitly uses platform mode**.
    Where account access requires mail, installation or startup reports a missing or invalid
    platform SMTP setting rather than leaving those flows silently unable to send.
 
-2. **Every Träger has an explicit mode.** New Träger use `PLATFORM` by default; they may
+2. **Every provider has an explicit mode.** New providers use `PLATFORM` by default; they may
    choose `OWN` and save a complete server configuration. The Admin form never persists
    displayed platform values as a tenant override. Existing records must be audited before
    assigning a mode: a complete own configuration can be proposed for `OWN`, while a
@@ -127,17 +127,17 @@ Träger explicitly uses platform mode**.
    interpreted as either mode.
 
 3. **Sending obeys the selected mode.** `PLATFORM` dispatches through the platform
-   server with a truthful platform sender and the Träger identified in the display name
+   server with a truthful platform sender and the provider identified in the display name
    and reply address where appropriate. `OWN` dispatches through TenantService, which
    owns and decrypts the tenant credential only at send time. If that configuration is
    incomplete or delivery fails, the caller reports a failure; it never retries through
-   the platform server. Do not put a Träger-owned domain in `From` while relaying through
+   the platform server. Do not put a provider-owned domain in `From` while relaying through
    the platform server.
 
 4. **Public links never acquire a fallback host.** A missing, empty or placeholder
    public origin fails installation or service startup with the setting named. Neither
    production nor localhost may be substituted. The optional `OWN` SMTP configuration
-   is validated when selected; its absence does not prevent a `PLATFORM` Träger from
+   is validated when selected; its absence does not prevent a `PLATFORM` provider from
    using the platform server.
 
 5. **The secret boundary is preserved.** UserService does not read the tenant SMTP
@@ -180,27 +180,27 @@ evidence until reviewed, merged, deployed, and verified.
 
 ## Amendment — mail colours follow the design tokens (accepted 2026-10-02)
 
-Frank decided that a mail must show the colours the web frontend shows for the same Träger.
+Frank decided that a mail must show the colours the web frontend shows for the same provider.
 This supersedes decision 3 and the `theming.accent` paragraph in "What TenantService does not have
 yet". Tracked in `ORISO-UserService#1252`.
 
 3'. **Mail uses the same token logic as the web frontend.**
 
-- A Träger's `primaryColor` is used as-is for the header stripe and the button fill.
+- A provider's `primaryColor` is used as-is for the header stripe and the button fill.
 - The label colour on the button is derived like the frontend's `on-primary`: white if the colour
   reaches 4.5:1 against white, otherwise a dark tone of the same hue.
 - Text links on the white content area are darkened until they reach 4.5:1. Stripe and button keep
-  the Träger's colour.
+  the provider's colour.
 - A colour the frontend ignores as too pale (near-grey) is ignored in mail too, so both reject the
   same colours.
 - `accent` and `signal` are read from the tenant but not used until mail has a dark rendering.
-- If the Träger has no usable colour, the platform theming colour is used (TenantService already
+- If the provider has no usable colour, the platform theming colour is used (TenantService already
   inherits missing values from it). If that is also missing or unusable, mail uses the neutral
   installation default `#000000` (black, white button label). No error is raised, and no brand
   colour is hardcoded in the mail code.
 - **The `#000000` default is an explicit mail-only exception to the near-grey rule.** The web
   frontend rejects a near-grey ("too pale", chroma below 12) colour, and black is such a colour. That
-  guard applies to a colour a Träger or the platform has *configured*, as a seed. The default is not a
+  guard applies to a colour a provider or the platform has *configured*, as a seed. The default is not a
   configured seed but a constant in the mail code, so it bypasses the guard. The web frontend does not
   do this: for the same case (no usable colour anywhere) it keeps its default palette, not black.
   Mail and web therefore differ here on purpose, and this ADR records it rather than hiding it.
@@ -211,7 +211,7 @@ yet". Tracked in `ORISO-UserService#1252`.
 - Frontend and UserService are tested against one shared golden fixture of seed colours and expected
   results, owned by the Frontend. UserService keeps a copy and CI checks that the copy is identical.
 
-Why: replacing a light brand colour with ORISO's red discards the Träger's identity, which is the
+Why: replacing a light brand colour with ORISO's red discards the provider's identity, which is the
 opposite of this ADR's goal. Legibility is guaranteed by derivation, not by rejection, exactly as in
 the web UI.
 
@@ -228,9 +228,9 @@ generated TenantService client does not yet carry `accent` and `signal`.
 - The per-tenant tone (`de-sie` versus `de-du`) is **not** part of this contract and has no field
   anywhere. Until one exists, German resolves to the formal variant everywhere and `de-du` is
   reachable only in Storybook.
-- A Träger colour is no longer rejected for being light (amendment 2026-10-02); only an invalid or
+- A provider colour is no longer rejected for being light (amendment 2026-10-02); only an invalid or
   near-grey value falls back, and the fallback is logged.
-- `ADR-010` governs what a Träger may change in the app's appearance; this ADR governs what of that
+- `ADR-010` governs what a provider may change in the app's appearance; this ADR governs what of that
   reaches a mail. Where they disagree, the narrower rule wins — a value that ADR-010 allows in the app
   may still be refused in a mail, for the two reasons above.
 - Code that cites this decision cites it as **"ADR-021"** (UserService `OrisoEmailBrand`,

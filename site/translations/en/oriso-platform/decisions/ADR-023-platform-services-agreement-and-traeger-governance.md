@@ -7,7 +7,7 @@
   EPIC AVV / DPA work (`ADR-003` era, `tenant_dpa_version`, `DpaLegalForm`);
   `PLAN-dsfa-living-document-2026-08-13.md` section 7.6 (proportionality of compliance
   escalations); `CONTEXT-legal-documents.md`
-- **Scope:** the relationship between the **platform operator** and a **Träger**. The help-seeker
+- **Scope:** the relationship between the **platform operator** and a **provider**. The help-seeker
   does not appear in this ADR.
 
 ---
@@ -15,16 +15,16 @@
 ## Context
 
 The admin module presents the Auftragsverarbeitungsvertrag (AVV) as if it were the whole agreement
-between platform operator and Träger. It is not — it is one annex. Alongside it sit the service
+between platform operator and provider. It is not — it is one annex. Alongside it sit the service
 terms, the technical and organisational measures, the subprocessor list, and references to further
-documents such as the DPIA. A Träger signing "the AVV" is in fact concluding a contract of which the
+documents such as the DPIA. A provider signing "the AVV" is in fact concluding a contract of which the
 AVV is one part, and the module both mis-names and under-shows what is being signed.
 
-Separately, ADR-021 introduces a platform template that pre-fills a Träger's consent text. A
+Separately, ADR-021 introduces a platform template that pre-fills a provider's consent text. A
 template without a maintained connection to its origin is a copy: legal corrections made centrally
-never reach the Träger who copied it a year earlier.
+never reach the provider who copied it a year earlier.
 
-And once the platform can require a Träger to adopt something, the question of what happens on
+And once the platform can require a provider to adopt something, the question of what happens on
 refusal becomes a product decision with safety consequences. ORISO carries U25 suicide prevention;
 an enforcement mechanism that terminates counselling would endanger the very people the
 data-protection rule exists to protect.
@@ -33,7 +33,7 @@ data-protection rule exists to protect.
 
 1. **The agreement is named as a contract, and the AVV is an annex to it.**
 
-   | | German (UI, Träger-facing) | English (code, ADRs, GitHub) |
+   | | German (provider UI) | English (code, ADRs, GitHub) |
    |---|---|---|
    | The whole | **Plattformvertrag** | **Platform Services Agreement** |
    | Annex 1 | Auftragsverarbeitungsvertrag (AVV), Art. 28 GDPR | Data Processing Agreement (DPA) |
@@ -43,7 +43,7 @@ data-protection rule exists to protect.
    | Alongside | Verweise (DSFA, Datenschutzerklärung der Plattform) | References — linked, not co-signed |
 
    The act is **Vertragsabschluss**; the record is an **Unterzeichnung** carrying signing date,
-   signing person, and their role. "Vereinbarung" is not used: a Träger concludes a binding contract
+   signing person, and their role. "Vereinbarung" is not used: a provider concludes a binding contract
    by clicking, and the wording should say so. In English, "Agreement" is the standard binding term
    and is kept. Entities read `platform_agreement`, `agreement_annex`, `agreement_signature`.
 
@@ -51,37 +51,37 @@ data-protection rule exists to protect.
    tickets are **renamed**, not replaced.
 
 2. **The platform template keeps a living connection to its origin.**
-   - A Träger text records **which template version** it was derived from. This costs nothing extra,
+   - A provider text records **which template version** it was derived from. This costs nothing extra,
      because ADR-021 decision 3 gives the template versions anyway.
-   - When the platform operator publishes a new template version, every Träger text with an older
+   - When the platform operator publishes a new template version, every provider text with an older
      reference is automatically "outdated" — a number comparison, not a notification system.
-   - The Admin shows a hint with a **side-by-side comparison**. Adopting means the Träger publishes
+   - The Admin shows a hint with a **side-by-side comparison**. Adopting means the provider publishes
      their own new version containing the changes; declining clears the hint.
    - The existing "new from template" split button in the PlaceholderTemplate module is exactly this
      mechanism.
 
 3. **The template and the platform's own governing document are separate objects.** A template is a
-   pattern with no legal force; the main tenant's own DPP governs whenever no Träger is resolved.
+   pattern with no legal force; the main tenant's own DPP governs whenever no provider is resolved.
    Editing a suggestion must never set law for unassigned visitors. (Also recorded as ADR-021
    decision 8, because it constrains the data model there.)
 
 4. **Every template change is marked recommended or mandatory.** Only "mandatory" carries a
    deadline. Cosmetic changes may be ignored without consequence; a change forced by law may not.
 
-5. **Escalation is staged and has a hard limit.** If a Träger does not adopt a mandatory change by
-   the deadline: hint → warning banner → **suspension of new registrations** for that Träger.
+5. **Escalation is staged and has a hard limit.** If a provider does not adopt a mandatory change by
+   the deadline: hint → warning banner → **suspension of new registrations** for that provider.
 
    **Non-negotiable:** running counselling sessions, logins of existing help-seekers, and access to
    existing histories are **always** preserved. Data-protection enforcement must never endanger the
    protected interest it exists to serve. The model is the existing AVV gate, which hard-blocks only
-   the creation of new Beratungsstellen and otherwise warns. This principle applies platform-wide and
+   the creation of new counselling centres and otherwise warns. This principle applies platform-wide and
    answers GDPR Art. 35(7)(d) (remedies including safeguards for data subjects); it is recorded as
    section 7.6 of the DPIA plan.
 
 ## Consequences
 
-**Positive:** a Träger sees what they are actually signing; central legal corrections reach every
-Träger without a push channel; the platform can enforce what the law requires without acquiring the
+**Positive:** a provider sees what they are actually signing; central legal corrections reach every
+provider without a push channel; the platform can enforce what the law requires without acquiring the
 power to cut off counselling; the naming stops implying that the AVV is the entire relationship.
 
 **Negative / cost:** the admin module grows from one document to a contract with annexes; a
@@ -94,12 +94,12 @@ renamed consistently in one pass.
 - **Keep calling it "Vereinbarung".** Rejected — too weak for something concluded by clicking, and
   it obscures that the AVV is only one part.
 - **Plain copy of the template with no connection.** Rejected — legal corrections would never reach
-  the Träger.
-- **Template stays authoritative, the Träger only appends.** Rejected — contradicts ADR-021
+  the provider.
+- **Template stays authoritative, the provider only appends.** Rejected — contradicts ADR-021
   decision 2 (one sentence, one checkbox).
-- **Warning only, no consequence.** Rejected — a Träger could indefinitely sit out something legally
+- **Warning only, no consequence.** Rejected — a provider could indefinitely sit out something legally
   required.
-- **Automatic adoption after the deadline.** Rejected — the Träger would have published a text they
+- **Automatic adoption after the deadline.** Rejected — the provider would have published a text they
   never read.
 - **Suspending logins or terminating sessions on non-compliance.** Rejected outright; see decision 5.
 
@@ -113,7 +113,7 @@ especially its **Further Notes**, refine the AVV renewal consequence in decision
 The accepted decisions above remain the historical record. This addendum records the
 confirmed policy; it is not evidence of completed implementation, deployment or legal approval.
 
-An existing Träger needs time to review a newly published governing AVV. Its earlier
+An existing provider needs time to review a newly published governing AVV. Its earlier
 signature is retained and shown as outdated. After the review deadline, it cannot begin
 new counselling until it confirms the current governing version. Counselling that has
 already begun continues.
@@ -129,7 +129,7 @@ already begun continues.
    first-time unsigned organisation permission to bypass its existing onboarding policy.
 
 2. **Renewal grace preserves permitted work; expiry prevents new counselling.**
-   An existing Träger affected by an AVV renewal can continue its otherwise permitted
+   An existing provider affected by an AVV renewal can continue its otherwise permitted
    work during grace. When the deadline is reached without current confirmation, new
    individual counselling, first enquiries, acceptance and new group participation
    must apply the same restriction. Being registered before the publication, or merely
@@ -148,14 +148,14 @@ already begun continues.
    colleague chats are exempt from this AVV counselling gate. The recurrence and
    exceptional return boundaries below are not resolved by that exemption.
 
-4. **Recovery confirms the exact governing version for the affected Träger.**
+4. **Recovery confirms the exact governing version for the affected provider.**
    TenantService remains the authority for the governing version and signature
    validity. Preserve established own/legacy-AVV precedence and historical signatures;
    an unrelated operator publication must not replace a correctly governing own AVV.
    Keep the existing confirmation and authorised forwarding/signing paths reachable.
    Confirmation of the current version restores permission to begin new counselling
    without account repair or a service restart. An old signing page, a concurrent newer
-   publication or another Träger's signature/deadline cannot satisfy that requirement.
+   publication or another provider's signature/deadline cannot satisfy that requirement.
 
 5. **An unavailable verifier is a service failure, not a confirmed legal refusal.**
    Protected new work is rejected safely when verification cannot be completed, with
@@ -182,7 +182,7 @@ Delivery uses the following existing issues:
 
 Public AVV/counselling API and component tests are confirmed acceptance boundaries.
 Source, local tests, CI, human review, merge, deployment and direct-role Dev acceptance
-remain separate evidence. Dev acceptance must exercise direct Träger and Beratungsstelle
+remain separate evidence. Dev acceptance must exercise direct provider and counselling centre
 administrators, counsellors and help-seekers; platform remote access alone is insufficient.
 The issues hold the current delivery evidence rather than this dated policy record.
 

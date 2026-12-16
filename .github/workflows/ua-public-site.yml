@@ -31,6 +31,7 @@ jobs:
         with: {python-version: '3.12'}
       - run: python3 -m pip install PyYAML==6.0.2
       - run: node --test tools/understand-anything/glossary/test/*.test.mjs tools/understand-anything/site/hub/test/*.test.mjs tools/understand-anything/hosted-viewer/*.test.mjs
+      - run: python3 -m unittest discover -s tools/understand-anything/glossary/test -p "*_test.py"
       - run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools/understand-anything/hosted-viewer -p "*_test.py"
       - run: python3 tools/understand-anything/install.py --runtime-root "$RUNNER_TEMP/ua-contract-runtime"
       - run: node tools/understand-anything/hosted-viewer/runtime-test.mjs --upstream "$RUNNER_TEMP/ua-contract-runtime/current/upstream"
@@ -93,6 +94,7 @@ jobs:
       - run: python3 tools/understand-anything/install.py --runtime-root "$RUNNER_TEMP/ua-runtime"
       - run: node tools/understand-anything/hosted-viewer/runtime-test.mjs --upstream "$RUNNER_TEMP/ua-runtime/current/upstream"
       - run: UNDERSTAND_TEST_UPSTREAM="$RUNNER_TEMP/ua-runtime/current/upstream" node --test tools/understand-anything/hosted-viewer/production.test.mjs
+      - run: python3 -m unittest discover -s tools/understand-anything/glossary/test -p "*_test.py"
       - run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools/understand-anything/hosted-viewer -p "*_test.py"
       - run: node --test tools/understand-anything/glossary/test/*.test.mjs tools/understand-anything/site/hub/test/*.test.mjs tools/understand-anything/hosted-viewer/*.test.mjs
       - name: Fetch the latest synced planning board (optional, ORISO-Docs#208)

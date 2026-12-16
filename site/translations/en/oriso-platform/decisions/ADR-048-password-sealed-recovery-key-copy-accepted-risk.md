@@ -8,16 +8,16 @@
 
 ## In plain words
 
-To read encrypted conversations again on a new device, a person needs their recovery key. Each Träger decides, separately for advice seekers and for counsellors, how new accounts unlock their history:
+To read encrypted conversations again on a new device, a person needs their recovery key. Each provider decides, separately for advice seekers and for counsellors, how new accounts unlock their history:
 
 - **Login password:** ORISO keeps a copy of the recovery key on the server, locked with the person's password, so they don't have to keep anything extra.
 - **Recovery key:** the person keeps a separate key, and the password alone opens nothing.
 
-The password copy is safe against a stolen database as long as the password is strong; short, pre-policy or weak passwords can be guessed offline (accepted risk 2). It is not safe against someone who controls the ORISO server software and captures passwords at login. We accept that risk. Without the copy, advice seekers who come only a few times would lose their history whenever they changed device. Träger with high protection needs choose "recovery key" for new accounts. This is an existing setting and needs no development, but it does not change accounts that already exist.
+The password copy is safe against a stolen database as long as the password is strong; short, pre-policy or weak passwords can be guessed offline (accepted risk 2). It is not safe against someone who controls the ORISO server software and captures passwords at login. We accept that risk. Without the copy, advice seekers who come only a few times would lose their history whenever they changed device. Providers with high protection needs choose "recovery key" for new accounts. This is an existing setting and needs no development, but it does not change accounts that already exist.
 
 ## Context
 
-- The policy is set per Träger and role (`tenantAdminControls.chatRecoverySettings`, resolved in `ORISO-UserService/.../ChatRecoveryEnrollmentPolicyService.java`) and frozen on each account when it is created (`chat_recovery_mode`, not updatable). Anonymous accounts always use the recovery key.
+- The policy is set per provider and role (`tenantAdminControls.chatRecoverySettings`, resolved in `ORISO-UserService/.../ChatRecoveryEnrollmentPolicyService.java`) and frozen on each account when it is created (`chat_recovery_mode`, not updatable). Anonymous accounts always use the recovery key.
 - In LOGIN_PASSWORD mode the browser derives a key from the password: PBKDF2-SHA512 with 500,000 iterations and a random salt (matrix-js-sdk `createRecoveryKeyFromPassphrase`). With it the browser encrypts the recovery key in Matrix Secret Storage and stores the result as the user's Matrix account data on Synapse (`ORISO-Frontend/src/services/matrixPasswordRecoveryService.ts`). The password-derived key is never the default Secret Storage root.
 - Login uses Keycloak's direct grant (ROPC; `getKeycloakAccessToken.ts`), so the browser and Keycloak see the plaintext password.
 - Frontend ADR-019 notes that offline guessing after a data leak remains possible, but it is still *Proposed*. It does not cover a server that captures passwords. This record accepts both risks.
@@ -25,9 +25,9 @@ The password copy is safe against a stolen database as long as the password is s
 
 ## Decision
 
-1. **Keep the password-sealed copy** for every Träger and role that chooses LOGIN_PASSWORD.
+1. **Keep the password-sealed copy** for every provider and role that chooses LOGIN_PASSWORD.
 2. **Accept the residual risks below** and cite them in the DSFA.
-3. **Träger with high protection needs switch to RECOVERY_KEY** for the affected roles, at least for counsellors. This uses the existing setting `chatRecoverySettings` and applies to accounts created after the change. Existing accounts keep their mode and their sealed copy. That is also accepted for now (see the follow-up).
+3. **Providers with high protection needs switch to RECOVERY_KEY** for the affected roles, at least for counsellors. This uses the existing setting `chatRecoverySettings` and applies to accounts created after the change. Existing accounts keep their mode and their sealed copy. That is also accepted for now (see the follow-up).
 4. **No change to the key derivation now:** no Argon2id, no OPAQUE/SRP.
 
 ## Accepted risks
@@ -41,7 +41,7 @@ How the two modes differ, stated precisely: a modified frontend running on a per
 
 **2. Offline guessing of weak passwords.** For accounts whose password is shorter than the live policy requires, or predates it, a stolen Synapse dump can be attacked by guessing offline.
 
-**3. Existing accounts after a Träger switches.** A Träger that switches to RECOVERY_KEY protects only accounts created afterwards. Its existing LOGIN_PASSWORD accounts stay exposed to risk 1 until a migration exists.
+**3. Existing accounts after a provider switches.** A provider that switches to RECOVERY_KEY protects only accounts created afterwards. Its existing LOGIN_PASSWORD accounts stay exposed to risk 1 until a migration exists.
 
 ## Considered options
 
@@ -50,17 +50,17 @@ How the two modes differ, stated precisely: a modified frontend running on a per
 | **A. Keep, record as accepted risk** | ½ day | **Chosen** |
 | B. Argon2id instead of PBKDF2 | about 1 week (WASM library, migration of existing copies) | Only helps against offline guessing (risk 2) |
 | C. OPAQUE/SRP, so the server never sees the password | several weeks, Keycloak login rework | A modified frontend could still capture the password before it is protected |
-| **D. RECOVERY_KEY for Träger with high protection needs** | none for new accounts (existing setting) | **Chosen, per Träger** |
+| **D. RECOVERY_KEY for providers with high protection needs** | none for new accounts (existing setting) | **Chosen, per provider** |
 | E. Remove LOGIN_PASSWORD for everyone | none in code; the cost falls on users | Advice seekers who lose the key lose their history |
 
 ## Consequences
 
 - The DSFA must state that the application sees the plaintext password at login (ROPC). Chapter 6.5 currently says it never does, and must be corrected.
-- Onboarding a Träger with high protection needs includes the question of which recovery mode each role uses, before accounts are created.
+- Onboarding a provider with high protection needs includes the question of which recovery mode each role uses, before accounts are created.
 - Review this decision if the password policy is relaxed or login moves away from the direct grant.
 
 ## Follow-up
 
 - [ ] Move Frontend ADR-019 into this series under the next free number, or mirror it there, so that both recovery-key decisions live together.
-- [ ] Decide whether a Träger that switches to RECOVERY_KEY needs a migration that removes the sealed copies of its existing accounts. Until then, risk 3 applies.
+- [ ] Decide whether a provider that switches to RECOVERY_KEY needs a migration that removes the sealed copies of its existing accounts. Until then, risk 3 applies.
 - [ ] Verify the live realm's password policy (ops; see ADR-047).

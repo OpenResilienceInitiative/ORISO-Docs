@@ -101,6 +101,14 @@ jobs:
             --release-manifest "$RUNNER_TEMP/platform-release.json" --require-release \
             --documentation-revision "$documentation_revision"
 
+      - name: Report glossary coverage for this release
+        continue-on-error: true
+        run: |
+          python3 tools/understand-anything/glossary/inventory.py \
+            --repositories "${UA_WORK}/base" \
+            --release-inventory "${UA_WORK}/inventory.json" \
+            --summary >> "$GITHUB_STEP_SUMMARY"
+
       - name: Build one complete generation
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

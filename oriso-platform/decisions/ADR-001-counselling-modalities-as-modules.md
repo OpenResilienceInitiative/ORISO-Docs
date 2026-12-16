@@ -24,7 +24,7 @@ A false in-code comment ("consulting types are not used anymore") has already pr
 
 ### Requirement (product)
 
-Be able to **enable/disable modules** per tenant and per agency — "this Träger only does live chat, not 1:1" — and to toggle **per-chat features** (audio messages, file upload, …), like the existing admin toggles. This is a core component and must be hardened so it stops generating errors.
+Be able to **enable/disable modules** per tenant and per agency — "this provider only offers live chat, not 1:1" — and to toggle **per-chat features** (audio messages, file upload, …), like the existing admin toggles. This is a core component and must be hardened so it stops generating errors.
 
 ## Decision drivers
 
@@ -86,5 +86,5 @@ flowchart TB
 ## Alternatives considered
 
 - **Keep `consulting_type` as-is, just stop hardcoding `=1`.** Cheapest, but leaves the overload (identity + filter + features) and the divergent-flows problem; the silent-failure class will recur as modalities grow.
-- **Drop modality filtering entirely in registration.** Simpler, but then registration can offer modalities a Träger doesn't actually provide — wrong for the toggle requirement.
+- **Drop modality filtering entirely in registration.** Simpler, but then registration can offer modalities a provider doesn't actually provide — wrong for the toggle requirement.
 - **Proposed (three axes + capabilities + per-flow):** highest upfront cost, but the only option that satisfies the toggle requirement and the divergent flows without recurring breakage.

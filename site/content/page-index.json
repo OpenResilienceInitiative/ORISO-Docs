@@ -2689,7 +2689,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-001-counselling-modalities-as-modules.md",
-      "sourceHash": "143e02e2a3b4be54c799b5daba15ae6e73db5bfca6d509e887553a83015e4f33",
+      "sourceHash": "6fc92bf5c1be4355ac00a70bf38e07d143c8fae3993523a3c3434003c4a04e5e",
       "locales": {
         "de": {
           "available": true,
@@ -2731,7 +2731,7 @@
           }
         }
       },
-      "sourceRevision": "26c1323fae062c19f3e285cbd2920edf48688042",
+      "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -2745,7 +2745,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-002-silent-room-membership-and-access-control-curtain.md",
-      "sourceHash": "078ccb147a0f3c6728406765588a10515f1184afb364747991f4e3c07ea0926b",
+      "sourceHash": "040b364e236e60329a71e38a4089cdf20dceb3232ce5d159a703987c95b56698",
       "locales": {
         "de": {
           "available": true,
@@ -2799,7 +2799,7 @@
           }
         }
       },
-      "sourceRevision": "46c419dc420a3aba5d67cb70e5919c7c20704c90",
+      "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -2813,7 +2813,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-003-department-as-unique-agency-topic-with-imprint-dpp.md",
-      "sourceHash": "6d53c0bd5ca5add81de147b6c01e83719693f6ca1a46ec218b60f7a297adc169",
+      "sourceHash": "447a07afc96749bbdb749cfa4cb3b2d29ffc58f3de10a8ecb31336a961276076",
       "locales": {
         "de": {
           "available": true,
@@ -2852,7 +2852,7 @@
           }
         }
       },
-      "sourceRevision": "b02af4254a944f33fb24e11c82ab6b961e4ec01b",
+      "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -2866,7 +2866,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-004-chat-keep-custom-ui-adopt-matrix-sdk-megolm.md",
-      "sourceHash": "7142c1c6b9d038957cff1867bdba485de1a51d064163f6b7f2e4181f027f4e3e",
+      "sourceHash": "6a5c02ed7fffe283bd712f3061fac102aea39eb1c99a0dcc08bbe1ebcafc3441",
       "locales": {
         "de": {
           "available": true,
@@ -2911,7 +2911,7 @@
           }
         }
       },
-      "sourceRevision": "26c1323fae062c19f3e285cbd2920edf48688042",
+      "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -3087,7 +3087,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-008-supervision-role-and-side-channel-confidentiality.md",
-      "sourceHash": "1a4b13f53d710106beb8fdeae50f2ea7cf2a66724dd1bb648e5848f3835c46ab",
+      "sourceHash": "1d8dae1f25219e8a61da0150b88c10cc3524599b456ddf04933173355054690b",
       "locales": {
         "de": {
           "available": true,
@@ -3126,7 +3126,7 @@
           }
         }
       },
-      "sourceRevision": "3504a8cad65e03875f180e355f9bb818501c3f12",
+      "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -3140,7 +3140,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-009-global-topic-category-ownership-and-ai-assisted-translation.md",
-      "sourceHash": "ee942ef7848f0a45b83ff2e8684aed45016a89174f3c6a86c64005c58b6a91c1",
+      "sourceHash": "fb3d6e2649d4eb993e9f625b40d44900e3cfc463ddacc540880ef12ed4fc3cea",
       "locales": {
         "de": {
           "available": true,
@@ -3173,7 +3173,7 @@
           }
         }
       },
-      "sourceRevision": "26c1323fae062c19f3e285cbd2920edf48688042",
+      "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -3187,14 +3187,14 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-010-platform-controlled-per-tenant-appearance-allowlist.md",
-      "sourceHash": "72884c967f4fa89a83e965d51aa84e7c027f6309b09376ebe1895247b4ad2bab",
+      "sourceHash": "1d02f04eb4f1f769183fc8ff8cb7b1e2b8790fa72786473816dbc10e12a50e5d",
       "locales": {
         "de": {
           "available": true,
           "translationState": "current",
           "sectionAliases": {
-            "adr-010-platform-controlled-per-träger-allowlist-for-the-erscheinungsbild-appearancetheme-section": "adr-010-platform-controlled-per-träger-allowlist-for-the-erscheinungsbild-appearancetheme-section",
-            "adr-010-plattformgesteuerte-freigabeliste-je-träger-für-den-bereich-erscheinungsbild-darstellungtheme": "adr-010-platform-controlled-per-träger-allowlist-for-the-erscheinungsbild-appearancetheme-section",
+            "adr-010-platform-controlled-per-provider-allowlist-for-the-erscheinungsbild-appearancetheme-section": "adr-010-platform-controlled-per-provider-allowlist-for-the-erscheinungsbild-appearancetheme-section",
+            "adr-010-plattformgesteuerte-freigabeliste-je-träger-für-den-bereich-erscheinungsbild-darstellungtheme": "adr-010-platform-controlled-per-provider-allowlist-for-the-erscheinungsbild-appearancetheme-section",
             "context": "context",
             "kontext": "context",
             "decision-proposed": "decision-proposed",
@@ -3213,7 +3213,7 @@
           "available": true,
           "translationState": "current",
           "sectionAliases": {
-            "adr-010-platform-controlled-per-träger-allowlist-for-the-erscheinungsbild-appearancetheme-section": "adr-010-platform-controlled-per-träger-allowlist-for-the-erscheinungsbild-appearancetheme-section",
+            "adr-010-platform-controlled-per-provider-allowlist-for-the-erscheinungsbild-appearancetheme-section": "adr-010-platform-controlled-per-provider-allowlist-for-the-erscheinungsbild-appearancetheme-section",
             "context": "context",
             "decision-proposed": "decision-proposed",
             "considered-options": "considered-options",
@@ -3223,7 +3223,7 @@
           }
         }
       },
-      "sourceRevision": "26c1323fae062c19f3e285cbd2920edf48688042",
+      "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -3384,7 +3384,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-014-amendment-2026-09-25-one-topic-per-agency-policy.md",
-      "sourceHash": "14e117299cc86b1674d78f014795d0dd0e39051e395b12fe51b6352ff8b58e6c",
+      "sourceHash": "a790c7d040f2cf5812f5213be3df8f05983663168cccaa9265a917c131dcdcc3",
       "locales": {
         "de": {
           "available": true,
@@ -3411,7 +3411,7 @@
           }
         }
       },
-      "sourceRevision": "230c20634e557604c67bb55bd4075a4534fc5a03",
+      "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -3425,7 +3425,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-014-shared-legal-text-objects-multi-topic-agencies-topic-before-consent.md",
-      "sourceHash": "2e2b95153271e550dd19d12e0b6293bbba908130f0b273668a2dde829cd7de91",
+      "sourceHash": "504c17c4cf9ecc28a72aa81b2d65c0aeec9ccc5d15f1548facdb95723ecfff7d",
       "locales": {
         "de": {
           "available": true,
@@ -3455,7 +3455,7 @@
           }
         }
       },
-      "sourceRevision": "230c20634e557604c67bb55bd4075a4534fc5a03",
+      "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -3513,14 +3513,14 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-016-team-besprechung-side-room-hard-close-at-accept.md",
-      "sourceHash": "83783d084cee7626fe5032fb6e7319def0f709213fdce59a9ea3075f6b41d216",
+      "sourceHash": "6a2625ec1101628aa09c1f615f29029cf2260e1384625c2aafdb41c23aa77673",
       "locales": {
         "de": {
           "available": true,
           "translationState": "current",
           "sectionAliases": {
-            "adr-016-team-besprechung--separate-side-room-per-open-enquiry-hard-close-at-acceptance": "adr-016-team-besprechung--separate-side-room-per-open-enquiry-hard-close-at-acceptance",
-            "adr-016-team-besprechung--separater-nebenraum-je-offener-anfrage-endgültiges-schließen-bei-annahme": "adr-016-team-besprechung--separate-side-room-per-open-enquiry-hard-close-at-acceptance",
+            "adr-016-team-chat-for-an-open-enquiry-and-its-lifecycle-after-acceptance": "adr-016-team-chat-for-an-open-enquiry-and-its-lifecycle-after-acceptance",
+            "adr-016-team-besprechung--separater-nebenraum-je-offener-anfrage-endgültiges-schließen-bei-annahme": "adr-016-team-chat-for-an-open-enquiry-and-its-lifecycle-after-acceptance",
             "context": "context",
             "kontext": "context",
             "decision": "decision",
@@ -3539,7 +3539,7 @@
           "available": true,
           "translationState": "current",
           "sectionAliases": {
-            "adr-016-team-besprechung--separate-side-room-per-open-enquiry-hard-close-at-acceptance": "adr-016-team-besprechung--separate-side-room-per-open-enquiry-hard-close-at-acceptance",
+            "adr-016-team-chat-for-an-open-enquiry-and-its-lifecycle-after-acceptance": "adr-016-team-chat-for-an-open-enquiry-and-its-lifecycle-after-acceptance",
             "context": "context",
             "decision": "decision",
             "considered-options": "considered-options",
@@ -3549,7 +3549,7 @@
           }
         }
       },
-      "sourceRevision": "8220d35f26800a088997c3badf31f057f5984d1a",
+      "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -3607,14 +3607,14 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-018-erstantwort-as-one-persisted-event-rendered-as-carimat-bubbles.md",
-      "sourceHash": "436b149705e51324ad394595c9a3acb3421a7abe0daee792bd8d8847f051d8a4",
+      "sourceHash": "d180a91e6be46a54d5c2b5d59af0959f05ba498922045100ca82e83784f25ef6",
       "locales": {
         "de": {
           "available": true,
           "translationState": "current",
           "sectionAliases": {
-            "adr-018-erstantwort--one-persisted-event-rendered-as-a-carimat-bubble-sequence-configured-per-träger": "adr-018-erstantwort--one-persisted-event-rendered-as-a-carimat-bubble-sequence-configured-per-träger",
-            "adr-018-erstantwort--ein-gespeichertes-ereignis-als-carimat-sprechblasenfolge-je-träger-konfiguriert": "adr-018-erstantwort--one-persisted-event-rendered-as-a-carimat-bubble-sequence-configured-per-träger",
+            "adr-018-first-response-and-its-presentation-as-carimat-messages": "adr-018-first-response-and-its-presentation-as-carimat-messages",
+            "adr-018-erstantwort--ein-gespeichertes-ereignis-als-carimat-sprechblasenfolge-je-träger-konfiguriert": "adr-018-first-response-and-its-presentation-as-carimat-messages",
             "context": "context",
             "kontext": "context",
             "decision": "decision",
@@ -3631,7 +3631,7 @@
           "available": true,
           "translationState": "current",
           "sectionAliases": {
-            "adr-018-erstantwort--one-persisted-event-rendered-as-a-carimat-bubble-sequence-configured-per-träger": "adr-018-erstantwort--one-persisted-event-rendered-as-a-carimat-bubble-sequence-configured-per-träger",
+            "adr-018-first-response-and-its-presentation-as-carimat-messages": "adr-018-first-response-and-its-presentation-as-carimat-messages",
             "context": "context",
             "decision": "decision",
             "conversation-account-controls-3-november-2026": "conversation-account-controls-3-november-2026",
@@ -3640,7 +3640,7 @@
           }
         }
       },
-      "sourceRevision": "4ae64a40f096d406a50252c03901037a505b1127",
+      "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -3826,7 +3826,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-021-legal-text-hierarchy-versioning-and-consent-text.md",
-      "sourceHash": "a53eb190f22fe95d1326d1fd5b15952ed9cfb92285c0c23a49564956a96075ec",
+      "sourceHash": "5be5d14276ae4a66372292bd7b26cc4bcc01e58e21efa349c8d5383d6c9c1f42",
       "locales": {
         "de": {
           "available": true,
@@ -3859,7 +3859,7 @@
           }
         }
       },
-      "sourceRevision": "b02af4254a944f33fb24e11c82ab6b961e4ec01b",
+      "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -3873,7 +3873,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-022-consent-gates-and-re-consent-in-counselling-sessions.md",
-      "sourceHash": "40fb8b0b0be61ba86b01618cc17481b0b472abde26f4bade50da7a3ea9e5b772",
+      "sourceHash": "acce79a62b44e98dca4ea4ae8be006569fd87b8fd63baa1bc65d43eed694f7a5",
       "locales": {
         "de": {
           "available": true,
@@ -3909,7 +3909,7 @@
           }
         }
       },
-      "sourceRevision": "34d5f31d23a6d808b32c5b963a851f39e571079b",
+      "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -3923,7 +3923,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-023-platform-services-agreement-and-traeger-governance.md",
-      "sourceHash": "abbedd2d5f9703dd9ba8ab57ba5ba08a7ffd26f6aa86bde0ff4cc0fb60cb2cb9",
+      "sourceHash": "5c0dca90ca11561c79d842ca9caeb8229079f914eae0e6490674c16a516d81a0",
       "locales": {
         "de": {
           "available": true,
@@ -3965,7 +3965,7 @@
           }
         }
       },
-      "sourceRevision": "ea60b56d7f7aa85c9fdfa17d67d0368bee7ad95b",
+      "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -4079,7 +4079,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-026-tenant-branding-contract-for-email.md",
-      "sourceHash": "0dc8ec32b21d31847343babc2b806c7a1a2b2389a44ea4ed4dc3771f9361a2a9",
+      "sourceHash": "1071125317453138ef015a81ceace7f192352db549f91d817c623bd6cff57d58",
       "locales": {
         "de": {
           "available": true,
@@ -4121,7 +4121,7 @@
           }
         }
       },
-      "sourceRevision": "d41386073f3d7b5325364d422edc282a6d17a3d4",
+      "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -4135,7 +4135,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-027-restricted-task-identities-and-keycloak-commands.md",
-      "sourceHash": "6ba6092bd9b52fd7a5e81ddbdcf129262ed7f6a165ff89c87b5fe405c50b4267",
+      "sourceHash": "4eeee78a80b2194ce16d75cde6fec8e790e573e392994352c2dec5c624fd14a0",
       "locales": {
         "de": {
           "available": true,
@@ -4195,7 +4195,7 @@
           }
         }
       },
-      "sourceRevision": "03a498b8da0783c62fb0660c4118c9ffdf1d80fb",
+      "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -4274,7 +4274,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-029-direct-links-knock-first-admission-and-temporary-accounts.md",
-      "sourceHash": "c75cd59d24a9d36142009987b915f2f81b111cb53c4e0418b4d65b259e588c6e",
+      "sourceHash": "7d9b0dabfe042e71265189784b3be8c62da9fdb6f7110f81ea669941023a8e11",
       "locales": {
         "de": {
           "available": true,
@@ -4343,7 +4343,7 @@
           }
         }
       },
-      "sourceRevision": "fbc49fdf64215fde3f83f511746dc733a4d2e0bb",
+      "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -4454,7 +4454,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-032-counsellor-calendar-module-and-external-calendar-sync.md",
-      "sourceHash": "1e73584e9acf93e8a09b8454e4b4199903cc4a9f234beb402259ae1e9e9cee8a",
+      "sourceHash": "1d4983139bdb8b9e85a0a4de898754300aa3d7b844e95411d70ceec67ff730f2",
       "locales": {
         "de": {
           "available": true,
@@ -4472,8 +4472,8 @@
             "2-ansichten-und-aktionen": "2-views-and-actions",
             "2a-appointment-kinds": "2a-appointment-kinds",
             "2a-terminarten": "2a-appointment-kinds",
-            "3-team-view-as-orisos-own-code-visibility-set-by-the-träger": "3-team-view-as-orisos-own-code-visibility-set-by-the-träger",
-            "3-teamansicht-als-eigener-oriso-code-sichtbarkeit-durch-den-träger-festgelegt": "3-team-view-as-orisos-own-code-visibility-set-by-the-träger",
+            "3-team-view-as-orisos-own-code-visibility-set-by-the-provider": "3-team-view-as-orisos-own-code-visibility-set-by-the-provider",
+            "3-teamansicht-als-eigener-oriso-code-sichtbarkeit-durch-den-träger-festgelegt": "3-team-view-as-orisos-own-code-visibility-set-by-the-provider",
             "4-outbound-sync-one-secret-ics-subscription-link-per-counsellor": "4-outbound-sync-one-secret-ics-subscription-link-per-counsellor",
             "4-ausgehende-synchronisation-ein-geheimer-ics-abonnementlink-pro-beratender-person": "4-outbound-sync-one-secret-ics-subscription-link-per-counsellor",
             "5-inbound-busy-times-from-the-counsellors-own-calendar": "5-inbound-busy-times-from-the-counsellors-own-calendar",
@@ -4510,7 +4510,7 @@
             "1-own-data-fullcalendar-mit-core-for-the-ui": "1-own-data-fullcalendar-mit-core-for-the-ui",
             "2-views-and-actions": "2-views-and-actions",
             "2a-appointment-kinds": "2a-appointment-kinds",
-            "3-team-view-as-orisos-own-code-visibility-set-by-the-träger": "3-team-view-as-orisos-own-code-visibility-set-by-the-träger",
+            "3-team-view-as-orisos-own-code-visibility-set-by-the-provider": "3-team-view-as-orisos-own-code-visibility-set-by-the-provider",
             "4-outbound-sync-one-secret-ics-subscription-link-per-counsellor": "4-outbound-sync-one-secret-ics-subscription-link-per-counsellor",
             "5-inbound-busy-times-from-the-counsellors-own-calendar": "5-inbound-busy-times-from-the-counsellors-own-calendar",
             "6-not-now": "6-not-now",
@@ -4526,7 +4526,7 @@
           }
         }
       },
-      "sourceRevision": "e8e033f7f67429bf668f0211c7501c44f2d7fe7a",
+      "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -4593,14 +4593,14 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-034-addons-optional-services-with-their-own-ui.md",
-      "sourceHash": "871bd3c19a3b7e079b5dc2dfb4e1aef383dff509947ea055e98852ef56eb49d9",
+      "sourceHash": "57953c41eeccb2aefc0a9e1cf973670ccc849429b9dc2cad52d4a8218e9d98f3",
       "locales": {
         "de": {
           "available": true,
           "translationState": "current",
           "sectionAliases": {
-            "adr-034-add-ons-optional-services-with-their-own-ui-discovered-by-the-platform-and-enabled-per-träger": "adr-034-add-ons-optional-services-with-their-own-ui-discovered-by-the-platform-and-enabled-per-träger",
-            "adr-034-add-ons--optionale-dienste-mit-eigener-oberfläche-von-der-plattform-erkannt-und-pro-träger-aktiviert": "adr-034-add-ons-optional-services-with-their-own-ui-discovered-by-the-platform-and-enabled-per-träger",
+            "adr-034-add-ons-optional-services-with-their-own-ui-discovered-by-the-platform-and-enabled-per-provider": "adr-034-add-ons-optional-services-with-their-own-ui-discovered-by-the-platform-and-enabled-per-provider",
+            "adr-034-add-ons--optionale-dienste-mit-eigener-oberfläche-von-der-plattform-erkannt-und-pro-träger-aktiviert": "adr-034-add-ons-optional-services-with-their-own-ui-discovered-by-the-platform-and-enabled-per-provider",
             "context": "context",
             "kontext": "context",
             "decision-drivers": "decision-drivers",
@@ -4633,7 +4633,7 @@
           "available": true,
           "translationState": "current",
           "sectionAliases": {
-            "adr-034-add-ons-optional-services-with-their-own-ui-discovered-by-the-platform-and-enabled-per-träger": "adr-034-add-ons-optional-services-with-their-own-ui-discovered-by-the-platform-and-enabled-per-träger",
+            "adr-034-add-ons-optional-services-with-their-own-ui-discovered-by-the-platform-and-enabled-per-provider": "adr-034-add-ons-optional-services-with-their-own-ui-discovered-by-the-platform-and-enabled-per-provider",
             "context": "context",
             "decision-drivers": "decision-drivers",
             "decision": "decision",
@@ -4650,7 +4650,7 @@
           }
         }
       },
-      "sourceRevision": "df95ee3ec11bfd68f3ad646b185b105fa348e2c1",
+      "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -4664,7 +4664,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-035-read-only-statistics-reader-role.md",
-      "sourceHash": "96ba9516b6165bccbb58dcdda14e05a1358ac60155fbb62d4673c7236f6aef5d",
+      "sourceHash": "981e853b6e62de9ef441babf1ea37a49c626c742607da10305f62ed0939a108e",
       "locales": {
         "de": {
           "available": true,
@@ -4697,7 +4697,7 @@
           }
         }
       },
-      "sourceRevision": "0810dc6e5ef3b054950876fa284a08c595ae84ef",
+      "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -4711,7 +4711,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-036-configurable-conversation-modules-and-one-question-model.md",
-      "sourceHash": "509464b979917ff714bb0351903c22c9aacb25c31f53a928bc4852b51cb54504",
+      "sourceHash": "6deed271407c6301d00f90f8f67f93ee858dc528dabfcdad882276e5736ccbe6",
       "locales": {
         "de": {
           "available": true,
@@ -4759,7 +4759,7 @@
           }
         }
       },
-      "sourceRevision": "d30be03850cda53f276a1a38be6cf93640d4bda2",
+      "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -4773,7 +4773,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-036-delivery-plan.md",
-      "sourceHash": "8d98e6e3f75d767a441434779b5f90e1682c81f87b9a9b0541966eae41b98861",
+      "sourceHash": "0d8d6dab31a10274e0bbed78118338140e7fd2f1eb2c0653d6ef15cba5c6332e",
       "locales": {
         "de": {
           "available": true,
@@ -4794,8 +4794,8 @@
             "reisen-runde-2026-11-18": "journeys-round-2026-11-18",
             "decisions-of-2026-11-18-second-round": "decisions-of-2026-11-18-second-round",
             "entscheidungen-vom-2026-11-18-zweite-runde": "decisions-of-2026-11-18-second-round",
-            "use-case-walk-through-a-träger-extends-on-board-and-arrival": "use-case-walk-through-a-träger-extends-on-board-and-arrival",
-            "durchgang-durch-einen-anwendungsfall-ein-träger-erweitert-an-bord-und-ankunft": "use-case-walk-through-a-träger-extends-on-board-and-arrival",
+            "use-case-walk-through-a-provider-extends-on-board-and-arrival": "use-case-walk-through-a-provider-extends-on-board-and-arrival",
+            "durchgang-durch-einen-anwendungsfall-ein-träger-erweitert-an-bord-und-ankunft": "use-case-walk-through-a-provider-extends-on-board-and-arrival",
             "questions-answered-on-2026-11-18-third-round": "questions-answered-on-2026-11-18-third-round",
             "am-2026-11-18-beantwortete-fragen-dritte-runde": "questions-answered-on-2026-11-18-third-round",
             "fourth-round-of-2026-11-18-built": "fourth-round-of-2026-11-18-built",
@@ -4825,7 +4825,7 @@
             "target-shape-franks-words-turned-into-a-flow": "target-shape-franks-words-turned-into-a-flow",
             "journeys-round-2026-11-18": "journeys-round-2026-11-18",
             "decisions-of-2026-11-18-second-round": "decisions-of-2026-11-18-second-round",
-            "use-case-walk-through-a-träger-extends-on-board-and-arrival": "use-case-walk-through-a-träger-extends-on-board-and-arrival",
+            "use-case-walk-through-a-provider-extends-on-board-and-arrival": "use-case-walk-through-a-provider-extends-on-board-and-arrival",
             "questions-answered-on-2026-11-18-third-round": "questions-answered-on-2026-11-18-third-round",
             "fourth-round-of-2026-11-18-built": "fourth-round-of-2026-11-18-built",
             "fifth-round-of-2026-11-18-built": "fifth-round-of-2026-11-18-built",
@@ -4837,7 +4837,7 @@
           }
         }
       },
-      "sourceRevision": "a2ccd1fce2421325cbd3eba81a740b0fe4d2c4d6",
+      "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -4989,7 +4989,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-041-generated-display-name-and-user-id-for-every-advice-seeker.md",
-      "sourceHash": "22339470abe4faba2e430a7589abcd219040bdcb941df61a432642d242be45a2",
+      "sourceHash": "ba2b3ef4ee36ff67de8c9ed09b396db3bb553fbc0d5b8756deab077835a46768",
       "locales": {
         "de": {
           "available": true,
@@ -5025,7 +5025,7 @@
           }
         }
       },
-      "sourceRevision": "1be0c6d0319fe69dc2a0c35d6f9a5c12b7f98bb2",
+      "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -5039,7 +5039,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-042-appointment-data-retention-and-field-encryption.md",
-      "sourceHash": "f42fa7f79d3cf89cc8c95cc1f445bb0cf01d83903c4db42fc95ca4a793f87222",
+      "sourceHash": "705dd91e0b0d41a6611df17b97d49ade8daba759d94d53c9bfd384fef4755873",
       "locales": {
         "de": {
           "available": true,
@@ -5093,7 +5093,7 @@
           }
         }
       },
-      "sourceRevision": "cab5f8d3b56d603d9d9c39aa6c313a591da7ae6f",
+      "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -5210,7 +5210,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md",
-      "sourceHash": "9347fa1cd0780a2a2993de95c344cfbd98e7f6fef6cdaf9b69eb7f0fe2b378f9",
+      "sourceHash": "78536e3eab28a89f486d9632b5eb5f815f67ae834eafe484edb59ab6e8bdce89",
       "locales": {
         "de": {
           "available": true,
@@ -5246,7 +5246,7 @@
           }
         }
       },
-      "sourceRevision": "7fa0ea89647df846eb5f8e84254e7225cb730705",
+      "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -5310,7 +5310,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-047-two-factor-authentication-optional-for-advice-seekers.md",
-      "sourceHash": "66f91a830d300ad9efe66ba3f898a5b012bb10dc5fb1cf2a9c4ce2e6561721f7",
+      "sourceHash": "0be352ef9eb7ae44ac146f374214ae4d426e6f1f64971f9b31a8d530348aaa41",
       "locales": {
         "de": {
           "available": true,
@@ -5349,7 +5349,7 @@
           }
         }
       },
-      "sourceRevision": "8a2f3c29c5de5916f812fe0140fb949a663c9803",
+      "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -5363,7 +5363,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk.md",
-      "sourceHash": "ddc07de63c51d35fe91c5c1743c0b70643aecb8e000d279583686840ced7e65b",
+      "sourceHash": "1c5c8a790312357aa83dc6f7602cb80215e5b64463bdb0f2a5a83d195f24b746",
       "locales": {
         "de": {
           "available": true,
@@ -5402,7 +5402,7 @@
           }
         }
       },
-      "sourceRevision": "7d2b5798aaf499a1573e97875ab5b9ae9477afd0",
+      "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },

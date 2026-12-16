@@ -3,7 +3,7 @@
 - **Status:** Accepted by the product owner — 2026-10-27. Technical review open.
 - **Amended:** 2026-10-28 — see [Amendment 2026-10-28](#amendment-2026-10-28--direkteinladung-erlauben-replaces-the-call-policy-admission-holds-per-conversation) at the end. It replaces the tenant call policy and makes an admission hold per conversation.
 - **Amended again:** 2026-11-14 by [ADR-033](ADR-033-direkteinladung-direct-invitation-with-optional-appointment.md) (Direkteinladung: a link may carry an appointment and a guest may join an existing conversation).
-- **Amended:** 2026-11-17 — see [Amendment 2026-11-17](#amendment-2026-11-17--guest-account-modes-keep-account-group-call-links) at the end: guest account mode per link (delete after session, guests choose, permanent) with platform/Träger caps, keep-account by entry mode, no e-mail for temporary accounts, guest links for group calls.
+- **Amended:** 2026-11-17 — see [Amendment 2026-11-17](#amendment-2026-11-17--guest-account-modes-keep-account-group-call-links) at the end: guest account mode per link (delete after session, guests choose, permanent) with platform/provider caps, keep-account by entry mode, no e-mail for temporary accounts, guest links for group calls.
 - **Date:** 2026-10-27 (product decisions taken 2026-10-17 and 2026-10-27)
 - **Decision owner:** Frank Gerhardt (product owner)
 - **Amends:** ADR-020 §2 (admission and the one-time-guest identity), §3 step 3 and §7 (persistent links never reach a live room)
@@ -76,7 +76,7 @@ Messages that will be deleted carry a **visible label** in the chat, so both sid
 
 ### 6. Permission to create direct links uses the existing inheritance
 
-A permission **"Direkteinladung erlauben"** (allow direct invitation) exists per conversation type (chat, audio call, video call). It follows the existing inheritance: platform **force-allow** or **force-deny** → Träger → Beratungsstelle. The backend enforces it at link creation and at redemption; hiding a button is not enforcement.
+A permission **"Direkteinladung erlauben"** (allow direct invitation) exists per conversation type (chat, audio call, video call). It follows the existing inheritance: platform **force-allow** or **force-deny** → provider → counselling centre. The backend enforces it at link creation and at redemption; hiding a button is not enforcement.
 
 ### 7. Out of scope
 
@@ -89,7 +89,7 @@ A permission **"Direkteinladung erlauben"** (allow direct invitation) exists per
 - **Direct entry for calls via a valid link (ADR-020 §2 as written).** A forwarded link would put strangers straight into a live call.
 - **A separate link model for direct links.** Would duplicate validation, revocation and audit that `AgencyInviteLink` already has.
 - **Direct links landing in the enquiry inbox.** The person chose a specific counsellor; routing them to the team inbox breaks that expectation.
-- **Lifetimes and retention per Träger or per counsellor.** More configuration surface for no reported need; the platform setting is enough for now.
+- **Lifetimes and retention per provider or per counsellor.** More configuration surface for no reported need; the platform setting is enough for now.
 
 ## Consequences
 
@@ -114,7 +114,7 @@ A permission **"Direkteinladung erlauben"** (allow direct invitation) exists per
 - **Issues:** [ORISO-Docs#231](https://github.com/OpenResilienceInitiative/ORISO-Docs/issues/231), [ORISO-Admin#1242](https://github.com/OpenResilienceInitiative/ORISO-Admin/issues/1242), [ORISO-TenantService#332](https://github.com/OpenResilienceInitiative/ORISO-TenantService/pull/332), [ORISO-TenantService#175](https://github.com/OpenResilienceInitiative/ORISO-TenantService/issues/175), [ORISO-Admin#703](https://github.com/OpenResilienceInitiative/ORISO-Admin/issues/703), [ORISO-UserService#1486](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1486), [ORISO-Admin#1251](https://github.com/OpenResilienceInitiative/ORISO-Admin/pull/1251)
 
 **1. "Direkteinladung erlauben" replaces the tenant call policy.**
-§3 said the tenant policies `REGISTERED_ONLY` and `REGISTERED_OR_ONE_TIME_GUEST` from ADR-020 §2 remain. They do not. The permission "Direkteinladung erlauben" from §6 — per conversation type (chat, audio call, video call), platform force-allow / force-deny → Träger → Beratungsstelle — is the one switch for link access. There is no second, tenant-wide call policy beside it. The work planned for the old policy ([ORISO-TenantService#175](https://github.com/OpenResilienceInitiative/ORISO-TenantService/issues/175), [ORISO-Admin#703](https://github.com/OpenResilienceInitiative/ORISO-Admin/issues/703)) is replaced by [ORISO-Admin#1242](https://github.com/OpenResilienceInitiative/ORISO-Admin/issues/1242) and [ORISO-TenantService#332](https://github.com/OpenResilienceInitiative/ORISO-TenantService/pull/332). A person without an ORISO account who redeems a permitted link gets a temporary account under §3. All three conversation types start as allowed (Frank, 2026-10-28, recorded on ORISO-TenantService#332).
+§3 said the tenant policies `REGISTERED_ONLY` and `REGISTERED_OR_ONE_TIME_GUEST` from ADR-020 §2 remain. They do not. The permission "Direkteinladung erlauben" from §6 — per conversation type (chat, audio call, video call), platform force-allow / force-deny → provider → counselling centre — is the one switch for link access. There is no second, tenant-wide call policy beside it. The work planned for the old policy ([ORISO-TenantService#175](https://github.com/OpenResilienceInitiative/ORISO-TenantService/issues/175), [ORISO-Admin#703](https://github.com/OpenResilienceInitiative/ORISO-Admin/issues/703)) is replaced by [ORISO-Admin#1242](https://github.com/OpenResilienceInitiative/ORISO-Admin/issues/1242) and [ORISO-TenantService#332](https://github.com/OpenResilienceInitiative/ORISO-TenantService/pull/332). A person without an ORISO account who redeems a permitted link gets a temporary account under §3. All three conversation types start as allowed (Frank, 2026-10-28, recorded on ORISO-TenantService#332).
 
 **2. Knock first: a valid link alone never enters a call.**
 §2 stands: a person who opens a call link (direct link or call-share link) waits until the counsellor lets them in. A valid link is a reason to knock, not a key to the room. This record is the one place for the admission rule; ADR-020 links here. The chat rule in §2 is not changed by this amendment: a chat direct link creates the person's own new 1:1 conversation with the counsellor and never puts them into an existing room.
@@ -129,7 +129,7 @@ Once the counsellor has let a person in, that person does not knock again in the
 A guest let into a call joins the call room only, never the counsellor's source chat room, and loses access when the call ends. That decision lives in [ADR-020, Amendment 2026-10-28 §B](ADR-020-scheduled-calls-secure-invitations-and-unified-contact-calendar.md#amendment-2026-10-28--knock-first-and-the-call-guest-join-path), because ADR-020 owns the Call Session and its room membership.
 
 **6. The "keep my messages?" question is not a consent gate — ADR-022 stands.**
-The question from §5 mode 2 ([ORISO-Frontend#1869](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/1869)) asks the guest what happens to their own messages when their temporary account is deleted. It is a retention choice, not agreement to a legal text, and it does not decide whether the person may enter. The one-tap consent in §2 is ADR-022's **gate 2** (the Beratungsstelle document of the agency that owns the link), shown before entry instead of inside the room — ADR-022 already treats both placements as equivalent. Gate 1 (the platform policy, or the Träger's replacement) is unchanged. So there are still exactly two gates, and [ADR-022](ADR-022-consent-gates-and-re-consent-in-counselling-sessions.md) is not amended.
+The question from §5 mode 2 ([ORISO-Frontend#1869](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/1869)) asks the guest what happens to their own messages when their temporary account is deleted. It is a retention choice, not agreement to a legal text, and it does not decide whether the person may enter. The one-tap consent in §2 is ADR-022's **gate 2** (the counselling centre document of the agency that owns the link), shown before entry instead of inside the room — ADR-022 already treats both placements as equivalent. Gate 1 (the platform policy, or the provider's replacement) is unchanged. So there are still exactly two gates, and [ADR-022](ADR-022-consent-gates-and-re-consent-in-counselling-sessions.md) is not amended.
 
 **7. The temporary-account settings live in ORISO-UserService.**
 The lifetimes (§4), the switch that hides the password field (§3) and the message-retention mode (§5) are platform settings owned by **ORISO-UserService**, the service that creates and deletes temporary accounts ([ORISO-UserService#1486](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1486)). The platform admin edits them in Admin → Global settings ([ORISO-Admin#1251](https://github.com/OpenResilienceInitiative/ORISO-Admin/pull/1251)). ORISO-TenantService keeps only the permission "Direkteinladung erlauben" (§6). This replaces the TenantService owner for lifetimes and retention in the bounded-context table. Snapshotting at account creation (§4) is unchanged.
@@ -147,12 +147,12 @@ The counsellor sees who is knocking by the display name the person entered or wa
 When "Direkteinladung erlauben" (§6) is off for every conversation type the counsellor could use, the clock entry "Meine Direktlinks" and Settings → "Meine Links" are not shown. Hiding them is for clarity only; the backend still enforces the permission at creation and redemption (§6).
 
 **12. A call share link's public context keeps agencyId, consultingTypeId and topicId (accepted risk).**
-The public context that the entry room reads for a call share link, before anyone signs in, keeps `agencyId`, `consultingTypeId` and `topicId`. The entry room needs them to show the right legal texts and to register the person with the right Beratungsstelle and topic. This is an accepted risk: the values are internal IDs only, with no names or personal data, and the link works only while the call runs.
+The public context that the entry room reads for a call share link, before anyone signs in, keeps `agencyId`, `consultingTypeId` and `topicId`. The entry room needs them to show the right legal texts and to register the person with the right counselling centre and topic. This is an accepted risk: the values are internal IDs only, with no names or personal data, and the link works only while the call runs.
 
 ## Amendment 2026-11-17 — guest account modes, keep-account, group-call links
 
 - **Status:** Accepted by the product owner — Frank, 2026-11-16 and 2026-11-17.
-- **Changes:** §3 (a link now decides which kind of account a guest gets, and a guest can keep it), §4 (a kept account is not deleted), §6 (Träger caps on the account modes, beside the permission), the Amendment 2026-10-28 §1 (the caps are not a second access policy), and ADR-020 Amendment 2026-10-28 §B for group calls. §1, §2, §5 and the knock-first rule are unchanged.
+- **Changes:** §3 (a link now decides which kind of account a guest gets, and a guest can keep it), §4 (a kept account is not deleted), §6 (provider caps on the account modes, beside the permission), the Amendment 2026-10-28 §1 (the caps are not a second access policy), and ADR-020 Amendment 2026-10-28 §B for group calls. §1, §2, §5 and the knock-first rule are unchanged.
 - **Issues:** [ORISO-UserService#1662](https://github.com/OpenResilienceInitiative/ORISO-UserService/issues/1662), parent [ORISO-Frontend#2184](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2184); related [ORISO-UserService#1575](https://github.com/OpenResilienceInitiative/ORISO-UserService/issues/1575), [ORISO-UserService#1601](https://github.com/OpenResilienceInitiative/ORISO-UserService/issues/1601), [ORISO-Frontend#2269](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2269)
 
 ### Context
@@ -171,10 +171,10 @@ A counsellor shares invitation links on four paths: direct links, call share lin
 - **Guest names** stay governed by the function-access rule (Funktionszugriff) of the conversation type, not by the link.
 - Existing direct links that had "temporary account" switched on behave as **Guests choose**, so their behaviour does not change.
 
-**Platform and Träger caps**
+**Platform and provider caps**
 
-- Which modes may be offered is a permission per mode and per conversation type (chat, audio call, video call), with the usual inheritance: platform enforce → Träger. All modes start as allowed.
-- The effective set is what both the platform and the Träger allow. The counsellor only sees modes in that set. If a link's preferred mode is not allowed, the next allowed mode in the order *Permanent → Guests choose → Delete after the session* applies.
+- Which modes may be offered is a permission per mode and per conversation type (chat, audio call, video call), with the usual inheritance: platform enforce → provider. All modes start as allowed.
+- The effective set is what both the platform and the provider allow. The counsellor only sees modes in that set. If a link's preferred mode is not allowed, the next allowed mode in the order *Permanent → Guests choose → Delete after the session* applies.
 - The caps now apply to direct links too. They decide the **account kind** of a guest, not **whether** a link may be used. "Direkteinladung erlauben" (§6 and Amendment 2026-10-28 §1) stays the one switch for link access.
 - The backend enforces the caps at link creation and redemption; hiding an option is not enforcement.
 
@@ -198,7 +198,7 @@ A counsellor shares invitation links on four paths: direct links, call share lin
 
 - Group calls and group appointments offer the guest link in the call menu, as 1:1 calls do. Guests knock first (§2) and join the call room only (ADR-020 Amendment 2026-10-28 §B).
 - Consent and registration of new guests happen under **the call creator's agency** (its consent text applies, ADR-022 gate 2).
-- If the creator serves several or none of the group's Beratungsstellen, the **chat owner's agency** is used, chosen deterministically when the owner serves several. If the owner serves none of them either, the link admits **existing accounts only**; nobody can register through it.
+- If the creator serves several or none of the group's counselling centres, the **chat owner's agency** is used, chosen deterministically when the owner serves several. If the owner serves none of them either, the link admits **existing accounts only**; nobody can register through it.
 - The agency is decided by the server from the call and the group; nothing the client sends decides it.
 - A group call started by a plain member or an advice seeker gets **no guest link**. (Under [ADR-020 Amendment 2026-11-17](ADR-020-scheduled-calls-secure-invitations-and-unified-contact-calendar.md#amendment-2026-11-17--only-counsellors-start-calls) such calls should no longer start at all; this rule covers calls that exist anyway.)
 - The in-call invite entries ("Einladelink senden", "Link teilen") follow the server's answer **live**: when a call cannot be shared, they are switched off during the call, without a reload.

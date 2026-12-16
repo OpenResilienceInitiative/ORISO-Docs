@@ -36,7 +36,7 @@ All38 IDs remain traceable; these two amended clauses do not waive the other sec
 
 The native spike shows ordinary account creation and maintenance can be limited through role groups. Direct role mapping is not a substitute: the spike demonstrated that role-mapping power reaches protected users. Native management shortcuts bypass the group model.
 
-Existing human roles must migrate to one explicitly reviewed combined group per exact account kind, preserving effective realm and client roles. Unknown combinations and technical principals are reported and left untouched. Ordinary counselling-centre-admin combinations may use ordinary human-role groups as specified in424. Platform and Traeger administrators remain protected. Group migration and policy enablement are separate changes; an opt-in migration tool never turns on native enforcement.
+Existing human roles must migrate to one explicitly reviewed combined group per exact account kind, preserving effective realm and client roles. Unknown combinations and technical principals are reported and left untouched. Ordinary counselling-centre-admin combinations may use ordinary human-role groups as specified in424. Platform and provider administrators remain protected. Group migration and policy enablement are separate changes; an opt-in migration tool never turns on native enforcement.
 
 **For developers — native group and grant contract:**
 ```text
@@ -49,7 +49,7 @@ Creation commit via group join; pending cleanup belongs to account-admin.
 Unknown mappings: report, do not guess. Dry-run: no receiver mutation.
 ```
 
-The six native-spike guarantees are isolated receiver evidence, not full production lifecycle proof. Native group join removes the creation actor's access. Disabled pending-account activation, uncertain HTTP outcomes, durable attempt fencing and retries after an independent administrator disables the account must be proved before replacing the creation journal adapter. Protected platform/Traeger invitation provisioning also needs an explicit privileged owner and flow; ordinary actors must not gain protected-role assignment merely to complete setup.
+The six native-spike guarantees are isolated receiver evidence, not full production lifecycle proof. Native group join removes the creation actor's access. Disabled pending-account activation, uncertain HTTP outcomes, durable attempt fencing and retries after an independent administrator disables the account must be proved before replacing the creation journal adapter. Protected platform/provider invitation provisioning also needs an explicit privileged owner and flow; ordinary actors must not gain protected-role assignment merely to complete setup.
 
 ## SMTP native gap and bounded alternative
 

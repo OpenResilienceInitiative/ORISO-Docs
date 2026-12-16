@@ -21,7 +21,7 @@ Each attempt to collapse them broke a surface, and each attempt to give live-cha
 2. **The User-ID is unique; the display name is not.** UserService guarantees User-ID uniqueness when the account is created (the registry rejects a taken ID with 409; the client rolls again). The display name carries no number and is deliberately not unique: two people may share "Blaue Raute". The read-only User-ID shown underneath is the only thing that tells them apart, so it must never be hidden where two advice seekers can be confused (session list, asker info, queue).
 3. **Shown together, read-only.** Wherever an advice seeker's name is shown as an identity (profile, asker info, session list header, registration summary, live-chat entry), the display name is shown with the User-ID in smaller text underneath. Neither is an editable field.
 4. **Re-roll until the account exists, then fixed.** Before the account is created (registration submit, live-chat join), the person may roll again as often as they like. Afterwards the name never changes. Because nobody chooses a name, the name is anonymous by construction.
-5. **Free typing is a Träger option, off by default.** The existing tenant settings `featureDisplayNameEditable…` stay. When a Träger switches them on, that Träger accepts that typed names are not anonymous by construction. The platform default remains read-only.
+5. **Free typing is a provider option, off by default.** The existing tenant settings `featureDisplayNameEditable…` stay. When a provider switches them on, that provider accepts that typed names are not anonymous by construction. The platform default remains read-only.
 6. **One generator, in the client.** The Frontend generator (`src/utils/anonName`) is the only place that rolls. UserService validates a rolled name against the synced vocabulary and checks uniqueness, but never rolls a name itself. A request that should create an advice seeker account without a chosen name is rejected with 400. This includes the live-chat invite redeem (`POST /users/invitelinks/{token}/redeem`) and the anonymous enquiry facade.
 7. **No `anon_` and no "Anonymous", anywhere.** No new account, display name, call identity or label is ever `anon_N`, `Anonymous-…`, "Anonymous" or "Anonym". When the Frontend cannot load an invitation's context, it still rolls a name locally and sends it.
 8. **Same rule for every advice seeker.** Registered askers (e-mail counselling), invitation-link guests and live-chat guests use the same generator, the same two spellings and the same read-only display. The only difference between them is the stored registration type (ADR-038 §2).
@@ -39,19 +39,19 @@ One scheme per avatar set (ORISO-Admin#1527). Each defines a display phrase and 
 - **Colour words:** ten basic colours — blau, grün, rot, gelb, lila, orange, braun, grau, rosa, türkis — each of the 52 palette colours mapped to one, so the word matches the visible colour. German adjectives agree with the noun's gender ("Blauer Kreis", "Blaue Raute", "Blaues Herz").
 - **German shape names:** as proposed in ORISO-Admin#1527 (Kreis … Muster, with grammatical gender), accepted 2 December 2026.
 - **Other five languages:** translated by the agent; the product owner decided no human review is required.
-- Existing names are never renamed when a Träger switches sets; only new rolls use the new scheme.
+- Existing names are never renamed when a provider switches sets; only new rolls use the new scheme.
 
 ## How users and roles get simpler
 
 - There is one kind of advice seeker identity. "Guest" is no longer a separate naming world; it is a registration type and an account lifetime (ADR-029 amendments), nothing more.
-- Counsellors and staff are not affected: they keep the names and pictures their Träger sets up (ADR-002 §2 still forbids showing an advice seeker's legal name).
+- Counsellors and staff are not affected: they keep the names and pictures their provider sets up (ADR-002 §2 still forbids showing an advice seeker's legal name).
 - Existing accounts are not renamed. Legacy `anon_N`, `Anonymous-…` and typed names keep working and are shown as they are; there is no data migration (ADR-038 §4). A legacy account without a separate display name shows its User-ID in both places.
 
 ## Consequences
 
 - The live-chat redeem endpoint no longer accepts an empty body for a live-chat link. A browser tab from an older Frontend build gets a 400 and has to reload.
 - Checkpoint 5 of ORISO-Admin#1527 (geometry and persons name schemes) plugs into decision 1: each scheme defines its display phrase and its User-ID form.
-- The registration field "Anzeigename (optional)" remains only where a Träger allows free typing.
+- The registration field "Anzeigename (optional)" remains only where a provider allows free typing.
 - UserService checks rolled names in two places, and both must learn the geometry and persons schemes before the Frontend ships them (ORISO-Admin#1527 checkpoint 5): `GeneratedPseudonyms.containsHandle` (User-ID, used by the guest registry and session data) and `GeneratedPseudonyms.contains` (display phrase, checked in `SessionDataService` when free typing is off). The shared vocabulary (`pseudonym-vocabulary.json`, synced from the Frontend `data.ts`) gains colours, shapes and their genders in all six languages. Without this, a Frontend-only change fails with "name invalid".
 - Collisions are handled on the User-ID only: a taken User-ID returns 409 and the client rolls again (the same retry as for live-chat guests, ORISO-UserService#1183). A repeated display name is not a collision and needs no check.
 

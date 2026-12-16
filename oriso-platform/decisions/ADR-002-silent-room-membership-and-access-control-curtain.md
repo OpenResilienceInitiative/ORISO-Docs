@@ -168,7 +168,7 @@ DPO), not the platform owner.** The merged `case_handover_request` table already
 **1. Push direction: offer → acceptance by the recipient → the same grant path.**
 Until now a reveal could only be *pulled*: a counsellor asks for access to somebody else's case.
 The owning counsellor can now also *push* — offer their own case to a colleague of the same
-Beratungsstelle. The offer is one record of the existing `case_handover_request` (a `direction`
+counselling centre. The offer is one record of the existing `case_handover_request` (a `direction`
 of `PULL` or `PUSH`, plus the target counsellor and an expiry), it needs the recipient's
 acceptance (`PENDING_RECIPIENT_ACCEPT` → `RECIPIENT_DECLINED` / `WITHDRAWN` / `EXPIRED`), and on
 acceptance it runs **the same grant path as a pull**: the reason's policy gate, the client-consent
