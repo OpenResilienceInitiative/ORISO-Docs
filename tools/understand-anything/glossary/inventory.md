@@ -5,6 +5,13 @@ of this scan. These are the dev revisions selected on 2026-12-16. The published
 graph, deployed services and historical [naming audit](README.md) each have
 their own revision history. The inventory never changes the catalog or ADRs.
 
+The graph refresh runs this inventory against the exact release inputs from
+`ua_sources.py`. Only aggregate counts go into the Actions run summary. This
+advisory step cannot block publication or approve new terms. For the detailed
+report use the release manifest's repository and sourceSHA pairs as pins below,
+or replace `--pins ...` with `--release-inventory /path/to/inventory.json` if
+you have the corresponding local output of `ua_sources.py`.
+
 ## Reproduce
 
 From `tools/understand-anything`, set `REPOS` to a directory with a local Git
@@ -74,6 +81,7 @@ Links and submodules are never followed.
   separates 61 source files from 49 English and 49 German site copies.
   German word stems occur in 40 source files and 35 English copies. German
   copies are counted separately and exempt from this check. Each term lists
-  one-based line numbers per path. The scan includes compounds, code,
+  one-based line numbers per path. The scan matches word-initial stems (including Trägerverbund,
+  excluding Dachträger). It includes code,
   quotations and intentional bilingual explanations. It does not infer a
   document's language or decide whether a match needs editing.

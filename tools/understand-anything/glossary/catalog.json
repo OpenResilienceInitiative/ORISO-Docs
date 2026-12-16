@@ -188,8 +188,8 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-021-legal-text-hierarchy-versioning-and-consent-text.md",
-          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
-          "sourceHash": "97b1f6abe68028d18dc8921f7dd889776b9c266327dcdcd0803fe89688600c0b",
+          "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
+          "sourceHash": "5be5d14276ae4a66372292bd7b26cc4bcc01e58e21efa349c8d5383d6c9c1f42",
           "title": "ADR-021: Legal-text hierarchy, generic versioning, and the consent text as a field of the DPP",
           "state": "accepted",
           "binding": "reviewed",
@@ -400,8 +400,8 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-021-legal-text-hierarchy-versioning-and-consent-text.md",
-          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
-          "sourceHash": "97b1f6abe68028d18dc8921f7dd889776b9c266327dcdcd0803fe89688600c0b",
+          "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
+          "sourceHash": "5be5d14276ae4a66372292bd7b26cc4bcc01e58e21efa349c8d5383d6c9c1f42",
           "title": "ADR-021: Legal-text hierarchy, generic versioning, and the consent text as a field of the DPP",
           "state": "accepted",
           "binding": "reviewed",
@@ -1506,9 +1506,9 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-016-team-besprechung-side-room-hard-close-at-accept.md",
-          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
-          "sourceHash": "b8e3e4149ad87cbdcebf14b073f64f2097759cbcfaf68882122f5dcc8839d742",
-          "title": "ADR-016: Team-Besprechung — separate side room per open enquiry, hard close at acceptance",
+          "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
+          "sourceHash": "6a2625ec1101628aa09c1f615f29029cf2260e1384625c2aafdb41c23aa77673",
+          "title": "ADR-016: Team chat for an open enquiry and its lifecycle after acceptance",
           "state": "accepted",
           "binding": "reviewed",
           "reviewedAt": "2026-12-16",
@@ -1583,9 +1583,9 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-016-team-besprechung-side-room-hard-close-at-accept.md",
-          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
-          "sourceHash": "b8e3e4149ad87cbdcebf14b073f64f2097759cbcfaf68882122f5dcc8839d742",
-          "title": "ADR-016: Team-Besprechung — separate side room per open enquiry, hard close at acceptance",
+          "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
+          "sourceHash": "6a2625ec1101628aa09c1f615f29029cf2260e1384625c2aafdb41c23aa77673",
+          "title": "ADR-016: Team chat for an open enquiry and its lifecycle after acceptance",
           "state": "accepted",
           "binding": "reviewed",
           "reviewedAt": "2026-12-16",
@@ -2219,7 +2219,7 @@
       },
       "en": {
         "term": "Team chat",
-        "definition": "Team coordination on an enquiry: counsellors coordinate in a room for the team only. The room closes on acceptance unless Funktionszugriff lets it continue after acceptance.",
+        "definition": "Counsellors coordinate on an enquiry in a private team room. It closes when the enquiry is accepted unless the feature settings allow it to stay open.",
         "example": "The team coordinates in the team chat before a counsellor accepts the enquiry."
       },
       "aliases": {
@@ -2278,9 +2278,9 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-016-team-besprechung-side-room-hard-close-at-accept.md",
-          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
-          "sourceHash": "b8e3e4149ad87cbdcebf14b073f64f2097759cbcfaf68882122f5dcc8839d742",
-          "title": "ADR-016: Team-Besprechung — separate side room per open enquiry, hard close at acceptance",
+          "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
+          "sourceHash": "6a2625ec1101628aa09c1f615f29029cf2260e1384625c2aafdb41c23aa77673",
+          "title": "ADR-016: Team chat for an open enquiry and its lifecycle after acceptance",
           "state": "accepted",
           "binding": "reviewed",
           "reviewedAt": "2026-12-16",
@@ -2525,13 +2525,13 @@
       "category": "counselling-and-conversations",
       "de": {
         "term": "Erstantwort",
-        "definition": "Das erste Antwort-Ereignis bei der Annahme einer Anfrage.",
-        "example": "Die Erstantwort wird als ein Ereignis gespeichert."
+        "definition": "Die erste Rückmeldung an eine ratsuchende Person nach ihrer Anfrage.",
+        "example": "Die Beratungsstelle begrüßt die Person und erklärt, wie es weitergeht."
       },
       "en": {
         "term": "First response",
-        "definition": "The first-response event associated with accepting an enquiry.",
-        "example": "The first response is stored as one event."
+        "definition": "The initial reply to a help-seeker following an enquiry.",
+        "example": "The counselling centre welcomes the person and explains what happens next."
       },
       "aliases": {
         "de": [],
@@ -2559,9 +2559,9 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-018-erstantwort-as-one-persisted-event-rendered-as-carimat-bubbles.md",
-          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
-          "sourceHash": "b580555618944e4e126e51ad232d7b6d92778421d7a2fa90d126f7c052d02d79",
-          "title": "ADR-018: Erstantwort — one persisted event rendered as a Carimat bubble sequence, configured per provider",
+          "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
+          "sourceHash": "d180a91e6be46a54d5c2b5d59af0959f05ba498922045100ca82e83784f25ef6",
+          "title": "ADR-018: First response and its presentation as Carimat messages",
           "state": "accepted",
           "binding": "reviewed",
           "reviewedAt": "2026-12-16",
@@ -2576,6 +2576,16 @@
           "state": "editorial",
           "binding": "input-snapshot",
           "reviewedAt": "2026-10-06"
+        },
+        {
+          "repository": "ORISO-Docs",
+          "binding": "reviewed",
+          "state": "accepted",
+          "path": "oriso-platform/decisions/ADR-036-configurable-conversation-modules-and-one-question-model.md",
+          "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
+          "sourceHash": "6deed271407c6301d00f90f8f67f93ee858dc528dabfcdad882276e5736ccbe6",
+          "title": "ADR-036: Configurable conversation modules and one question model for three moments",
+          "reviewedAt": "2026-12-16"
         }
       ],
       "codeMappings": [],
@@ -2584,11 +2594,16 @@
           "repository": "ORISO-Docs",
           "nodeId": "document:oriso-platform/decisions/ADR-018-erstantwort-as-one-persisted-event-rendered-as-carimat-bubbles.md",
           "mode": "source-file"
+        },
+        {
+          "repository": "ORISO-Docs",
+          "mode": "source-file",
+          "nodeId": "document:oriso-platform/decisions/ADR-036-configurable-conversation-modules-and-one-question-model.md"
         }
       ],
       "editorialNote": {
-        "de": "ADR-018; gespeichertes Ereignis und sichtbare Sprechblasen bleiben getrennt.",
-        "en": "ADR-018; event versus visual bubbles."
+        "de": "ADR-036, Entscheidung 34, ergänzt ADR-018. Im Gespräch wird jeder Schritt der Begrüßung als eigene Nachricht gespeichert.",
+        "en": "Decision 34 in ADR-036 amends ADR-018. Each greeting step in the conversation is stored as a separate message."
       }
     },
     {
@@ -2629,9 +2644,9 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-018-erstantwort-as-one-persisted-event-rendered-as-carimat-bubbles.md",
-          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
-          "sourceHash": "b580555618944e4e126e51ad232d7b6d92778421d7a2fa90d126f7c052d02d79",
-          "title": "ADR-018: Erstantwort — one persisted event rendered as a Carimat bubble sequence, configured per provider",
+          "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
+          "sourceHash": "d180a91e6be46a54d5c2b5d59af0959f05ba498922045100ca82e83784f25ef6",
+          "title": "ADR-018: First response and its presentation as Carimat messages",
           "state": "accepted",
           "binding": "reviewed",
           "reviewedAt": "2026-12-16",
@@ -3337,8 +3352,8 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-021-legal-text-hierarchy-versioning-and-consent-text.md",
-          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
-          "sourceHash": "97b1f6abe68028d18dc8921f7dd889776b9c266327dcdcd0803fe89688600c0b",
+          "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
+          "sourceHash": "5be5d14276ae4a66372292bd7b26cc4bcc01e58e21efa349c8d5383d6c9c1f42",
           "title": "ADR-021: Legal-text hierarchy, generic versioning, and the consent text as a field of the DPP",
           "state": "accepted",
           "binding": "reviewed",
@@ -3424,8 +3439,8 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-021-legal-text-hierarchy-versioning-and-consent-text.md",
-          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
-          "sourceHash": "97b1f6abe68028d18dc8921f7dd889776b9c266327dcdcd0803fe89688600c0b",
+          "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
+          "sourceHash": "5be5d14276ae4a66372292bd7b26cc4bcc01e58e21efa349c8d5383d6c9c1f42",
           "title": "ADR-021: Legal-text hierarchy, generic versioning, and the consent text as a field of the DPP",
           "state": "accepted",
           "binding": "reviewed",
@@ -3549,8 +3564,8 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-021-legal-text-hierarchy-versioning-and-consent-text.md",
-          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
-          "sourceHash": "97b1f6abe68028d18dc8921f7dd889776b9c266327dcdcd0803fe89688600c0b",
+          "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
+          "sourceHash": "5be5d14276ae4a66372292bd7b26cc4bcc01e58e21efa349c8d5383d6c9c1f42",
           "title": "ADR-021: Legal-text hierarchy, generic versioning, and the consent text as a field of the DPP",
           "state": "accepted",
           "binding": "reviewed",
@@ -3633,8 +3648,8 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-021-legal-text-hierarchy-versioning-and-consent-text.md",
-          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
-          "sourceHash": "97b1f6abe68028d18dc8921f7dd889776b9c266327dcdcd0803fe89688600c0b",
+          "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
+          "sourceHash": "5be5d14276ae4a66372292bd7b26cc4bcc01e58e21efa349c8d5383d6c9c1f42",
           "title": "ADR-021: Legal-text hierarchy, generic versioning, and the consent text as a field of the DPP",
           "state": "accepted",
           "binding": "reviewed",
@@ -5916,8 +5931,8 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-032-counsellor-calendar-module-and-external-calendar-sync.md",
-          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
-          "sourceHash": "50935eff1d4f4da734da7153cc3b190c758057c007832b0a5a2842d2dba50966",
+          "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
+          "sourceHash": "1d4983139bdb8b9e85a0a4de898754300aa3d7b844e95411d70ceec67ff730f2",
           "title": "ADR-032: Counsellor calendar module and external calendar sync",
           "state": "accepted",
           "binding": "reviewed",
@@ -5977,8 +5992,8 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-032-counsellor-calendar-module-and-external-calendar-sync.md",
-          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
-          "sourceHash": "50935eff1d4f4da734da7153cc3b190c758057c007832b0a5a2842d2dba50966",
+          "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
+          "sourceHash": "1d4983139bdb8b9e85a0a4de898754300aa3d7b844e95411d70ceec67ff730f2",
           "title": "ADR-032: Counsellor calendar module and external calendar sync",
           "state": "accepted",
           "binding": "reviewed",
@@ -6040,8 +6055,8 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-032-counsellor-calendar-module-and-external-calendar-sync.md",
-          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
-          "sourceHash": "50935eff1d4f4da734da7153cc3b190c758057c007832b0a5a2842d2dba50966",
+          "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
+          "sourceHash": "1d4983139bdb8b9e85a0a4de898754300aa3d7b844e95411d70ceec67ff730f2",
           "title": "ADR-032: Counsellor calendar module and external calendar sync",
           "state": "accepted",
           "binding": "reviewed",

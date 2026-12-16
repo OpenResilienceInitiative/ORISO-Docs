@@ -3187,7 +3187,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-010-platform-controlled-per-tenant-appearance-allowlist.md",
-      "sourceHash": "cbe63106919f6e48fe85a759771777946a983397007c44aa04e587549d7953e4",
+      "sourceHash": "1d02f04eb4f1f769183fc8ff8cb7b1e2b8790fa72786473816dbc10e12a50e5d",
       "locales": {
         "de": {
           "available": true,
@@ -3223,7 +3223,7 @@
           }
         }
       },
-      "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+      "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -3513,14 +3513,14 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-016-team-besprechung-side-room-hard-close-at-accept.md",
-      "sourceHash": "b8e3e4149ad87cbdcebf14b073f64f2097759cbcfaf68882122f5dcc8839d742",
+      "sourceHash": "6a2625ec1101628aa09c1f615f29029cf2260e1384625c2aafdb41c23aa77673",
       "locales": {
         "de": {
           "available": true,
           "translationState": "current",
           "sectionAliases": {
-            "adr-016-team-besprechung--separate-side-room-per-open-enquiry-hard-close-at-acceptance": "adr-016-team-besprechung--separate-side-room-per-open-enquiry-hard-close-at-acceptance",
-            "adr-016-team-besprechung--separater-nebenraum-je-offener-anfrage-endgültiges-schließen-bei-annahme": "adr-016-team-besprechung--separate-side-room-per-open-enquiry-hard-close-at-acceptance",
+            "adr-016-team-chat-for-an-open-enquiry-and-its-lifecycle-after-acceptance": "adr-016-team-chat-for-an-open-enquiry-and-its-lifecycle-after-acceptance",
+            "adr-016-team-besprechung--separater-nebenraum-je-offener-anfrage-endgültiges-schließen-bei-annahme": "adr-016-team-chat-for-an-open-enquiry-and-its-lifecycle-after-acceptance",
             "context": "context",
             "kontext": "context",
             "decision": "decision",
@@ -3539,7 +3539,7 @@
           "available": true,
           "translationState": "current",
           "sectionAliases": {
-            "adr-016-team-besprechung--separate-side-room-per-open-enquiry-hard-close-at-acceptance": "adr-016-team-besprechung--separate-side-room-per-open-enquiry-hard-close-at-acceptance",
+            "adr-016-team-chat-for-an-open-enquiry-and-its-lifecycle-after-acceptance": "adr-016-team-chat-for-an-open-enquiry-and-its-lifecycle-after-acceptance",
             "context": "context",
             "decision": "decision",
             "considered-options": "considered-options",
@@ -3549,7 +3549,7 @@
           }
         }
       },
-      "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+      "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -3607,14 +3607,14 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-018-erstantwort-as-one-persisted-event-rendered-as-carimat-bubbles.md",
-      "sourceHash": "b580555618944e4e126e51ad232d7b6d92778421d7a2fa90d126f7c052d02d79",
+      "sourceHash": "d180a91e6be46a54d5c2b5d59af0959f05ba498922045100ca82e83784f25ef6",
       "locales": {
         "de": {
           "available": true,
           "translationState": "current",
           "sectionAliases": {
-            "adr-018-erstantwort--one-persisted-event-rendered-as-a-carimat-bubble-sequence-configured-per-provider": "adr-018-erstantwort--one-persisted-event-rendered-as-a-carimat-bubble-sequence-configured-per-provider",
-            "adr-018-erstantwort--ein-gespeichertes-ereignis-als-carimat-sprechblasenfolge-je-träger-konfiguriert": "adr-018-erstantwort--one-persisted-event-rendered-as-a-carimat-bubble-sequence-configured-per-provider",
+            "adr-018-first-response-and-its-presentation-as-carimat-messages": "adr-018-first-response-and-its-presentation-as-carimat-messages",
+            "adr-018-erstantwort--ein-gespeichertes-ereignis-als-carimat-sprechblasenfolge-je-träger-konfiguriert": "adr-018-first-response-and-its-presentation-as-carimat-messages",
             "context": "context",
             "kontext": "context",
             "decision": "decision",
@@ -3631,7 +3631,7 @@
           "available": true,
           "translationState": "current",
           "sectionAliases": {
-            "adr-018-erstantwort--one-persisted-event-rendered-as-a-carimat-bubble-sequence-configured-per-provider": "adr-018-erstantwort--one-persisted-event-rendered-as-a-carimat-bubble-sequence-configured-per-provider",
+            "adr-018-first-response-and-its-presentation-as-carimat-messages": "adr-018-first-response-and-its-presentation-as-carimat-messages",
             "context": "context",
             "decision": "decision",
             "conversation-account-controls-3-november-2026": "conversation-account-controls-3-november-2026",
@@ -3640,7 +3640,7 @@
           }
         }
       },
-      "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+      "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -3826,7 +3826,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-021-legal-text-hierarchy-versioning-and-consent-text.md",
-      "sourceHash": "97b1f6abe68028d18dc8921f7dd889776b9c266327dcdcd0803fe89688600c0b",
+      "sourceHash": "5be5d14276ae4a66372292bd7b26cc4bcc01e58e21efa349c8d5383d6c9c1f42",
       "locales": {
         "de": {
           "available": true,
@@ -3859,7 +3859,7 @@
           }
         }
       },
-      "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+      "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -4454,7 +4454,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-032-counsellor-calendar-module-and-external-calendar-sync.md",
-      "sourceHash": "50935eff1d4f4da734da7153cc3b190c758057c007832b0a5a2842d2dba50966",
+      "sourceHash": "1d4983139bdb8b9e85a0a4de898754300aa3d7b844e95411d70ceec67ff730f2",
       "locales": {
         "de": {
           "available": true,
@@ -4472,8 +4472,8 @@
             "2-ansichten-und-aktionen": "2-views-and-actions",
             "2a-appointment-kinds": "2a-appointment-kinds",
             "2a-terminarten": "2a-appointment-kinds",
-            "3-team-view-as-orisos-own-code-visibility-set-by-the-träger": "3-team-view-as-orisos-own-code-visibility-set-by-the-träger",
-            "3-teamansicht-als-eigener-oriso-code-sichtbarkeit-durch-den-träger-festgelegt": "3-team-view-as-orisos-own-code-visibility-set-by-the-träger",
+            "3-team-view-as-orisos-own-code-visibility-set-by-the-provider": "3-team-view-as-orisos-own-code-visibility-set-by-the-provider",
+            "3-teamansicht-als-eigener-oriso-code-sichtbarkeit-durch-den-träger-festgelegt": "3-team-view-as-orisos-own-code-visibility-set-by-the-provider",
             "4-outbound-sync-one-secret-ics-subscription-link-per-counsellor": "4-outbound-sync-one-secret-ics-subscription-link-per-counsellor",
             "4-ausgehende-synchronisation-ein-geheimer-ics-abonnementlink-pro-beratender-person": "4-outbound-sync-one-secret-ics-subscription-link-per-counsellor",
             "5-inbound-busy-times-from-the-counsellors-own-calendar": "5-inbound-busy-times-from-the-counsellors-own-calendar",
@@ -4510,7 +4510,7 @@
             "1-own-data-fullcalendar-mit-core-for-the-ui": "1-own-data-fullcalendar-mit-core-for-the-ui",
             "2-views-and-actions": "2-views-and-actions",
             "2a-appointment-kinds": "2a-appointment-kinds",
-            "3-team-view-as-orisos-own-code-visibility-set-by-the-träger": "3-team-view-as-orisos-own-code-visibility-set-by-the-träger",
+            "3-team-view-as-orisos-own-code-visibility-set-by-the-provider": "3-team-view-as-orisos-own-code-visibility-set-by-the-provider",
             "4-outbound-sync-one-secret-ics-subscription-link-per-counsellor": "4-outbound-sync-one-secret-ics-subscription-link-per-counsellor",
             "5-inbound-busy-times-from-the-counsellors-own-calendar": "5-inbound-busy-times-from-the-counsellors-own-calendar",
             "6-not-now": "6-not-now",
@@ -4526,7 +4526,7 @@
           }
         }
       },
-      "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+      "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -4711,7 +4711,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-036-configurable-conversation-modules-and-one-question-model.md",
-      "sourceHash": "75d5a587f43ba33118879a2a98140be49d026527aaeaecd4f5587cb9e97ac490",
+      "sourceHash": "6deed271407c6301d00f90f8f67f93ee858dc528dabfcdad882276e5736ccbe6",
       "locales": {
         "de": {
           "available": true,
@@ -4759,7 +4759,7 @@
           }
         }
       },
-      "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+      "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -4773,7 +4773,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-036-delivery-plan.md",
-      "sourceHash": "cadb8bf42806c0877eb01148cf4a1f612546043d4263299a177b8d11ae3a953c",
+      "sourceHash": "0d8d6dab31a10274e0bbed78118338140e7fd2f1eb2c0653d6ef15cba5c6332e",
       "locales": {
         "de": {
           "available": true,
@@ -4794,8 +4794,8 @@
             "reisen-runde-2026-11-18": "journeys-round-2026-11-18",
             "decisions-of-2026-11-18-second-round": "decisions-of-2026-11-18-second-round",
             "entscheidungen-vom-2026-11-18-zweite-runde": "decisions-of-2026-11-18-second-round",
-            "use-case-walk-through-a-träger-extends-on-board-and-arrival": "use-case-walk-through-a-träger-extends-on-board-and-arrival",
-            "durchgang-durch-einen-anwendungsfall-ein-träger-erweitert-an-bord-und-ankunft": "use-case-walk-through-a-träger-extends-on-board-and-arrival",
+            "use-case-walk-through-a-provider-extends-on-board-and-arrival": "use-case-walk-through-a-provider-extends-on-board-and-arrival",
+            "durchgang-durch-einen-anwendungsfall-ein-träger-erweitert-an-bord-und-ankunft": "use-case-walk-through-a-provider-extends-on-board-and-arrival",
             "questions-answered-on-2026-11-18-third-round": "questions-answered-on-2026-11-18-third-round",
             "am-2026-11-18-beantwortete-fragen-dritte-runde": "questions-answered-on-2026-11-18-third-round",
             "fourth-round-of-2026-11-18-built": "fourth-round-of-2026-11-18-built",
@@ -4825,7 +4825,7 @@
             "target-shape-franks-words-turned-into-a-flow": "target-shape-franks-words-turned-into-a-flow",
             "journeys-round-2026-11-18": "journeys-round-2026-11-18",
             "decisions-of-2026-11-18-second-round": "decisions-of-2026-11-18-second-round",
-            "use-case-walk-through-a-träger-extends-on-board-and-arrival": "use-case-walk-through-a-träger-extends-on-board-and-arrival",
+            "use-case-walk-through-a-provider-extends-on-board-and-arrival": "use-case-walk-through-a-provider-extends-on-board-and-arrival",
             "questions-answered-on-2026-11-18-third-round": "questions-answered-on-2026-11-18-third-round",
             "fourth-round-of-2026-11-18-built": "fourth-round-of-2026-11-18-built",
             "fifth-round-of-2026-11-18-built": "fifth-round-of-2026-11-18-built",
@@ -4837,7 +4837,7 @@
           }
         }
       },
-      "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+      "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },

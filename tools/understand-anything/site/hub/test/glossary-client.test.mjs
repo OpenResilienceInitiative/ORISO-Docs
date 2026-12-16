@@ -67,3 +67,9 @@ test('both preferred names and original project labels lead to the same concept 
     assert.equal(findConcepts(catalog, {query})[0]?.id, 'provider', query);
   }
 });
+
+test('pasting any full reconciled source label selects its canonical entry', () => {
+  for (const {inputTerm, conceptIds} of catalog.reconciliation) {
+    assert.equal(findConcepts(catalog, {query: inputTerm})[0]?.id, conceptIds[0], inputTerm);
+  }
+});

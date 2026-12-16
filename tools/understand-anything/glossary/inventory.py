@@ -170,11 +170,41 @@ def inventory(root, pins, catalog):
                 adrs=adrs, repositories=repositories, catalogSha256=hashlib.sha256(catalog).hexdigest())
 
 
+def release_pins(path):
+    data = json.loads(path.read_bytes())
+    if data.get('mode') != 'released-inputs' or data.get('skipped') != []:
+        raise ValueError('Expected complete release inputs from ua_sources.py')
+    pins = {item['name']: item['sourceSHA'] for item in data['included']}
+    if len(pins) != len(data['included']):
+        raise ValueError('Duplicate release repository')
+    return pins
+
+
+def summary(report):
+    repos = report['repositories'].values()
+    total = sum(r['tracked'] for r in repos)
+    scanned = sum(r['scanned'] for r in repos)
+    adrs = [a for a in report['adrs'] if a['edition'] == 'source']
+    mixed = sum(bool(a['terms']) for a in adrs)
+    candidates = report['candidates']
+    titles = sum(bool(c['adrHeadings']) for c in candidates)
+    return (f"### Glossary review\n\n"
+            f"Scanned {scanned} of {total} tracked entries across {len(repos)} repositories. "
+            f"German search terms occur in {mixed} of {len(adrs)} ADR sources. "
+            f"Of the top {len(candidates)} candidate identifiers, {titles} also occur in ADR titles. "
+            "These are review leads. See tools/understand-anything/glossary/inventory.md "
+            "to reproduce the report with the release commits.")
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repositories', type=Path, required=True)
-    parser.add_argument('--pins', type=Path, required=True)
+    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument('--pins', type=Path)
+    inputs.add_argument('--release-inventory', type=Path)
+    parser.add_argument('--summary', action='store_true')
     parser.add_argument('--catalog', type=Path, default=Path(__file__).with_name('catalog.json'))
     args = parser.parse_args()
-    result = inventory(args.repositories, json.loads(args.pins.read_bytes()), args.catalog.read_bytes())
-    print(json.dumps(result, indent=2, ensure_ascii=False))
+    pins = release_pins(args.release_inventory) if args.release_inventory else json.loads(args.pins.read_bytes())
+    result = inventory(args.repositories, pins, args.catalog.read_bytes())
+    print(summary(result) if args.summary else json.dumps(result, indent=2, ensure_ascii=False))

@@ -70,13 +70,17 @@ function renderTechnical(concept, outcomes) {
   return `<details class="glossary-evidence"><summary>${bilingual('Technische Zuordnungen — für Entwicklung und Code-Audit', 'Technical mappings — for engineering and code audit')}</summary><p class="sub2">${bilingual('Bestehende Tabellen, Schnittstellen und Kennungen bleiben kompatibel. Die Klasse beschreibt den einzelnen belegten Fund; sie ist keine globale Umbenennung.', 'Existing tables, APIs and identifiers remain compatible. The classification describes the specific evidenced finding; it is not a global rename.')}</p>${mappings || graphs ? `<ul class="glossary-evidence-list">${mappings}${graphs}</ul>` : `<p>${bilingual('Keine technische Zuordnung dokumentiert.', 'No technical mapping is documented.')}</p>`}</details>`;
 }
 
+function counterpart(de, en) {
+  return `<span data-counterpart lang="en">${escape(en)}</span><span data-counterpart lang="de">${escape(de)}</span>`;
+}
+
 function indexLink(concept) {
   const {id, de, en, aliases} = concept;
   const abbreviation = [...aliases.de, ...aliases.en].find(term => /^[A-Z_]{2,6}$/.test(term) &&
     !de.term.includes(term) && !en.term.includes(term));
   const tag = abbreviation ? `<small class="glossary-short">${escape(abbreviation)}</small>` : '';
   const translation = de.term === en.term ? '' :
-    `<span class="glossary-translation">${bilingual(en.term, de.term)}</span>`;
+    `<span class="glossary-translation">${counterpart(de.term, en.term)}</span>`;
   return `<li data-concept-id="${escape(id)}"><a href="#${escape(id)}">${tag}${bilingual(de.term, en.term)}${translation}</a></li>`;
 }
 
@@ -87,7 +91,7 @@ export function renderGlossary(data, options = {}) {
   const articles = data.concepts.map(concept => `<article class="glossary-concept card" id="${escape(concept.id)}" tabindex="-1" aria-labelledby="heading-${escape(concept.id)}">
 <div class="glossary-badges"><span class="tag">${localized(categoryById.get(concept.category))}</span>${badge(concept.editorialState)}</div>
 <h2 id="heading-${escape(concept.id)}">${localized({de: concept.de.term, en: concept.en.term})}</h2>
-<p class="glossary-counterpart"><span lang="de">${escape(concept.en.term)}</span><span lang="en">${escape(concept.de.term)}</span></p>
+<p class="glossary-counterpart">${counterpart(concept.de.term, concept.en.term)}</p>
 <p class="glossary-definition">${bilingual(concept.de.definition, concept.en.definition)}</p>
 <div class="glossary-example"><strong>${bilingual('Beispiel', 'Example')}</strong><p>${bilingual(concept.de.example, concept.en.example)}</p></div>
 <dl class="glossary-ddd"><div><dt>${bilingual('Fachlicher Kontext', 'Business context')}</dt><dd>${localized(concept.context)}</dd></div><div><dt>${bilingual('Verantwortung', 'Responsibility')}</dt><dd>${localized(concept.responsibility)}</dd></div><div><dt>${bilingual('Invariante / Regel', 'Invariant / rule')}</dt><dd>${localized(concept.invariant)}</dd></div></dl>
@@ -98,7 +102,7 @@ ${concept.related.length ? `<nav class="glossary-related" aria-label="Verwandte 
 ${renderSources(concept, options.sourceBindings || [])}
 ${renderTechnical(concept, options.graphMappings || [])}
 </article>`).join('\n');
-  const clientData = {categories: data.categories, concepts: data.concepts.map(({id, category, de, en, aliases, deprecatedTerms, codeMappings}) => ({id, category, de, en, aliases, deprecatedTerms, symbols: codeMappings.map(mapping => mapping.symbol)}))};
+  const clientData = {reconciliation: data.reconciliation.map(({inputTerm, conceptIds}) => ({inputTerm, conceptIds})), categories: data.categories, concepts: data.concepts.map(({id, category, de, en, aliases, deprecatedTerms, codeMappings}) => ({id, category, de, en, aliases, deprecatedTerms, symbols: codeMappings.map(mapping => mapping.symbol)}))};
   const encodedData = JSON.stringify(clientData).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
   return `<!doctype html>
 <html lang="de" data-lang="de" data-page="glossary" data-title-de="Fachliches Glossar — ORISO Understand" data-title-en="Domain glossary — ORISO Understand">

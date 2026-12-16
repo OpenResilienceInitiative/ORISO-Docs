@@ -2,11 +2,17 @@
 const normalize = value => String(value).normalize('NFKD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('de').replaceAll('ß', 'ss').trim();
 
 export function findConcepts(catalog, {query = '', category = ''} = {}) {
-  const phrase = normalize(query).replace(/[,/]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const normalized = normalize(query);
+  const phrase = normalized.replace(/[,/]+/g, ' ').replace(/\s+/g, ' ').trim();
   const words = phrase.split(' ').filter(Boolean);
+  const sourceRow = catalog.reconciliation?.find(row => normalize(row.inputTerm) === normalized);
   const matches = [];
   for (const concept of catalog.concepts) {
     if (category && concept.category !== category) continue;
+    if (sourceRow?.conceptIds.includes(concept.id)) {
+      matches.push({concept, rank: -1});
+      continue;
+    }
     if (!phrase) {
       matches.push({concept, rank: 0});
       continue;
@@ -55,7 +61,7 @@ export function initGlossary(document, window) {
     const found = new Set(findConcepts(catalog, {query: query.value, category: category.value}).map(concept => concept.id));
     if (filterChanged) {
       const first = found.values().next().value;
-      if (first && (query.value || category.value) && selected !== first) {
+      if (first && (query.value || category.value) && (selected !== first || window.location.hash !== '#' + first)) {
         selected = first;
         window.history.replaceState(null, '', '#' + selected);
       }

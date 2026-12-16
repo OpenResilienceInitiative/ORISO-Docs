@@ -79,3 +79,18 @@ class InventoryTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('full commit SHA', result.stderr)
         self.assertEqual(result.stdout, '')
+
+    def test_release_summary_uses_release_pins_without_exposing_source_paths(self):
+        report = self.scan({'docs/adr/001-private.md': '# Roster\nThe Träger approves.'})
+        sha = report['repositories'][self.repo.name]['commit']
+        inventory = self.root / 'inventory.json'
+        inventory.write_text(json.dumps({'mode': 'released-inputs', 'skipped': [],
+            'included': [{'name': self.repo.name, 'sourceSHA': sha}]}))
+        command = [sys.executable, str(CLI), '--repositories', str(self.root),
+                   '--release-inventory', str(inventory), '--summary']
+        result = subprocess.check_output(command, text=True)
+        self.assertIn('1 of 1 tracked', result)
+        self.assertIn('1 of 1 ADR', result)
+        self.assertNotIn('private', result)
+        inventory.write_text(json.dumps({'mode': 'released-inputs', 'skipped': ['omitted']}))
+        self.assertNotEqual(subprocess.run(command, capture_output=True).returncode, 0)
