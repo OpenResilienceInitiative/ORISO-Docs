@@ -20,6 +20,7 @@ Erhebungszeitraum 13.–14.08.2026, Nachträge einzeln datiert.
 | `dsfa-deepdive-media-scanning.md` | Medien-Uploads und Schadsoftwareprüfung; Soll/Ist gegen ADR-019. |
 | `dsfa-deepdive-notification-center.md` | Zeitstrahl/Benachrichtigungen: was `event_notification` speichert, Aufbewahrung, geplante Abhilfe. |
 | `dsfa-deepdive-voice-e2ee.md` | Sprachnachrichten und Verschlüsselung in Sprach-/Videoverbindungen. |
+| `dsfa-deepdive-termine.md` | Termine und Kalender (Stand 04.12.2026): Datenkategorien, wozu der Server die Zeiten braucht, Löschung heute, beschlossene Löschfristen und Feldverschlüsselung (ADR-042). |
 | `kdg-epic-privacy-data.md` | Umsetzungsschnitt Aufbewahrung und Löschung. |
 | `kdg-epic-synapse-ops.md` | Umsetzungsschnitt Matrix-/Synapse-Betrieb. |
 | `kdg-epic-client-storage.md` | Umsetzungsschnitt clientseitige Speicherung. |

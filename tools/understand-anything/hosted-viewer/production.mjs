@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
 import crypto from 'node:crypto';
-import {gzipSync} from 'node:zlib';
+import {createGunzip,gzipSync} from 'node:zlib';
+import {pipeline,Readable} from 'node:stream';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {sourceLocation} from './source-location.mjs';
@@ -64,14 +65,32 @@ export function installViewerArtifact({artifact,destination,currentLink,generati
 function cleanSource(root,source){
  try{return execFileSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim()===source.sourceSHA&&!execFileSync('git',['-C',root,'status','--porcelain','--ignored'],{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim();}catch{return false;}
 }
+function sourcePreviewGraph({kind,project,metadata,mergeMetadata,nodes}){
+ return {
+  kind,project:{sourceCommits:project.sourceCommits},
+  metadata:{sources:metadata?.sources},mergeMetadata:{sourceRepos:mergeMetadata?.sourceRepos},
+  nodes:nodes.filter(node=>node.filePath!==undefined).map(({id,filePath,sourceRepo,metadata})=>({
+   id,filePath,sourceRepo,metadata:{sourceRepo:metadata?.sourceRepo,sourceCommit:metadata?.sourceCommit},
+  })),
+ };
+}
+function cacheGraph(file){
+ const bytes=fs.readFileSync(file);
+ return {
+  sourceGraph:sourcePreviewGraph(JSON.parse(bytes)),
+  response:{size:bytes.length,gzip:gzipSync(bytes),sha256:digest(bytes),type:mime(file)},
+ };
+}
 export async function startViewer({artifact,sourceRoot,repository,basePath='/',port=3000,host='127.0.0.1',tooling=path.dirname(here)}){
  if(!/^\/(?:[a-z0-9-]+\/)*$/.test(basePath))throw Error('Explicit safe viewer base path required');
  sourceRoot=fs.realpathSync(sourceRoot);const generation=path.join(sourceRoot,'graph-generation'),manifest=releaseForArtifact(generation,tooling,artifact,true);
  if(!manifest.sources.some(s=>s.repository===repository)&&!['ORISO-Platform','ORISO-Supergraph'].includes(repository))throw Error('Selected graph absent from release vector');
  const repositories={};for(const source of manifest.sources){const root=path.join(sourceRoot,source.repository);if(!cleanSource(root,source))throw Error('Released source checkout is dirty or mismatched: '+source.repository);repositories[source.repository]=root;}
- const dataRoot=path.join(generation,repository,'.understand-anything'),graph=JSON.parse(fs.readFileSync(path.join(dataRoot,'knowledge-graph.json'))),responses=new Map();
- // Preserve sealed graph bytes: gzip is a transport encoding, never a rewritten graph.
- for(const name of ['knowledge-graph.json','meta.json','config.json','diff-overlay.json','domain-graph.json']){const file=path.join(dataRoot,name);if(fs.existsSync(file)){const bytes=fs.readFileSync(file);responses.set(name,{bytes,gzip:gzipSync(bytes),type:mime(name)});}}
+ const dataRoot=path.join(generation,repository,'.understand-anything');
+ const {sourceGraph:graph,response:cachedGraph}=cacheGraph(path.join(dataRoot,'knowledge-graph.json'));
+ // Keep one compressed copy of the sealed graph. Uncompressed clients receive the identical bytes via a stream.
+ const responses=new Map([['knowledge-graph.json',cachedGraph]]);
+ for(const name of ['meta.json','config.json','diff-overlay.json','domain-graph.json']){const file=path.join(dataRoot,name);if(fs.existsSync(file)){const bytes=fs.readFileSync(file);responses.set(name,{bytes,gzip:gzipSync(bytes),type:mime(name)});}}
  for(const f of inventory(path.join(artifact,'static'))){let bytes=fs.readFileSync(path.join(artifact,'static',f));if(f==='index.html')bytes=Buffer.from(bytes.toString().replace(/(["'])\/((?:assets\/|favicon\.)[^"']+)/g,'$1'+basePath+'$2'));responses.set(f,{bytes,gzip:gzipSync(bytes),type:mime(f)});}
  const server=http.createServer((req,res)=>{
   const json=(code,value)=>{res.writeHead(code,{'Content-Type':mime('json'),'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(value));};
@@ -91,7 +110,10 @@ export async function startViewer({artifact,sourceRoot,repository,basePath='/',p
    }
    const response=responses.get(route);if(!response)return json(404,{errorCode:'ROUTE_NOT_FOUND'});
    const accepts=(req.headers['accept-encoding']||'').split(',').some(v=>/^\s*gzip\s*(?:;\s*q=(?!0(?:\.0*)?\s*$)[0-9.]+)?\s*$/.test(v));const body=accepts?response.gzip:response.bytes;
-   res.writeHead(200,{'Content-Type':response.type,'Content-Length':body.length,'Cache-Control':'no-cache','Vary':'Accept-Encoding','X-Content-Type-Options':'nosniff',...(accepts?{'Content-Encoding':'gzip'}:{}),'ETag':'"'+digest(response.bytes)+'"'});res.end(req.method==='HEAD'?undefined:body);
+   const length=body?.length??response.size;
+   res.writeHead(200,{'Content-Type':response.type,'Content-Length':length,'Cache-Control':'no-cache','Vary':'Accept-Encoding','X-Content-Type-Options':'nosniff',...(accepts?{'Content-Encoding':'gzip'}:{}),'ETag':'"'+(response.sha256??digest(response.bytes))+'"'});
+   if(req.method==='HEAD'||body){res.end(req.method==='HEAD'?undefined:body);return;}
+   pipeline(Readable.from([response.gzip]),createGunzip(),res,error=>{if(error&&!res.destroyed)res.destroy(error);});
   }catch{json(500,{errorCode:'VIEWER_REQUEST_FAILED',error:'Viewer request failed'});}
  });
  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,host,resolve);});return server;

@@ -97,3 +97,22 @@ graph that stores `file:p`. Each node panel gets "Auf der Karte zeigen / Show on
 map", linking to `/map/#node=<id>`. Ids: `capability:<slug>`,
 `<repo>::folder:<dir>`, `<repo>::file:<path>`. `deep-link-browser-test.mjs
 --upstream DIR --playwright PATH` runs the real dashboard against a synthetic graph.
+
+## ORISO look (oriso-theme-v1)
+
+`patches/oriso-theme-v1.patch` gives every viewer the ORISO colour scheme and type, so the
+graphs match the hub, docs.oriso.org and the ORISO app. It is a style layer, not a redesign:
+
+- `src/oriso-theme.css` maps the viewer's theme variables to the ORISO colour roles from the
+  Frontend Storybook "Design System/Colour tokens" (M3 roles, seed `#A5000A`), for light and dark.
+  The theme engine writes these variables inline on `<html>`, so the layer uses `!important` and
+  wins for every preset. Node-type colours stay unchanged because they carry meaning in the graph.
+- Graph edges and container nodes used hard-coded gold; they now read the theme variables
+  (`--color-edge`, `--color-edge-dim`, `--color-accent`, `--color-text-secondary`).
+- Headings use Inter (`--font-sans`) instead of the serif display font, like the hub and docs.
+- Without a saved choice the viewer follows the system light/dark setting. A choice made in the
+  theme picker is still kept in `localStorage` (`ua-theme`).
+
+When the ORISO colour roles change, update the values in `oriso-theme.css` from the Storybook
+page, regenerate the patch against the patched upstream tree and update its checksum in
+`toolchain.lock.json`.

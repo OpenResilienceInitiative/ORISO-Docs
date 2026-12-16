@@ -1,18 +1,18 @@
 {
   "release": "1.0.0",
   "upstream": {
-    "url": "https://github.com/Egonex-AI/Understand-Anything.git",
-    "commit": "ba450c43425f3de6d43daf76526950ad8ca93536",
-    "pluginVersion": "2.9.4"
+    "url": "https://github.com/KnowifyLab/Understand-Anything.git",
+    "commit": "912b66b82b3958a297df22a6f6d88546ee4a5f89",
+    "pluginVersion": "2.10.0"
   },
   "patches": [
     {
       "path": "patches/oriso-schema-viewer-v1.patch",
-      "sha256": "384df3b5933fdb295894e3f71ed2cd33afb9375099feda46422d3c7799a4a1de"
+      "sha256": "87b81515fc7406a6e796b2894731709f30969ce12d6e0a228be509812a083d12"
     },
     {
       "path": "patches/oriso-public-source-preview-v1.patch",
-      "sha256": "b58907479a7ef131e87b3ed4d9f094496f297b88405d830e6ac3a4809d28f6e6"
+      "sha256": "dc09d6c7589802edb68fa2596bf9ef039f622cb8ba67e4ef071b7f812a0551fc"
     },
     {
       "path": "patches/oriso-call-relations-v1.patch",
@@ -24,7 +24,11 @@
     },
     {
       "path": "patches/oriso-deep-link-v1.patch",
-      "sha256": "7a2a14d07fc7ffac889aa40fac171902d6ce690d300ba4fc8bf84df12bd47119"
+      "sha256": "f799063ebd1f15c151d00efb07100ea7558dad1a70a5fc8306fd3d6a86b689fb"
+    },
+    {
+      "path": "patches/oriso-theme-v1.patch",
+      "sha256": "fad81fe72ee3ae802b5efb59c21c1c8f77aae2c1fa8b4587f8445f4a625ba82b"
     }
   ],
   "nodeImage": "node@sha256:8a34c4ab3ea2c5cd194f07e317b2a8f09461d3c8b05c4e34c8ccd56d56024c4d",

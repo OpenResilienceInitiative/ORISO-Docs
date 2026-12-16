@@ -5,7 +5,7 @@ source: "product/roles-permissions.mdx"
 ---
 
 <Callout>
-Das Produkt beschreibt **vier Mitarbeitendenebenen** (Plattform / Träger / Beratungsstellen-Administration / Beratende) plus anonyme **Ratsuchende**. Intern werden sie auf **vierzehn Keycloak-Realm-Rollen** abgebildet, die feingranulare API-Aktionen steuern.
+Das Produkt beschreibt **vier Mitarbeitendenebenen** (Plattform / Träger / Beratungsstellen-Administration / Beratende) plus anonyme **Ratsuchende**. Intern werden sie auf **fünfzehn Keycloak-Realm-Rollen** abgebildet, die feingranulare API-Aktionen steuern.
 </Callout>
 
 ## 3.1 Hierarchie auf einen Blick
@@ -22,6 +22,7 @@ Das Produkt beschreibt **vier Mitarbeitendenebenen** (Plattform / Träger / Bera
 | Fachliche Rolle (Gesprächsbegriff) | Keycloak-Realm-Rollen | Hinweise |
 |---|---|---|
 | **Plattform-Admin / Super-Admin** | `user-admin` | Hierarchiespitze. Verantwortet Vorlagen und Träger. MFA verpflichtend. |
+| **Plattform-Admin (Lese-Variante: Statistik-Leser)** | `statistics-reader` | Eingeschränkte Variante der Familie Plattform-Admin, keine sechste Rollenfamilie. Nur von Plattform-Admins angelegt; liest die Plattform-Statistik und den CSV-Export, sonst nichts; jeder andere Aufruf wird vom Server abgelehnt. MFA verpflichtend. Siehe ADR-035. |
 | **Träger-Admin** | `tenant-admin` und / oder `single-tenant-admin` | Einer je Träger; `single-tenant-admin` ist eingeschränktere Variante. MFA verpflichtend. |
 | **Beratungsstellen-Admin** | `agency-admin`, `restricted-agency-admin`, `restricted-consultant-admin` | Verwaltet Beratungsstelle, Beratende und deren Konten. |
 | **Beratende** | `consultant`, `group-chat-consultant` | Tatsächliche Gesprächsführung. `group-chat-consultant` ist chatspezifische Variante. |

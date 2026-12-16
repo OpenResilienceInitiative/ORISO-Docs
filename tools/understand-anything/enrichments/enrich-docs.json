@@ -13,9 +13,9 @@
    "related": [
     "oriso-platform/decisions/ADR-001-counselling-modalities-as-modules.md",
     "oriso-platform/decisions/ADR-006-conversation-type-as-persisted-modality.md",
-    "site/content/docs/produkt/architecture-und-roles/architecture.mdx",
-    "site/content/docs/produkt/core-features/session-management.mdx",
-    "site/content/docs/produkt/flows-und-internals/data-model.mdx"
+    "product/architecture.mdx",
+    "product/features/session-management.mdx",
+    "product/data-model.mdx"
    ]
   },
   {
@@ -25,9 +25,9 @@
    "tags": ["adr", "matrix", "confidentiality", "access-control"],
    "related": [
     "oriso-platform/decisions/ADR-002-silent-room-membership-and-access-control-curtain.md",
-    "site/content/docs/produkt/core-features/handover.mdx",
-    "site/content/docs/plattform/core-systems/backend-services.md",
-    "site/content/docs/produkt/architecture-und-roles/roles-permissions.mdx"
+    "product/features/handover.mdx",
+    "docs/platform/backend-services.md",
+    "product/roles-permissions.mdx"
    ]
   },
   {
@@ -38,8 +38,8 @@
    "related": [
     "oriso-platform/decisions/ADR-003-department-as-unique-agency-topic-with-imprint-dpp.md",
     "oriso-platform/decisions/ADR-014-shared-legal-text-objects-multi-topic-agencies-topic-before-consent.md",
-    "site/content/docs/plattform/core-systems/database-and-data-model.md",
-    "site/content/docs/plattform/platform-flows/tenant-lifecycle.md"
+    "docs/platform/database-and-data-model.md",
+    "docs/platform/tenant-lifecycle.md"
    ]
   },
   {
@@ -49,9 +49,9 @@
    "tags": ["adr", "matrix", "encryption", "frontend"],
    "related": [
     "oriso-platform/decisions/ADR-004-chat-keep-custom-ui-adopt-matrix-sdk-megolm.md",
-    "site/content/docs/betrieb/deployment/deploy-matrix.mdx",
-    "site/content/docs/plattform/core-systems/frontend-admin-overview.md",
-    "site/content/docs/produkt/core-features/index.mdx"
+    "oriso-platform/deploy-matrix.mdx",
+    "docs/platform/frontend-admin-overview.md",
+    "product/features/index.mdx"
    ]
   },
   {
@@ -61,9 +61,9 @@
    "tags": ["adr", "matrix", "infrastructure", "identity"],
    "related": [
     "oriso-platform/decisions/ADR-005-matrix-federation-off-dns-server-name.md",
-    "site/content/docs/betrieb/deployment/deploy-matrix.mdx",
-    "site/content/docs/betrieb/configuration-und-testing/dns-ssl.mdx",
-    "site/content/docs/betrieb/architecture/infra.mdx"
+    "oriso-platform/deploy-matrix.mdx",
+    "oriso-platform/dns-ssl.mdx",
+    "oriso-platform/architecture/infra.mdx"
    ]
   },
   {
@@ -73,9 +73,9 @@
    "tags": ["adr", "live-chat", "availability", "frontend"],
    "related": [
     "oriso-platform/decisions/ADR-007-live-chat-availability-and-liveness.md",
-    "site/content/docs/produkt/core-features/live-chat.mdx",
-    "site/content/docs/produkt/core-features/session-management.mdx",
-    "site/content/docs/plattform/core-systems/backend-services.md"
+    "product/features/live-chat.mdx",
+    "product/features/session-management.mdx",
+    "docs/platform/backend-services.md"
    ]
   },
   {
@@ -86,8 +86,8 @@
    "related": [
     "oriso-platform/decisions/ADR-008-supervision-role-and-side-channel-confidentiality.md",
     "oriso-platform/decisions/ADR-016-team-besprechung-side-room-hard-close-at-accept.md",
-    "site/content/docs/produkt/architecture-und-roles/roles-permissions.mdx",
-    "site/content/docs/produkt/core-features/handover.mdx"
+    "product/roles-permissions.mdx",
+    "product/features/handover.mdx"
    ]
   },
   {
@@ -98,8 +98,8 @@
    "related": [
     "oriso-platform/decisions/ADR-009-global-topic-category-ownership-and-ai-assisted-translation.md",
     "oriso-platform/decisions/ADR-010-platform-controlled-per-tenant-appearance-allowlist.md",
-    "site/content/docs/plattform/core-systems/frontend-admin-overview.md",
-    "site/content/docs/plattform/platform-flows/tenant-lifecycle.md"
+    "docs/platform/frontend-admin-overview.md",
+    "docs/platform/tenant-lifecycle.md"
    ]
   },
   {
@@ -109,10 +109,10 @@
    "tags": ["adr", "deployment", "kubernetes", "infrastructure"],
    "related": [
     "oriso-platform/decisions/ADR-011-helm-only-deployment-single-domain-path-routing.md",
-    "site/content/docs/plattform/core-systems/kubernetes-deployment.md",
-    "site/content/docs/betrieb/deployment/deploy-nginx.mdx",
-    "site/content/docs/betrieb/architecture/infra.mdx",
-    "site/content/docs/plattform/repository-graphs/ORISO-Helm.md"
+    "docs/platform/kubernetes-deployment.md",
+    "oriso-platform/deploy-nginx.mdx",
+    "oriso-platform/architecture/infra.mdx",
+    "docs/platform/repo-graphs/ORISO-Helm.md"
    ]
   },
   {
@@ -123,8 +123,8 @@
    "related": [
     "oriso-platform/decisions/ADR-012-self-help-group-chat-extend-not-rebuild-future-timeline.md",
     "oriso-platform/decisions/ADR-017-native-matrix-threads-hard-cut.md",
-    "site/content/docs/produkt/core-features/group-chats.mdx",
-    "site/content/docs/produkt/flows-und-internals/internal-functionality.mdx"
+    "product/features/group-chats.mdx",
+    "product/internal-functionality.mdx"
    ]
   },
   {
@@ -134,9 +134,9 @@
    "tags": ["adr", "authentication", "keycloak", "2fa"],
    "related": [
     "oriso-platform/decisions/ADR-013-2fa-via-vendored-otp-config-spi.md",
-    "site/content/docs/plattform/core-systems/authentication-and-keycloak.md",
-    "site/content/docs/betrieb/deployment/configure-keycloak.mdx",
-    "site/content/docs/plattform/repository-graphs/ORISO-Keycloak.md"
+    "docs/platform/authentication-and-keycloak.md",
+    "oriso-platform/configure-keycloak.mdx",
+    "docs/platform/repo-graphs/ORISO-Keycloak.md"
    ]
   },
   {
@@ -147,8 +147,8 @@
    "related": [
     "oriso-platform/decisions/ADR-015-per-chat-type-media-flag-families-replace-attachment-toggle.md",
     "oriso-platform/decisions/ADR-019-media-scanning-via-matrix-content-scanner-fail-closed.md",
-    "site/content/docs/betrieb/operations/security-hardening.mdx",
-    "site/content/docs/produkt/core-features/index.mdx"
+    "oriso-platform/security-hardening.mdx",
+    "product/features/index.mdx"
    ]
   },
   {
@@ -158,9 +158,9 @@
    "tags": ["adr", "messaging", "erstantwort", "numbering-drift"],
    "related": [
     "oriso-platform/decisions/ADR-018-erstantwort-as-one-persisted-event-rendered-as-carimat-bubbles.md",
-    "site/content/docs/produkt/core-features/notifications.mdx",
-    "site/content/docs/produkt/flows-und-internals/user-flows.mdx",
-    "site/content/docs/plattform/core-systems/backend-services.md"
+    "product/features/notifications.mdx",
+    "product/user-flows.mdx",
+    "docs/platform/backend-services.md"
    ]
   },
   {
@@ -170,9 +170,9 @@
    "tags": ["adr", "calls", "appointments", "matrix"],
    "related": [
     "oriso-platform/decisions/ADR-020-scheduled-calls-secure-invitations-and-unified-contact-calendar.md",
-    "site/content/docs/produkt/core-features/index.mdx",
-    "site/content/docs/produkt/flows-und-internals/user-flows.mdx",
-    "site/content/docs/betrieb/deployment/deploy-matrix.mdx"
+    "product/features/index.mdx",
+    "product/user-flows.mdx",
+    "oriso-platform/deploy-matrix.mdx"
    ]
   },
   {
@@ -184,8 +184,8 @@
     "oriso-platform/decisions/ADR-021-legal-text-hierarchy-versioning-and-consent-text.md",
     "oriso-platform/decisions/ADR-022-consent-gates-and-re-consent-in-counselling-sessions.md",
     "oriso-platform/decisions/ADR-023-platform-services-agreement-and-traeger-governance.md",
-    "site/content/docs/plattform/platform-flows/tenant-lifecycle.md",
-    "site/content/docs/produkt/flows-und-internals/user-flows.mdx"
+    "docs/platform/tenant-lifecycle.md",
+    "product/user-flows.mdx"
    ]
   }
  ],
@@ -197,8 +197,8 @@
    "tags": ["navigation", "docs"],
    "related": [
     "README.md",
-    "site/content/docs/index.mdx",
-    "site/content/docs/plattform/architecture-hub/overview.md",
+    "index.mdx",
+    "docs/platform/overview.md",
     "oriso-platform/decisions/README.md",
     "site/scripts/sync-content.mjs"
    ]
@@ -209,8 +209,8 @@
    "summary": "The tenant lifecycle page walks the creation of a Traeger in TenantService, its Keycloak realm roles and admin accounts, and the branding and settings that hang off it, while the user-management flow covers how agency admins and counsellors are then created. Departments follow ADR-003 and ADR-014: agencies are linked to several topics, each (agency, topic) pair unique and carrying its own imprint and DPP, and ADR-023 governs the Platform Services Agreement the Traeger signs before any of this goes live. Appearance editing rights are granted per Traeger by the platform admin per ADR-010.",
    "tags": ["tenant", "onboarding", "admin"],
    "related": [
-    "site/content/docs/plattform/platform-flows/tenant-lifecycle.md",
-    "site/content/docs/plattform/platform-flows/user-management-flow.md",
+    "docs/platform/tenant-lifecycle.md",
+    "docs/platform/user-management-flow.md",
     "oriso-platform/decisions/ADR-014-shared-legal-text-objects-multi-topic-agencies-topic-before-consent.md",
     "oriso-platform/decisions/ADR-023-platform-services-agreement-and-traeger-governance.md"
    ]
@@ -221,9 +221,9 @@
    "summary": "The betrieb getting-started chapter takes you from host preparation and software installation through network and firewall rules to a working Kubernetes cluster, then the deployment chapter applies the Helm charts in order: databases, infrastructure, backend services, Keycloak, Matrix, the frontend, nginx and monitoring. ADR-011 fixes the shape of the result — one domain with path-based routing, Matrix on its own subdomain — and the configuration chapter closes with DNS and TLS, post-deployment configuration and verification testing before the environment is considered usable.",
    "tags": ["deployment", "operations", "helm"],
    "related": [
-    "site/content/docs/betrieb/getting-started/overview.mdx",
-    "site/content/docs/betrieb/deployment/deploy-backend-services.mdx",
-    "site/content/docs/betrieb/configuration-und-testing/verification-testing.mdx",
+    "oriso-platform/overview.mdx",
+    "oriso-platform/deploy-backend-services.mdx",
+    "oriso-platform/verification-testing.mdx",
     "oriso-platform/decisions/ADR-011-helm-only-deployment-single-domain-path-routing.md"
    ]
   },
@@ -233,11 +233,11 @@
    "summary": "The local-development page and the services-local-setup runbook describe bringing the databases, Keycloak and the backend services up on a developer machine, with dedicated guides for Keycloak realm setup and for multitenancy. Once the stack runs, the coding-standards page states the conventions a change must follow and the troubleshooting pages collect the failure modes that recur — stale realms, missing alias services, Liquibase state and certificate problems.",
    "tags": ["development", "local", "runbook"],
    "related": [
-    "site/content/docs/plattform/platform-flows/local-development.md",
+    "docs/platform/local-development.md",
     "services-local-setup/ORISO-local-development-runbook.md",
     "services-local-setup/guides/keycloak/KEYCLOAK_SETUP_AND_OPERATIONS_GUIDE.md",
-    "site/content/docs/betrieb/operations/coding-standards.mdx",
-    "site/content/docs/plattform/operations/troubleshooting.md"
+    "oriso-platform/coding-standards.mdx",
+    "docs/platform/troubleshooting.md"
    ]
   },
   {
@@ -246,8 +246,8 @@
    "summary": "A help-seeker registers or enters a live chat, picks a topic before any consent is asked (ADR-014), and lands in a waiting room or as an open enquiry; counsellors may coordinate about it in a separate Team-Besprechung room that the help-seeker never sees. On acceptance the Besprechung is hard-closed and archived read-only (ADR-016), the department document becomes resolvable and its consent gate fires (ADR-022), and the configured Erstantwort is posted as one persisted event rendered as Carimat bubbles (ADR-018). The session then runs as the modality recorded in conversation_type.",
    "tags": ["counselling", "session", "consent"],
    "related": [
-    "site/content/docs/produkt/flows-und-internals/user-flows.mdx",
-    "site/content/docs/produkt/core-features/session-management.mdx",
+    "product/user-flows.mdx",
+    "product/features/session-management.mdx",
     "oriso-platform/decisions/ADR-016-team-besprechung-side-room-hard-close-at-accept.md",
     "oriso-platform/decisions/ADR-018-erstantwort-as-one-persisted-event-rendered-as-carimat-bubbles.md",
     "oriso-platform/decisions/ADR-022-consent-gates-and-re-consent-in-counselling-sessions.md"
@@ -261,8 +261,8 @@
    "related": [
     "oriso-platform/decisions/ADR-021-legal-text-hierarchy-versioning-and-consent-text.md",
     "oriso-platform/decisions/ADR-022-consent-gates-and-re-consent-in-counselling-sessions.md",
-    "site/content/docs/produkt/core-features/live-chat.mdx",
-    "site/content/docs/produkt/design-und-quality/edge-cases.mdx"
+    "product/features/live-chat.mdx",
+    "product/edge-cases.mdx"
    ]
   },
   {
@@ -271,10 +271,10 @@
    "summary": "Case handover moves or shares an active conversation between counsellors with a reason, a consent step and an audit trail, which is only possible because every department counsellor is already a real room member from creation rather than a late joiner (ADR-002). Supervision is the other, read-only path: a supervisor is added per session, agency-scoped, joining the Matrix room with observer power level, and any counsellor-to-counsellor talk about the case happens in a separate side room, never hidden inside the help-seeker's room (ADR-008).",
    "tags": ["handover", "supervision", "roles"],
    "related": [
-    "site/content/docs/produkt/core-features/handover.mdx",
+    "product/features/handover.mdx",
     "oriso-platform/decisions/ADR-002-silent-room-membership-and-access-control-curtain.md",
     "oriso-platform/decisions/ADR-008-supervision-role-and-side-channel-confidentiality.md",
-    "site/content/docs/produkt/architecture-und-roles/roles-permissions.mdx"
+    "product/roles-permissions.mdx"
    ]
   },
   {
@@ -287,7 +287,7 @@
     "tools/understand-anything/ua-generate.mjs",
     "tools/understand-anything/ua-enrich-merge.mjs",
     "tools/understand-anything/ua-build-supergraph.mjs",
-    "site/content/docs/plattform/graphs-und-diagrams/understand-anything-inventory.md"
+    "docs/platform/understand-anything-inventory.md"
    ]
   }
  ],

@@ -54,14 +54,38 @@ Abschnitt 6.10 gesondert beschrieben.
 Sprachnachrichten sind in allen Chat-Formen möglich und je Träger und Chat-Typ abschaltbar; sie
 sind wegen ihres besonderen Risikoprofils in Abschnitt 6.11 gesondert beschrieben.
 
-### 6.2.6 Terminverwaltung — nicht ausgeliefert
+### 6.2.6 Terminverwaltung
 
-Eine Terminverwaltung im Sinne eines Kalender- oder Buchungsmoduls ist **nicht Bestandteil des
-aktuellen Leistungsumfangs**. Ein entsprechendes Modell ist als Architekturentscheidung
-beschrieben (ADR-020, „Scheduled calls, secure invitations, and a unified contact calendar",
-Status „Accepted"); ausgeliefert ist davon bisher nichts. Ein im Datenmodell vorhandener
-Termin-Datensatz stammt aus der Vorgängerplattform und ist im Auslieferungsstand nicht aktiviert.
-Diese DSFA bewertet die geplante Funktion daher nicht; sie ist bei Auslieferung zu ergänzen.
+**Umsetzungsstand: ausgeliefert; Löschfristen und Feldverschlüsselung beschlossen, nicht umgesetzt.**
+Beratende und Ratsuchende können 1:1-Termine zu einem Beratungsgespräch vereinbaren (vor Ort,
+Video, Telefon, Chat). Ratsuchende buchen freie Zeiten in den Sprechstunden der Beratenden oder
+senden eine Anfrage. Beratende sehen ihre Termine in einem Kalender, können Termine mit
+Kolleginnen und Kollegen vereinbaren und Abwesenheiten eintragen. Eine Teamansicht zeigt
+Kolleginnen und Kollegen nur „belegt“ und die Terminart. Den Benutzernamen der ratsuchenden
+Person zeigt sie nur, wenn der Träger dies einschaltet. Ein Kalender-Abonnement für externe
+Kalenderprogramme enthält nur „ORISO-Termin“ und die Zeit, keine Namen und kein Thema
+(ADR-020, ADR-032).
+
+Gespeichert werden je Termin das Beratungsgespräch, Beginn, Ende, Status und Art. Gespeichert
+werden außerdem Verschiebe-Vorschläge, Termine zwischen Beratenden und Abwesenheiten mit einer
+optionalen Notiz. Gesprächsinhalte enthält ein Termin nicht. Die Termindaten sind **nicht
+Ende-zu-Ende-verschlüsselt**: Der Server braucht die Zeiten für Kalender, freie Zeiten, den
+Schutz vor Doppelbuchungen, Erinnerungen, das automatische Ablehnen unbeantworteter Anfragen,
+Abwesenheiten, das Kalender-Abonnement und die Statistik. Terminhinweise im Gespräch selbst
+sind Ende-zu-Ende-verschlüsselte Chat-Nachrichten.
+
+**Risiko und Kompensation.** Wer die Datenbank oder eine entschlüsselte Sicherung liest, erkennt,
+zu welchem Beratungsgespräch wann ein Termin welcher Art stattfindet. Über das Gespräch ist die
+ratsuchende Person bestimmbar. Vergangene Termine werden heute erst mit dem Beratungsgespräch
+gelöscht. Kompensierend wirken die Zugriffsbeschränkung der Datenbank auf den Dienst, die
+verschlüsselten Sicherungen und die neutralen externen Kalenderdaten. Beschlossen sind
+(ADR-042): Löschung stattgefundener Termine 90 Tage und abgesagter oder abgelehnter Termine
+30 Tage nach Terminende, wobei die Statistik zuvor auf Tageszähler umgestellt wird; außerdem
+die Verschlüsselung von Beginn, Ende und Art mit einem Schlüssel außerhalb der Datenbank. Die
+Verschlüsselung schützt gegen reinen Datenbankzugriff und abgeflossene Sicherungen. Sie schützt
+nicht gegen einen kompromittierten Anwendungsdienst. Dass es zu einem Gespräch Termine gibt,
+bleibt erkennbar. Bis zur Umsetzung sind beide Punkte als Maßnahmen geführt (Abschnitt 6.18,
+Kapitel 10). Termine von Gruppenchats sind in Abschnitt 6.2.3 beschrieben.
 
 ## 6.3 Registrierung, Anonymität und Pseudonymität der Ratsuchenden
 
@@ -156,12 +180,31 @@ erneut erscheint; ein technischer Zwang besteht insoweit nicht.
 > Erststart importiert und anschließend zur Laufzeit durch Skripte verändert; keine der im
 > Quellcode versionierten Konfigurationsdateien ist daher für den Live-Zustand autoritativ. Für
 > die abschließende Fassung dieser DSFA ist ein Export des Live-Realms erforderlich. Aus den
-> versionierten Ständen ergibt sich ferner, dass ein automatischer Anmeldeschutz gegen
-> systematisches Durchprobieren (Brute-Force-Sperre) **nicht aktiviert** ist — was zugleich
-> bedeutet, dass keine Fehlversuchs- und IP-Historie gespeichert wird — und dass die
-> Gültigkeitsdauer von Zugriffstoken mit fünf Stunden großzügig bemessen ist. Eine
-> Passwortrichtlinie (Mindestlänge, Zeichenklassen) ist aus den Repositorien **nicht belegbar**
-> und darf in dieser DSFA nicht behauptet werden, bevor sie am Live-System nachgewiesen ist.
+> versionierten Ständen ergibt sich ferner, dass die Gültigkeitsdauer von Zugriffstoken mit fünf
+> Stunden großzügig bemessen ist.
+
+**Anmeldeschutz und Passwortrichtlinie.** Für die folgenden zwei Einstellungen liegt ein
+Nachweis am Live-Realm der Entwicklungsumgebung vor (Auslesen der gespeicherten
+Realm-Konfiguration und Verhaltensprüfung am 08.12.2026); in allen versionierten Kopien der
+Realm-Konfiguration sind dieselben Werte hinterlegt.
+
+- *Brute-Force-Sperre:* aktiviert, mit **zeitlich begrenzter, nicht dauerhafter** Sperre. Nach
+  15 Fehlversuchen wird das Konto vorübergehend gesperrt; die Wartezeit steigt in Schritten von
+  60 Sekunden bis höchstens 15 Minuten. Zusätzlich führen Fehlversuche in kürzerem Abstand als
+  einer Sekunde zu einer Wartezeit. Während der Sperre wird auch das richtige Passwort mit
+  derselben neutralen Meldung abgewiesen wie ein falsches, sodass die Sperre nach außen keine
+  Kontoinformation preisgibt. Fehlversuche mit dem zweiten Faktor zählen ebenfalls; die bloße
+  Aufforderung zur Eingabe des zweiten Faktors zählt nicht.
+- *Passwortrichtlinie:* Mindestlänge **16 Zeichen**, ohne Vorgaben zu Zeichenklassen, ohne
+  Passworthistorie und ohne Abgleich mit bekannt gewordenen Passwörtern (Entscheidung vom
+  30.10.2026: eine einheitliche Regel). Das Identitätsmanagement weist kürzere Passwörter auch
+  beim administrativen Setzen zurück; die Anwendung prüft die Mindestlänge bei Registrierung und
+  Zurücksetzen zusätzlich selbst.
+
+Mit der Brute-Force-Sperre führt das Identitätsmanagement je Konto einen Fehlversuchszähler mit
+dem Zeitpunkt und der **IP-Adresse des letzten Fehlversuchs**. Der Zähler wird zwölf Stunden nach
+dem letzten Fehlversuch zurückgesetzt. Die Abstimmung dieser Werte mit dem Betreiber steht noch
+aus.
 
 ## 6.6 Verarbeitung der IP-Adresse und Protokollierung im Transportweg
 
@@ -702,7 +745,32 @@ den Protokollbestand.
 vorbereitet; der Export ist im Auslieferungsstand **standardmäßig und in der Produktivumgebung
 deaktiviert**. In der Vorabumgebung werden ausschließlich Metriken exportiert, keine
 Ablaufverfolgungen. Vor einer Aktivierung ist zu prüfen, ob Ablaufverfolgungen Pfade mit
-Kennungen tragen; Aufbewahrung und Zugriffsschutz der Beobachtungsplattform sind festzulegen.
+Kennungen tragen; die Aufbewahrung der Beobachtungsplattform ist festzulegen. Ihren Zugriffsschutz
+beschreibt der folgende Absatz.
+
+**Betriebsoberflächen.** Neben der Anwendung bestehen Oberflächen für Betrieb und Entwicklung. Im
+Auslieferungsstand sind sie wie folgt geschützt:
+
+- *Oberfläche der Beobachtungsplattform (SigNoz):* standardmäßig nicht installiert. In der
+  Produktivkonfiguration ist zusätzlich ihr öffentlicher Zugang abgeschaltet; erreichbar ist sie
+  dann nur über eine lokale Portweiterleitung mit Zugang zum Cluster und eine Anmeldung an der
+  Plattform selbst.
+- *Statusübersicht der Dienste (Health Dashboard):* standardmäßig nur mit Anmeldung
+  (HTTP-Basisauthentifizierung) erreichbar; die Auslieferung bricht ab, wenn das dafür nötige
+  Geheimnis fehlt. Ein Betrieb ohne Anmeldung ist nur im öffentlichen Modus zulässig, der das
+  Verzeichnis der Container-Abbilder, die Dienstadressen und die Rohdaten der Zustandsprüfung
+  zurückhält.
+- *Komponentendokumentation (Storybook):* standardmäßig abgeschaltet und in der
+  Produktivkonfiguration nicht aktiviert; bei Aktivierung ist die Basisauthentifizierung zwingend.
+  Sie enthält ausschließlich Beispieldaten.
+- Eine Verwaltungsoberfläche für den Zwischenspeicher (Redis Commander) und eine eigene Statusseite
+  früherer Bereitstellungen sind im Auslieferungsstand nicht mehr enthalten.
+
+In der Entwicklungsumgebung sind Statusübersicht und Komponentendokumentation nach Entscheidung
+des Produktverantwortlichen vom 25.11.2026 bewusst ohne Anmeldung erreichbar; sie zeigen dort nur
+Dienstnamen und Betriebszustand bzw. Beispieldaten. **Maßnahme:** Wo die Oberfläche der
+Beobachtungsplattform öffentlich erreichbar ist, ist sie zusätzlich zur Anmeldung an der
+Plattform auf Ebene des Zugangs zu schützen (Anmeldung, Adressfreigabe oder Abschaltung).
 
 **Fehlermeldungen aus dem Browser.** Die Anwendung kann Fehlermeldungen aus dem Browser an den
 Server melden (Meldungstext, aufgerufene Adresse, Browserkennung, Aufrufkette, Korrelationskennung,
@@ -752,6 +820,10 @@ bestehen folgende Verfahren:
 - **Anonyme Konten.** Deaktivierung nach 360 Minuten Inaktivität, Löschung nach 2 820 Minuten
   (47 Stunden), jeweils stündlich geprüft.
 - **Gruppenchats.** Abgelaufene Gruppenchats werden minütlich geprüft und deaktiviert.
+- **Termine.** Unbeantwortete Terminanfragen werden zu ihrem Beginn automatisch abgelehnt. Eine
+  Löschfrist für vergangene Termine besteht noch nicht; sie werden mit dem Beratungsgespräch
+  gelöscht. Beschlossen und noch nicht umgesetzt sind 90 Tage nach stattgefundenen und 30 Tage
+  nach abgesagten oder abgelehnten Terminen (Abschnitt 6.2.6, ADR-042).
 - **Nur registrierte Konten ohne Beratung.** Ein Löschlauf nach 30 Tagen ist implementiert, im
   Auslieferungsstand jedoch deaktiviert; bleibt er aus, verbleiben Konten mit hinterlegter
   E-Mail-Adresse unbegrenzt.

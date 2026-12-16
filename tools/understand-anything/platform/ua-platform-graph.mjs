@@ -26,6 +26,8 @@ import { parseAuthority, authorityRelations } from './lib/authority.mjs';
 import { bindSourceRevisions, readSource, listSourceFiles } from './lib/source-reader.mjs';
 import { projectSemanticFlows, relationCoverage } from './lib/semantic-projection.mjs';
 import { projectConceptBridges } from './lib/concept-bridges.mjs';
+import { CODE_REPOS, loadRules as loadCapabilityRules } from './lib/capabilities.mjs';
+import { emitCapabilityNodes } from './lib/capability-nodes.mjs';
 import { createHash } from 'node:crypto';
 import { classifyFilePath, specBasename } from './lib/classify.mjs';
 import {
@@ -1292,6 +1294,12 @@ function main() {
 	// Authority requires explicit lifecycle, owner, scope and resolved supersession.
 	for (const edge of authorityRelations(adrDocs)) addEdge(edge);
 	projectSemanticFlows(graphs, addNode, addEdge);
+	const capabilityInputs = CODE_REPOS.flatMap(repo => (graphs[repo]?.graph.nodes ?? [])
+		.filter(node => node.type === 'file' && node.filePath)
+		.map(({ type, filePath }) => ({ type, filePath, metadata: { sourceRepo: repo } })));
+	const capabilities = emitCapabilityNodes({ nodes: capabilityInputs }, loadCapabilityRules());
+	for (const node of capabilities.nodes) addNode(node);
+	for (const edge of capabilities.edges) addEdge(edge);
 
 	// documents: fumadocs page -> service. Only page-level document nodes
 	// (filePath ends .md/.mdx — true today of every fumaDocs entry, checked
@@ -1323,6 +1331,7 @@ function main() {
 
 	const layers = [
 		{ id: 'services', name: 'Services', description: 'The 17 ORISO platform repos as deployable services.', nodeIds: nodes.filter((n) => n.type === 'service').map((n) => n.id) },
+		{ id: 'capabilities', name: 'Capabilities', description: 'Product capabilities and source folders mapped by reviewed rules.', nodeIds: capabilities.nodes.map((node) => node.id) },
 		{ id: 'api-endpoints', name: 'API Endpoints', description: 'Backend REST endpoints across UserService, AgencyService, TenantService, ConsultingTypeService, Keycloak.', nodeIds: nodes.filter((n) => n.type === 'endpoint').map((n) => n.id) },
 		{ id: 'frontend-callers', name: 'Frontend Callers', description: 'ORISO-Frontend functions/files (anywhere in src/**) that call backend endpoints.', nodeIds: nodes.filter((n) => (n.type === 'function' || n.type === 'file') && n.tags?.includes('api-caller') && n.sourceRepo === 'ORISO-Frontend').map((n) => n.id) },
 		{ id: 'admin-callers', name: 'Admin Callers', description: 'ORISO-Admin functions/files (anywhere in src/**) that call backend endpoints.', nodeIds: nodes.filter((n) => (n.type === 'function' || n.type === 'file') && n.tags?.includes('api-caller') && n.sourceRepo === 'ORISO-Admin').map((n) => n.id) },
@@ -1444,6 +1453,7 @@ function main() {
 		},
 		metadata: {
 			sources: sources.map((s) => ({ repo: s.repo, gitCommitHash: s.gitCommitHash })),
+			capabilityCoverage: { files: capabilities.files, unmatched: capabilities.unmatched.length },
 			stats
 		}
 	};

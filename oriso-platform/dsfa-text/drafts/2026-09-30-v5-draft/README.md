@@ -20,6 +20,10 @@ This archival binding does not change the paired DE/EN draft chapters or confer 
 
 PDFs are plain review documents: tables are linearised as complete labelled rows, not styled landscape tables. This retains every cell and avoids clipped text. Every page says unapproved. This renderer is isolated from the historical generator and does not publish.
 
+### Historical README, Chapter 10 and evidence map
+
+`historical-source/README.md`, `historical-source/kap-10-ergebnis.md` and `historical-source/evidence-map.yaml` preserve the exact bytes of the files of the same name in `oriso-platform/dsfa-text/` at `origin/dev` commit `dce8a5248135`, with unchanged SHA-256 values. They were moved the same way as Chapter 6 when ADR-042 (appointment data) updated the maintained authoring files. The upstream provenance stays unchanged, and the archived copies may not change.
+
 ## Reproduce
 
 Use an available Python runtime with Markdown, ReportLab and pypdf; the available bundled workspace runtime was used without installing packages. On a machine where Markdown is in another existing Python package directory, expose that directory through `PYTHONPATH` for the bundled runtime.
