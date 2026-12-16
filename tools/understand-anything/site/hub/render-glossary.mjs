@@ -93,11 +93,11 @@ const decisions = {
 function renderFinding(row, concept) {
   const [de, en, tone] = decisions[row.status];
   const evidence = row.sources.map(source => {
-    const file = source.path.split('/').map(encodeURIComponent).join('/');
+    const file = urlPath(source.path);
     const href = `https://github.com/OpenResilienceInitiative/${source.repository}/blob/${source.revision}/${file}#L${source.line}`;
-    return `<a href="${escape(href)}"><code>${escape(source.symbol)}</code><small>${escape(source.repository.slice(6))} · L${source.line} ↗</small></a>`;
+    return `<a href="${publicURL(href)}"><code>${escape(source.symbol)}</code><small>${escape(source.repository.slice(6))} · L${source.line} ↗</small></a>`;
   }).join('');
-  return `<article id="naming-${row.id}" class="naming-row" data-decision="${row.status}">
+  return `<article id="naming-${row.id}" class="naming-row" data-decision="${row.status}" data-terms="${escape((row.searchTerms || []).join(' '))}">
     <div class="naming-code">${evidence}</div>
     <div class="naming-target"><span class="status ${tone}">${bilingual(de,en)}</span>
       <strong>${localized(row.target)}</strong><span class="sub2">${counterpart(row.target.de,row.target.en)}</span>
@@ -152,8 +152,8 @@ ${renderSources(concept, options.sourceBindings || [])}
 ${renderTechnical(concept, options.graphMappings || [])}
 </article>`).join('\n');
   const clientData = {
-    namingReview: {rows: data.namingReview.rows.map(({concept, target, sources}) => ({
-      concept, target, sources: sources.map(({symbol}) => ({symbol}))
+    namingReview: {rows: data.namingReview.rows.map(({concept, target, searchTerms, sources}) => ({
+      concept, target, searchTerms, sources: sources.map(({symbol}) => ({symbol}))
     }))},
     reconciliation: data.reconciliation.map(({inputTerm, conceptIds}) => ({inputTerm, conceptIds})), categories: data.categories, concepts: data.concepts.map(({id, category, de, en, aliases, deprecatedTerms, codeMappings}) => ({id, category, de, en, aliases, deprecatedTerms, symbols: codeMappings.map(mapping => mapping.symbol)}))};
   const encodedData = JSON.stringify(clientData).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');

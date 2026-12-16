@@ -99,11 +99,11 @@ class InventoryTest(unittest.TestCase):
         self.scan({'model.java': 'class DemoEntity {} // internal detail'})
         catalog = self.root / 'catalog.json'
         sources = [{'repository': self.repo.name, 'path': 'model.java',
-                    'line': 1, 'symbol': symbol} for symbol in ['DemoEntity', 'FormerName']]
+                    'line': 1, 'symbol': symbol} for symbol in ['DemoEntity', 'FormerName', 'Entity']]
         catalog.write_text(json.dumps({'concepts': [], 'namingReview': {'rows': [
-            {'id': 'demo', 'sources': sources}]}}))
+            {'id': source['symbol'], 'sources': [source]} for source in sources]}}))
         result = json.loads(subprocess.check_output([sys.executable, str(CLI),
             '--repositories', str(self.root), '--pins', str(self.root / 'pins.json'),
             '--catalog', str(catalog)]))
-        self.assertEqual(result['evidenceChecks'], {'checked': 2, 'changed': ['demo']})
+        self.assertEqual(result['evidenceChecks'], {'checked': 3, 'changed': ['Entity', 'FormerName']})
         self.assertNotIn('internal detail', json.dumps(result))

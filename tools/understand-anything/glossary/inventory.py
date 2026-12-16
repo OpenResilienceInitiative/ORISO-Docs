@@ -164,7 +164,8 @@ def inventory(root, pins, catalog):
             if references:
                 lines = text.splitlines()
                 for finding, line, symbol in references:
-                    if line < 1 or line > len(lines) or symbol not in lines[line - 1]:
+                    pattern = rf'(?<!\w){re.escape(symbol)}(?!\w)'
+                    if line < 1 or line > len(lines) or not re.search(pattern, lines[line - 1]):
                         changed.add(finding)
             adr = decision(name, path, text)
             if adr:

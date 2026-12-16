@@ -119,7 +119,7 @@ test('each terminology decision has pinned evidence and keeps proposals distinct
   for (const row of review.rows) {
     for (const source of row.sources) assert.equal(source.revision, pins[source.repository]);
   }
-  for (const patch of [{status:'done'}, {concept:'missing'}, {sources:[]}, {target:{en:'Missing'}}]) {
+  for (const patch of [{id:undefined}, {id:null}, {id:'review'}, {id:'count'}, {searchTerms:[null]}, {status:'done'}, {concept:'missing'}, {sources:[]}, {target:{en:'Missing'}}]) {
     const broken = structuredClone(data);
     Object.assign(broken.namingReview.rows[0], patch);
     assert.throws(() => validateGlossary(broken), /namingReview/);

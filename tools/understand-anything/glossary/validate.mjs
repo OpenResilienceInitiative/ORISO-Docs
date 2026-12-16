@@ -38,11 +38,15 @@ function validateNamingReview(review, concepts) {
   date(review?.reviewedAt,'namingReview.reviewedAt');
   array(review.rows,'namingReview.rows');
   if (!review.rows.length) fail('namingReview.rows','expected reviewed terms');
-  const seen = new Set();
+  const seen = new Set(['review','search','status','reset','count']);
   for (const row of review.rows) {
     const field = 'namingReview.' + row.id;
-    if (!ID.test(row.id) || seen.has(row.id)) fail(field,'invalid or duplicate decision');
+    if (typeof row.id !== 'string' || !ID.test(row.id) || seen.has(row.id)) fail(field,'invalid or duplicate decision');
     seen.add(row.id);
+    if (row.searchTerms !== undefined) {
+      array(row.searchTerms,field + '.searchTerms');
+      for (const term of row.searchTerms) text(term,field + '.searchTerms');
+    }
     if (!concepts.has(row.concept)) fail(field,'unknown concept');
     if (!['agreed','proposal','distinct'].includes(row.status)) fail(field,'unknown decision status');
     bilingual(row.target,field + '.target');

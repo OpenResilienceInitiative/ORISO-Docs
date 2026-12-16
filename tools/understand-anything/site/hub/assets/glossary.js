@@ -23,7 +23,7 @@ export function findConcepts(catalog, {query = '', category = ''} = {}) {
       ...(concept.symbols || concept.codeMappings.map(mapping => mapping.symbol))].map(normalize);
     const reviewed = (catalog.namingReview?.rows || [])
       .filter(row => row.concept === concept.id)
-      .flatMap(row => [row.target.de, row.target.en, ...row.sources.map(source => source.symbol)]).map(normalize);
+      .flatMap(row => [row.target.de, row.target.en, ...(row.searchTerms || []), ...row.sources.map(source => source.symbol)]).map(normalize);
     const labels = [...names, ...aliases, ...reviewed].join(' ');
     const mentions = normalize([concept.de.definition, concept.de.example,
       concept.en.definition, concept.en.example].join(' '));
@@ -57,7 +57,7 @@ function initNamingReview(document, window) {
     let shown = 0;
     for (const row of rows) {
       // Include both translations even when one is visually hidden.
-      const text = normalize(row.textContent);
+      const text = normalize(row.textContent + ' ' + row.dataset.terms);
       row.hidden = (status.value !== '' && row.dataset.decision !== status.value)
         || !words.every(word => text.includes(word));
       if (!row.hidden) shown++;

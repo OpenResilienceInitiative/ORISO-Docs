@@ -1888,8 +1888,8 @@
         }
       ],
       "editorialNote": {
-        "de": "Im Admin heißt dieses Angebot auch „Mailberatung“. Die Registrierungsroute ist dieser Gesprächsart zugeordnet.",
-        "en": "In Admin this option is also labelled “Mailberatung”. The registration route belongs to this conversation type."
+        "de": "„Centre-based counselling“ ist ein redaktioneller Übersetzungsvorschlag. Im Admin heißt dieses Angebot auch „Mailberatung“. Die Registrierungsroute ist dieser Gesprächsart zugeordnet.",
+        "en": "“Centre-based counselling” is a proposed English label. In Admin this option is also labelled “Mailberatung”. The registration route belongs to this conversation type."
       }
     },
     {
@@ -8171,6 +8171,7 @@
       },
       {
         "id": "temporary",
+        "searchTerms": ["Temporary Chat", "Temporary Chats"],
         "concept": "temporary-account",
         "status": "distinct",
         "target": {
@@ -8193,6 +8194,7 @@
       },
       {
         "id": "event",
+        "searchTerms": ["Event Chat", "Event Chats"],
         "concept": "self-help-group-chat",
         "status": "proposal",
         "target": {
