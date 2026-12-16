@@ -78,7 +78,24 @@ and [hosted production](hosted-viewer/PRODUCTION.md).
 `UA_MOUNT_ROOT` controls the Docker filesystem mount. `UA_BASE` is the graph input root.
 Aggregate tools write to explicit staging outputs. The producer's
 `--max-old-space-size=2048` sets the Node heap limit during aggregate generation.
-The former PreDev schedule and nightly refresh are historical.
+The former PreDev cron is historical.
+
+## Nightly development graphs
+
+[Understand development graphs](../../.github/workflows/ua-development-graphs.yml)
+builds the repo graphs, Platform graph, and Supergraph daily at 02:00 UTC. It pins the
+current Docs `dev` commit and each public repository's development source commit.
+The GitHub Actions run stores the validated generation as `oriso-development-graphs`
+for 14 days. The production viewer and released archives use the stable platform
+release workflow above.
+
+Download a successful run's artifact into a directory and query it from an ORISO checkout:
+
+```bash
+gh run download RUN_ID --repo OpenResilienceInitiative/ORISO-Docs \
+  --name oriso-development-graphs --dir ./oriso-development-graphs
+ua-pull --generation ./oriso-development-graphs --query "Fallübergabe"
+```
 
 ## Pull and use the graph
 

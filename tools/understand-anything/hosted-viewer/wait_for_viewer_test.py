@@ -1,5 +1,7 @@
 import unittest,tempfile,pathlib,threading,http.server,socket
-from wait_for_viewer import host_port,wait
+from subprocess import CalledProcessError
+from unittest.mock import patch
+from wait_for_viewer import host_port,memory_at_readiness,wait
 
 class Quiet(http.server.BaseHTTPRequestHandler):
     def do_GET(self):self.send_response(404);self.end_headers()
@@ -21,4 +23,22 @@ class WaitForViewerTests(unittest.TestCase):
     def test_closed_port_times_out(self):
         s=socket.socket();s.bind(('127.0.0.1',0));port=s.getsockname()[1];s.close()
         self.assertFalse(wait(port,timeout=0.6,interval=0.1))
+
+    @patch('wait_for_viewer.subprocess.check_output')
+    def test_reads_peak_and_current_from_the_started_container(self, command):
+        command.side_effect = ['viewer-id\n', '52428800\n83886080\n']
+        self.assertEqual(memory_at_readiness('compose.yml', 'platform'), (83886080, 52428800, 'v2'))
+        self.assertEqual(command.call_args.args,
+                         ('docker', 'exec', 'viewer-id', 'cat',
+                          '/sys/fs/cgroup/memory.current', '/sys/fs/cgroup/memory.peak'))
+
+    @patch('wait_for_viewer.subprocess.check_output')
+    def test_falls_back_to_cgroup_v1(self, command):
+        command.side_effect = ['viewer-id', CalledProcessError(1, 'docker'), '100\n200\n']
+        self.assertEqual(memory_at_readiness('compose.yml', 'platform'), (200, 100, 'v1'))
+
+    @patch('wait_for_viewer.subprocess.check_output')
+    def test_reports_unavailable_counters(self, command):
+        command.side_effect = ['viewer-id', CalledProcessError(1, 'docker'), 'unknown']
+        self.assertIsNone(memory_at_readiness('compose.yml', 'platform'))
 if __name__=='__main__':unittest.main()
