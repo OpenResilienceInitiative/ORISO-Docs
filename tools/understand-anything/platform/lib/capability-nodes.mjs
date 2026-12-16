@@ -1,7 +1,6 @@
 // Emit capability concept nodes + `contains` edges to folders (ORISO-Docs#198).
 // Pure function over a graph's file nodes and the reviewed rules; no I/O.
-// Integration point: ua-build-supergraph.mjs calls emitCapabilityNodes() after the
-// per-repo nodes are merged and before decoratePlatform()/validateGraph().
+// Used by the Platform and Supergraph builders to expose the same capability mapping.
 import { resolveFile, SHARED, CODE_REPOS, isProductionFile } from './capabilities.mjs';
 
 export const capabilityNodeId = id => `capability:${id}`;

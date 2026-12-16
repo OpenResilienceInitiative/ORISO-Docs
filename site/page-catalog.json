@@ -525,13 +525,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/docs/platform/understand-anything.md",
-          "sourceHash": "9fbf8b9743b7d5f776db645c2406652af8df51657e16ae3ac4093367e9789d38",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "df8216310584827e8810ff6dedd136faa016cdc8d6364ce9c840dfcbea04a796",
+          "reviewedAt": "2026-12-16"
         },
         "en": {
           "path": "site/translations/en/docs/platform/understand-anything.md",
-          "sourceHash": "9fbf8b9743b7d5f776db645c2406652af8df51657e16ae3ac4093367e9789d38",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "df8216310584827e8810ff6dedd136faa016cdc8d6364ce9c840dfcbea04a796",
+          "reviewedAt": "2026-12-16"
         }
       }
     },

@@ -1,0 +1,72 @@
+name: Understand development graphs
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/ua-development-graphs.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: understand-development-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'nightly' }}
+  cancel-in-progress: true
+
+jobs:
+  development-graphs:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # Match the ORISO toolchain's pinned Node image.
+    container: node@sha256:8a34c4ab3ea2c5cd194f07e317b2a8f09461d3c8b05c4e34c8ccd56d56024c4d
+    defaults:
+      run:
+        shell: bash
+    env:
+      UA_NATIVE_NODE: '1'
+      UA_WORK: /tmp/ua-development
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || 'dev' }}
+      - name: Build and verify one development generation
+        id: graph
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          python3 tools/understand-anything/install.py --runtime-root "$UA_WORK/runtime"
+          tooling="$UA_WORK/runtime/current/tooling"
+          python3 .github/scripts/ua_sources.py \
+            --tooling "$tooling" --base "$UA_WORK/base" \
+            --inventory "$UA_WORK/source-inventory.json" --repo-args "$UA_WORK/repo-args.txt" \
+            --documentation-revision "$(git rev-parse HEAD)"
+          mapfile -t repo_args < "$UA_WORK/repo-args.txt"
+          export PYTHONPATH="$tooling"
+          python3 -m bundle refresh --base "$UA_WORK/base" --tools "$tooling" \
+            --publish-root "$UA_WORK/published" "${repo_args[@]}"
+          generation="$(realpath "$UA_WORK/published/current")"
+          python3 -m bundle validate "$generation"
+          python3 - "$generation/manifest.json" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          manifest = json.loads(Path(sys.argv[1]).read_text())
+          public = set(json.loads(Path("tools/truth-chain/public-repositories.json").read_text())["repositories"])
+          if "release" in manifest or any(source["repository"] not in public for source in manifest["sources"]):
+              raise SystemExit("Expected a development generation built from public sources")
+          PY
+          printf 'generation=%s\n' "$generation" >> "$GITHUB_OUTPUT"
+          python3 .github/scripts/ua_coverage_summary.py --generation "$generation" >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the development generation for graph queries
+        uses: actions/upload-artifact@v4
+        with:
+          name: oriso-development-graphs
+          path: ${{ steps.graph.outputs.generation }}
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 14
