@@ -1,0 +1,18 @@
+{
+  "ORISO-Admin": "098243c5c54eb655094c390725fc4226bcdb4034",
+  "ORISO-AgencyService": "a7eb91c38dea67531e29c5f57323fdb01fa5d5c5",
+  "ORISO-ConsultingTypeService": "f3a8f934dba9bb6dc9fbe438e1c8977a7824a5da",
+  "ORISO-Database": "c9630a93f84f1d45853ba54b657ebd3bc0ff8acc",
+  "ORISO-Docs": "7215dd00805e586cbfea0fd5ea3f194e951de7b6",
+  "ORISO-ElementCall": "f83b2ab3bc7cea69b0c7b9bcb9a27bb13cd5d62b",
+  "ORISO-Frontend": "86eb7ed51f1b0fb9d87aefd3247b8fa95b705715",
+  "ORISO-HealthDashboard": "4b99e24af08855f62f859740719131b32d290f7a",
+  "ORISO-Helm": "b627bc7e1a9fb5cec5b1c84e9d3cd20a53d43fd0",
+  "ORISO-Keycloak": "bb53a78320200d6df75a1aaa87afbb193c838af3",
+  "ORISO-Kubernetes": "10232408324ef5c9157e5888f9453a019869f2fc",
+  "ORISO-Livekit": "8c5620a7d83e63a5704c1a8d8a0219cbd000a97a",
+  "ORISO-SigNoz": "3ceda05dfb3a8537127ba5c463b6dffeb2746beb",
+  "ORISO-Status": "5eaa9bd66fb26c7f3d121f279910819897b0f4fb",
+  "ORISO-TenantService": "45a80a580ac978b48f565ff95b7162d0f24e07b7",
+  "ORISO-UserService": "db97e00ae7511ad7225f5969615695bb52187ec8"
+}

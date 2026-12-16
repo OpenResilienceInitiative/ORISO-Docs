@@ -276,6 +276,8 @@ html[data-lang="en"] [lang="de"]{display:none !important}
 .glossary-index ul{list-style:none;padding:0;margin:0;display:grid;gap:3px;max-height:60vh;overflow-y:auto}
 .glossary-index a{display:block;border-radius:var(--radius);padding:9px 10px;color:var(--ink);
   font-size:14px;overflow-wrap:anywhere;min-height:40px;border:1px solid transparent}
+.glossary-translation{display:block;color:var(--ink-2);font-size:12px;font-weight:400;margin-top:2px}
+.glossary-short{float:right;margin-left:6px;padding:1px 5px;background:var(--sunken);border-radius:4px;font-size:11px}
 .glossary-index a:hover{background:var(--sunken);text-decoration:none}
 .glossary-index a[aria-current="true"]{background:var(--brand-wash);color:var(--brand-deep);
   border-color:var(--brand-line);font-weight:600}

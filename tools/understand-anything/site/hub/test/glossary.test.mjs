@@ -81,7 +81,7 @@ test('reader sees DDD responsibility and evidence scope without treating draft t
   assert.ok(html.includes('Technical mappings'));
   assert.ok(html.includes('Graph target has not been verified for the selected release.'));
   assert.ok(!html.includes('href="/agency-service/?'));
-  assert.ok(html.includes('https://github.com/OpenResilienceInitiative/ORISO-Docs/blob/ea60b56d7f7aa85c9fdfa17d67d0368bee7ad95b/oriso-platform/decisions/ADR-023-platform-services-agreement-and-traeger-governance.md'));
+  assert.ok(html.includes('https://github.com/OpenResilienceInitiative/ORISO-Docs/blob/b51fadfa34318348a0cdd99698240c8602cb19b7/oriso-platform/decisions/ADR-023-platform-services-agreement-and-traeger-governance.md'));
   assert.ok(!html.includes('https://github.com/OpenResilienceInitiative/ORISO-Docs/blob/7b544fbb0faca5ec941db4369855b4bcfa28207c/oriso-platform/decisions/ADR-023-platform-services-agreement-and-traeger-governance.md'));
   assert.ok(html.includes('Legacy code review'));
   assert.ok(html.includes('migration-candidate'));
@@ -108,4 +108,14 @@ test('actual source and graph outcomes and compatibility explanations render in 
   delete missing.concepts.find(c => c.id === 'provider').deprecatedTerms[0].reason.de;
   assert.throws(() => renderGlossary(missing), /provider.*reason.de/);
   assert.throws(() => renderGlossary(catalog, {sourceBindings: [{conceptId: concept.id, sourceIndex: 0, ...binding, reasonKey: 'unknown'}]}), /Unknown glossary reason/);
+});
+
+test('the index pairs translated labels at a single destination and exposes project abbreviations', () => {
+  const html = renderGlossary(catalog);
+  for (const [id, labels] of [['provider', ['Träger','Provider']], ['work-package', ['Arbeitspaket', 'Work package', 'AP']]]) {
+    const row = html.split(`data-concept-id="${id}"`)[1].split('</li>')[0];
+    assert.equal(row.split('<a ').length, 2);
+    assert.ok(row.includes('glossary-translation'));
+    for (const label of labels) assert.ok(row.includes('>' + label + '<'));
+  }
 });

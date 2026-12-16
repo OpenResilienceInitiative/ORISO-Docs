@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-10-06",
+  "reviewedAt": "2026-12-16",
   "evidence": "reviewed-vocabulary-not-runtime-verification",
   "categories": [
     {
@@ -69,13 +69,13 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-023-platform-services-agreement-and-traeger-governance.md",
-          "sourceRevision": "ea60b56d7f7aa85c9fdfa17d67d0368bee7ad95b",
-          "sourceHash": "abbedd2d5f9703dd9ba8ab57ba5ba08a7ffd26f6aa86bde0ff4cc0fb60cb2cb9",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "5c0dca90ca11561c79d842ca9caeb8229079f914eae0e6490674c16a516d81a0",
           "title": "ADR-023: The Platform Services Agreement, living templates, and proportionate escalation",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-28",
-          "reviewedBy": "coding-agent; source compatibility only, no new human or legal approval"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -106,18 +106,19 @@
       "category": "organisation-and-roles",
       "de": {
         "term": "Träger",
-        "definition": "Die Organisation, der Beratungsstellen zugeordnet sind; Vertragspartner des Plattformbetreibers.",
+        "definition": "Ein Träger ist die Organisation, die eine oder mehrere Beratungsstellen betreibt und den Plattformvertrag mit dem Plattformbetreiber schließt.",
         "example": "Ein Träger kann mehrere Beratungsstellen betreiben."
       },
       "en": {
         "term": "Provider",
-        "definition": "The organisation associated with counselling centres and contracting with the platform operator.",
+        "definition": "A provider is the organisation that runs one or more counselling centres and signs the Platform Services Agreement with the platform operator.",
         "example": "A provider can operate several counselling centres."
       },
       "aliases": {
         "de": [
           "Organisation",
-          "Mandant"
+          "Mandant",
+          "Traeger"
         ],
         "en": [
           "Organisation",
@@ -155,7 +156,9 @@
       "related": [
         "counselling-centre",
         "platform-services-agreement",
-        "provider-administrator"
+        "provider-administrator",
+        "statistics-reader",
+        "recovery-key"
       ],
       "editorialState": "source-backed",
       "context": {
@@ -174,23 +177,24 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-023-platform-services-agreement-and-traeger-governance.md",
-          "sourceRevision": "ea60b56d7f7aa85c9fdfa17d67d0368bee7ad95b",
-          "sourceHash": "abbedd2d5f9703dd9ba8ab57ba5ba08a7ffd26f6aa86bde0ff4cc0fb60cb2cb9",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "5c0dca90ca11561c79d842ca9caeb8229079f914eae0e6490674c16a516d81a0",
           "title": "ADR-023: The Platform Services Agreement, living templates, and proportionate escalation",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-28",
-          "reviewedBy": "coding-agent; source compatibility only, no new human or legal approval"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-021-legal-text-hierarchy-versioning-and-consent-text.md",
-          "sourceRevision": "7b544fbb0faca5ec941db4369855b4bcfa28207c",
-          "sourceHash": "a53eb190f22fe95d1326d1fd5b15952ed9cfb92285c0c23a49564956a96075ec",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "97b1f6abe68028d18dc8921f7dd889776b9c266327dcdcd0803fe89688600c0b",
           "title": "ADR-021: Legal-text hierarchy, generic versioning, and the consent text as a field of the DPP",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-06"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -291,8 +295,8 @@
         }
       ],
       "editorialNote": {
-        "de": "Bevorzugte Bezeichnung aus diesem Auftrag. Organisation bleibt ein Suchalias; tenant bleibt eine technische Zuordnung. Mandant wird für neue Texte ersetzt.",
-        "en": "Preferred wording from this request; Organisation remains alias; tenant is technical mapping; Mandant retired for human copy."
+        "de": "„Mandant“ ist eine frühere Bezeichnung. Im Code steht tenantId für den technischen Kontext. Ein Identity Provider ist ein Anmeldedienst.",
+        "en": "Tenant is a technical term in the code, for example in tenantId. An identity provider is a sign-in service."
       }
     },
     {
@@ -354,7 +358,8 @@
       "related": [
         "provider",
         "department",
-        "counsellor"
+        "counsellor",
+        "statistics-reader"
       ],
       "editorialState": "source-backed",
       "context": {
@@ -373,32 +378,35 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-003-department-as-unique-agency-topic-with-imprint-dpp.md",
-          "sourceRevision": "7b544fbb0faca5ec941db4369855b4bcfa28207c",
-          "sourceHash": "6d53c0bd5ca5add81de147b6c01e83719693f6ca1a46ec218b60f7a297adc169",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "447a07afc96749bbdb749cfa4cb3b2d29ffc58f3de10a8ecb31336a961276076",
           "title": "ADR-003: Department = unique (Agency × Topic) carrying its own imprint + DPP",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-06"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-014-shared-legal-text-objects-multi-topic-agencies-topic-before-consent.md",
-          "sourceRevision": "230c20634e557604c67bb55bd4075a4534fc5a03",
-          "sourceHash": "2e2b95153271e550dd19d12e0b6293bbba908130f0b273668a2dde829cd7de91",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "504c17c4cf9ecc28a72aa81b2d65c0aeec9ccc5d15f1548facdb95723ecfff7d",
           "title": "ADR-014: Shared legal-text objects, multi-topic agencies, and topic-before-consent",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-06"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-021-legal-text-hierarchy-versioning-and-consent-text.md",
-          "sourceRevision": "7b544fbb0faca5ec941db4369855b4bcfa28207c",
-          "sourceHash": "a53eb190f22fe95d1326d1fd5b15952ed9cfb92285c0c23a49564956a96075ec",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "97b1f6abe68028d18dc8921f7dd889776b9c266327dcdcd0803fe89688600c0b",
           "title": "ADR-021: Legal-text hierarchy, generic versioning, and the consent text as a field of the DPP",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-06"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -536,22 +544,24 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-003-department-as-unique-agency-topic-with-imprint-dpp.md",
-          "sourceRevision": "7b544fbb0faca5ec941db4369855b4bcfa28207c",
-          "sourceHash": "6d53c0bd5ca5add81de147b6c01e83719693f6ca1a46ec218b60f7a297adc169",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "447a07afc96749bbdb749cfa4cb3b2d29ffc58f3de10a8ecb31336a961276076",
           "title": "ADR-003: Department = unique (Agency × Topic) carrying its own imprint + DPP",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-06"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-014-shared-legal-text-objects-multi-topic-agencies-topic-before-consent.md",
-          "sourceRevision": "230c20634e557604c67bb55bd4075a4534fc5a03",
-          "sourceHash": "2e2b95153271e550dd19d12e0b6293bbba908130f0b273668a2dde829cd7de91",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "504c17c4cf9ecc28a72aa81b2d65c0aeec9ccc5d15f1548facdb95723ecfff7d",
           "title": "ADR-014: Shared legal-text objects, multi-topic agencies, and topic-before-consent",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-06"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -649,22 +659,24 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-009-global-topic-category-ownership-and-ai-assisted-translation.md",
-          "sourceRevision": "7b544fbb0faca5ec941db4369855b4bcfa28207c",
-          "sourceHash": "ee942ef7848f0a45b83ff2e8684aed45016a89174f3c6a86c64005c58b6a91c1",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "fb3d6e2649d4eb993e9f625b40d44900e3cfc463ddacc540880ef12ed4fc3cea",
           "title": "ADR-009: Global Topic/Category ownership and AI-assisted translation infrastructure",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-06"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-001-counselling-modalities-as-modules.md",
-          "sourceRevision": "7b544fbb0faca5ec941db4369855b4bcfa28207c",
-          "sourceHash": "143e02e2a3b4be54c799b5daba15ae6e73db5bfca6d509e887553a83015e4f33",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "6fc92bf5c1be4355ac00a70bf38e07d143c8fae3993523a3c3434003c4a04e5e",
           "title": "ADR-001: Counselling modalities as toggleable modules",
           "state": "proposed",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-06"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -762,12 +774,13 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-009-global-topic-category-ownership-and-ai-assisted-translation.md",
-          "sourceRevision": "7b544fbb0faca5ec941db4369855b4bcfa28207c",
-          "sourceHash": "ee942ef7848f0a45b83ff2e8684aed45016a89174f3c6a86c64005c58b6a91c1",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "fb3d6e2649d4eb993e9f625b40d44900e3cfc463ddacc540880ef12ed4fc3cea",
           "title": "ADR-009: Global Topic/Category ownership and AI-assisted translation infrastructure",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-06"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -855,12 +868,13 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-003-department-as-unique-agency-topic-with-imprint-dpp.md",
-          "sourceRevision": "7b544fbb0faca5ec941db4369855b4bcfa28207c",
-          "sourceHash": "6d53c0bd5ca5add81de147b6c01e83719693f6ca1a46ec218b60f7a297adc169",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "447a07afc96749bbdb749cfa4cb3b2d29ffc58f3de10a8ecb31336a961276076",
           "title": "ADR-003: Department = unique (Agency × Topic) carrying its own imprint + DPP",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-06"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -902,20 +916,24 @@
       "aliases": {
         "de": [
           "Ratsuchender",
-          "Klient:in"
+          "Klient:in",
+          "Ratsuchende"
         ],
         "en": [
           "Advice seeker",
           "asker",
           "client",
-          "user"
+          "user",
+          "Advice-seeker"
         ]
       },
       "deprecatedTerms": [],
       "related": [
         "enquiry",
         "consent",
-        "additional-enquiry"
+        "additional-enquiry",
+        "display-name",
+        "notification"
       ],
       "editorialState": "source-backed",
       "context": {
@@ -934,12 +952,13 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-022-consent-gates-and-re-consent-in-counselling-sessions.md",
-          "sourceRevision": "34d5f31d23a6d808b32c5b963a851f39e571079b",
-          "sourceHash": "40fb8b0b0be61ba86b01618cc17481b0b472abde26f4bade50da7a3ea9e5b772",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "acce79a62b44e98dca4ea4ae8be006569fd87b8fd63baa1bc65d43eed694f7a5",
           "title": "ADR-022: Two consent gates, consent state as a session pointer, and re-consent on change",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-28"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -1009,7 +1028,8 @@
           "Berater",
           "Beratende",
           "Berater*in",
-          "Berater_in"
+          "Berater_in",
+          "Beraterin"
         ],
         "en": [
           "Consultant",
@@ -1045,7 +1065,8 @@
       ],
       "related": [
         "counselling-centre",
-        "counselling-case"
+        "counselling-case",
+        "notification"
       ],
       "editorialState": "source-backed",
       "context": {
@@ -1173,12 +1194,13 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-008-supervision-role-and-side-channel-confidentiality.md",
-          "sourceRevision": "7b544fbb0faca5ec941db4369855b4bcfa28207c",
-          "sourceHash": "1a4b13f53d710106beb8fdeae50f2ea7cf2a66724dd1bb648e5848f3835c46ab",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "1d8dae1f25219e8a61da0150b88c10cc3524599b456ddf04933173355054690b",
           "title": "ADR-008: Supervision — keep per-session agency-scoped reach; move side-channels out of the client's room",
           "state": "proposed",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-06"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -1226,7 +1248,9 @@
         ]
       },
       "deprecatedTerms": [],
-      "related": [],
+      "related": [
+        "statistics-reader"
+      ],
       "editorialState": "source-backed",
       "context": {
         "de": "Kontextabgrenzung noch nicht als eigener DDD-Kontext bestätigt.",
@@ -1244,12 +1268,13 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-009-global-topic-category-ownership-and-ai-assisted-translation.md",
-          "sourceRevision": "7b544fbb0faca5ec941db4369855b4bcfa28207c",
-          "sourceHash": "ee942ef7848f0a45b83ff2e8684aed45016a89174f3c6a86c64005c58b6a91c1",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "fb3d6e2649d4eb993e9f625b40d44900e3cfc463ddacc540880ef12ed4fc3cea",
           "title": "ADR-009: Global Topic/Category ownership and AI-assisted translation infrastructure",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-06"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -1315,23 +1340,24 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-009-global-topic-category-ownership-and-ai-assisted-translation.md",
-          "sourceRevision": "7b544fbb0faca5ec941db4369855b4bcfa28207c",
-          "sourceHash": "ee942ef7848f0a45b83ff2e8684aed45016a89174f3c6a86c64005c58b6a91c1",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "fb3d6e2649d4eb993e9f625b40d44900e3cfc463ddacc540880ef12ed4fc3cea",
           "title": "ADR-009: Global Topic/Category ownership and AI-assisted translation infrastructure",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-06"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-023-platform-services-agreement-and-traeger-governance.md",
-          "sourceRevision": "ea60b56d7f7aa85c9fdfa17d67d0368bee7ad95b",
-          "sourceHash": "abbedd2d5f9703dd9ba8ab57ba5ba08a7ffd26f6aa86bde0ff4cc0fb60cb2cb9",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "5c0dca90ca11561c79d842ca9caeb8229079f914eae0e6490674c16a516d81a0",
           "title": "ADR-023: The Platform Services Agreement, living templates, and proportionate escalation",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-28",
-          "reviewedBy": "coding-agent; source compatibility only, no new human or legal approval"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -1404,12 +1430,13 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-009-global-topic-category-ownership-and-ai-assisted-translation.md",
-          "sourceRevision": "7b544fbb0faca5ec941db4369855b4bcfa28207c",
-          "sourceHash": "ee942ef7848f0a45b83ff2e8684aed45016a89174f3c6a86c64005c58b6a91c1",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "fb3d6e2649d4eb993e9f625b40d44900e3cfc463ddacc540880ef12ed4fc3cea",
           "title": "ADR-009: Global Topic/Category ownership and AI-assisted translation infrastructure",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-06"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -1459,7 +1486,8 @@
       "related": [
         "counselling-case",
         "team-discussion",
-        "first-response"
+        "first-response",
+        "notification"
       ],
       "editorialState": "source-backed",
       "context": {
@@ -1478,12 +1506,13 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-016-team-besprechung-side-room-hard-close-at-accept.md",
-          "sourceRevision": "8220d35f26800a088997c3badf31f057f5984d1a",
-          "sourceHash": "83783d084cee7626fe5032fb6e7319def0f709213fdce59a9ea3075f6b41d216",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "b8e3e4149ad87cbdcebf14b073f64f2097759cbcfaf68882122f5dcc8839d742",
           "title": "ADR-016: Team-Besprechung — separate side room per open enquiry, hard close at acceptance",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-11-23"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -1554,12 +1583,13 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-016-team-besprechung-side-room-hard-close-at-accept.md",
-          "sourceRevision": "8220d35f26800a088997c3badf31f057f5984d1a",
-          "sourceHash": "83783d084cee7626fe5032fb6e7319def0f709213fdce59a9ea3075f6b41d216",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "b8e3e4149ad87cbdcebf14b073f64f2097759cbcfaf68882122f5dcc8839d742",
           "title": "ADR-016: Team-Besprechung — separate side room per open enquiry, hard close at acceptance",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-11-23"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -1641,12 +1671,13 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-022-consent-gates-and-re-consent-in-counselling-sessions.md",
-          "sourceRevision": "34d5f31d23a6d808b32c5b963a851f39e571079b",
-          "sourceHash": "40fb8b0b0be61ba86b01618cc17481b0b472abde26f4bade50da7a3ea9e5b772",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "acce79a62b44e98dca4ea4ae8be006569fd87b8fd63baa1bc65d43eed694f7a5",
           "title": "ADR-022: Two consent gates, consent state as a session pointer, and re-consent on change",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-28"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -1710,12 +1741,13 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-022-consent-gates-and-re-consent-in-counselling-sessions.md",
-          "sourceRevision": "34d5f31d23a6d808b32c5b963a851f39e571079b",
-          "sourceHash": "40fb8b0b0be61ba86b01618cc17481b0b472abde26f4bade50da7a3ea9e5b772",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "acce79a62b44e98dca4ea4ae8be006569fd87b8fd63baa1bc65d43eed694f7a5",
           "title": "ADR-022: Two consent gates, consent state as a session pointer, and re-consent on change",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-28"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         }
       ],
       "codeMappings": [],
@@ -1759,12 +1791,13 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-022-consent-gates-and-re-consent-in-counselling-sessions.md",
-          "sourceRevision": "34d5f31d23a6d808b32c5b963a851f39e571079b",
-          "sourceHash": "40fb8b0b0be61ba86b01618cc17481b0b472abde26f4bade50da7a3ea9e5b772",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "acce79a62b44e98dca4ea4ae8be006569fd87b8fd63baa1bc65d43eed694f7a5",
           "title": "ADR-022: Two consent gates, consent state as a session pointer, and re-consent on change",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-28"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         }
       ],
       "codeMappings": [],
@@ -1816,12 +1849,13 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-001-counselling-modalities-as-modules.md",
-          "sourceRevision": "7b544fbb0faca5ec941db4369855b4bcfa28207c",
-          "sourceHash": "143e02e2a3b4be54c799b5daba15ae6e73db5bfca6d509e887553a83015e4f33",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "6fc92bf5c1be4355ac00a70bf38e07d143c8fae3993523a3c3434003c4a04e5e",
           "title": "ADR-001: Counselling modalities as toggleable modules",
           "state": "proposed",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-06"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -1870,7 +1904,9 @@
         "en": []
       },
       "deprecatedTerms": [],
-      "related": [],
+      "related": [
+        "live-chat-queue"
+      ],
       "editorialState": "source-backed",
       "context": {
         "de": "Kontextabgrenzung noch nicht als eigener DDD-Kontext bestätigt.",
@@ -1898,12 +1934,13 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-001-counselling-modalities-as-modules.md",
-          "sourceRevision": "7b544fbb0faca5ec941db4369855b4bcfa28207c",
-          "sourceHash": "143e02e2a3b4be54c799b5daba15ae6e73db5bfca6d509e887553a83015e4f33",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "6fc92bf5c1be4355ac00a70bf38e07d143c8fae3993523a3c3434003c4a04e5e",
           "title": "ADR-001: Counselling modalities as toggleable modules",
           "state": "proposed",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-06"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -2241,12 +2278,13 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-016-team-besprechung-side-room-hard-close-at-accept.md",
-          "sourceRevision": "8220d35f26800a088997c3badf31f057f5984d1a",
-          "sourceHash": "83783d084cee7626fe5032fb6e7319def0f709213fdce59a9ea3075f6b41d216",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "b8e3e4149ad87cbdcebf14b073f64f2097759cbcfaf68882122f5dcc8839d742",
           "title": "ADR-016: Team-Besprechung — separate side room per open enquiry, hard close at acceptance",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-11-23"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -2379,12 +2417,13 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-008-supervision-role-and-side-channel-confidentiality.md",
-          "sourceRevision": "7b544fbb0faca5ec941db4369855b4bcfa28207c",
-          "sourceHash": "1a4b13f53d710106beb8fdeae50f2ea7cf2a66724dd1bb648e5848f3835c46ab",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "1d8dae1f25219e8a61da0150b88c10cc3524599b456ddf04933173355054690b",
           "title": "ADR-008: Supervision — keep per-session agency-scoped reach; move side-channels out of the client's room",
           "state": "proposed",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-06"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -2449,12 +2488,13 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-022-consent-gates-and-re-consent-in-counselling-sessions.md",
-          "sourceRevision": "34d5f31d23a6d808b32c5b963a851f39e571079b",
-          "sourceHash": "40fb8b0b0be61ba86b01618cc17481b0b472abde26f4bade50da7a3ea9e5b772",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "acce79a62b44e98dca4ea4ae8be006569fd87b8fd63baa1bc65d43eed694f7a5",
           "title": "ADR-022: Two consent gates, consent state as a session pointer, and re-consent on change",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-28"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -2519,13 +2559,13 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-018-erstantwort-as-one-persisted-event-rendered-as-carimat-bubbles.md",
-          "sourceRevision": "4ae64a40f096d406a50252c03901037a505b1127",
-          "sourceHash": "436b149705e51324ad394595c9a3acb3421a7abe0daee792bd8d8847f051d8a4",
-          "title": "ADR-018: Erstantwort — one persisted event rendered as a Carimat bubble sequence, configured per Träger",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "b580555618944e4e126e51ad232d7b6d92778421d7a2fa90d126f7c052d02d79",
+          "title": "ADR-018: Erstantwort — one persisted event rendered as a Carimat bubble sequence, configured per provider",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-11-03",
-          "reviewedBy": "coding-agent; source compatibility only, no new human or legal approval"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -2589,13 +2629,13 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-018-erstantwort-as-one-persisted-event-rendered-as-carimat-bubbles.md",
-          "sourceRevision": "4ae64a40f096d406a50252c03901037a505b1127",
-          "sourceHash": "436b149705e51324ad394595c9a3acb3421a7abe0daee792bd8d8847f051d8a4",
-          "title": "ADR-018: Erstantwort — one persisted event rendered as a Carimat bubble sequence, configured per Träger",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "b580555618944e4e126e51ad232d7b6d92778421d7a2fa90d126f7c052d02d79",
+          "title": "ADR-018: Erstantwort — one persisted event rendered as a Carimat bubble sequence, configured per provider",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-11-03",
-          "reviewedBy": "coding-agent; source compatibility only, no new human or legal approval"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -2668,13 +2708,13 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-023-platform-services-agreement-and-traeger-governance.md",
-          "sourceRevision": "ea60b56d7f7aa85c9fdfa17d67d0368bee7ad95b",
-          "sourceHash": "abbedd2d5f9703dd9ba8ab57ba5ba08a7ffd26f6aa86bde0ff4cc0fb60cb2cb9",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "5c0dca90ca11561c79d842ca9caeb8229079f914eae0e6490674c16a516d81a0",
           "title": "ADR-023: The Platform Services Agreement, living templates, and proportionate escalation",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-28",
-          "reviewedBy": "coding-agent; source compatibility only, no new human or legal approval"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -2762,13 +2802,13 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-023-platform-services-agreement-and-traeger-governance.md",
-          "sourceRevision": "ea60b56d7f7aa85c9fdfa17d67d0368bee7ad95b",
-          "sourceHash": "abbedd2d5f9703dd9ba8ab57ba5ba08a7ffd26f6aa86bde0ff4cc0fb60cb2cb9",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "5c0dca90ca11561c79d842ca9caeb8229079f914eae0e6490674c16a516d81a0",
           "title": "ADR-023: The Platform Services Agreement, living templates, and proportionate escalation",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-28",
-          "reviewedBy": "coding-agent; source compatibility only, no new human or legal approval"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -2847,13 +2887,13 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-023-platform-services-agreement-and-traeger-governance.md",
-          "sourceRevision": "ea60b56d7f7aa85c9fdfa17d67d0368bee7ad95b",
-          "sourceHash": "abbedd2d5f9703dd9ba8ab57ba5ba08a7ffd26f6aa86bde0ff4cc0fb60cb2cb9",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "5c0dca90ca11561c79d842ca9caeb8229079f914eae0e6490674c16a516d81a0",
           "title": "ADR-023: The Platform Services Agreement, living templates, and proportionate escalation",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-28",
-          "reviewedBy": "coding-agent; source compatibility only, no new human or legal approval"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -2917,13 +2957,13 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-023-platform-services-agreement-and-traeger-governance.md",
-          "sourceRevision": "ea60b56d7f7aa85c9fdfa17d67d0368bee7ad95b",
-          "sourceHash": "abbedd2d5f9703dd9ba8ab57ba5ba08a7ffd26f6aa86bde0ff4cc0fb60cb2cb9",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "5c0dca90ca11561c79d842ca9caeb8229079f914eae0e6490674c16a516d81a0",
           "title": "ADR-023: The Platform Services Agreement, living templates, and proportionate escalation",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-28",
-          "reviewedBy": "coding-agent; source compatibility only, no new human or legal approval"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -3006,13 +3046,13 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-023-platform-services-agreement-and-traeger-governance.md",
-          "sourceRevision": "ea60b56d7f7aa85c9fdfa17d67d0368bee7ad95b",
-          "sourceHash": "abbedd2d5f9703dd9ba8ab57ba5ba08a7ffd26f6aa86bde0ff4cc0fb60cb2cb9",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "5c0dca90ca11561c79d842ca9caeb8229079f914eae0e6490674c16a516d81a0",
           "title": "ADR-023: The Platform Services Agreement, living templates, and proportionate escalation",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-28",
-          "reviewedBy": "coding-agent; source compatibility only, no new human or legal approval"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -3078,13 +3118,13 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-023-platform-services-agreement-and-traeger-governance.md",
-          "sourceRevision": "ea60b56d7f7aa85c9fdfa17d67d0368bee7ad95b",
-          "sourceHash": "abbedd2d5f9703dd9ba8ab57ba5ba08a7ffd26f6aa86bde0ff4cc0fb60cb2cb9",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "5c0dca90ca11561c79d842ca9caeb8229079f914eae0e6490674c16a516d81a0",
           "title": "ADR-023: The Platform Services Agreement, living templates, and proportionate escalation",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-28",
-          "reviewedBy": "coding-agent; source compatibility only, no new human or legal approval"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -3146,13 +3186,13 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-023-platform-services-agreement-and-traeger-governance.md",
-          "sourceRevision": "ea60b56d7f7aa85c9fdfa17d67d0368bee7ad95b",
-          "sourceHash": "abbedd2d5f9703dd9ba8ab57ba5ba08a7ffd26f6aa86bde0ff4cc0fb60cb2cb9",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "5c0dca90ca11561c79d842ca9caeb8229079f914eae0e6490674c16a516d81a0",
           "title": "ADR-023: The Platform Services Agreement, living templates, and proportionate escalation",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-28",
-          "reviewedBy": "coding-agent; source compatibility only, no new human or legal approval"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -3217,12 +3257,13 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-022-consent-gates-and-re-consent-in-counselling-sessions.md",
-          "sourceRevision": "34d5f31d23a6d808b32c5b963a851f39e571079b",
-          "sourceHash": "40fb8b0b0be61ba86b01618cc17481b0b472abde26f4bade50da7a3ea9e5b772",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "acce79a62b44e98dca4ea4ae8be006569fd87b8fd63baa1bc65d43eed694f7a5",
           "title": "ADR-022: Two consent gates, consent state as a session pointer, and re-consent on change",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-28"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -3296,22 +3337,24 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-021-legal-text-hierarchy-versioning-and-consent-text.md",
-          "sourceRevision": "7b544fbb0faca5ec941db4369855b4bcfa28207c",
-          "sourceHash": "a53eb190f22fe95d1326d1fd5b15952ed9cfb92285c0c23a49564956a96075ec",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "97b1f6abe68028d18dc8921f7dd889776b9c266327dcdcd0803fe89688600c0b",
           "title": "ADR-021: Legal-text hierarchy, generic versioning, and the consent text as a field of the DPP",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-06"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-022-consent-gates-and-re-consent-in-counselling-sessions.md",
-          "sourceRevision": "34d5f31d23a6d808b32c5b963a851f39e571079b",
-          "sourceHash": "40fb8b0b0be61ba86b01618cc17481b0b472abde26f4bade50da7a3ea9e5b772",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "acce79a62b44e98dca4ea4ae8be006569fd87b8fd63baa1bc65d43eed694f7a5",
           "title": "ADR-022: Two consent gates, consent state as a session pointer, and re-consent on change",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-28"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -3381,12 +3424,13 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-021-legal-text-hierarchy-versioning-and-consent-text.md",
-          "sourceRevision": "7b544fbb0faca5ec941db4369855b4bcfa28207c",
-          "sourceHash": "a53eb190f22fe95d1326d1fd5b15952ed9cfb92285c0c23a49564956a96075ec",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "97b1f6abe68028d18dc8921f7dd889776b9c266327dcdcd0803fe89688600c0b",
           "title": "ADR-021: Legal-text hierarchy, generic versioning, and the consent text as a field of the DPP",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-06"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -3505,23 +3549,24 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-021-legal-text-hierarchy-versioning-and-consent-text.md",
-          "sourceRevision": "7b544fbb0faca5ec941db4369855b4bcfa28207c",
-          "sourceHash": "a53eb190f22fe95d1326d1fd5b15952ed9cfb92285c0c23a49564956a96075ec",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "97b1f6abe68028d18dc8921f7dd889776b9c266327dcdcd0803fe89688600c0b",
           "title": "ADR-021: Legal-text hierarchy, generic versioning, and the consent text as a field of the DPP",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-06"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-023-platform-services-agreement-and-traeger-governance.md",
-          "sourceRevision": "ea60b56d7f7aa85c9fdfa17d67d0368bee7ad95b",
-          "sourceHash": "abbedd2d5f9703dd9ba8ab57ba5ba08a7ffd26f6aa86bde0ff4cc0fb60cb2cb9",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "5c0dca90ca11561c79d842ca9caeb8229079f914eae0e6490674c16a516d81a0",
           "title": "ADR-023: The Platform Services Agreement, living templates, and proportionate escalation",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-28",
-          "reviewedBy": "coding-agent; source compatibility only, no new human or legal approval"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -3588,23 +3633,24 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-021-legal-text-hierarchy-versioning-and-consent-text.md",
-          "sourceRevision": "7b544fbb0faca5ec941db4369855b4bcfa28207c",
-          "sourceHash": "a53eb190f22fe95d1326d1fd5b15952ed9cfb92285c0c23a49564956a96075ec",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "97b1f6abe68028d18dc8921f7dd889776b9c266327dcdcd0803fe89688600c0b",
           "title": "ADR-021: Legal-text hierarchy, generic versioning, and the consent text as a field of the DPP",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-06"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-023-platform-services-agreement-and-traeger-governance.md",
-          "sourceRevision": "ea60b56d7f7aa85c9fdfa17d67d0368bee7ad95b",
-          "sourceHash": "abbedd2d5f9703dd9ba8ab57ba5ba08a7ffd26f6aa86bde0ff4cc0fb60cb2cb9",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "5c0dca90ca11561c79d842ca9caeb8229079f914eae0e6490674c16a516d81a0",
           "title": "ADR-023: The Platform Services Agreement, living templates, and proportionate escalation",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-28",
-          "reviewedBy": "coding-agent; source compatibility only, no new human or legal approval"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -3728,12 +3774,13 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-022-consent-gates-and-re-consent-in-counselling-sessions.md",
-          "sourceRevision": "34d5f31d23a6d808b32c5b963a851f39e571079b",
-          "sourceHash": "40fb8b0b0be61ba86b01618cc17481b0b472abde26f4bade50da7a3ea9e5b772",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "acce79a62b44e98dca4ea4ae8be006569fd87b8fd63baa1bc65d43eed694f7a5",
           "title": "ADR-022: Two consent gates, consent state as a session pointer, and re-consent on change",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-28"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -4026,23 +4073,24 @@
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-023-platform-services-agreement-and-traeger-governance.md",
-          "sourceRevision": "ea60b56d7f7aa85c9fdfa17d67d0368bee7ad95b",
-          "sourceHash": "abbedd2d5f9703dd9ba8ab57ba5ba08a7ffd26f6aa86bde0ff4cc0fb60cb2cb9",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "5c0dca90ca11561c79d842ca9caeb8229079f914eae0e6490674c16a516d81a0",
           "title": "ADR-023: The Platform Services Agreement, living templates, and proportionate escalation",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-28",
-          "reviewedBy": "coding-agent; source compatibility only, no new human or legal approval"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-022-consent-gates-and-re-consent-in-counselling-sessions.md",
-          "sourceRevision": "34d5f31d23a6d808b32c5b963a851f39e571079b",
-          "sourceHash": "40fb8b0b0be61ba86b01618cc17481b0b472abde26f4bade50da7a3ea9e5b772",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "acce79a62b44e98dca4ea4ae8be006569fd87b8fd63baa1bc65d43eed694f7a5",
           "title": "ADR-022: Two consent gates, consent state as a session pointer, and re-consent on change",
           "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-10-28"
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
         },
         {
           "repository": "ORISO-Docs",
@@ -4129,12 +4177,12 @@
       "category": "project-and-delivery",
       "de": {
         "term": "Abhängigkeit",
-        "definition": "Eine Beziehung, bei der ein Arbeitspaket auf ein anderes Ergebnis angewiesen ist.",
+        "definition": "Ein Workstream oder Arbeitspaket braucht ein Ergebnis aus einem anderen Arbeitsbereich, um weiterarbeiten zu können.",
         "example": "AP B beginnt, wenn das Ergebnis von AP A vorliegt."
       },
       "en": {
         "term": "Dependency",
-        "definition": "A relationship in which a work package needs another result.",
+        "definition": "A workstream or work package depends on an outcome from another area of work before it can proceed.",
         "example": "Package B starts when package A’s result is available."
       },
       "aliases": {
@@ -4146,7 +4194,9 @@
         ]
       },
       "deprecatedTerms": [],
-      "related": [],
+      "related": [
+        "workstream"
+      ],
       "editorialState": "editorial",
       "context": {
         "de": "Projekt- und Lieferterminologie; kein bestätigter eigener Software-Domänenkontext.",
@@ -4180,12 +4230,12 @@
       "category": "project-and-delivery",
       "de": {
         "term": "Arbeitspaket",
-        "definition": "Eine abgegrenzte Einheit der Projektarbeit mit Ergebnis und Verantwortung.",
+        "definition": "Eine konkrete Aufgabe innerhalb eines Workstreams, deren Ergebnis zu einem Meilenstein beiträgt.",
         "example": "Ein Arbeitspaket liefert eine geprüfte Glossarseite."
       },
       "en": {
         "term": "Work package",
-        "definition": "A bounded unit of project work with an outcome and responsibility.",
+        "definition": "A defined task within a workstream whose outcome contributes to a milestone.",
         "example": "One work package delivers a reviewed glossary page."
       },
       "aliases": {
@@ -4201,7 +4251,8 @@
         "deliverable",
         "dependency",
         "milestone",
-        "project-owner"
+        "project-owner",
+        "workstream"
       ],
       "editorialState": "editorial",
       "context": {
@@ -4355,12 +4406,12 @@
       "category": "project-and-delivery",
       "de": {
         "term": "Deutscher Caritasverband e.V.",
-        "definition": "Die im Projektglossar benannte Organisation; der rechtliche Name bleibt deutsch.",
+        "definition": "Der Verband, zu dem das Referat Online-Beratungsplattform gehört.",
         "example": "DCV bezeichnet eine Organisation, nicht eine Softwareberechtigung."
       },
       "en": {
         "term": "German Caritas Association",
-        "definition": "The organisation named in the project glossary; its legal German name is retained.",
+        "definition": "The association that includes the Online Counselling Platform Unit.",
         "example": "DCV identifies an organisation, not a software permission."
       },
       "aliases": {
@@ -4372,7 +4423,9 @@
         ]
       },
       "deprecatedTerms": [],
-      "related": [],
+      "related": [
+        "online-counselling-platform-unit"
+      ],
       "editorialState": "editorial",
       "context": {
         "de": "Projekt- und Lieferterminologie; kein bestätigter eigener Software-Domänenkontext.",
@@ -4415,7 +4468,9 @@
         "example": "The historical name does not prove a reachable URL today."
       },
       "aliases": {
-        "de": [],
+        "de": [
+          "Dev-Ali"
+        ],
         "en": []
       },
       "deprecatedTerms": [],
@@ -4462,7 +4517,9 @@
         "example": "A historical environment name needs current operational evidence."
       },
       "aliases": {
-        "de": [],
+        "de": [
+          "Dev-Neu"
+        ],
         "en": []
       },
       "deprecatedTerms": [],
@@ -4509,7 +4566,9 @@
         "example": "The alias alone does not identify a verified test deployment."
       },
       "aliases": {
-        "de": [],
+        "de": [
+          "Dev-Neusta"
+        ],
         "en": []
       },
       "deprecatedTerms": [],
@@ -4557,7 +4616,8 @@
       },
       "aliases": {
         "de": [
-          "Dev"
+          "Dev",
+          "Dev-Umgebung"
         ],
         "en": [
           "Dev"
@@ -4654,12 +4714,12 @@
       "category": "project-and-delivery",
       "de": {
         "term": "Auswirkung",
-        "definition": "Die mögliche Folge eines Projektrisikos nach der gültigen Bewertungsskala.",
+        "definition": "Wie schwer die Folgen eines Risikos für das Projekt wären. Das Projekt unterscheidet geringe, mittlere und hohe Auswirkungen.",
         "example": "Ein Risiko kann die Veröffentlichung verzögern."
       },
       "en": {
         "term": "Impact",
-        "definition": "The possible consequence of a project risk using the maintained severity scale.",
+        "definition": "How serious the consequences of a risk would be for the project. Impact is rated low, medium or high.",
         "example": "A risk can delay publication."
       },
       "aliases": {
@@ -4861,12 +4921,12 @@
       "category": "project-and-delivery",
       "de": {
         "term": "Eintrittswahrscheinlichkeit",
-        "definition": "Die bewertete Wahrscheinlichkeit, dass ein Projektrisiko eintritt.",
+        "definition": "Wie wahrscheinlich es ist, dass ein Risiko eintritt. Das Projekt unterscheidet geringe, mittlere und hohe Wahrscheinlichkeit.",
         "example": "Ein Risiko wird nach Wahrscheinlichkeit und Auswirkung bewertet."
       },
       "en": {
         "term": "Likelihood",
-        "definition": "The assessed probability that a project risk will occur.",
+        "definition": "How likely a risk is to occur. The project rates likelihood as low, medium or high.",
         "example": "A risk is assessed by likelihood and impact."
       },
       "aliases": {
@@ -4976,7 +5036,8 @@
           "OBP-Versionen",
           "OBP 1.0",
           "OBP 2.0",
-          "OBP 2.1"
+          "OBP 2.1",
+          "OBP 1.0 / 2.0 / 2.1"
         ],
         "en": [
           "OBP-Versionen",
@@ -5178,12 +5239,12 @@
       "category": "project-and-delivery",
       "de": {
         "term": "SMART-Ziel",
-        "definition": "Ein spezifisches, messbares, akzeptiertes, realistisches und terminiertes Projektziel; SMART beschreibt Kriterien, keine Softwarefunktion.",
+        "definition": "Ein Projektziel ist spezifisch, messbar, erreichbar, relevant und zeitlich festgelegt.",
         "example": "Ein Ziel benennt ein prüfbares Ergebnis und einen Termin."
       },
       "en": {
         "term": "SMART objective",
-        "definition": "A specific, measurable, agreed, realistic and time-bound project objective; SMART describes criteria, not a software feature.",
+        "definition": "A project objective that is specific, measurable, achievable, relevant and time-bound.",
         "example": "An objective names a verifiable result and a date."
       },
       "aliases": {
@@ -5329,12 +5390,12 @@
       "category": "project-and-delivery",
       "de": {
         "term": "Referat Online-Beratungsplattform",
-        "definition": "Die benannte Organisationseinheit; ihr aktueller Auftrag wird in der Governance geführt.",
+        "definition": "Die Einheit des Deutschen Caritasverbands, die Blended Counseling entwickelt und dafür die Online-Beratungsplattform einsetzt.",
         "example": "R_OBP ist eine Organisationseinheit, keine technische Rolle."
       },
       "en": {
         "term": "Online Counselling Platform Unit",
-        "definition": "The named organisational unit; its current mandate is maintained in governance.",
+        "definition": "The German Caritas Association unit that develops blended counselling and uses the online counselling platform to deliver it.",
         "example": "R_OBP is an organisational unit, not a technical role."
       },
       "aliases": {
@@ -5346,7 +5407,11 @@
         ]
       },
       "deprecatedTerms": [],
-      "related": [],
+      "related": [
+        "blended-counselling",
+        "german-caritas-association",
+        "online-counselling-platform"
+      ],
       "editorialState": "editorial",
       "context": {
         "de": "Projekt- und Lieferterminologie; kein bestätigter eigener Software-Domänenkontext.",
@@ -5544,12 +5609,12 @@
       "category": "project-and-delivery",
       "de": {
         "term": "Soundingboard",
-        "definition": "Ein beratendes Projektgremium; keine operative Software- oder Administrationsrolle.",
+        "definition": "Ein beratendes Gremium, das Annahmen im Projekt hinterfragt, externe Erfahrung einbringt und auf Risiken hinweist.",
         "example": "Ein Soundingboard gibt Rückmeldung zu einem Entwurf."
       },
       "en": {
         "term": "Sounding board",
-        "definition": "An advisory project body, not an operational software or administration role.",
+        "definition": "An advisory group that challenges project assumptions, brings in outside expertise and flags risks.",
         "example": "A sounding board gives feedback on a draft."
       },
       "aliases": {
@@ -5605,7 +5670,9 @@
       },
       "aliases": {
         "de": [],
-        "en": []
+        "en": [
+          "Staging"
+        ]
       },
       "deprecatedTerms": [],
       "related": [],
@@ -5642,28 +5709,34 @@
       "category": "project-and-delivery",
       "de": {
         "term": "Worst-/Best-/Realistic-Case-Szenario",
-        "definition": "Eine Annahme für die Projektplanung, getrennt von einem Beratungsfall.",
+        "definition": "Eine Planungsvariante mit eigenem Zeitverlauf. Im besten, realistischen und ungünstigsten Fall können dieselben Arbeitspakete zu unterschiedlichen Terminen fertig werden.",
         "example": "Ein Worst-Case-Szenario betrachtet eine mögliche Projektverzögerung."
       },
       "en": {
         "term": "Worst-/best-/realistic-case scenario",
-        "definition": "An assumption for project planning, distinct from a counselling case.",
+        "definition": "A version of the project plan with its own timeline. The same work packages can finish on different dates in the best, realistic and worst cases.",
         "example": "A worst-case scenario considers a possible project delay."
       },
       "aliases": {
         "de": [
           "Worst Case",
           "Best Case",
-          "Realistic Case"
+          "Realistic Case",
+          "Szenarien"
         ],
         "en": [
           "Worst Case",
           "Best Case",
-          "Realistic Case"
+          "Realistic Case",
+          "Worst/Best/Realistic Case"
         ]
       },
       "deprecatedTerms": [],
-      "related": [],
+      "related": [
+        "milestone",
+        "deliverable",
+        "work-package"
+      ],
       "editorialState": "editorial",
       "context": {
         "de": "Projekt- und Lieferterminologie; kein bestätigter eigener Software-Domänenkontext.",
@@ -5798,6 +5871,811 @@
       ],
       "codeMappings": [],
       "graphMappings": []
+    },
+    {
+      "id": "appointment",
+      "category": "counselling-and-conversations",
+      "de": {
+        "term": "Termin",
+        "definition": "Ein vereinbarter Zeitpunkt für einen Beratungskontakt.",
+        "example": "Ein Berater vereinbart einen Videoanruf für Freitag um zehn Uhr."
+      },
+      "en": {
+        "term": "Appointment",
+        "definition": "An agreed time for a counselling contact.",
+        "example": "A counsellor schedules a video call for ten on Friday."
+      },
+      "aliases": {
+        "de": [
+          "Beratungstermin"
+        ],
+        "en": [
+          "SessionAppointment"
+        ]
+      },
+      "deprecatedTerms": [],
+      "related": [
+        "calendar",
+        "direct-invitation",
+        "calendar-sync"
+      ],
+      "editorialState": "source-backed",
+      "context": {
+        "de": "Terminplanung",
+        "en": "Scheduling"
+      },
+      "responsibility": {
+        "de": "Beratende legen den Termin an und verschieben ihn bei Bedarf.",
+        "en": "Counsellors create and reschedule appointments."
+      },
+      "invariant": {
+        "de": "Ein Einzeltermin ist einem Gespräch zugeordnet.",
+        "en": "An individual appointment belongs to a conversation."
+      },
+      "sources": [
+        {
+          "repository": "ORISO-Docs",
+          "path": "oriso-platform/decisions/ADR-032-counsellor-calendar-module-and-external-calendar-sync.md",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "50935eff1d4f4da734da7153cc3b190c758057c007832b0a5a2842d2dba50966",
+          "title": "ADR-032: Counsellor calendar module and external calendar sync",
+          "state": "accepted",
+          "binding": "reviewed",
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
+        }
+      ],
+      "codeMappings": [],
+      "graphMappings": [
+        {
+          "repository": "ORISO-Docs",
+          "mode": "source-file",
+          "nodeId": "document:oriso-platform/decisions/ADR-032-counsellor-calendar-module-and-external-calendar-sync.md"
+        }
+      ]
+    },
+    {
+      "id": "calendar",
+      "category": "counselling-and-conversations",
+      "de": {
+        "term": "Kalender",
+        "definition": "Übersicht über Termine und belegte Zeiten.",
+        "example": "Eine Beraterin prüft ihre Termine für nächste Woche."
+      },
+      "en": {
+        "term": "Calendar",
+        "definition": "A view of appointments and busy times.",
+        "example": "A counsellor checks next week’s appointments."
+      },
+      "aliases": {
+        "de": [
+          "Beratungskalender"
+        ],
+        "en": [
+          "Counsellor calendar"
+        ]
+      },
+      "deprecatedTerms": [],
+      "related": [
+        "appointment",
+        "calendar-sync"
+      ],
+      "editorialState": "source-backed",
+      "context": {
+        "de": "Terminplanung",
+        "en": "Scheduling"
+      },
+      "responsibility": {
+        "de": "Beratende verwalten ihre Termine. Ratsuchende sehen ihre eigenen Termine.",
+        "en": "Counsellors manage their schedules. Help-seekers see their own appointments."
+      },
+      "invariant": {
+        "de": "Die Kalenderansicht der ratsuchenden Person ist schreibgeschützt.",
+        "en": "The help-seeker’s calendar is read-only."
+      },
+      "sources": [
+        {
+          "repository": "ORISO-Docs",
+          "path": "oriso-platform/decisions/ADR-032-counsellor-calendar-module-and-external-calendar-sync.md",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "50935eff1d4f4da734da7153cc3b190c758057c007832b0a5a2842d2dba50966",
+          "title": "ADR-032: Counsellor calendar module and external calendar sync",
+          "state": "accepted",
+          "binding": "reviewed",
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
+        }
+      ],
+      "codeMappings": [],
+      "graphMappings": [
+        {
+          "repository": "ORISO-Docs",
+          "mode": "source-file",
+          "nodeId": "document:oriso-platform/decisions/ADR-032-counsellor-calendar-module-and-external-calendar-sync.md"
+        }
+      ]
+    },
+    {
+      "id": "calendar-sync",
+      "category": "counselling-and-conversations",
+      "de": {
+        "term": "Kalendersynchronisierung",
+        "definition": "Abgleich von ORISO-Terminen und externen Belegungszeiten über Kalenderfeeds.",
+        "example": "Ein externer Termin blockiert den Zeitraum in ORISO."
+      },
+      "en": {
+        "term": "Calendar sync",
+        "definition": "Exchange of ORISO appointments and external busy times through calendar feeds.",
+        "example": "An external appointment blocks the time in ORISO."
+      },
+      "aliases": {
+        "de": [
+          "Kalenderabgleich",
+          "Kalender-Sync"
+        ],
+        "en": [
+          "CalendarSync",
+          "ICS"
+        ]
+      },
+      "deprecatedTerms": [],
+      "related": [
+        "calendar",
+        "appointment"
+      ],
+      "editorialState": "source-backed",
+      "context": {
+        "de": "Externe Kalender",
+        "en": "External calendars"
+      },
+      "responsibility": {
+        "de": "Beratende richten die Kalenderverbindung ein.",
+        "en": "Counsellors set up the calendar connection."
+      },
+      "invariant": {
+        "de": "Der Import übernimmt nur belegte Zeiten. Titel und Teilnehmende bleiben im externen Kalender.",
+        "en": "Only busy times are imported. Titles and attendees stay in the external calendar."
+      },
+      "sources": [
+        {
+          "repository": "ORISO-Docs",
+          "path": "oriso-platform/decisions/ADR-032-counsellor-calendar-module-and-external-calendar-sync.md",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "50935eff1d4f4da734da7153cc3b190c758057c007832b0a5a2842d2dba50966",
+          "title": "ADR-032: Counsellor calendar module and external calendar sync",
+          "state": "accepted",
+          "binding": "reviewed",
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
+        }
+      ],
+      "codeMappings": [],
+      "graphMappings": [
+        {
+          "repository": "ORISO-Docs",
+          "mode": "source-file",
+          "nodeId": "document:oriso-platform/decisions/ADR-032-counsellor-calendar-module-and-external-calendar-sync.md"
+        }
+      ]
+    },
+    {
+      "id": "direct-invitation",
+      "category": "counselling-and-conversations",
+      "de": {
+        "term": "Direkteinladung",
+        "definition": "Eine Einladung per Link zu einem Gespräch mit oder ohne Termin.",
+        "example": "Eine Beraterin lädt eine Dolmetscherin zum Videotermin ein."
+      },
+      "en": {
+        "term": "Direct invitation",
+        "definition": "A link inviting people to a conversation with or without an appointment.",
+        "example": "A counsellor invites an interpreter to a video appointment."
+      },
+      "aliases": {
+        "de": [
+          "Direktlink"
+        ],
+        "en": [
+          "Direct link",
+          "DirectInvitation",
+          "DirectLink"
+        ]
+      },
+      "deprecatedTerms": [],
+      "related": [
+        "appointment",
+        "waiting-room",
+        "temporary-account"
+      ],
+      "editorialState": "source-backed",
+      "context": {
+        "de": "Einladung zur Beratung",
+        "en": "Counselling invitations"
+      },
+      "responsibility": {
+        "de": "Beratende erstellen die Einladung.",
+        "en": "Counsellors create the invitation."
+      },
+      "invariant": {
+        "de": "Mit Termin führt der Link in ein gemeinsames Gespräch. Ohne Termin beginnt für jede Person ein eigenes Gespräch.",
+        "en": "With an appointment, invitees share one conversation. Without one, each person starts a separate conversation."
+      },
+      "sources": [
+        {
+          "repository": "ORISO-Docs",
+          "path": "oriso-platform/decisions/ADR-033-direkteinladung-direct-invitation-with-optional-appointment.md",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "98fe4e6b0a8f144758d08ecf9620c2dc3d9389e1eb70abe176270dbaf1b9e125",
+          "title": "ADR-033: Direkteinladung — direct invitation with optional appointment",
+          "state": "accepted",
+          "binding": "reviewed",
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
+        }
+      ],
+      "codeMappings": [],
+      "graphMappings": [
+        {
+          "repository": "ORISO-Docs",
+          "mode": "source-file",
+          "nodeId": "document:oriso-platform/decisions/ADR-033-direkteinladung-direct-invitation-with-optional-appointment.md"
+        }
+      ]
+    },
+    {
+      "id": "waiting-room",
+      "category": "counselling-and-conversations",
+      "de": {
+        "term": "Warteraum",
+        "definition": "Bereich, in dem eingeladene Personen auf Einlass in einen Anruf warten.",
+        "example": "Ein Gast klopft an. Die Beraterin lässt ihn in den Videoanruf ein."
+      },
+      "en": {
+        "term": "Waiting room",
+        "definition": "The place where invitees wait for admission to a call.",
+        "example": "A guest knocks and the counsellor admits them to the video call."
+      },
+      "aliases": {
+        "de": [
+          "Anklopfen"
+        ],
+        "en": [
+          "Knock",
+          "Knock-first admission"
+        ]
+      },
+      "deprecatedTerms": [],
+      "related": [
+        "direct-invitation",
+        "live-chat-queue"
+      ],
+      "editorialState": "source-backed",
+      "context": {
+        "de": "Audio- und Videoanrufe",
+        "en": "Audio and video calls"
+      },
+      "responsibility": {
+        "de": "Die beratende Person entscheidet über den Einlass.",
+        "en": "The counsellor decides whom to admit."
+      },
+      "invariant": {
+        "de": "Eine bereits eingelassene Person muss im selben Gespräch nach einem Verbindungsabbruch nicht erneut anklopfen.",
+        "en": "Someone already admitted to the same conversation need not knock again after reconnecting."
+      },
+      "sources": [
+        {
+          "repository": "ORISO-Docs",
+          "path": "oriso-platform/decisions/ADR-029-direct-links-knock-first-admission-and-temporary-accounts.md",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "7d9b0dabfe042e71265189784b3be8c62da9fdb6f7110f81ea669941023a8e11",
+          "title": "ADR-029: Direct links, knock-first admission and temporary accounts",
+          "state": "accepted",
+          "binding": "reviewed",
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
+        }
+      ],
+      "codeMappings": [],
+      "graphMappings": [
+        {
+          "repository": "ORISO-Docs",
+          "mode": "source-file",
+          "nodeId": "document:oriso-platform/decisions/ADR-029-direct-links-knock-first-admission-and-temporary-accounts.md"
+        }
+      ]
+    },
+    {
+      "id": "temporary-account",
+      "category": "onboarding-and-practice",
+      "de": {
+        "term": "Temporäres Konto",
+        "definition": "Ein zeitlich begrenztes Konto für einen Gast.",
+        "example": "Ein Gast öffnet eine Einladung und erhält ein befristetes Konto."
+      },
+      "en": {
+        "term": "Temporary account",
+        "definition": "A time-limited account for a guest.",
+        "example": "A guest opens an invitation and gets a temporary account."
+      },
+      "aliases": {
+        "de": [
+          "Gastkonto"
+        ],
+        "en": [
+          "TemporaryAccount",
+          "Guest account"
+        ]
+      },
+      "deprecatedTerms": [],
+      "related": [
+        "direct-invitation",
+        "user-id"
+      ],
+      "editorialState": "source-backed",
+      "context": {
+        "de": "Gastzugang",
+        "en": "Guest access"
+      },
+      "responsibility": {
+        "de": "Die Plattform legt die Regeln für die Laufzeit fest.",
+        "en": "The platform sets the lifetime policy."
+      },
+      "invariant": {
+        "de": "Auch ein temporäres Konto hat einen eindeutigen Benutzernamen und ein Passwort.",
+        "en": "A temporary account has a unique username and a password."
+      },
+      "sources": [
+        {
+          "repository": "ORISO-Docs",
+          "path": "oriso-platform/decisions/ADR-029-direct-links-knock-first-admission-and-temporary-accounts.md",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "7d9b0dabfe042e71265189784b3be8c62da9fdb6f7110f81ea669941023a8e11",
+          "title": "ADR-029: Direct links, knock-first admission and temporary accounts",
+          "state": "accepted",
+          "binding": "reviewed",
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
+        }
+      ],
+      "codeMappings": [],
+      "graphMappings": [
+        {
+          "repository": "ORISO-Docs",
+          "mode": "source-file",
+          "nodeId": "document:oriso-platform/decisions/ADR-029-direct-links-knock-first-admission-and-temporary-accounts.md"
+        }
+      ]
+    },
+    {
+      "id": "display-name",
+      "category": "onboarding-and-practice",
+      "de": {
+        "term": "Anzeigename",
+        "definition": "Der lesbare Name, unter dem eine Person im Gespräch erscheint.",
+        "example": "Zwei Personen können beide „Blaue Raute“ heißen."
+      },
+      "en": {
+        "term": "Display name",
+        "definition": "The readable name shown for a person in a conversation.",
+        "example": "Two people can both be called “Blue Diamond”."
+      },
+      "aliases": {
+        "de": [],
+        "en": [
+          "DisplayName"
+        ]
+      },
+      "deprecatedTerms": [],
+      "related": [
+        "user-id",
+        "help-seeker"
+      ],
+      "editorialState": "source-backed",
+      "context": {
+        "de": "Identität im Gespräch",
+        "en": "Identity in a conversation"
+      },
+      "responsibility": {
+        "de": "Der Namensgenerator schlägt Anzeigename und User-ID gemeinsam vor.",
+        "en": "The name generator suggests a display name and User-ID together."
+      },
+      "invariant": {
+        "de": "Der Anzeigename darf mehrfach vorkommen. Zur Unterscheidung dient die User-ID.",
+        "en": "Display names may repeat. The User-ID distinguishes people."
+      },
+      "sources": [
+        {
+          "repository": "ORISO-Docs",
+          "path": "oriso-platform/decisions/ADR-041-generated-display-name-and-user-id-for-every-advice-seeker.md",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "ba2b3ef4ee36ff67de8c9ed09b396db3bb553fbc0d5b8756deab077835a46768",
+          "title": "ADR-041: A generated display name and a unique User-ID for every advice seeker",
+          "state": "accepted",
+          "binding": "reviewed",
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
+        }
+      ],
+      "codeMappings": [],
+      "graphMappings": [
+        {
+          "repository": "ORISO-Docs",
+          "mode": "source-file",
+          "nodeId": "document:oriso-platform/decisions/ADR-041-generated-display-name-and-user-id-for-every-advice-seeker.md"
+        }
+      ]
+    },
+    {
+      "id": "user-id",
+      "category": "onboarding-and-practice",
+      "de": {
+        "term": "User-ID",
+        "definition": "Die eindeutige Anmeldekennung einer ratsuchenden Person.",
+        "example": "Unter dem Anzeigenamen steht etwa katze_mika_1234."
+      },
+      "en": {
+        "term": "User ID",
+        "definition": "A help-seeker’s unique sign-in name.",
+        "example": "The display name might have katze_mika_1234 underneath it."
+      },
+      "aliases": {
+        "de": [
+          "Anmeldekennung",
+          "Benutzername"
+        ],
+        "en": [
+          "Username",
+          "User-ID"
+        ]
+      },
+      "deprecatedTerms": [],
+      "related": [
+        "display-name",
+        "temporary-account",
+        "two-factor-authentication"
+      ],
+      "editorialState": "source-backed",
+      "context": {
+        "de": "Konto und Anmeldung",
+        "en": "Account and sign-in"
+      },
+      "responsibility": {
+        "de": "Der UserService prüft die Eindeutigkeit beim Anlegen des Kontos.",
+        "en": "UserService checks uniqueness during account creation."
+      },
+      "invariant": {
+        "de": "Die Anmeldekennung bleibt eindeutig, auch wenn zwei Personen denselben Anzeigenamen haben.",
+        "en": "The sign-in name stays unique even when two people share a display name."
+      },
+      "sources": [
+        {
+          "repository": "ORISO-Docs",
+          "path": "oriso-platform/decisions/ADR-041-generated-display-name-and-user-id-for-every-advice-seeker.md",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "ba2b3ef4ee36ff67de8c9ed09b396db3bb553fbc0d5b8756deab077835a46768",
+          "title": "ADR-041: A generated display name and a unique User-ID for every advice seeker",
+          "state": "accepted",
+          "binding": "reviewed",
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
+        }
+      ],
+      "codeMappings": [],
+      "graphMappings": [
+        {
+          "repository": "ORISO-Docs",
+          "mode": "source-file",
+          "nodeId": "document:oriso-platform/decisions/ADR-041-generated-display-name-and-user-id-for-every-advice-seeker.md"
+        }
+      ]
+    },
+    {
+      "id": "live-chat-queue",
+      "category": "counselling-and-conversations",
+      "de": {
+        "term": "Live-Chat-Warteschlange",
+        "definition": "Reihenfolge der Gäste, die auf die Annahme eines Live-Chats warten.",
+        "example": "Ein Gast verlässt kurz die Warteseite. Andere Gäste können in dieser Zeit drankommen."
+      },
+      "en": {
+        "term": "Live chat queue",
+        "definition": "The order of guests waiting for a counsellor to accept a live chat.",
+        "example": "A guest briefly leaves the waiting page. Other guests can be served in the meantime."
+      },
+      "aliases": {
+        "de": [
+          "Warteschlange"
+        ],
+        "en": [
+          "LiveChatQueue"
+        ]
+      },
+      "deprecatedTerms": [],
+      "related": [
+        "live-chat",
+        "waiting-room"
+      ],
+      "editorialState": "source-backed",
+      "context": {
+        "de": "Vorschlag für den Live-Chat",
+        "en": "Proposed live chat process"
+      },
+      "responsibility": {
+        "de": "Der Server ermittelt die Reihenfolge anhand der Aktivität.",
+        "en": "The server determines the order using guest activity."
+      },
+      "invariant": {
+        "de": "Laut Vorschlag behalten inaktive Gäste ihren Platz für 15 Minuten, ohne die übrigen Gäste aufzuhalten.",
+        "en": "The proposal holds an inactive guest’s place for 15 minutes while others can proceed."
+      },
+      "sources": [
+        {
+          "repository": "ORISO-Docs",
+          "path": "oriso-platform/decisions/ADR-043-live-chat-queue-presence-and-one-running-chat-per-counsellor.md",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "d0a7d38656c5afda3f06509986cf940f474359c4a0e6f2318df9578fcdb0c6f1",
+          "title": "ADR-043: Live-chat queue presence, a held place, and one running chat per counsellor",
+          "state": "proposed",
+          "binding": "reviewed",
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
+        }
+      ],
+      "codeMappings": [],
+      "graphMappings": [
+        {
+          "repository": "ORISO-Docs",
+          "mode": "source-file",
+          "nodeId": "document:oriso-platform/decisions/ADR-043-live-chat-queue-presence-and-one-running-chat-per-counsellor.md"
+        }
+      ],
+      "editorialNote": {
+        "de": "Der ADR ist ein Vorschlag. Die beschriebene Regel ist noch nicht bestätigt.",
+        "en": "The ADR is a proposal. Its rule is awaiting confirmation."
+      }
+    },
+    {
+      "id": "statistics-reader",
+      "category": "organisation-and-roles",
+      "de": {
+        "term": "Statistik-Leser",
+        "definition": "Eine Rolle für Personen, die Plattformstatistiken auswerten dürfen.",
+        "example": "Eine Mitarbeiterin der Zentrale sieht die Zahlen für mehrere Beratungsstellen."
+      },
+      "en": {
+        "term": "Statistics reader",
+        "definition": "A role for people allowed to analyse platform statistics.",
+        "example": "A head office employee views figures for several counselling centres."
+      },
+      "aliases": {
+        "de": [
+          "Statistikleser"
+        ],
+        "en": [
+          "statistics-reader",
+          "AUTHORIZATION_STATISTICS_READER"
+        ]
+      },
+      "deprecatedTerms": [],
+      "related": [
+        "platform-administrator",
+        "provider",
+        "counselling-centre"
+      ],
+      "editorialState": "source-backed",
+      "context": {
+        "de": "Plattformverwaltung",
+        "en": "Platform administration"
+      },
+      "responsibility": {
+        "de": "Die Plattformadministration vergibt die Rolle.",
+        "en": "Platform administrators grant this role."
+      },
+      "invariant": {
+        "de": "Die Rolle erlaubt das Lesen der Statistik und keine administrativen Änderungen.",
+        "en": "The role allows viewing statistics without administrative write access."
+      },
+      "sources": [
+        {
+          "repository": "ORISO-Docs",
+          "path": "oriso-platform/decisions/ADR-035-read-only-statistics-reader-role.md",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "981e853b6e62de9ef441babf1ea37a49c626c742607da10305f62ed0939a108e",
+          "title": "ADR-035: Statistik-Leser — a read-only statistics role",
+          "state": "accepted",
+          "binding": "reviewed",
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
+        }
+      ],
+      "codeMappings": [],
+      "graphMappings": [
+        {
+          "repository": "ORISO-Docs",
+          "mode": "source-file",
+          "nodeId": "document:oriso-platform/decisions/ADR-035-read-only-statistics-reader-role.md"
+        }
+      ]
+    },
+    {
+      "id": "notification",
+      "category": "counselling-and-conversations",
+      "de": {
+        "term": "Benachrichtigung",
+        "definition": "Eine Mitteilung über ein Ereignis in der Beratung.",
+        "example": "Eine Beraterin erhält eine Nachricht über eine neue Anfrage."
+      },
+      "en": {
+        "term": "Notification",
+        "definition": "A message about an event in counselling.",
+        "example": "A counsellor receives a notification about a new enquiry."
+      },
+      "aliases": {
+        "de": [],
+        "en": []
+      },
+      "deprecatedTerms": [],
+      "related": [
+        "enquiry",
+        "help-seeker",
+        "counsellor"
+      ],
+      "editorialState": "source-backed",
+      "context": {
+        "de": "Benachrichtigungseinstellungen",
+        "en": "Notification settings"
+      },
+      "responsibility": {
+        "de": "Die Plattform legt die verfügbaren Anlässe und Kanäle je Rolle fest.",
+        "en": "The platform defines available events and channels for each role."
+      },
+      "invariant": {
+        "de": "Ratsuchende und Beratende haben jeweils eine eigene Liste von Einstellungen.",
+        "en": "Help-seekers and counsellors each have their own settings list."
+      },
+      "sources": [
+        {
+          "repository": "ORISO-Docs",
+          "path": "oriso-platform/decisions/ADR-024-notification-matrix-two-lists-not-one-filtered.md",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "2410b972e3e57e0fbb58e05d86a2c0ca90edc8ed2f8b4b2c4cd6136469b326b7",
+          "title": "ADR-024: Advice seekers and counsellors get two notification lists, not one filtered list",
+          "state": "accepted",
+          "binding": "reviewed",
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
+        }
+      ],
+      "codeMappings": [],
+      "graphMappings": [
+        {
+          "repository": "ORISO-Docs",
+          "mode": "source-file",
+          "nodeId": "document:oriso-platform/decisions/ADR-024-notification-matrix-two-lists-not-one-filtered.md"
+        }
+      ]
+    },
+    {
+      "id": "two-factor-authentication",
+      "category": "onboarding-and-practice",
+      "de": {
+        "term": "Zwei-Faktor-Authentifizierung",
+        "definition": "Anmeldung mit zwei unterschiedlichen Nachweisen.",
+        "example": "Eine Person gibt nach dem Passwort einen Einmalcode ein."
+      },
+      "en": {
+        "term": "Two-factor authentication",
+        "definition": "Signing in with two different authentication factors.",
+        "example": "A person enters a one-time code after their password."
+      },
+      "aliases": {
+        "de": [
+          "2FA"
+        ],
+        "en": [
+          "2FA"
+        ]
+      },
+      "deprecatedTerms": [],
+      "related": [
+        "user-id",
+        "recovery-key"
+      ],
+      "editorialState": "source-backed",
+      "context": {
+        "de": "Anmeldung",
+        "en": "Sign-in"
+      },
+      "responsibility": {
+        "de": "Ratsuchende entscheiden selbst, ob sie den zweiten Faktor einrichten.",
+        "en": "Help-seekers choose whether to set up a second factor."
+      },
+      "invariant": {
+        "de": "Die Entscheidung zur Freiwilligkeit bezieht sich auf Ratsuchende.",
+        "en": "The optional setting applies to help-seekers."
+      },
+      "sources": [
+        {
+          "repository": "ORISO-Docs",
+          "path": "oriso-platform/decisions/ADR-047-two-factor-authentication-optional-for-advice-seekers.md",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "0be352ef9eb7ae44ac146f374214ae4d426e6f1f64971f9b31a8d530348aaa41",
+          "title": "ADR-047: Two-factor authentication stays optional for advice seekers (accepted risk)",
+          "state": "accepted",
+          "binding": "reviewed",
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
+        }
+      ],
+      "codeMappings": [],
+      "graphMappings": [
+        {
+          "repository": "ORISO-Docs",
+          "mode": "source-file",
+          "nodeId": "document:oriso-platform/decisions/ADR-047-two-factor-authentication-optional-for-advice-seekers.md"
+        }
+      ]
+    },
+    {
+      "id": "recovery-key",
+      "category": "onboarding-and-practice",
+      "de": {
+        "term": "Wiederherstellungsschlüssel",
+        "definition": "Schlüssel, mit dem sich verschlüsselte Gespräche auf einem neuen Gerät wieder lesen lassen.",
+        "example": "Eine Beraterin richtet ein neues Gerät ein und öffnet frühere Gespräche."
+      },
+      "en": {
+        "term": "Recovery key",
+        "definition": "A key used to regain access to encrypted conversations on a new device.",
+        "example": "A counsellor sets up a new device and opens earlier conversations."
+      },
+      "aliases": {
+        "de": [
+          "Wiederherstellungscode"
+        ],
+        "en": [
+          "RecoveryKey"
+        ]
+      },
+      "deprecatedTerms": [],
+      "related": [
+        "two-factor-authentication",
+        "provider"
+      ],
+      "editorialState": "source-backed",
+      "context": {
+        "de": "Verschlüsselte Beratung",
+        "en": "Encrypted counselling"
+      },
+      "responsibility": {
+        "de": "Der Träger legt das Wiederherstellungsverfahren je Rolle fest.",
+        "en": "The provider sets the recovery method for each role."
+      },
+      "invariant": {
+        "de": "Eine Änderung des Verfahrens wirkt auf neue Konten. Bereits gespeicherte Kopien bleiben davon unberührt.",
+        "en": "A change of method applies to new accounts. Existing copies remain unaffected."
+      },
+      "sources": [
+        {
+          "repository": "ORISO-Docs",
+          "path": "oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk.md",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "1c5c8a790312357aa83dc6f7602cb80215e5b64463bdb0f2a5a83d195f24b746",
+          "title": "ADR-048: Password-sealed copy of the recovery key on the server (accepted risk)",
+          "state": "accepted",
+          "binding": "reviewed",
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
+        }
+      ],
+      "codeMappings": [],
+      "graphMappings": [
+        {
+          "repository": "ORISO-Docs",
+          "mode": "source-file",
+          "nodeId": "document:oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk.md"
+        }
+      ]
     }
   ],
   "reconciliation": [
@@ -6702,7 +7580,7 @@
         "language": "de",
         "field": "editorialNote.de",
         "term": "Mandant",
-        "text": "Bevorzugte Bezeichnung aus diesem Auftrag. Organisation bleibt ein Suchalias; tenant bleibt eine technische Zuordnung. Mandant wird für neue Texte ersetzt.",
+        "text": "„Mandant“ ist eine frühere Bezeichnung. Im Code steht tenantId für den technischen Kontext. Ein Identity Provider ist ein Anmeldedienst.",
         "reason": "This exact explanatory note identifies preserved legacy vocabulary; it does not prefer it for new human-facing terminology."
       },
       {
@@ -6710,7 +7588,7 @@
         "language": "en",
         "field": "editorialNote.en",
         "term": "Tenant",
-        "text": "Preferred wording from this request; Organisation remains alias; tenant is technical mapping; Mandant retired for human copy.",
+        "text": "Tenant is a technical term in the code, for example in tenantId. An identity provider is a sign-in service.",
         "reason": "This exact explanatory note identifies preserved legacy vocabulary; it does not prefer it for new human-facing terminology."
       },
       {

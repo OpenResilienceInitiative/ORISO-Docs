@@ -81,3 +81,21 @@ test('preferred terms and authored domain prose reject Agency and Tenant with na
   target[parts.at(-1)] += ' New human wording uses Tenant and Agency.';
   assert.throws(() => validateGlossary(changed), /deprecated human wording/);
 });
+
+test('recent decision vocabulary has one bilingual record with an explicit ADR and status', () => {
+  const data = validateGlossary(catalog());
+  for (const [de, en, adr, state = 'accepted'] of [
+    ['Direkteinladung', 'Direct invitation', '033'],
+    ['Warteraum', 'Waiting room', '029'],
+    ['Kalendersynchronisierung', 'Calendar sync', '032'],
+    ['Anzeigename', 'Display name', '041'],
+    ['Live-Chat-Warteschlange', 'Live chat queue', '043', 'proposed'],
+    ['Wiederherstellungsschlüssel', 'Recovery key', '048']
+  ]) {
+    const matches = data.concepts.filter(c => c.de.term === de || c.en.term === en);
+    assert.equal(matches.length, 1, de);
+    assert.equal(matches[0].de.term, de);
+    assert.equal(matches[0].en.term, en);
+    assert.ok(matches[0].sources.some(s => s.path.includes('ADR-' + adr + '-') && s.state === state));
+  }
+});

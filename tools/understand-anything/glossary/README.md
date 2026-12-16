@@ -1,9 +1,11 @@
 # Understand shared vocabulary
 
 `catalog.json` is the maintained DE/EN vocabulary source used by the glossary,
-curated graph projection and publication. It contains82 concepts:47 reviewed
-seed concepts plus35 project terms, with36 explicit dispositions for Björn's
-original rows. New human copy uses Provider, Counselling Centre, Counsellor and
+curated graph projection and publication. Each concept has one stable anchor and both languages.
+The 36 partner rows are reconciled to those same concepts. The catalog update
+date records the latest editorial additions. The code review date remains
+attached to its original evidence. See [cross-repository discovery](inventory.md)
+for the current inventory, exclusions and how to repeat the scan. New human copy uses Provider, Counselling Centre, Counsellor and
 Help-seeker. Aliases and expandable mappings explain inherited names; application
 identifiers, database schemas, permissions and API contracts remain unchanged.
 
