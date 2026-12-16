@@ -19,10 +19,10 @@ def write(path, value):
     path.write_text(json.dumps(value))
 
 
-def fixture(root, when=NOW):
+def fixture(root, when=NOW, repository="ORISO-Test"):
     timestamp = when.isoformat()
-    for repo in ["ORISO-Test", "ORISO-Platform", "ORISO-Supergraph"]:
-        aggregate = repo != "ORISO-Test"
+    for repo in [repository, "ORISO-Platform", "ORISO-Supergraph"]:
+        aggregate = repo != repository
         graph = {
             "version": "1.0.0",
             "metadata": {
@@ -96,7 +96,7 @@ def fixture(root, when=NOW):
             },
         }
         if aggregate:
-            graph["project"]["sourceCommits"] = {"ORISO-Test": SHA}
+            graph["project"]["sourceCommits"] = {repository: SHA}
         directory = root / repo / ".understand-anything"
         write(directory / "knowledge-graph.json", graph)
         write(
@@ -109,7 +109,7 @@ def fixture(root, when=NOW):
         )
     return [
         {
-            "repository": "ORISO-Test",
+            "repository": repository,
             "ref": "refs/heads/dev",
             "sourceSHA": SHA,
             "fetchedAt": timestamp,
