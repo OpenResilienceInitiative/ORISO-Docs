@@ -82,3 +82,20 @@ When a reviewed occurrence is resolved, add its exact source hash, source line,
 family and reason to the policy. Run the audit again and update the committed
 summary. No regular expression can certify every occurrence semantically correct.
 Renames/migrations require separately reviewed application delivery.
+
+## Terminology review
+
+Open `/glossary/#naming-review` for the read-only comparison. Each
+`namingReview.rows` entry links to one concept and to immutable code lines
+in the repositories selected by the inventory. Use `agreed` for established
+business wording, `proposal` for an undecided label or identifier, and
+`distinct` for names that describe different things. Changes to a database,
+permission or API need a separate decision and compatibility review.
+
+To record a decision, update the row, its rationale, source pins and related
+concept in one review. Keep the row ID stable for links. Run the inventory on
+the selected source vector. Its `evidenceChecks.changed` lists findings where
+a symbol has moved or disappeared, including missing files. Inspect each
+reference before updating a line number. A matching line alone cannot confirm
+the meaning or running behaviour. Regenerate the page with
+`node site/hub/render-glossary.mjs` from the tooling directory.

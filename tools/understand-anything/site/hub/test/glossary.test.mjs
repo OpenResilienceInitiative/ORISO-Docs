@@ -119,3 +119,21 @@ test('the index pairs translated labels at a single destination and exposes proj
     for (const label of labels) assert.ok(row.includes('>' + label + '<'));
   }
 });
+
+test('read-only terminology review links each bilingual target to its concept and exact evidence', () => {
+  const html = renderGlossary(catalog);
+  for (const row of catalog.namingReview.rows) {
+    const card = html.split(`id="naming-${row.id}"`)[1]?.split('</article>')[0];
+    assert.ok(card?.includes(`href="#${row.concept}"`), row.id);
+    for (const value of Object.values(row.target)) assert.ok(card.includes(value));
+    for (const s of row.sources) {
+      assert.ok(card.includes(`https://github.com/OpenResilienceInitiative/${s.repository}/blob/${s.revision}/${s.path}#L${s.line}`));
+    }
+  }
+  assert.ok(html.includes('data-decision="proposal"'));
+  assert.ok(html.includes('data-decision="distinct"'));
+  assert.ok(html.includes('data-decision="agreed"'));
+  const unsafe = structuredClone(catalog);
+  unsafe.namingReview.rows[0].note.en = '<img src=x onerror=alert(1)>';
+  assert.ok(!renderGlossary(unsafe).includes('<img src=x'));
+});

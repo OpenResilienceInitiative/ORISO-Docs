@@ -387,3 +387,27 @@ html[data-lang="en"] [lang="en"][data-counterpart]{display:none !important}
 
 /* Feature summaries (features/de.html, features/en.html): decisions, Storybook and related features per card. */
 .flinks{list-style:none;margin:6px 0;padding:0;display:grid;gap:4px;font-size:13.5px;color:var(--ink-2);overflow-wrap:anywhere}
+
+/* Glossary evidence uses one DOM order from desktop columns to phone rows. */
+#naming-review{min-width:0;scroll-margin-top:12px}
+#naming-review>summary{cursor:pointer;font-size:18px;font-weight:650;color:var(--brand-deep)}
+#naming-review>summary .tag{margin-left:6px;vertical-align:middle}
+.naming-panel{display:grid;gap:14px;margin-top:12px}
+.naming-heading,.naming-row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.85fr) minmax(0,1.7fr);gap:20px}
+.naming-heading{background:var(--sunken);font-size:12px;font-weight:600;padding:9px 12px;border-radius:var(--radius)}
+.naming-row{font-size:14px;line-height:1.5;padding:16px 12px;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+.naming-row:target{background:var(--brand-wash);scroll-margin-top:12px}
+.naming-row:first-child{padding-top:2px}
+.naming-code,.naming-target,.naming-note{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.naming-code a{display:grid;max-width:100%;line-height:1.4}
+.naming-code code{font-size:13px;font-weight:600}
+.naming-code small{color:var(--ink-2)}
+.naming-target strong{font-size:15px}
+.naming-target .sub2{margin-top:-4px}
+.naming-note a{font-size:13px;font-weight:600}
+@media(max-width:740px){
+  .naming-heading{display:none}
+  .naming-row{grid-template-columns:1fr;gap:12px;padding:18px 0}
+  .naming-target{order:-1}
+  .naming-code{padding:10px;background:var(--sunken);border-radius:var(--radius)}
+}

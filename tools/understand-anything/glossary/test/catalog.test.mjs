@@ -99,3 +99,34 @@ test('recent decision vocabulary has one bilingual record with an explicit ADR a
     assert.ok(matches[0].sources.some(s => s.path.includes('ADR-' + adr + '-') && s.state === state));
   }
 });
+
+test('legal review distinguishes wording, confirmation, publication and renewed consent', () => {
+  const data = validateGlossary(catalog());
+  for (const id of ['consent-text','consent-gate','publication-history','re-consent']) {
+    const entry = data.concepts.find(c => c.id === id);
+    assert.equal(entry?.category,'legal-documents-and-flows', id);
+    assert.ok(entry.sources.some(s => s.state === 'accepted' && /ADR-02[12]-/.test(s.path)));
+    assert.ok(entry.related.includes('consent') || entry.related.includes('legal-text-version'));
+  }
+});
+
+test('each terminology decision has pinned evidence and keeps proposals distinct', () => {
+  const data = validateGlossary(catalog());
+  const review = data.namingReview;
+  const pins = JSON.parse(readFileSync(new URL('../inventory-pins.json', import.meta.url)));
+  assert.equal(review.rows.find(row => row.target.en === 'Registration Chat').status, 'proposal');
+  assert.equal(review.rows.find(row => row.concept === 'provider').status, 'agreed');
+  for (const row of review.rows) {
+    for (const source of row.sources) assert.equal(source.revision, pins[source.repository]);
+  }
+  for (const patch of [{status:'done'}, {concept:'missing'}, {sources:[]}, {target:{en:'Missing'}}]) {
+    const broken = structuredClone(data);
+    Object.assign(broken.namingReview.rows[0], patch);
+    assert.throws(() => validateGlossary(broken), /namingReview/);
+  }
+  for (const patch of [{revision:'dev'}, {line:0}, {path:'../private'}, {repository:'https://example.com'}]) {
+    const broken = structuredClone(data);
+    Object.assign(broken.namingReview.rows[0].sources[0], patch);
+    assert.throws(() => validateGlossary(broken), /namingReview/);
+  }
+});

@@ -21,13 +21,16 @@ export function findConcepts(catalog, {query = '', category = ''} = {}) {
     const aliases = [...concept.aliases.de, ...concept.aliases.en,
       ...concept.deprecatedTerms.map(term => term.term),
       ...(concept.symbols || concept.codeMappings.map(mapping => mapping.symbol))].map(normalize);
-    const labels = [...names, ...aliases].join(' ');
+    const reviewed = (catalog.namingReview?.rows || [])
+      .filter(row => row.concept === concept.id)
+      .flatMap(row => [row.target.de, row.target.en, ...row.sources.map(source => source.symbol)]).map(normalize);
+    const labels = [...names, ...aliases, ...reviewed].join(' ');
     const mentions = normalize([concept.de.definition, concept.de.example,
       concept.en.definition, concept.en.example].join(' '));
     if (!words.every(word => labels.includes(word) || mentions.includes(word))) continue;
     let rank = 3;
     if (names.includes(phrase)) rank = 0;
-    else if (aliases.includes(phrase)) rank = 1;
+    else if (aliases.includes(phrase) || reviewed.includes(phrase)) rank = 1;
     else if (words.every(word => labels.includes(word))) rank = 2;
     matches.push({concept, rank});
   }
@@ -42,10 +45,58 @@ export function resolveConcept(catalog, hash) {
     || catalog.concepts[0];
 }
 
+function initNamingReview(document, window) {
+  const review = document.getElementById('naming-review');
+  if (!review) return;
+  const query = document.getElementById('naming-search');
+  const status = document.getElementById('naming-status');
+  const count = document.getElementById('naming-count');
+  const rows = [...review.querySelectorAll('[data-decision]')];
+  function filter() {
+    const words = normalize(query.value).split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const row of rows) {
+      // Include both translations even when one is visually hidden.
+      const text = normalize(row.textContent);
+      row.hidden = (status.value !== '' && row.dataset.decision !== status.value)
+        || !words.every(word => text.includes(word));
+      if (!row.hidden) shown++;
+    }
+    const en = document.documentElement.dataset.lang === 'en';
+    count.textContent = en ? `${shown} of ${rows.length} findings` : `${shown} von ${rows.length} Befunden`;
+  }
+  query.addEventListener('input', filter);
+  status.addEventListener('change', filter);
+  document.addEventListener('oriso:languagechange', filter);
+  document.getElementById('naming-reset').addEventListener('click', () => {
+    query.value = '';
+    status.value = '';
+    filter();
+    query.focus();
+  });
+  function followLink() {
+    const hash = window.location.hash;
+    if (hash === '#naming-review') review.open = true;
+    const target = rows.find(row => '#' + row.id === hash);
+    if (!target) return;
+    if (target.hidden) {
+      query.value = '';
+      status.value = '';
+      filter();
+    }
+    review.open = true;
+    target.scrollIntoView({block: 'start'});
+  }
+  window.addEventListener('hashchange', followLink);
+  followLink();
+  filter();
+}
+
 export function initGlossary(document, window) {
   const dataElement = document.getElementById('glossary-data');
   if (!dataElement) return;
   const catalog = JSON.parse(dataElement.textContent);
+  initNamingReview(document, window);
   const query = document.getElementById('glossary-query');
   const category = document.getElementById('glossary-category');
   const results = [...document.querySelectorAll('#glossary-results [data-concept-id]')];
@@ -101,7 +152,9 @@ export function initGlossary(document, window) {
     query.focus();
   });
   document.addEventListener('oriso:languagechange', () => render());
-  window.addEventListener('hashchange', () => select(window.location.hash));
+  window.addEventListener('hashchange', () => {
+    if (!window.location.hash.startsWith('#naming-')) select(window.location.hash);
+  });
   document.addEventListener('click', event => {
     const link = event.target.closest?.('a[href^="#"]');
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button > 0) return;

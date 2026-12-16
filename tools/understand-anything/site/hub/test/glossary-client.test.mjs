@@ -73,3 +73,11 @@ test('pasting any full reconciled source label selects its canonical entry', () 
     assert.equal(findConcepts(catalog, {query: inputTerm})[0]?.id, conceptIds[0], inputTerm);
   }
 });
+
+test('searching a naming proposal reaches the concept without replacing its preferred label', () => {
+  for (const [query, id] of [['Registration Chat','centre-based-counselling'], ['isEventChatComposer','self-help-group-chat'], ['GUEST_ACCOUNT_TEMPORARY_CHAT','temporary-account']]) {
+    const [match] = findConcepts(catalog, {query});
+    assert.equal(match?.id, id, query);
+    assert.notEqual(match.en.term, query);
+  }
+});

@@ -1817,8 +1817,14 @@
         "example": "Counselling takes place through the selected centre’s offer."
       },
       "aliases": {
-        "de": [],
-        "en": []
+        "de": [
+          "Mailberatung",
+          "Mail Beratung"
+        ],
+        "en": [
+          "AGENCY_COUNSELLING",
+          "oneOnOne"
+        ]
       },
       "deprecatedTerms": [],
       "related": [],
@@ -1882,8 +1888,8 @@
         }
       ],
       "editorialNote": {
-        "de": "Redaktioneller englischer Vorschlag für das alte Agency Counselling. Der technische Enum-Wert bleibt unverändert.",
-        "en": "Editorial English proposal for legacy Agency Counselling; exact enum unchanged."
+        "de": "Im Admin heißt dieses Angebot auch „Mailberatung“. Die Registrierungsroute ist dieser Gesprächsart zugeordnet.",
+        "en": "In Admin this option is also labelled “Mailberatung”. The registration route belongs to this conversation type."
       }
     },
     {
@@ -1900,8 +1906,13 @@
         "example": "A person enters the waiting area for an immediate chat conversation."
       },
       "aliases": {
-        "de": [],
-        "en": []
+        "de": [
+          "Live Chat"
+        ],
+        "en": [
+          "LIVE_CHAT",
+          "liveChat"
+        ]
       },
       "deprecatedTerms": [],
       "related": [
@@ -1985,8 +1996,12 @@
         "example": "Authorised counsellors discuss a topic in an internal group chat."
       },
       "aliases": {
-        "de": [],
-        "en": []
+        "de": [
+          "Interne Gruppe"
+        ],
+        "en": [
+          "INTERNAL_GROUP"
+        ]
       },
       "deprecatedTerms": [],
       "related": [],
@@ -2052,8 +2067,12 @@
         "example": "Participants talk to each other in a moderated self-help group chat."
       },
       "aliases": {
-        "de": [],
-        "en": []
+        "de": [
+          "Gesprächskreis"
+        ],
+        "en": [
+          "SELF_HELP"
+        ]
       },
       "deprecatedTerms": [],
       "related": [],
@@ -2146,13 +2165,20 @@
         "example": "Live-Chat ist eine Gesprächsart; offen oder angenommen ist ein Status."
       },
       "en": {
-        "term": "Conversation kind",
-        "definition": "The business kind of a conversation, separate from lifecycle state and presence.",
-        "example": "Live chat is a conversation kind; open or accepted is a lifecycle state."
+        "term": "Conversation type",
+        "definition": "The type of conversation, independent of its current status and who is present.",
+        "example": "A live chat is a conversation type. Open and accepted are statuses."
       },
       "aliases": {
-        "de": [],
-        "en": []
+        "de": [
+          "Konversationstyp",
+          "Gesprächstyp"
+        ],
+        "en": [
+          "ConversationType",
+          "Conversation kind",
+          "Modality"
+        ]
       },
       "deprecatedTerms": [],
       "related": [
@@ -2205,8 +2231,8 @@
         }
       ],
       "editorialNote": {
-        "de": "Die vier Werte von ConversationType bilden die Gesprächsart beziehungsweise Modalität ab (ADR-006).",
-        "en": "Four-value ConversationType axis; ADR-006."
+        "de": "ADR-006 unterscheidet Beratungsstellenberatung, Live-Chat, interne Gruppe und Selbsthilfegruppe. Eine Berechtigung legt fest, was erlaubt ist. Der Anzeigename beschreibt die Auswahl auf der Oberfläche.",
+        "en": "ADR-006 distinguishes centre-based counselling, live chat, internal groups and self-help groups. A permission governs what is allowed. A display label describes the choice on screen."
       }
     },
     {
@@ -3253,7 +3279,10 @@
       "deprecatedTerms": [],
       "related": [
         "privacy-notice",
-        "help-seeker"
+        "help-seeker",
+        "consent-text",
+        "consent-gate",
+        "re-consent"
       ],
       "editorialState": "source-backed",
       "context": {
@@ -3333,7 +3362,9 @@
       "related": [
         "legal-notice",
         "legal-text-version",
-        "consent"
+        "consent",
+        "consent-text",
+        "publication-history"
       ],
       "editorialState": "source-backed",
       "context": {
@@ -3630,7 +3661,12 @@
         "en": []
       },
       "deprecatedTerms": [],
-      "related": [],
+      "related": [
+        "consent-text",
+        "consent-gate",
+        "publication-history",
+        "re-consent"
+      ],
       "editorialState": "source-backed",
       "context": {
         "de": "Kontextabgrenzung noch nicht als eigener DDD-Kontext bestätigt.",
@@ -6691,6 +6727,263 @@
           "nodeId": "document:oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk.md"
         }
       ]
+    },
+    {
+      "id": "consent-text",
+      "category": "legal-documents-and-flows",
+      "context": {
+        "de": "Rechtstexte in der Beratung",
+        "en": "Legal texts in counselling"
+      },
+      "responsibility": {
+        "de": "Die herausgebende Stelle pflegt den Text zusammen mit der Datenschutzerklärung.",
+        "en": "The publisher maintains this wording alongside the privacy notice."
+      },
+      "invariant": {
+        "de": "Der Text gehört zur veröffentlichten Version. Ob eine Person bestätigt hat, ist eine eigene Frage.",
+        "en": "The wording belongs to the published version. Whether a person confirmed it is a separate question."
+      },
+      "aliases": {
+        "de": [
+          "Zustimmungstext"
+        ],
+        "en": [
+          "consentText",
+          "consent_text"
+        ]
+      },
+      "deprecatedTerms": [],
+      "related": [
+        "consent",
+        "privacy-notice",
+        "legal-text-version",
+        "consent-gate",
+        "publication-history"
+      ],
+      "editorialState": "source-backed",
+      "sources": [
+        {
+          "repository": "ORISO-Docs",
+          "path": "oriso-platform/decisions/ADR-021-legal-text-hierarchy-versioning-and-consent-text.md",
+          "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
+          "sourceHash": "5be5d14276ae4a66372292bd7b26cc4bcc01e58e21efa349c8d5383d6c9c1f42",
+          "title": "ADR-021: Legal-text hierarchy, generic versioning, and the consent text as a field of the DPP",
+          "state": "accepted",
+          "binding": "reviewed",
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
+        }
+      ],
+      "codeMappings": [],
+      "graphMappings": [
+        {
+          "repository": "ORISO-Docs",
+          "mode": "source-file",
+          "nodeId": "document:oriso-platform/decisions/ADR-021-legal-text-hierarchy-versioning-and-consent-text.md"
+        }
+      ],
+      "de": {
+        "term": "Einwilligungstext",
+        "definition": "Der Wortlaut, den die ratsuchende Person bei der Bestätigung liest.",
+        "example": "Die Beratungsstelle ändert nur den Satz am Kontrollkästchen. Sie veröffentlicht dafür eine neue Version."
+      },
+      "en": {
+        "term": "Consent text",
+        "definition": "The wording a help-seeker sees when asked to confirm.",
+        "example": "The counselling centre changes just the checkbox wording and publishes a new version."
+      }
+    },
+    {
+      "id": "consent-gate",
+      "category": "legal-documents-and-flows",
+      "context": {
+        "de": "Rechtstexte in der Beratung",
+        "en": "Legal texts in counselling"
+      },
+      "responsibility": {
+        "de": "Die Anwendung prüft den für den jeweiligen Schritt geltenden Text.",
+        "en": "The application checks the text that applies at that step."
+      },
+      "invariant": {
+        "de": "Die Bestätigung am Konto allein nennt keine konkrete Textversion für das Gespräch.",
+        "en": "An account-level confirmation alone does not identify a specific document version for the conversation."
+      },
+      "aliases": {
+        "de": [
+          "Einwilligungsstatus"
+        ],
+        "en": [
+          "Gate 1",
+          "Gate 2",
+          "consentedLegalVersionId",
+          "consented_legal_version_id"
+        ]
+      },
+      "deprecatedTerms": [],
+      "related": [
+        "consent",
+        "consent-text",
+        "legal-text-version",
+        "re-consent"
+      ],
+      "editorialState": "source-backed",
+      "sources": [
+        {
+          "repository": "ORISO-Docs",
+          "path": "oriso-platform/decisions/ADR-022-consent-gates-and-re-consent-in-counselling-sessions.md",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "acce79a62b44e98dca4ea4ae8be006569fd87b8fd63baa1bc65d43eed694f7a5",
+          "title": "ADR-022: Two consent gates, consent state as a session pointer, and re-consent on change",
+          "state": "accepted",
+          "binding": "reviewed",
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
+        }
+      ],
+      "codeMappings": [],
+      "graphMappings": [
+        {
+          "repository": "ORISO-Docs",
+          "mode": "source-file",
+          "nodeId": "document:oriso-platform/decisions/ADR-022-consent-gates-and-re-consent-in-counselling-sessions.md"
+        }
+      ],
+      "de": {
+        "term": "Einwilligungsprüfung",
+        "definition": "Schritt im Beratungsablauf, der prüft, ob die erforderliche Bestätigung vorliegt.",
+        "example": "Beim Eintritt in den Warteraum steht die Beratungsstelle womöglich noch nicht fest. Vor der ersten Nachricht kann ihr Text hinzukommen."
+      },
+      "en": {
+        "term": "Consent gate",
+        "definition": "A step that checks whether the required confirmation is in place.",
+        "example": "The centre may be unknown on entry to the waiting room. Its text can become relevant before the first message."
+      }
+    },
+    {
+      "id": "publication-history",
+      "category": "legal-documents-and-flows",
+      "context": {
+        "de": "Rechtstexte in der Beratung",
+        "en": "Legal texts in counselling"
+      },
+      "responsibility": {
+        "de": "Die herausgebende Stelle veröffentlicht die Fassungen.",
+        "en": "The publisher releases each version."
+      },
+      "invariant": {
+        "de": "Der Verlauf beschreibt die Dokumente. Er enthält keine Liste der Personen, die zugestimmt haben.",
+        "en": "The history describes documents. It does not list people who gave consent."
+      },
+      "aliases": {
+        "de": [
+          "Versionsverlauf"
+        ],
+        "en": [
+          "publishedAt",
+          "supersededAt"
+        ]
+      },
+      "deprecatedTerms": [],
+      "related": [
+        "legal-text-version",
+        "privacy-notice",
+        "consent-text"
+      ],
+      "editorialState": "source-backed",
+      "sources": [
+        {
+          "repository": "ORISO-Docs",
+          "path": "oriso-platform/decisions/ADR-021-legal-text-hierarchy-versioning-and-consent-text.md",
+          "sourceRevision": "fadbaa4e6a444bee8e9e427aeb1e26542e0af474",
+          "sourceHash": "5be5d14276ae4a66372292bd7b26cc4bcc01e58e21efa349c8d5383d6c9c1f42",
+          "title": "ADR-021: Legal-text hierarchy, generic versioning, and the consent text as a field of the DPP",
+          "state": "accepted",
+          "binding": "reviewed",
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
+        }
+      ],
+      "codeMappings": [],
+      "graphMappings": [
+        {
+          "repository": "ORISO-Docs",
+          "mode": "source-file",
+          "nodeId": "document:oriso-platform/decisions/ADR-021-legal-text-hierarchy-versioning-and-consent-text.md"
+        }
+      ],
+      "de": {
+        "term": "Veröffentlichungsverlauf",
+        "definition": "Abfolge der veröffentlichten Fassungen eines Rechtstextes mit ihrem jeweiligen Geltungszeitraum.",
+        "example": "Ein Träger schaut nach, welche Datenschutzerklärung vor der letzten Änderung galt."
+      },
+      "en": {
+        "term": "Publication history",
+        "definition": "The sequence of published versions of a legal text and the periods when they applied.",
+        "example": "A provider checks which privacy notice applied before the latest edit."
+      }
+    },
+    {
+      "id": "re-consent",
+      "category": "legal-documents-and-flows",
+      "context": {
+        "de": "Rechtstexte in der Beratung",
+        "en": "Legal texts in counselling"
+      },
+      "responsibility": {
+        "de": "Laut ADR-022 kennzeichnet die herausgebende Stelle, ob eine ausdrückliche Bestätigung nötig ist.",
+        "en": "ADR-022 assigns the decision to require explicit confirmation to the publisher."
+      },
+      "invariant": {
+        "de": "Nach dem beschriebenen Ablauf bleibt der bisherige Gesprächsverlauf lesbar.",
+        "en": "Under the documented design, earlier messages remain readable."
+      },
+      "aliases": {
+        "de": [
+          "Neue Einwilligung"
+        ],
+        "en": [
+          "Reconsent",
+          "Renewed consent"
+        ]
+      },
+      "deprecatedTerms": [],
+      "related": [
+        "consent",
+        "consent-gate",
+        "legal-text-version"
+      ],
+      "editorialState": "source-backed",
+      "sources": [
+        {
+          "repository": "ORISO-Docs",
+          "path": "oriso-platform/decisions/ADR-022-consent-gates-and-re-consent-in-counselling-sessions.md",
+          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+          "sourceHash": "acce79a62b44e98dca4ea4ae8be006569fd87b8fd63baa1bc65d43eed694f7a5",
+          "title": "ADR-022: Two consent gates, consent state as a session pointer, and re-consent on change",
+          "state": "accepted",
+          "binding": "reviewed",
+          "reviewedAt": "2026-12-16",
+          "reviewedBy": "coding-agent; terminology and source compatibility only"
+        }
+      ],
+      "codeMappings": [],
+      "graphMappings": [
+        {
+          "repository": "ORISO-Docs",
+          "mode": "source-file",
+          "nodeId": "document:oriso-platform/decisions/ADR-022-consent-gates-and-re-consent-in-counselling-sessions.md"
+        }
+      ],
+      "de": {
+        "term": "Erneute Einwilligung",
+        "definition": "Erneute Bestätigung nach einer Änderung des geltenden Texts, wenn die neue Version sie verlangt.",
+        "example": "Bei einem geänderten Text kann vor dem Senden der nächsten Nachricht eine neue Bestätigung nötig sein."
+      },
+      "en": {
+        "term": "Re-consent",
+        "definition": "A fresh confirmation after a change to the applicable text when the new version requires it.",
+        "example": "After the text changes, sending the next message may require a new confirmation."
+      }
     }
   ],
   "reconciliation": [
@@ -7640,5 +7933,423 @@
       }
     ],
     "scope": "Preferred labels and all authored concept prose, including context, responsibility, invariant, editorial and scope notes, compatibility explanations and curated graph labels. Alias terms and immutable source/code identifiers remain compatibility evidence. Exceptions bind one exact reviewed explanatory sentence; preferred labels cannot be excepted."
+  },
+  "namingReview": {
+    "reviewedAt": "2026-12-16",
+    "rows": [
+      {
+        "id": "organisation",
+        "concept": "provider",
+        "status": "agreed",
+        "target": {
+          "de": "Träger",
+          "en": "Provider"
+        },
+        "note": {
+          "de": "In Fachtexten Träger verwenden. TenantEntity und tenantId bleiben technische Bezeichner. Ein Identitätsdienst ist ein anderer Kontext.",
+          "en": "Use provider in business copy. TenantEntity and tenantId remain technical names. An identity provider has a different role."
+        },
+        "sources": [
+          {
+            "repository": "ORISO-TenantService",
+            "path": "src/main/java/com/vi/tenantservice/api/model/TenantEntity.java",
+            "line": 26,
+            "revision": "45a80a580ac978b48f565ff95b7162d0f24e07b7",
+            "symbol": "TenantEntity"
+          },
+          {
+            "repository": "ORISO-AgencyService",
+            "path": "src/main/java/de/caritas/cob/agencyservice/api/repository/legaltext/LegalTextVersion.java",
+            "line": 56,
+            "revision": "a7eb91c38dea67531e29c5f57323fdb01fa5d5c5",
+            "symbol": "tenantId"
+          }
+        ]
+      },
+      {
+        "id": "centre",
+        "concept": "counselling-centre",
+        "status": "agreed",
+        "target": {
+          "de": "Beratungsstelle",
+          "en": "Counselling centre"
+        },
+        "note": {
+          "de": "Eine Beratungsstelle gehört zu einem Träger. In der Oberfläche „Beratungsstelle“ verwenden und den Klassennamen im Code erhalten.",
+          "en": "A counselling centre belongs to a provider. Use the business name on screen and keep the class name in code."
+        },
+        "sources": [
+          {
+            "repository": "ORISO-AgencyService",
+            "path": "src/main/java/de/caritas/cob/agencyservice/api/repository/agency/Agency.java",
+            "line": 53,
+            "revision": "a7eb91c38dea67531e29c5f57323fdb01fa5d5c5",
+            "symbol": "Agency"
+          }
+        ]
+      },
+      {
+        "id": "provider-code",
+        "concept": "provider",
+        "status": "proposal",
+        "target": {
+          "de": "Trägerverwaltung",
+          "en": "ProviderAdminData"
+        },
+        "note": {
+          "de": "Vorschlag für das interne Admin-Modell. Vor einer Umbenennung prüfen, welche Namen die API vorgibt. Datenbankspalten und Berechtigungen bleiben unverändert.",
+          "en": "Proposed name for the internal Admin model. Check which names the API requires before renaming. Preserve database columns and permissions."
+        },
+        "sources": [
+          {
+            "repository": "ORISO-Admin",
+            "path": "src/types/TenantAdminData.ts",
+            "line": 3,
+            "revision": "098243c5c54eb655094c390725fc4226bcdb4034",
+            "symbol": "TenantAdminData"
+          }
+        ]
+      },
+      {
+        "id": "registration",
+        "concept": "centre-based-counselling",
+        "status": "proposal",
+        "target": {
+          "de": "Registrierungschat",
+          "en": "Registration Chat"
+        },
+        "note": {
+          "de": "„Mailberatung“ ist der Anzeigename. Nur diese Gesprächsart hat eine Registrierungsroute. Vor einer Umbenennung klären, ob der Zugang den gesamten Gesprächstyp beschreiben soll.",
+          "en": "“Mailberatung” is the label. Only this type has a registration route. Decide whether the entry route should name the entire conversation type."
+        },
+        "sources": [
+          {
+            "repository": "ORISO-Admin",
+            "path": "src/locales/de/translation.json",
+            "line": 4934,
+            "revision": "098243c5c54eb655094c390725fc4226bcdb4034",
+            "symbol": "Mailberatung"
+          },
+          {
+            "repository": "ORISO-Admin",
+            "path": "src/components/Journeys/JourneysInTiles.tsx",
+            "line": 27,
+            "revision": "098243c5c54eb655094c390725fc4226bcdb4034",
+            "symbol": "oneOnOne"
+          },
+          {
+            "repository": "ORISO-UserService",
+            "path": "src/main/java/de/caritas/cob/userservice/api/service/journey/JourneyRules.java",
+            "line": 79,
+            "revision": "db97e00ae7511ad7225f5969615695bb52187ec8",
+            "symbol": "AGENCY_COUNSELLING"
+          }
+        ]
+      },
+      {
+        "id": "mail-label",
+        "concept": "centre-based-counselling",
+        "status": "proposal",
+        "target": {
+          "de": "Mailberatung",
+          "en": "Email counselling"
+        },
+        "note": {
+          "de": "Berechtigungen und Gesprächsmodule schreiben denselben Namen unterschiedlich. Einen gemeinsamen Standardtext für beide Stellen wählen.",
+          "en": "Permissions and conversation modules spell the same label differently. Choose one default label for both."
+        },
+        "sources": [
+          {
+            "repository": "ORISO-Admin",
+            "path": "src/locales/de/translation.json",
+            "line": 2031,
+            "revision": "098243c5c54eb655094c390725fc4226bcdb4034",
+            "symbol": "Mail Beratung"
+          },
+          {
+            "repository": "ORISO-Admin",
+            "path": "src/locales/de/translation.json",
+            "line": 4934,
+            "revision": "098243c5c54eb655094c390725fc4226bcdb4034",
+            "symbol": "Mailberatung"
+          }
+        ]
+      },
+      {
+        "id": "modality",
+        "concept": "conversation-kind",
+        "status": "agreed",
+        "target": {
+          "de": "Gesprächsart",
+          "en": "Conversation type"
+        },
+        "note": {
+          "de": "ADR-006 beschreibt vier Werte. Das Frontend nennt dieselbe Einteilung Modality. Beide Namen bei der Suche zusammenführen.",
+          "en": "ADR-006 specifies four values. Frontend calls the same classification Modality. Keep both names searchable."
+        },
+        "sources": [
+          {
+            "repository": "ORISO-UserService",
+            "path": "src/main/java/de/caritas/cob/userservice/api/model/ConversationType.java",
+            "line": 4,
+            "revision": "db97e00ae7511ad7225f5969615695bb52187ec8",
+            "symbol": "ConversationType"
+          },
+          {
+            "repository": "ORISO-Frontend",
+            "path": "src/components/session/getModality.ts",
+            "line": 13,
+            "revision": "86eb7ed51f1b0fb9d87aefd3247b8fa95b705715",
+            "symbol": "Modality"
+          }
+        ]
+      },
+      {
+        "id": "calls",
+        "concept": "conversation-kind",
+        "status": "distinct",
+        "target": {
+          "de": "Chattyp für Anrufe",
+          "en": "Call policy chat type"
+        },
+        "note": {
+          "de": "Für Anrufe werden beide Gruppenarten zu GROUP zusammengefasst. Der Chattyp lässt sich daher nicht eindeutig in eine Gesprächsart zurückübersetzen.",
+          "en": "Call policy groups both kinds of group conversation under GROUP. The chat type cannot uniquely recover the original conversation type."
+        },
+        "sources": [
+          {
+            "repository": "ORISO-UserService",
+            "path": "src/main/java/de/caritas/cob/userservice/api/service/matrixrtc/MatrixRtcPolicyContextResolver.java",
+            "line": 88,
+            "revision": "db97e00ae7511ad7225f5969615695bb52187ec8",
+            "symbol": "ChatType"
+          },
+          {
+            "repository": "ORISO-UserService",
+            "path": "src/main/java/de/caritas/cob/userservice/api/service/matrixrtc/MatrixRtcPolicyContextResolver.java",
+            "line": 95,
+            "revision": "db97e00ae7511ad7225f5969615695bb52187ec8",
+            "symbol": "ChatType.GROUP"
+          }
+        ]
+      },
+      {
+        "id": "permission",
+        "concept": "live-chat",
+        "status": "distinct",
+        "target": {
+          "de": "Funktionszugriff",
+          "en": "Feature permission"
+        },
+        "note": {
+          "de": "Eine Berechtigung schaltet eine Funktion frei. LIVE_CHAT bezeichnet dagegen die Art des Gesprächs. Die beiden Werte erfüllen verschiedene Aufgaben.",
+          "en": "A permission enables a feature. LIVE_CHAT identifies the kind of conversation. Keep these two uses separate."
+        },
+        "sources": [
+          {
+            "repository": "ORISO-TenantService",
+            "path": "src/main/java/com/vi/tenantservice/api/policy/PermissionFeature.java",
+            "line": 11,
+            "revision": "45a80a580ac978b48f565ff95b7162d0f24e07b7",
+            "symbol": "PermissionFeature"
+          },
+          {
+            "repository": "ORISO-TenantService",
+            "path": "src/main/java/com/vi/tenantservice/api/policy/PermissionFeature.java",
+            "line": 13,
+            "revision": "45a80a580ac978b48f565ff95b7162d0f24e07b7",
+            "symbol": "ANONYMOUS_CHAT"
+          },
+          {
+            "repository": "ORISO-UserService",
+            "path": "src/main/java/de/caritas/cob/userservice/api/model/ConversationType.java",
+            "line": 6,
+            "revision": "db97e00ae7511ad7225f5969615695bb52187ec8",
+            "symbol": "LIVE_CHAT"
+          }
+        ]
+      },
+      {
+        "id": "temporary",
+        "concept": "temporary-account",
+        "status": "distinct",
+        "target": {
+          "de": "Befristetes Gastkonto",
+          "en": "Temporary guest account"
+        },
+        "note": {
+          "de": "„Temporary Chat“ steckt hier in einer Gastkonto-Option. Sie regelt die Kontolaufzeit bei Einladungen und ist keine fünfte Gesprächsart.",
+          "en": "“Temporary Chat” appears in a guest account option. It governs account lifetime for invitations and does not add a fifth conversation type."
+        },
+        "sources": [
+          {
+            "repository": "ORISO-TenantService",
+            "path": "src/main/java/com/vi/tenantservice/api/policy/PermissionFeature.java",
+            "line": 112,
+            "revision": "45a80a580ac978b48f565ff95b7162d0f24e07b7",
+            "symbol": "GUEST_ACCOUNT_TEMPORARY_CHAT"
+          }
+        ]
+      },
+      {
+        "id": "event",
+        "concept": "self-help-group-chat",
+        "status": "proposal",
+        "target": {
+          "de": "Gruppenchat bei Veranstaltungen",
+          "en": "Group chat for events"
+        },
+        "note": {
+          "de": "„Event Chat“ bezeichnet hier eine Regel im Nachrichteneditor. Sie greift für Beratende auch bei unbekannter Modalität in einer Gruppe. Den Namen der Regel prüfen, bevor SELF_HELP umbenannt wird.",
+          "en": "“Event Chat” describes a composer rule. It also covers counsellors in groups with unknown modality. Review the helper name before considering a rename of SELF_HELP."
+        },
+        "sources": [
+          {
+            "repository": "ORISO-Frontend",
+            "path": "src/components/messageSubmitInterface/audienceSelectorVisibility.ts",
+            "line": 38,
+            "revision": "86eb7ed51f1b0fb9d87aefd3247b8fa95b705715",
+            "symbol": "isEventChatComposer"
+          },
+          {
+            "repository": "ORISO-Frontend",
+            "path": "src/components/messageSubmitInterface/audienceSelectorVisibility.ts",
+            "line": 45,
+            "revision": "86eb7ed51f1b0fb9d87aefd3247b8fa95b705715",
+            "symbol": "Modality.SELF_HELP"
+          }
+        ]
+      },
+      {
+        "id": "appearance",
+        "concept": "conversation-kind",
+        "status": "proposal",
+        "target": {
+          "de": "Anzeigename und Symbol",
+          "en": "Display name and icon"
+        },
+        "note": {
+          "de": "Die Admin-Vorschau kennt Namen je Sprache und SVG-Varianten je Gesprächsart. Freie Wahl und Speicherung im laufenden Produkt sind offen. Die technische Kennung soll stabil bleiben.",
+          "en": "The Admin preview models localised names and SVG variants per conversation type. Editing and persistence in the live product remain unverified. Keep the technical key stable."
+        },
+        "sources": [
+          {
+            "repository": "ORISO-Admin",
+            "path": "src/components/ConversationTypeAppearance/appearance.ts",
+            "line": 13,
+            "revision": "098243c5c54eb655094c390725fc4226bcdb4034",
+            "symbol": "TypeAppearance"
+          },
+          {
+            "repository": "ORISO-Admin",
+            "path": "src/components/Journeys/Journeys.stories.tsx",
+            "line": 112,
+            "revision": "098243c5c54eb655094c390725fc4226bcdb4034",
+            "symbol": "canEditAppearance"
+          },
+          {
+            "repository": "ORISO-Admin",
+            "path": "src/components/Journeys/index.tsx",
+            "line": 161,
+            "revision": "098243c5c54eb655094c390725fc4226bcdb4034",
+            "symbol": "canEditAppearance = false"
+          }
+        ]
+      },
+      {
+        "id": "contract",
+        "concept": "platform-services-agreement",
+        "status": "agreed",
+        "target": {
+          "de": "Plattformvertrag",
+          "en": "Platform Services Agreement"
+        },
+        "note": {
+          "de": "ADR-023 verwendet AVV für Anlage 1. Wenn die gesamte Vereinbarung gemeint ist, den Plattformvertrag benennen. Die API-Adresse bleibt bestehen.",
+          "en": "ADR-023 uses DPA for Annex 1. Refer to the Platform Services Agreement when describing the whole contract. Keep the API route stable."
+        },
+        "sources": [
+          {
+            "repository": "ORISO-Admin",
+            "path": "src/api/tenant/getDpaVersions.ts",
+            "line": 12,
+            "revision": "098243c5c54eb655094c390725fc4226bcdb4034",
+            "symbol": "getDpaVersions"
+          },
+          {
+            "repository": "ORISO-Admin",
+            "path": "src/api/tenant/getDpaVersions.ts",
+            "line": 14,
+            "revision": "098243c5c54eb655094c390725fc4226bcdb4034",
+            "symbol": "/dpa/versions"
+          }
+        ]
+      },
+      {
+        "id": "wording",
+        "concept": "consent-text",
+        "status": "distinct",
+        "target": {
+          "de": "Einwilligungstext",
+          "en": "Consent text"
+        },
+        "note": {
+          "de": "Die Fassung enthält den angezeigten Text. Ob jemand zugestimmt hat, geht daraus nicht hervor.",
+          "en": "The version stores the wording shown on screen. It does not say whether anyone agreed."
+        },
+        "sources": [
+          {
+            "repository": "ORISO-AgencyService",
+            "path": "src/main/java/de/caritas/cob/agencyservice/api/repository/legaltext/LegalTextVersion.java",
+            "line": 83,
+            "revision": "a7eb91c38dea67531e29c5f57323fdb01fa5d5c5",
+            "symbol": "consentText"
+          },
+          {
+            "repository": "ORISO-AgencyService",
+            "path": "src/main/java/de/caritas/cob/agencyservice/api/repository/legaltext/LegalTextVersion.java",
+            "line": 86,
+            "revision": "a7eb91c38dea67531e29c5f57323fdb01fa5d5c5",
+            "symbol": "publishedAt"
+          }
+        ]
+      },
+      {
+        "id": "confirmation",
+        "concept": "consent-gate",
+        "status": "distinct",
+        "target": {
+          "de": "Bestätigung im Gespräch",
+          "en": "Conversation confirmation"
+        },
+        "note": {
+          "de": "Das Kontofeld allein nennt keine Textversion. Der Verweis im Gespräch hält fest, für welche Fassung es freigegeben ist. Er ist kein vollständiger Einwilligungsverlauf.",
+          "en": "The account field alone gives no text version. The conversation pointer identifies the version cleared for that conversation. It is not a full consent history."
+        },
+        "sources": [
+          {
+            "repository": "ORISO-Frontend",
+            "path": "src/components/session/SessionItemComponent.tsx",
+            "line": 1483,
+            "revision": "86eb7ed51f1b0fb9d87aefd3247b8fa95b705715",
+            "symbol": "dataPrivacyConfirmation"
+          },
+          {
+            "repository": "ORISO-UserService",
+            "path": "src/main/java/de/caritas/cob/userservice/api/model/Session.java",
+            "line": 288,
+            "revision": "db97e00ae7511ad7225f5969615695bb52187ec8",
+            "symbol": "consentedLegalVersionId"
+          },
+          {
+            "repository": "ORISO-UserService",
+            "path": "src/main/java/de/caritas/cob/userservice/api/service/session/SessionConsentService.java",
+            "line": 100,
+            "revision": "db97e00ae7511ad7225f5969615695bb52187ec8",
+            "symbol": "setConsentedLegalVersionId"
+          }
+        ]
+      }
+    ]
   }
 }

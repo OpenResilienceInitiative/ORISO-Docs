@@ -147,12 +147,25 @@ def inventory(root, pins, catalog):
     headings = []
     adrs = []
     repositories = {}
+    evidence = {}
+    changed = set()
+    for row in json.loads(catalog).get('namingReview', {}).get('rows', []):
+        for source in row['sources']:
+            pair = (source['repository'], source['path'])
+            evidence.setdefault(pair, []).append((row['id'], source['line'], source['symbol']))
+    checked = sum(map(len, evidence.values()))
     for name, sha in sorted(pins.items()):
         if not re.fullmatch(r'[\w-]+', name) or not re.fullmatch(r'[0-9a-f]{40}', sha):
             raise ValueError('Expected a repository name and full commit SHA')
         stats = dict(commit=sha, tracked=0, scanned=0, lines=0, excluded=Counter())
         repositories[name] = stats
         for path, text in texts(root / name, sha, stats):
+            references = evidence.pop((name, str(path)), [])
+            if references:
+                lines = text.splitlines()
+                for finding, line, symbol in references:
+                    if line < 1 or line > len(lines) or symbol not in lines[line - 1]:
+                        changed.add(finding)
             adr = decision(name, path, text)
             if adr:
                 adrs.append(adr)
@@ -166,7 +179,10 @@ def inventory(root, pins, catalog):
                 code_counts.update(stems)
                 for stem in stems:
                     examples.setdefault(stem, f'{name}/{path}')
-    return dict(candidates=candidates(catalog, counts, code_counts, examples, headings),
+    for missing in evidence.values():
+        changed.update(finding for finding, _, _ in missing)
+    return dict(evidenceChecks=dict(checked=checked, changed=sorted(changed)),
+                candidates=candidates(catalog, counts, code_counts, examples, headings),
                 adrs=adrs, repositories=repositories, catalogSha256=hashlib.sha256(catalog).hexdigest())
 
 
@@ -186,10 +202,13 @@ def summary(report):
     scanned = sum(r['scanned'] for r in repos)
     adrs = [a for a in report['adrs'] if a['edition'] == 'source']
     mixed = sum(bool(a['terms']) for a in adrs)
+    checks = report['evidenceChecks']
     candidates = report['candidates']
     titles = sum(bool(c['adrHeadings']) for c in candidates)
     return (f"### Glossary review\n\n"
             f"Scanned {scanned} of {total} tracked entries across {len(repos)} repositories. "
+            f"Compared {checks['checked']} code references. "
+            f"{len(checks['changed'])} findings have changed or missing evidence. "
             f"German search terms occur in {mixed} of {len(adrs)} ADR sources. "
             f"Of the top {len(candidates)} candidate identifiers, {titles} also occur in ADR titles. "
             "These are review leads. See tools/understand-anything/glossary/inventory.md "

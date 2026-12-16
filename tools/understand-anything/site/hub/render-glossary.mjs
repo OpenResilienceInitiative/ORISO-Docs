@@ -84,10 +84,58 @@ function indexLink(concept) {
   return `<li data-concept-id="${escape(id)}"><a href="#${escape(id)}">${tag}${bilingual(de.term, en.term)}${translation}</a></li>`;
 }
 
+const decisions = {
+  agreed: ['Vereinbart', 'Agreed', 'ok'],
+  proposal: ['Vorschlag', 'Proposal', 'warn'],
+  distinct: ['Getrennt halten', 'Keep distinct', 'plan']
+};
+
+function renderFinding(row, concept) {
+  const [de, en, tone] = decisions[row.status];
+  const evidence = row.sources.map(source => {
+    const file = source.path.split('/').map(encodeURIComponent).join('/');
+    const href = `https://github.com/OpenResilienceInitiative/${source.repository}/blob/${source.revision}/${file}#L${source.line}`;
+    return `<a href="${escape(href)}"><code>${escape(source.symbol)}</code><small>${escape(source.repository.slice(6))} · L${source.line} ↗</small></a>`;
+  }).join('');
+  return `<article id="naming-${row.id}" class="naming-row" data-decision="${row.status}">
+    <div class="naming-code">${evidence}</div>
+    <div class="naming-target"><span class="status ${tone}">${bilingual(de,en)}</span>
+      <strong>${localized(row.target)}</strong><span class="sub2">${counterpart(row.target.de,row.target.en)}</span>
+    </div>
+    <div class="naming-note"><p>${localized(row.note)}</p>
+      <a href="#${concept.id}">${bilingual(concept.de.term,concept.en.term)} →</a>
+    </div>
+  </article>`;
+}
+
+function renderNamingReview({rows,reviewedAt}, concepts) {
+  const choices = Object.entries(decisions).map(([id,[de,en]]) => {
+    const count = rows.filter(row => row.status === id).length;
+    return `<option value="${id}" data-label-de="${de} (${count})" data-label-en="${en} (${count})">${de} (${count})</option>`;
+  }).join('');
+  return `<details id="naming-review" class="glossary-tools">
+  <summary>${bilingual('Code-Abgleich','Terminology review')} <span class="tag">${rows.length} ${bilingual('Befunde','findings')}</span></summary>
+  <div class="naming-panel">
+    <p class="sub2">${bilingual('Geprüfte Auswahl aus dev','Reviewed sample from dev')} · ${escape(reviewedAt)} · ${bilingual('Nur lesbar. Vereinbart ist die Fachsprache. Änderungen an Schnittstellen werden separat entschieden.', 'Read-only. Agreement applies to business wording. API changes require a separate decision.')}</p>
+    <div class="glossary-controls">
+      <div><label for="naming-search">${bilingual('Begriff oder Code','Term or code')}</label><input id="naming-search" type="search" placeholder="Tenant, Mailberatung, consentText …"></div>
+      <div><label for="naming-status">${bilingual('Entscheidung','Decision')}</label><select id="naming-status"><option value="" data-label-de="Alle Befunde" data-label-en="All findings">Alle Befunde</option>${choices}</select></div>
+      <button id="naming-reset" type="button">${bilingual('Zurücksetzen','Reset')}</button>
+    </div>
+    <div class="naming-heading" aria-hidden="true"><span>${bilingual('Im Code · Quelle','In code · source')}</span><span>${bilingual('Zielbegriff','Target term')}</span><span>${bilingual('Einordnung und nächster Schritt','Meaning and next step')}</span></div>
+    <div>${rows.map(row => renderFinding(row,concepts.get(row.concept))).join('\n')}</div>
+    <p id="naming-count" role="status" class="sub2"></p>
+  </div>
+</details>`;
+}
+
 export function renderGlossary(data, options = {}) {
   validateGlossary(data);
   const conceptById = new Map(data.concepts.map(concept => [concept.id, concept]));
   const categoryById = new Map(data.categories.map(category => [category.id, category]));
+  const reviewLinks = concept => data.namingReview.rows
+    .filter(row => row.concept === concept.id)
+    .map(row => `<a class="chip" href="#naming-${row.id}">${bilingual(...decisions[row.status])} · ${localized(row.target)} ↗</a>`).join('');
   const articles = data.concepts.map(concept => `<article class="glossary-concept card" id="${escape(concept.id)}" tabindex="-1" aria-labelledby="heading-${escape(concept.id)}">
 <div class="glossary-badges"><span class="tag">${localized(categoryById.get(concept.category))}</span>${badge(concept.editorialState)}</div>
 <h2 id="heading-${escape(concept.id)}">${localized({de: concept.de.term, en: concept.en.term})}</h2>
@@ -99,10 +147,15 @@ ${concept.editorialNote ? `<p class="note">${localized(concept.editorialNote)}</
 ${concept.aliases.de.length || concept.aliases.en.length ? `<div class="glossary-aliases"><strong>${bilingual('Auch auffindbar unter', 'Also found under')}</strong><p>${bilingual(concept.aliases.de.join(' · ') || '—', concept.aliases.en.join(' · ') || '—')}</p></div>` : ''}
 ${concept.deprecatedTerms.length ? `<details class="glossary-evidence"><summary>${bilingual('Frühere Begriffe und Kompatibilität', 'Previous terms and compatibility')}</summary><p>${bilingual('Für neue Texte den bevorzugten Fachbegriff verwenden. Technische Kennungen und gültige technische Kontexte sind getrennt zu prüfen.', 'Use the preferred domain term in new copy. Technical identifiers and valid technical contexts require separate assessment.')}</p><ul>${concept.deprecatedTerms.map(term => `<li><code>${escape(term.term)}</code> (${escape(term.language.toUpperCase())})<p class="sub2">${localized(term.reason)}</p><p class="sub2">${localized(term.compatibilityScope)}</p></li>`).join('')}</ul></details>` : ''}
 ${concept.related.length ? `<nav class="glossary-related" aria-label="Verwandte Begriffe / Related concepts"><strong>${bilingual('Verwandte Begriffe', 'Related concepts')}</strong><div class="chips">${concept.related.map(id => `<a class="chip" href="#${escape(id)}">${bilingual(conceptById.get(id).de.term, conceptById.get(id).en.term)}</a>`).join('')}</div></nav>` : ''}
+${data.namingReview.rows.some(row => row.concept === concept.id) ? `<div class="glossary-related"><strong>${bilingual('Code-Abgleich','Terminology review')}</strong><div class="chips">${reviewLinks(concept)}</div></div>` : ''}
 ${renderSources(concept, options.sourceBindings || [])}
 ${renderTechnical(concept, options.graphMappings || [])}
 </article>`).join('\n');
-  const clientData = {reconciliation: data.reconciliation.map(({inputTerm, conceptIds}) => ({inputTerm, conceptIds})), categories: data.categories, concepts: data.concepts.map(({id, category, de, en, aliases, deprecatedTerms, codeMappings}) => ({id, category, de, en, aliases, deprecatedTerms, symbols: codeMappings.map(mapping => mapping.symbol)}))};
+  const clientData = {
+    namingReview: {rows: data.namingReview.rows.map(({concept, target, sources}) => ({
+      concept, target, sources: sources.map(({symbol}) => ({symbol}))
+    }))},
+    reconciliation: data.reconciliation.map(({inputTerm, conceptIds}) => ({inputTerm, conceptIds})), categories: data.categories, concepts: data.concepts.map(({id, category, de, en, aliases, deprecatedTerms, codeMappings}) => ({id, category, de, en, aliases, deprecatedTerms, symbols: codeMappings.map(mapping => mapping.symbol)}))};
   const encodedData = JSON.stringify(clientData).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
   return `<!doctype html>
 <html lang="de" data-lang="de" data-page="glossary" data-title-de="Fachliches Glossar — ORISO Understand" data-title-en="Domain glossary — ORISO Understand">
@@ -114,7 +167,9 @@ ${renderTechnical(concept, options.graphMappings || [])}
 <body class="glossary-page"><a class="skip-link" href="#glossary-detail">${bilingual('Zum ausgewählten Begriff', 'Skip to selected concept')}</a>
 <div class="appbar"><div class="appbar-in"><span class="brandname"><a href="/">ORISO Understand</a></span><span class="sub">${bilingual('Fachliches Glossar', 'Domain glossary')}</span><span class="sp"></span><span class="langswitch" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button></span></div></div>
 <header class="band"><div class="band-in"><div class="headcard"><div class="eyebrow">${bilingual('Gemeinsame Fachsprache · Domain Driven Design', 'Shared domain language · Domain Driven Design')}</div><h1>${bilingual('Ein Begriff. Ein gemeinsames Verständnis.', 'One term. A shared understanding.')}</h1><p class="lead">${bilingual('Was Träger, Beratungsstelle oder Plattformvertrag bedeuten — mit Beispielen, fachlichen Regeln und den bestehenden Namen im Code.', 'What provider, counselling centre or Platform Services Agreement mean — with examples, business rules and existing names in code.')}</p><div class="chips"><span class="chip">${data.concepts.length} ${bilingual('Begriffe', 'concepts')}</span><span class="chip">DE / EN</span><span class="chip">${bilingual('Zuletzt ergänzt', 'Last updated')}: ${escape(data.reviewedAt)}</span></div><p class="sub2">${bilingual('Quellenbasierte Sprache und redaktionelle Vorschläge. Entwürfe und historische Projektangaben sind gekennzeichnet; sie bestätigen keinen Liefer- oder Betriebsstand.', 'Source-backed vocabulary and editorial proposals. Drafts and historical project statements are marked; they do not confirm delivery or runtime state.')}</p></div></div></header>
-<main class="wrap glossary-wrap"><section class="glossary-tools" aria-labelledby="find-concept"><h2 id="find-concept">${bilingual('Begriff finden', 'Find a concept')}</h2><div class="glossary-controls"><div><label for="glossary-query">${bilingual('Suchbegriff', 'Search term')}</label><input id="glossary-query" type="search" autocomplete="off" data-placeholder-de="Träger, agency, AVV …" data-placeholder-en="Provider, agency, DPA …" placeholder="Träger, agency, AVV …" aria-describedby="search-help"></div><div><label for="glossary-category">${bilingual('Bereich', 'Category')}</label><select id="glossary-category"><option value="" data-label-de="Alle Bereiche" data-label-en="All categories">Alle Bereiche</option>${data.categories.map(category => `<option value="${escape(category.id)}" data-label-de="${escape(category.de)}" data-label-en="${escape(category.en)}">${escape(category.de)}</option>`).join('')}</select></div><button type="button" id="glossary-reset">${bilingual('Zurücksetzen', 'Reset')}</button></div><p id="search-help" class="sub2">${bilingual('Suche auf Deutsch oder Englisch, auch nach Kürzeln und Code-Namen. Beim Sprachwechsel bleibt der Eintrag geöffnet.', 'Search in either language, including abbreviations and code names. Switching languages keeps this entry open.')}</p></section>
+<main class="wrap glossary-wrap">
+${renderNamingReview(data.namingReview, conceptById)}
+<section class="glossary-tools" aria-labelledby="find-concept"><h2 id="find-concept">${bilingual('Begriff finden', 'Find a concept')}</h2><div class="glossary-controls"><div><label for="glossary-query">${bilingual('Suchbegriff', 'Search term')}</label><input id="glossary-query" type="search" autocomplete="off" data-placeholder-de="Träger, agency, AVV …" data-placeholder-en="Provider, agency, DPA …" placeholder="Träger, agency, AVV …" aria-describedby="search-help"></div><div><label for="glossary-category">${bilingual('Bereich', 'Category')}</label><select id="glossary-category"><option value="" data-label-de="Alle Bereiche" data-label-en="All categories">Alle Bereiche</option>${data.categories.map(category => `<option value="${escape(category.id)}" data-label-de="${escape(category.de)}" data-label-en="${escape(category.en)}">${escape(category.de)}</option>`).join('')}</select></div><button type="button" id="glossary-reset">${bilingual('Zurücksetzen', 'Reset')}</button></div><p id="search-help" class="sub2">${bilingual('Suche auf Deutsch oder Englisch, auch nach Kürzeln und Code-Namen. Beim Sprachwechsel bleibt der Eintrag geöffnet.', 'Search in either language, including abbreviations and code names. Switching languages keeps this entry open.')}</p></section>
 <div class="glossary-layout"><nav class="glossary-index" aria-label="Begriffe / Concepts"><p class="glossary-count" id="glossary-count" role="status" aria-live="polite">${data.concepts.length} ${bilingual('Begriffe', 'concepts')}</p><ul id="glossary-results">${data.concepts.map(indexLink).join('\n')}</ul><p id="glossary-empty" class="note" hidden>${bilingual('Keine Begriffe gefunden. Suche verkürzen oder den Bereich zurücksetzen.', 'No concepts found. Shorten the search or reset the category.')}</p></nav><section id="glossary-detail" aria-label="Begriffsdefinition / Concept definition">${articles}</section></div></main>
 <footer><a href="/">${bilingual('Zur Übersicht', 'Back to overview')}</a> · <a data-docs-link href="https://docs.oriso.org/de/">${bilingual('Entwicklerdokumentation', 'Developer documentation')}</a></footer>
 <script type="application/json" id="glossary-data">${encodedData}</script>

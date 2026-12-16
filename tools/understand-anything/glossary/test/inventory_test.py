@@ -94,3 +94,16 @@ class InventoryTest(unittest.TestCase):
         self.assertNotIn('private', result)
         inventory.write_text(json.dumps({'mode': 'released-inputs', 'skipped': ['omitted']}))
         self.assertNotEqual(subprocess.run(command, capture_output=True).returncode, 0)
+
+    def test_release_checks_pinned_naming_lines_without_saving_source_text(self):
+        self.scan({'model.java': 'class DemoEntity {} // internal detail'})
+        catalog = self.root / 'catalog.json'
+        sources = [{'repository': self.repo.name, 'path': 'model.java',
+                    'line': 1, 'symbol': symbol} for symbol in ['DemoEntity', 'FormerName']]
+        catalog.write_text(json.dumps({'concepts': [], 'namingReview': {'rows': [
+            {'id': 'demo', 'sources': sources}]}}))
+        result = json.loads(subprocess.check_output([sys.executable, str(CLI),
+            '--repositories', str(self.root), '--pins', str(self.root / 'pins.json'),
+            '--catalog', str(catalog)]))
+        self.assertEqual(result['evidenceChecks'], {'checked': 2, 'changed': ['demo']})
+        self.assertNotIn('internal detail', json.dumps(result))
