@@ -120,7 +120,8 @@ def search_graph(graph, scope, sources, phrase, terms, limit):
     return result, len(ranked)
 
 
-def query_context(root, manifest, sources, scopes, query, limit, verification, checkout):
+def query_context(root, manifest, sources, scopes, query, limit, verification, checkout, *,
+                  graph_loader=load_graph):
     phrase = query.strip().casefold()
     terms = set(re.findall(r"[^\W_]+", phrase))
     require(terms and len(query) <= 256, "query must contain search terms and be at most 256 characters")
@@ -128,7 +129,7 @@ def query_context(root, manifest, sources, scopes, query, limit, verification, c
     total = 0
     coverage = None
     for scope in scopes:
-        graph = load_graph(root, manifest, scope, sources)
+        graph = graph_loader(root, manifest, scope, sources)
         hits, count = search_graph(graph, scope, sources, phrase, terms, limit)
         if scope == PLATFORM:
             reported = graph.get("metadata", {}).get("capabilityCoverage", {})
