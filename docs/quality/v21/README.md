@@ -45,3 +45,5 @@ The TypeScript scan counts direct it/test syntax and common variants in src test
 ### How to resume
 
 Check the revision first. Compare the current implementation and existing PRs before opening work. Update the checkboxes on the linked issues. Keep this snapshot immutable and attach new measurements separately. The review queue contains static leads and can include false positives. A link to a passing run only closes the role, configuration and behavior it actually exercised.
+
+[Daytime verification and major-change checklist](verification.md)
