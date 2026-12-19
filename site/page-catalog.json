@@ -1805,13 +1805,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-042-appointment-data-retention-and-field-encryption.md",
-          "sourceHash": "f42fa7f79d3cf89cc8c95cc1f445bb0cf01d83903c4db42fc95ca4a793f87222",
-          "reviewedAt": "2026-12-07"
+          "sourceHash": "c30922f7454dc578e3d548ea8450cfa487fbd43820deacb44ed7216caa6684bb",
+          "reviewedAt": "2026-12-15"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-042-appointment-data-retention-and-field-encryption.md",
-          "sourceHash": "f42fa7f79d3cf89cc8c95cc1f445bb0cf01d83903c4db42fc95ca4a793f87222",
-          "reviewedAt": "2026-12-07"
+          "sourceHash": "c30922f7454dc578e3d548ea8450cfa487fbd43820deacb44ed7216caa6684bb",
+          "reviewedAt": "2026-12-15"
         }
       }
     },
