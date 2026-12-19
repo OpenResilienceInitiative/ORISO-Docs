@@ -1,11 +1,23 @@
 # ADR-049: Eine Archiv-Pipeline, einstellbare Löschregeln und ein einheitliches Protokollmuster
 
 - **Status:** Angenommen durch den Product Owner. Entscheidungen D1–D4 am 2026-12-11 ([Runde 1](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2926#issuecomment-7620835592)); Entscheidungen D5–D8 am selben Tag ([Runde 2](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2926#issuecomment-7621869972)), übermittelt durch die koordinierende Sitzung. Am 2026-12-12 vom Product Owner entschieden: die fünf [offenen Punkte](https://github.com/OpenResilienceInitiative/ORISO-Docs/pull/329#issuecomment-7627619019) (Löschung wegen Inaktivität oder Aufbewahrungsfrist, Konten mit Chats verschiedener Art, vor der Umstellung beantragte Löschungen, Einsicht der Admins in den Einstellungsverlauf, Obergrenze beim Live Chat). Sie stehen jetzt in D1, D2, D4, D7 und im Archivprinzip. Die Werte der Voreinstellungen (D7) sind Vorschläge und warten auf die rechtliche Prüfung.
-- **Datum:** 2026-12-11
+- **Datum:** 2026-12-11 (Entscheidungen D1–D8); ergänzt am 2026-12-12 (die fünf Folgepunkte)
 - **Entscheidungsverantwortlich:** Frank Gerhardt (Product Owner)
 - **Ändert:** [ADR-044](ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md) Entscheidungen 2 und 3 (die festen 48 Stunden werden zum Live-Chat-Wert aus D7, Voreinstellung 48 h; der Dialog für Gäste zeigt den eingestellten Wert). ADR-044 Entscheidung 8 bleibt bestehen.
 - **Bezug:** [ADR-044](ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md) (Live-Chat 48 h), [ADR-016](ADR-016-team-besprechung-side-room-hard-close-at-accept.md) (Archiv der Teambesprechung), [ADR-029 §4](ADR-029-direct-links-knock-first-admission-and-temporary-accounts.md) (Lebensdauer temporärer Konten), [ADR-042](ADR-042-appointment-data-retention-and-field-encryption.md) (Aufbewahrung von Terminen), DSFA §6.18
 - **Issues und PRs:** [ORISO-Frontend#2974](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2974) (Sicherheitsfenster, Kundenanforderung vom 10. Dez.), [ORISO-Admin#1368](https://github.com/OpenResilienceInitiative/ORISO-Admin/issues/1368) (Protokoll-Tabs), [ORISO-Admin#1367](https://github.com/OpenResilienceInitiative/ORISO-Admin/issues/1367) (Änderungsverlauf), [ORISO-Frontend#2469](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2469) und [ORISO-Admin#1754](https://github.com/OpenResilienceInitiative/ORISO-Admin/issues/1754) (Anmeldung), Plan in [ORISO-Frontend#2926](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2926#issuecomment-7623290669)
+
+## Umsetzungsstand (19.12.2026)
+
+Diese ADR hält Entscheidungen fest. Nicht alle sind umgesetzt. Punkte mit **(geplant / noch nicht umgesetzt)** beschreiben das Ziel, nicht das heutige Verhalten.
+
+- In Prüfung, nicht gemergt: das Lesefenster und das Rückgängigmachen, wenn eine ratsuchende Person einen einzelnen Chat löscht ([ORISO-UserService#1936](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1936)); die gespeicherten Löscheinstellungen mit ihrem Änderungsprotokoll ([ORISO-UserService#1941](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1941)). Von den Werten je Chat-Art wirkt dort nur das Lesefenster der Mail Beratung.
+- Geplant / noch nicht umgesetzt:
+  - Schreibschutz in Matrix (Power Levels); heute kann die beratende Person im Raum noch senden;
+  - der Hinweis mit dem Enddatum für die beratende Person;
+  - ein Fenster für Konto- und Chat-Löschung; die Kontolöschung nutzt weiter das feste `deletion.readOnlyWindow.hours` (48 h);
+  - der einstellbare Live-Chat-Wert; der Live Chat wird weiter nach den festen 48 h aus ADR-044 gelöscht;
+  - das Lesefenster für Gesprächskreis und Interne Gruppenchats; noch kein Löschweg erreicht es.
 
 ## In einfachen Worten
 
@@ -23,7 +35,7 @@ Alle Löschregeln stehen in einer Karte „Löschen“ in den globalen Einstellu
 
 ## Entscheidung
 
-**D1 – Lesefenster, nachdem eine ratsuchende Person gelöscht hat.** Das Fenster ist von 1 Minute bis 30 Tage einstellbar. Es gilt gleich für das Löschen des Kontos und für das Löschen eines einzelnen Chats. Während des Fensters kann die beratende Person lesen, aber nicht schreiben, bearbeiten oder antworten. Sie erhält einen Hinweis mit dem Enddatum. Die ratsuchende Person sieht das wirksame Fenster vor und nach dem Bestätigen in einem Standarddialog (`M3Dialog`) („in 1 Minute“, „nach 14 Tagen“). Löscht eine ratsuchende Person ihr Konto, behält jedes Gespräch das Lesefenster seiner Chat-Art (D7); der Löschdialog nennt das längste dieser Fenster.
+**D1 – Lesefenster, nachdem eine ratsuchende Person gelöscht hat.** Das Fenster ist von 1 Minute bis 30 Tage einstellbar. Es gilt gleich für das Löschen des Kontos und für das Löschen eines einzelnen Chats **(geplant / noch nicht umgesetzt: die Kontolöschung nutzt weiter die festen 48 h)**. Während des Fensters kann die beratende Person lesen, aber nicht schreiben, bearbeiten oder antworten **(geplant / noch nicht umgesetzt: Durchsetzung in Matrix)**. Sie erhält einen Hinweis mit dem Enddatum **(geplant / noch nicht umgesetzt)**. Die ratsuchende Person sieht das wirksame Fenster vor und nach dem Bestätigen in einem Standarddialog (`M3Dialog`) („in 1 Minute“, „nach 14 Tagen“). Löscht eine ratsuchende Person ihr Konto, behält jedes Gespräch das Lesefenster seiner Chat-Art (D7); der Löschdialog nennt das längste dieser Fenster.
 
 **D2 – Wen eine Änderung betrifft.** Eine Änderung an einer Einstellung, die Beratende, Admins oder andere Mitarbeitende betrifft, gilt sofort für alle. Eine Änderung an einer Einstellung, die Ratsuchende betrifft, gilt nur für das, was nach dem Speichern beginnt (neue Konten, neue Gespräche, neue Löschungen). Was bereits läuft, behält seinen Wert. Jeder Wert zeigt „Gilt seit … · sofort für Beratende“ oder „Gilt seit … · für neue Ratsuchende“. Das Fälligkeitsdatum einer Löschung steht fest, sobald sie beantragt wird. Wer die Löschung vor der Umstellung beantragt hat, behält deshalb die zugesagten 48 Stunden.
 
@@ -50,7 +62,7 @@ Alle Löschregeln stehen in einer Karte „Löschen“ in den globalen Einstellu
 | Abmeldung nach Inaktivität: Ratsuchende / Beratende / Admins | 30 / 30 / 30 min | 15 / 15 / 15 min |
 | „Angemeldet bleiben“: Ratsuchende / Beratende / Admins | an, 30 Tage / an, 30 Tage / aus | an, 7 Tage / aus / aus |
 
-Der Wert beim Live Chat ist die zugesagte Obergrenze, nicht der Zeitpunkt, zu dem der Job löscht. Bei der Voreinstellung 48 h löscht die Bereinigung nach 47 Stunden (2.820 Minuten) und läuft stündlich (ADR-044 Entscheidung 2); spätestens nach 48 Stunden ist der Chat also gelöscht.
+**(Geplant / noch nicht umgesetzt: Der Live-Chat-Wert ist nicht einstellbar; es gelten die festen 48 h aus ADR-044.)** Der Wert beim Live Chat ist die zugesagte Obergrenze, nicht der Zeitpunkt, zu dem der Job löscht. Bei der Voreinstellung 48 h löscht die Bereinigung nach 47 Stunden (2.820 Minuten) und läuft stündlich (ADR-044 Entscheidung 2); spätestens nach 48 Stunden ist der Chat also gelöscht.
 
 Diese Werte sind Vorschläge. Die bzw. der Datenschutzbeauftragte und die Caritas prüfen sie, bevor eine Umgebung mit Daten echter Personen eine Voreinstellung nutzt.
 
@@ -71,7 +83,7 @@ Diese Werte sind Vorschläge. Die bzw. der Datenschutzbeauftragte und die Carita
 ## Folgen
 
 - Die Daten der ratsuchenden Person bleiben länger als heute (standardmäßig 14 Tage statt 48 Stunden). DSFA §6.18 und der Löschdialog ändern sich mit der Umsetzung.
-- Der Schreibschutz während des Fensters wird in Matrix durchgesetzt (Power Levels), nicht nur in der Oberfläche.
+- Der Schreibschutz während des Fensters wird in Matrix durchgesetzt (Power Levels), nicht nur in der Oberfläche **(geplant / noch nicht umgesetzt)**.
 - Das Löschen eines einzelnen Chats wird für die ratsuchende Person während des Fensters umkehrbar.
 - Werte wandern aus Umgebungsvariablen in gespeicherte Einstellungen mit Verlauf; die Dienste lesen sie zur Laufzeit.
 - Der Widerruf von „Angemeldet bleiben“ braucht Keycloak, um Sitzungen je Gruppe zu beenden, und die Realm-Grenzen müssen den höchsten eingestellten Wert erlauben.

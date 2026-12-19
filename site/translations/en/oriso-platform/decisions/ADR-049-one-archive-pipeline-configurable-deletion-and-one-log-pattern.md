@@ -1,11 +1,23 @@
 # ADR-049: One archive pipeline, configurable deletion settings and one log pattern
 
 - **Status:** Accepted by the product owner. Decisions D1–D4 on 2026-12-11 ([round 1](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2926#issuecomment-7620835592)); decisions D5–D8 the same day ([round 2](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2926#issuecomment-7621869972)), relayed by the coordinating session. Decided 2026-12-12 by the product owner: the five [follow-up points](https://github.com/OpenResilienceInitiative/ORISO-Docs/pull/329#issuecomment-7627619019) (inactivity and retention deletions, accounts with several chat types, deletions requested before the rollout, admin access to the settings history, the Live Chat upper limit), now written into D1, D2, D4, D7 and the archive principle. The preset values (D7) are proposals awaiting legal review.
-- **Date:** 2026-12-11
+- **Date:** 2026-12-11 (decisions D1–D8); amended 2026-12-12 (the five follow-up points)
 - **Decision owner:** Frank Gerhardt (product owner)
 - **Amends:** [ADR-044](ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md) decisions 2 and 3 (the fixed 48 hours become the Live Chat value of D7, preset 48 h; the guest dialog shows the configured value). ADR-044 decision 8 stands.
 - **Related:** [ADR-044](ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md) (live chat 48 h), [ADR-016](ADR-016-team-besprechung-side-room-hard-close-at-accept.md) (team discussion archive), [ADR-029 §4](ADR-029-direct-links-knock-first-admission-and-temporary-accounts.md) (lifetimes of temporary accounts), [ADR-042](ADR-042-appointment-data-retention-and-field-encryption.md) (appointment retention), DSFA §6.18
 - **Issues and PRs:** [ORISO-Frontend#2974](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2974) (safety window, customer requirement of 10 Dec), [ORISO-Admin#1368](https://github.com/OpenResilienceInitiative/ORISO-Admin/issues/1368) (log tabs), [ORISO-Admin#1367](https://github.com/OpenResilienceInitiative/ORISO-Admin/issues/1367) (change history), [ORISO-Frontend#2469](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2469) and [ORISO-Admin#1754](https://github.com/OpenResilienceInitiative/ORISO-Admin/issues/1754) (sign-in), plan in [ORISO-Frontend#2926](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2926#issuecomment-7623290669)
+
+## Implementation status (19 Dec 2026)
+
+This ADR records decisions. Not all of them are built. Items marked **(planned, not built yet)** below describe the target, not today's behaviour.
+
+- In review, not merged: the read window and the undo when an advice seeker deletes a single chat ([ORISO-UserService#1936](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1936)); the stored deletion settings with their change log ([ORISO-UserService#1941](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1941)). Of the per-chat-type values, only the Mail Beratung read window is in effect there.
+- Planned, not built yet:
+  - read-only enforced in Matrix (power levels); today the counsellor can still send in the room;
+  - the counsellor's notice with the end date;
+  - one window for account and single-chat deletion; account deletion still uses the fixed `deletion.readOnlyWindow.hours` (48 h);
+  - the configurable Live Chat value; the Live Chat deletion is still the fixed 48 h of ADR-044;
+  - the read window for Gesprächskreis and Interne Gruppenchats; no deletion path reaches it yet.
 
 ## In plain words
 
@@ -23,7 +35,7 @@ All deletion rules sit in one card "Löschen" in the global settings, grouped in
 
 ## Decision
 
-**D1 – Read window after an advice seeker deletes.** The window is configurable from 1 minute to 30 days. It applies the same way to deleting the account and to deleting a single chat. During the window the counsellor reads but cannot write, edit or reply. The counsellor gets a notice with the end date. The advice seeker sees the effective window in a standard dialog (`M3Dialog`) before and after confirming ("in 1 Minute", "nach 14 Tagen"). When an advice seeker deletes their account, each conversation keeps the read window of its own chat type (D7); the deletion dialog names the longest of these windows.
+**D1 – Read window after an advice seeker deletes.** The window is configurable from 1 minute to 30 days. It applies the same way to deleting the account and to deleting a single chat **(planned, not built yet: account deletion still uses the fixed 48 h)**. During the window the counsellor reads but cannot write, edit or reply **(planned, not built yet: enforcement in Matrix)**. The counsellor gets a notice with the end date **(planned, not built yet)**. The advice seeker sees the effective window in a standard dialog (`M3Dialog`) before and after confirming ("in 1 Minute", "nach 14 Tagen"). When an advice seeker deletes their account, each conversation keeps the read window of its own chat type (D7); the deletion dialog names the longest of these windows.
 
 **D2 – Whom a change affects.** A change to a setting that affects counsellors, admins or other staff applies at once to everyone. A change to a setting that affects advice seekers applies only to what starts after saving (new accounts, new conversations, new deletions). Whatever is already running keeps its value. Each value shows "Gilt seit … · sofort für Beratende" or "Gilt seit … · für neue Ratsuchende". A deletion's due date is fixed when the deletion is requested. Advice seekers who requested deletion before the rollout therefore keep the 48 hours they were told.
 
@@ -50,7 +62,7 @@ All deletion rules sit in one card "Löschen" in the global settings, grouped in
 | Sign-out after inactivity: advice seekers / counsellors / admins | 30 / 30 / 30 min | 15 / 15 / 15 min |
 | "Angemeldet bleiben": advice seekers / counsellors / admins | on, 30 days / on, 30 days / off | on, 7 days / off / off |
 
-The Live Chat value is the promised upper limit, not the moment the job deletes. With the 48 h preset the clean-up deletes after 47 hours (2,820 minutes) and runs every hour (ADR-044 decision 2), so the chat is gone within 48 hours.
+**(Planned, not built yet: the Live Chat value is not configurable; the fixed 48 h of ADR-044 apply.)** The Live Chat value is the promised upper limit, not the moment the job deletes. With the 48 h preset the clean-up deletes after 47 hours (2,820 minutes) and runs every hour (ADR-044 decision 2), so the chat is gone within 48 hours.
 
 These values are proposals. The data-protection officer and Caritas review them before an environment with real people's data uses a preset.
 
@@ -71,7 +83,7 @@ These values are proposals. The data-protection officer and Caritas review them 
 ## Consequences
 
 - The advice seeker's data stays longer than today (14 days by default instead of 48 hours). DSFA §6.18 and the delete dialog change with the implementation.
-- Read-only during the window is enforced in Matrix (power levels), not only in the UI.
+- Read-only during the window is enforced in Matrix (power levels), not only in the UI **(planned, not built yet)**.
 - Deleting a single chat becomes reversible for the advice seeker during the window.
 - Values move from environment variables into stored settings with history; the services read them at run time.
 - Revoking "Angemeldet bleiben" needs Keycloak to end sessions per group, and the realm limits must allow the highest configured value.
