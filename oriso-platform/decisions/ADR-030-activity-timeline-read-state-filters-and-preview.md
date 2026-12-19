@@ -1,8 +1,8 @@
 # ADR-030: Activity Timeline — bulk read state, data-driven family filters, working detail preview
 
-- **Status:** Accepted by Frank (product) on 2026-12-04, together with the addendum below (decisions 1–3 and D1–D7). History: draft from ORISO-Frontend #1200 (analysis job), 2026-09-05; numbered ADR-030 and decision 2 updated to the product decision of 2026-10-21 (ORISO-Frontend #1824) on 2026-10-28; the call-joining sentence of decision 2 superseded by D4 on 2026-12-04.
+- **Status:** Accepted by Frank (product): addendum decisions D1–D7 on 2026-12-04, decisions 1–3 confirmed on 2026-12-19. History: draft from ORISO-Frontend #1200 (analysis job), 2026-09-05; numbered ADR-030 and decision 2 updated to the product decision of 2026-10-21 (ORISO-Frontend #1824) on 2026-10-28; the call-joining sentence of decision 2 superseded by D4 on 2026-12-04.
 - **Numbering:** first drafted as "ADR-019" (ORISO-Docs PR #108); ADR-019 is the media-scanning decision, so this record is ADR-030.
-- **Date:** 2026-09-05 (updated 2026-10-28; accepted 2026-12-04)
+- **Date:** 2026-09-05 (updated 2026-10-28; D1–D7 accepted 2026-12-04; decisions 1–3 confirmed 2026-12-19)
 - **Deciders:** Frank (product) + AI (engineering)
 - **Related:** `ORISO-Frontend/CONTEXT.md` (Activity Timeline glossary), `oriso-platform/dsfa-analysis/dsfa-deepdive-notification-center.md` (DSFA deep-dive 3, 2026-08-14: `event_notification` schema, `PATCH read-all`, preview mode fixed to NONE, `read_date` as activity profile), ADR-012 (Future Timeline / Activity Timeline sequencing), ADR-018 (one Activity Timeline entry per Erstantwort; exception to the system-notification filter), ADR-004/ADR-005 (Matrix + Megolm), the referenced-but-unpublished ADR-AT-01 "Storage & E2EE Boundary" (OrisoPlan WP-06), ORISO-Frontend issues #1200, #847, #845, #929, #1824 (implementation PR ORISO-Frontend#1851)
 - **Trigger:** The MVP showstopper report (2026-08, "Timeline view") asked three functionality questions — what the double-check button does, what status the chat embedded in the detail pane represents, and where the extended filter-button bar is — and required answers "according to the ADRs". No ADR covered them: ADR-AT-01/02/03 are cited by `CONTEXT.md` and ADR-012 but exist only in OrisoPlan, not in this repository. This ADR records the decisions the code already embodies so the questions have a citable home.
@@ -43,7 +43,7 @@ Verified on `OpenResilienceInitiative/ORISO-Frontend@dev` (2026-09-05):
 
 ## Addendum 2026-12-09 — event inventory, one card per call, detail pane, new events, render stability
 
-- **Status:** Accepted by Frank (product) on 2026-12-04 (decisions D1–D7, grilling session); recorded 2026-12-09. Decisions 1–3 above stay in force and are accepted with this addendum; only the call-joining sentence of decision 2 is replaced by D4.
+- **Status:** Accepted by Frank (product) on 2026-12-04 (decisions D1–D7, grilling session); recorded 2026-12-09. Decisions 1–3 above stay in force (confirmed by Frank on 2026-12-19); only the call-joining sentence of decision 2 is replaced by D4.
 - **Evidence:** audit on `ORISO-Frontend@dev` 075cfbb94 and `ORISO-UserService@dev` d4bb35fdc, measured on the shared Dev environment as a counsellor (desktop 1440 and phone 390). Inventory: 49 event types in the descriptor registry (`src/components/notificationsCenter/eventDescriptors/registry.ts`), produced by UserService `EventNotificationService` and the call services (`MatrixCallLifecycleService`, `MatrixCallObservationService`).
 
 ### Findings that triggered this addendum

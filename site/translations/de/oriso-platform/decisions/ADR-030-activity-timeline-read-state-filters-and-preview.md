@@ -1,8 +1,8 @@
 # ADR-030: Aktivitätszeitstrahl — alles auf einmal als gelesen markieren, datengetriebene Familienfilter, funktionierende Detailvorschau
 
-- **Status:** Angenommen von Frank (Produkt) am 2026-12-04, zusammen mit dem Nachtrag unten (Entscheidungen 1–3 und D1–D7). Verlauf: Entwurf aus ORISO-Frontend #1200 (Analyseauftrag), 2026-09-05; am 2026-10-28 als ADR-030 nummeriert und Entscheidung 2 an die Produktentscheidung vom 2026-10-21 (ORISO-Frontend #1824) angepasst; der Satz zum Anrufbeitritt in Entscheidung 2 am 2026-12-04 durch D4 ersetzt.
+- **Status:** Angenommen von Frank (Produkt): die Nachtragsentscheidungen D1–D7 am 2026-12-04, die Entscheidungen 1–3 bestätigt am 2026-12-19. Verlauf: Entwurf aus ORISO-Frontend #1200 (Analyseauftrag), 2026-09-05; am 2026-10-28 als ADR-030 nummeriert und Entscheidung 2 an die Produktentscheidung vom 2026-10-21 (ORISO-Frontend #1824) angepasst; der Satz zum Anrufbeitritt in Entscheidung 2 am 2026-12-04 durch D4 ersetzt.
 - **Nummerierung:** zuerst als „ADR-019“ entworfen (ORISO-Docs PR #108); ADR-019 ist die Entscheidung zum Medienscan, daher ist dieser ADR jetzt ADR-030.
-- **Datum:** 2026-09-05 (aktualisiert 2026-10-28; angenommen 2026-12-04)
+- **Datum:** 2026-09-05 (aktualisiert 2026-10-28; D1–D7 angenommen 2026-12-04; Entscheidungen 1–3 bestätigt 2026-12-19)
 - **Entscheider:** Frank (Produkt) + KI (Engineering)
 - **Bezug:** `ORISO-Frontend/CONTEXT.md` (Glossar zum Aktivitätszeitstrahl), `oriso-platform/dsfa-analysis/dsfa-deepdive-notification-center.md` (DSFA-Vertiefung 3, 2026-08-14: Schema `event_notification`, `PATCH read-all`, Vorschaumodus fest auf NONE, `read_date` als Aktivitätsprofil), ADR-012 (Reihenfolge von Future Timeline / Aktivitätszeitstrahl), ADR-018 (ein Eintrag im Aktivitätszeitstrahl pro Erstantwort; Ausnahme vom Filter für Systembenachrichtigungen), ADR-004/ADR-005 (Matrix + Megolm), die referenzierte, aber unveröffentlichte ADR-AT-01 „Storage & E2EE Boundary“ (OrisoPlan WP-06), ORISO-Frontend-Issues #1200, #847, #845, #929, #1824 (Implementierungs-PR ORISO-Frontend#1851)
 - **Auslöser:** Der MVP-Showstopper-Bericht (2026-08, „Timeline view“) stellte drei Funktionsfragen — was die Doppelhaken-Schaltfläche tut, welchen Status der im Detailbereich eingebettete Chat darstellt und wo die erweiterte Leiste mit Filterschaltflächen ist — und verlangte Antworten „gemäß den ADRs“. Keine ADR deckte sie ab: ADR-AT-01/02/03 werden von `CONTEXT.md` und ADR-012 zitiert, existieren aber nur in OrisoPlan, nicht in diesem Repository. Diese ADR hält die Entscheidungen fest, die der Code bereits umsetzt, damit die Fragen einen zitierbaren Ort haben.
@@ -43,7 +43,7 @@ Verifiziert auf `OpenResilienceInitiative/ORISO-Frontend@dev` (2026-09-05):
 
 ## Nachtrag 2026-12-09 — Ereignisinventar, eine Karte pro Anruf, Detailbereich, neue Ereignisse, Renderstabilität
 
-- **Status:** Angenommen von Frank (Produkt) am 2026-12-04 (Entscheidungen D1–D7, Grilling-Sitzung); festgehalten am 2026-12-09. Die Entscheidungen 1–3 oben bleiben in Kraft und sind mit diesem Nachtrag angenommen; nur der Satz zum Anrufbeitritt in Entscheidung 2 wird durch D4 ersetzt.
+- **Status:** Angenommen von Frank (Produkt) am 2026-12-04 (Entscheidungen D1–D7, Grilling-Sitzung); festgehalten am 2026-12-09. Die Entscheidungen 1–3 oben bleiben in Kraft (von Frank am 2026-12-19 bestätigt); nur der Satz zum Anrufbeitritt in Entscheidung 2 wird durch D4 ersetzt.
 - **Belege:** Audit auf `ORISO-Frontend@dev` 075cfbb94 und `ORISO-UserService@dev` d4bb35fdc, gemessen in der gemeinsamen Dev-Umgebung als beratende Person (Desktop 1440 und Telefon 390). Inventar: 49 Ereignistypen in der Deskriptor-Registry (`src/components/notificationsCenter/eventDescriptors/registry.ts`), erzeugt von UserService `EventNotificationService` und den Anrufdiensten (`MatrixCallLifecycleService`, `MatrixCallObservationService`).
 
 ### Befunde, die diesen Nachtrag ausgelöst haben

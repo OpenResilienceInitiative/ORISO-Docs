@@ -41,8 +41,8 @@ not its `_artifacts/` subfolder). The series was re-synchronised on 2026-08-17 f
 - `ADR-030-activity-timeline-read-state-filters-and-preview.md` — proposed 2026-09-05
   (ORISO-Frontend#1200), numbered and updated 2026-10-28: bulk read touches activity events only,
   data-driven family chips without an "Alle" chip, and a working Timeline preview that never
-  registers an active view (product decision 2026-10-21, ORISO-Frontend#1824). Accepted 2026-12-04
-  with the addendum of 2026-12-09: one card per call, chat in the detail pane, 1:1 appointment and
+  registers an active view (product decision 2026-10-21, ORISO-Frontend#1824). Confirmed 2026-12-19;
+  addendum of 2026-12-09 accepted 2026-12-04: one card per call, chat in the detail pane, 1:1 appointment and
   operational events, own icons, render stability (D1–D7, R).
 
 - [`ADR-031-production-telemetry-boundary-for-signoz.md`](ADR-031-production-telemetry-boundary-for-signoz.md)

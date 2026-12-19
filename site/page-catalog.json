@@ -1529,12 +1529,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-030-activity-timeline-read-state-filters-and-preview.md",
-          "sourceHash": "25f2d1a4cae2393d57ff92f00198156875635822baf011851459723109ee2964",
+          "sourceHash": "6b59572439350b86b3240a7b9c18e09309332fabe89c51f39ebd23444c1f8e2f",
           "reviewedAt": "2026-12-19"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-030-activity-timeline-read-state-filters-and-preview.md",
-          "sourceHash": "25f2d1a4cae2393d57ff92f00198156875635822baf011851459723109ee2964",
+          "sourceHash": "6b59572439350b86b3240a7b9c18e09309332fabe89c51f39ebd23444c1f8e2f",
           "reviewedAt": "2026-12-19"
         }
       }
@@ -1966,12 +1966,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/README.md",
-          "sourceHash": "8c578a324f2a4dcc22497a0fc5adb804bd591a22b6e7db437eb1a20b66801aa5",
+          "sourceHash": "d123313dbf8b2036acb6a0313caae708cf80a47093f4ecd5264cc5fdb21da286",
           "reviewedAt": "2026-12-19"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/README.md",
-          "sourceHash": "8c578a324f2a4dcc22497a0fc5adb804bd591a22b6e7db437eb1a20b66801aa5",
+          "sourceHash": "d123313dbf8b2036acb6a0313caae708cf80a47093f4ecd5264cc5fdb21da286",
           "reviewedAt": "2026-12-19"
         }
       }
