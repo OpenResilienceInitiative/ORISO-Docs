@@ -2,8 +2,73 @@ import unittest,pathlib,tempfile,json,subprocess,shutil,sys,datetime
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/'test'))
 from bundle_contract_test import fixture
 from bundle.contract import seal
-from consumer import install_sources
+from consumer import install_sources,clone_public
 class ConsumerTests(unittest.TestCase):
+ def test_capacity_checks_available_blocks_and_inodes_before_staging(self):
+  from consumer import check_capacity
+  from unittest.mock import patch
+  from types import SimpleNamespace
+  with tempfile.TemporaryDirectory() as name:
+   parent=pathlib.Path(name)/'generations'
+   parent.mkdir()
+   old=parent/'previous'
+   old.mkdir()
+   (old/'asset').write_bytes(b'x'*10000)
+   (parent.parent/'current').symlink_to(old)
+   fs=SimpleNamespace(f_bavail=77*1024**2,f_frsize=1,f_files=100000,f_favail=99000)
+   with patch('consumer.os.statvfs',return_value=fs):
+    with self.assertRaisesRegex(RuntimeError,'77 MiB free'):
+     check_capacity(parent)
+    fs.f_bavail=8*1024**3
+    fs.f_favail=1
+    with self.assertRaisesRegex(RuntimeError,'inodes'):
+     check_capacity(parent)
+    fs.f_favail=99000
+    check_capacity(parent)
+    self.assertEqual((parent.parent/'current').resolve(),old.resolve())
+   # An active link outside the generations directory is not a source generation to measure.
+   outside=parent.parent/'elsewhere';outside.mkdir()
+   (parent.parent/'current').unlink();(parent.parent/'current').symlink_to(outside)
+   with self.assertRaisesRegex(ValueError,'must belong'):
+    check_capacity(parent)
+
+ def test_public_checkout_fetches_only_the_pinned_release_without_history_or_tags(self):
+  import os
+  from unittest.mock import patch
+  with tempfile.TemporaryDirectory() as name:
+   root=pathlib.Path(name)
+   repo=root/'ORISO-Frontend'
+   target=root/'installed'
+   subprocess.run(['git','init','-q',str(repo)],check=True)
+   def git(*args):
+    return subprocess.check_output(['git','-C',str(repo),'-c','user.name=Fixture','-c','user.email=fixture@example.invalid',*args],text=True).strip()
+   for version in ('previous','released','newer'):
+    (repo/'source.txt').write_text(version)
+    git('add','source.txt')
+    git('commit','-qm',version)
+    git('tag',version)
+   sha=git('rev-parse','released')
+   # Exercise real upload-pack and checkout without reaching the public network.
+   with patch.dict(os.environ,{'GIT_CONFIG_COUNT':'1',
+           'GIT_CONFIG_KEY_0':f'url.{root.as_uri()}/.insteadOf',
+           'GIT_CONFIG_VALUE_0':'https://github.com/OpenResilienceInitiative/'}):
+    clone_public(repo.name,sha,target)
+   self.assertEqual((target/'source.txt').read_text(),'released')
+   self.assertEqual(subprocess.check_output(['git','-C',str(target),'rev-list','--all'],text=True).splitlines(),[sha])
+   self.assertEqual(subprocess.check_output(['git','-C',str(target),'tag']),b'')
+
+ def test_failed_public_fetch_reports_space_without_raw_git_errors(self):
+  import os
+  from unittest.mock import patch
+  with tempfile.TemporaryDirectory() as name:
+   root=pathlib.Path(name)
+   with patch.dict(os.environ,{'GIT_CONFIG_COUNT':'1',
+           'GIT_CONFIG_KEY_0':f'url.{root.as_uri()}/PRIVATE_SENTINEL/.insteadOf',
+           'GIT_CONFIG_VALUE_0':'https://github.com/OpenResilienceInitiative/'}):
+    with self.assertRaisesRegex(RuntimeError,r'ORISO-Frontend.*fetch.*exit 128.*[0-9]+ MiB and [0-9]+ inodes free') as error:
+     clone_public('ORISO-Frontend','a'*40,root/'installed')
+   self.assertNotIn('PRIVATE_SENTINEL',str(error.exception))
+
  def test_actual_git_sources_install_only_matching_public_generation(self):
   with tempfile.TemporaryDirectory() as name:
    temp=pathlib.Path(name);repo=temp/'source';repo.mkdir();subprocess.run(['git','init','-q',str(repo)],check=True);(repo/'source.txt').write_text('synthetic source')
@@ -35,6 +100,12 @@ class ConsumerTests(unittest.TestCase):
    manifest_path=gen/'manifest.json';original=manifest_path.read_text();tampered=json.loads(original);tampered['release']['sha256']='b'*64;manifest_path.write_text(json.dumps(tampered))
    with self.assertRaisesRegex(Exception,'release'):install_sources(gen,temp/'tampered-install',refuse_clone)
    self.assertFalse((temp/'tampered-install').exists());manifest_path.write_text(original)
+   # Low capacity stops a release before any download or staging directory.
+   from unittest.mock import patch
+   from types import SimpleNamespace
+   with patch('consumer.os.statvfs',return_value=SimpleNamespace(f_bavail=0,f_frsize=4096,f_files=1000,f_favail=0)):
+    with self.assertRaisesRegex(RuntimeError,'Source capacity before staging'):install_sources(gen,temp/'full-install',refuse_clone)
+   self.assertEqual(list((temp/'full-install/generations').iterdir()),[]);self.assertFalse((temp/'full-install/current').exists())
    def clone(name,revision,target):shutil.copytree(repo,target)
    root=temp/'installed';result=install_sources(gen,root,clone);self.assertEqual((root/'current').resolve(),result.resolve());self.assertEqual((result/'ORISO-UserService/source.txt').read_text(),'synthetic source')
    self.assertTrue((result/'graph-generation/manifest.json').is_file())
