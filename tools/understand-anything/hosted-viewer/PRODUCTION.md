@@ -37,6 +37,19 @@ Before retrying a disk-related failure, check free space and inodes on the sourc
 
 The activation transaction snapshots all four current links (runtime, source, static, hub) and the existing Compose bytes. Installation and actual public manifest/metadata/source/graph readbacks run inside that boundary. On failure it restores the preceding pointers and Compose and recreates only approved viewer services. Immutable trees remain preserved. The private mode 0600 journal records committed, rolled-back or rollback-blocked state; a blocked rollback requires operator inspection. GitHub release concurrency serializes these runs. The operator must keep these bindings single-writer and inspect an interrupted journal before retrying.
 
+## Archival of inactive generations
+
+Every release adds a complete generation and the installer never removes one, so the volumes fill up release by release. The v2.0.20 install failed on 8 December 2026 with 77 MB left (ORISO-Docs#318). The policy is to keep the live generation and its rollback, plus free space for at least one more full generation. Before each release, the operator archives everything else to another volume with `archive_generations.py`:
+
+```sh
+python3 tools/understand-anything/hosted-viewer/archive_generations.py \
+  --link "$UNDERSTAND_SOURCE_ROOT/current" \
+  --journals "$UNDERSTAND_HUB_ROOT/activation-attempts" \
+  --archive /path/on/another/volume
+```
+
+Run it for each of the four current links, passing each `--link` exactly as the workflow does. Without `--apply` it only lists what it would keep and archive; review that list first. The rollback is the newest target that a committed activation journal records for that link and that is not the live generation, so a rerun of the same release does not hide it. The targets of every other link beside the generations, such as `previous`, are kept too. The script refuses while any journal is `activating`, `rollback-blocked` or has no state, while a `.pending` or `.staging` entry is left from an interrupted install, when no committed journal records the link, and when the archive directory is on the same volume. It never archives a directory that holds the link, the journals or the archive. Each tree becomes `<name>.tar.gz` plus a `.sha256` file and is removed only after every file in the archive matches the tree. To restore one, check the hash and extract it into the generations directory. Never run it during a release.
+
 ## Failure receipts and public readback
 
 The activation job reports per-viewer container memory in the Actions summary. It reads
