@@ -251,6 +251,7 @@ def pull_main(argv):
         description="Validate and atomically pull a complete source-bound UA generation into an external cache."
     )
     transport = parser.add_mutually_exclusive_group()
+    transport.add_argument("--dev", action="store_true", help="query the latest published Dev Platform Graph")
     transport.add_argument("--via-ssh", action="store_true")
     # No default origin: the publisher host changes, so the caller names it.
     transport.add_argument("--via-https", metavar="BASE_URL")
@@ -272,7 +273,9 @@ def pull_main(argv):
         help="print validated cached status JSON; --verify checks current source separately",
     )
     parser.add_argument("--platform-only", action="store_true")
-    parser.add_argument("--query", metavar="TERMS", help="return a bounded JSON excerpt from the local generation")
+    context_mode = parser.add_mutually_exclusive_group()
+    context_mode.add_argument("--query", metavar="TERMS", help="return a bounded JSON excerpt")
+    context_mode.add_argument("--overview", action="store_true", help="list Dev capabilities and services")
     parser.add_argument("--generation", type=Path, help="query an explicitly selected local generation directory")
     parser.add_argument("--limit", type=int, choices=range(1, 13), default=8, help="maximum graph matches (default: 8)")
     parser.add_argument("--allow-different-checkout", action="store_true")
@@ -283,6 +286,19 @@ def pull_main(argv):
     parser.add_argument("--rollback", action="store_true")
     parser.add_argument("--ref")
     args = parser.parse_args(argv)
+    if args.dev:
+        from .dev_context import fetch_snapshot, respond
+
+        require(args.query is not None or args.overview, "--dev requires --query or --overview")
+        require(not (args.generation or args.verify or args.ref or args.allow_different_checkout or
+                     args.path or args.status_json or args.rollback or args.migrate_legacy or args.unlock),
+                "--dev reads the published snapshot; checkout and delivery options do not apply")
+        cache_root = Path(args.cache_dir or os.environ.get("ORISO_UA_CACHE") or (
+            Path(os.environ.get("XDG_CACHE_HOME", str(Path.home() / ".cache"))) / "oriso-understand"
+        )).expanduser().resolve()
+        print(respond(fetch_snapshot(cache_root / "dev-context"), args.query, args.limit))
+        return 0
+    require(not args.overview, "--overview requires --dev")
     require(not args.generation or args.query is not None, "--generation requires --query")
     if args.query is not None:
         require(not (args.path or args.status_json or args.rollback or args.migrate_legacy or args.unlock),
@@ -446,6 +462,15 @@ def main(argv=None):
     argv = list(argv or sys.argv[1:])
     try:
         require(bool(argv), "entrypoint required")
+        if argv[0] == "pack-dev-context":
+            from .dev_context import pack
+
+            p = argparse.ArgumentParser()
+            p.add_argument("generation", type=Path)
+            p.add_argument("target", type=Path)
+            options = p.parse_args(argv[1:])
+            pack(options.generation, options.target)
+            return 0
         if argv[0] in ("seal", "validate", "publish"):
             from .contract import seal
             from .storage import publish

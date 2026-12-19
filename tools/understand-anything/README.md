@@ -99,7 +99,26 @@ ua-pull --generation ./oriso-development-graphs --query "Fallübergabe"
 
 ## Pull and use the graph
 
-Run inside the relevant Git checkout:
+For development, query the last successfully published nightly snapshot:
+
+```bash
+ua-pull --dev --overview
+ua-pull --dev --query "case handover" --limit 5
+```
+
+In the Docs checkout, run `bash tools/understand-anything/ua-pull.sh` with
+the same arguments if the profile command is unavailable. The nightly workflow
+publishes one compressed Platform Graph to the `ua-dev-context` Git ref. The CLI
+checks the ref and fetches the snapshot on the first query or when it changes.
+`--overview` lists capability IDs and services. `--query` returns relevant
+paths, relationships and source revisions within 12 KiB. Read the indicated
+code and tests for claims about the current checkout.
+
+The full workflow artifact is available for repo-level graphs and the Supergraph
+viewer. The Dev snapshot works with ordinary HTTPS Git access and requires no
+viewer session. A published platform release uses its own exact source manifest.
+
+For local or release queries, run inside the relevant Git checkout:
 
 ```bash
 ua-pull --query "case handover"

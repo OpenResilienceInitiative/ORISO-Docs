@@ -9,9 +9,10 @@ Classification: generalizable method (any coding agent); the slash-command form 
 
 ## Working rule (before writing code for a ticket)
 
-1. **Graph first.** Query the repo graph and the platform graph (below) for the files,
-   functions, endpoints and tables the ticket touches. Do not start from `grep` over the
-   whole tree.
+1. **Graph first.** For Dev work, query the latest nightly Platform Graph with
+   `ua-pull --dev --query "<feature, symbol, or endpoint>" --limit 5`. For general
+   orientation, use `ua-pull --dev --overview`. If the graph is unavailable, inspect
+   the relevant checkout. Follow the returned paths into code and tests.
 2. **ADRs second.** Read the authoritative document before treating a graph edge as policy.
    `governs` requires accepted status, explicit service scope, accountable owner and a
    resolved non-superseded lifecycle. `mentions` and `proposes_for` are discovery hints,
@@ -22,9 +23,10 @@ Classification: generalizable method (any coding agent); the slash-command form 
 3. **UI only via Storybook.** Props come from the Storybook MCP (`docs-show`,
    `stories-preview`), never from guessing. Rules and hosts: `skills/storybook-routing/SKILL.md`
    and `skills/oriso-frontend-component-discipline/SKILL.md`.
-4. **Source version.** Use `ua-pull --query "<terms>" --verify` to compare the
-   graph's source ref and full SHA with the checkout. Released graphs follow the
-   published platform release manifest. Changed-source prose is stale until reviewed.
+4. **Source version.** Dev answers identify a nightly snapshot. Compare returned
+   source revisions with the checkout before making current-code claims. For a cached
+   release generation, `ua-pull --query "<terms>" --verify` checks the source ref
+   and full SHA. Changed-source prose is stale until reviewed.
 5. **Evidence in the PR.** Cite node ids, endpoint names and ADR names from the graph; add
    Storybook preview URLs for UI work.
 
@@ -50,10 +52,11 @@ Classification: generalizable method (any coding agent); the slash-command form 
 
 ## How to answer a question
 
-1. Run `ua-pull --query "<terms>"` in the relevant checkout to search both the repo
-   and Platform graph. Use `--verify` when claiming the checkout matches the selected
-   ref. With `--allow-different-checkout`, report `VALID-DIFFERENT-CHECKOUT` explicitly.
-   Cite the generation, source revision and semantic review date separately.
+1. For Dev work, start with `ua-pull --dev --query "<terms>"`. The client checks
+   the nightly publication reference and reuses the downloaded Platform Graph until
+   the reference changes. For exact release work or repo-local graph detail, use a
+   known local generation. Cite the generation, source revision and semantic review
+   date separately.
 2. Use the bounded JSON to find capabilities, flows, implementation and test references.
    For feature work, check the feature spec under `ORISO-Docs/product/features/` where
    present. Verify acceptance criteria and behavior against the code, tests and accepted

@@ -7,6 +7,8 @@ on:
   pull_request:
     paths:
       - '.github/workflows/ua-development-graphs.yml'
+      - 'tools/understand-anything/bundle/dev_context.py'
+      - 'tools/understand-anything/test/dev_context_test.py'
 
 permissions:
   contents: read
@@ -60,6 +62,7 @@ jobs:
           if "release" in manifest or any(source["repository"] not in public for source in manifest["sources"]):
               raise SystemExit("Expected a development generation built from public sources")
           PY
+          python3 -m bundle pack-dev-context "$generation" "$UA_WORK/platform-context.json.gz"
           printf 'generation=%s\n' "$generation" >> "$GITHUB_OUTPUT"
           python3 .github/scripts/ua_coverage_summary.py --generation "$generation" >> "$GITHUB_STEP_SUMMARY"
       - name: Upload the development generation for graph queries
@@ -70,3 +73,51 @@ jobs:
           if-no-files-found: error
           include-hidden-files: true
           retention-days: 14
+      - name: Upload the compact Platform Graph snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: oriso-development-context
+          path: /tmp/ua-development/platform-context.json.gz
+          if-no-files-found: error
+          retention-days: 14
+
+  publish-context:
+    if: github.repository == 'OpenResilienceInitiative/ORISO-Docs' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    needs: development-graphs
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: oriso-development-context
+          path: ${{ runner.temp }}/dev-context
+      - name: Publish one immutable query snapshot
+        run: |
+          set -euo pipefail
+          ref=refs/heads/ua-dev-context
+          previous="$(git ls-remote origin "$ref" | cut -f1)"
+          parents=()
+          if [[ -n "$previous" ]]; then
+            git fetch --no-tags --depth=1 origin "$previous"
+            previous_run="$(git show -s --format=%s "$previous")"
+            if [[ ! "$previous_run" =~ ^Dev\ context\ run\ ([0-9]+)$ ]]; then
+              echo "The Dev context ref is not owned by this workflow" >&2
+              exit 1
+            fi
+            if (( BASH_REMATCH[1] > GITHUB_RUN_NUMBER )); then
+              echo "A newer nightly run already published its snapshot"
+              exit 0
+            fi
+            parents=(-p "$previous")
+          fi
+          blob="$(git hash-object -w "$RUNNER_TEMP/dev-context/platform-context.json.gz")"
+          tree="$(printf '100644 blob %s\tplatform-context.json.gz\n' "$blob" | git mktree)"
+          if [[ -n "$previous" && "$tree" == "$(git show -s --format=%T "$previous")" ]]; then
+            exit 0
+          fi
+          commit="$(git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit-tree "$tree" "${parents[@]}" -m "Dev context run $GITHUB_RUN_NUMBER")"
+          git push origin "$commit:$ref"
