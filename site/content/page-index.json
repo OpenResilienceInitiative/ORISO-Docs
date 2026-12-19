@@ -4399,8 +4399,8 @@
           }
         }
       },
-      "sourceRevision": "189c4c3c2965f84b9424579fda82d364b2624cd4",
-      "sourceState": "working-copy",
+      "sourceRevision": "d755006d897f7f815fdf8fb335f75354e56506ed",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
@@ -5443,8 +5443,8 @@
           }
         }
       },
-      "sourceRevision": "b379eb23fadfec18b0820dc07dbde20c9aa56eaa",
-      "sourceState": "working-copy",
+      "sourceRevision": "d755006d897f7f815fdf8fb335f75354e56506ed",
+      "sourceState": "committed",
       "factsStatus": "source-only"
     },
     {
