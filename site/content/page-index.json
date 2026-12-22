@@ -5039,7 +5039,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-042-appointment-data-retention-and-field-encryption.md",
-      "sourceHash": "705dd91e0b0d41a6611df17b97d49ade8daba759d94d53c9bfd384fef4755873",
+      "sourceHash": "c38220138d8088dc2b4e4f603adb7f018faa8c10b9fb1d707d72cecb31662c42",
       "locales": {
         "de": {
           "available": true,
@@ -5070,7 +5070,9 @@
             "consequences": "consequences",
             "folgen": "consequences",
             "implementation-slices": "implementation-slices",
-            "umsetzungsschritte": "implementation-slices"
+            "umsetzungsschritte": "implementation-slices",
+            "amendment-2026-12-15--free-texts-and-group-appointments-are-encrypted-too": "amendment-2026-12-15--free-texts-and-group-appointments-are-encrypted-too",
+            "nachtrag-2026-12-15--freitexte-und-gruppentermine-werden-ebenfalls-verschlüsselt": "amendment-2026-12-15--free-texts-and-group-appointments-are-encrypted-too"
           }
         },
         "en": {
@@ -5089,11 +5091,12 @@
             "what-this-protects-against-and-what-not": "what-this-protects-against-and-what-not",
             "considered-options-rejected": "considered-options-rejected",
             "consequences": "consequences",
-            "implementation-slices": "implementation-slices"
+            "implementation-slices": "implementation-slices",
+            "amendment-2026-12-15--free-texts-and-group-appointments-are-encrypted-too": "amendment-2026-12-15--free-texts-and-group-appointments-are-encrypted-too"
           }
         }
       },
-      "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+      "sourceRevision": "ac2c1dfc3774aa16c14f67e89d2c25ba47474dd6",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -5107,7 +5110,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-043-live-chat-queue-presence-and-one-running-chat-per-counsellor.md",
-      "sourceHash": "d0a7d38656c5afda3f06509986cf940f474359c4a0e6f2318df9578fcdb0c6f1",
+      "sourceHash": "4d8fc9ea6d519c1eb419b92987d07282b918a4929c28b5158242669e5c2d3269",
       "locales": {
         "de": {
           "available": true,
@@ -5143,7 +5146,7 @@
           }
         }
       },
-      "sourceRevision": "7fa0ea89647df846eb5f8e84254e7225cb730705",
+      "sourceRevision": "15f33ca11ab1cfc5c302eebe046de3b54fa1968f",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -5157,7 +5160,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md",
-      "sourceHash": "81fa6657dd8416869b2f559a91812bad017b062022eb0ca887181a0b5df4c94d",
+      "sourceHash": "1b9ec4bf0c45923b3847533e40f93b29a4e2a79f1b1806cff64b50b45ac6752b",
       "locales": {
         "de": {
           "available": true,
@@ -5196,7 +5199,7 @@
           }
         }
       },
-      "sourceRevision": "bbb8f3a3315313287cb18a4823478ad69e5faea1",
+      "sourceRevision": "15f33ca11ab1cfc5c302eebe046de3b54fa1968f",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -5210,7 +5213,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md",
-      "sourceHash": "78536e3eab28a89f486d9632b5eb5f815f67ae834eafe484edb59ab6e8bdce89",
+      "sourceHash": "5725f52c7a36c12c0bd797340b46aa4eba0c704f7bd2b3ce1d40b907925e6acb",
       "locales": {
         "de": {
           "available": true,
@@ -5246,7 +5249,7 @@
           }
         }
       },
-      "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+      "sourceRevision": "15f33ca11ab1cfc5c302eebe046de3b54fa1968f",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -5416,7 +5419,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/README.md",
-      "sourceHash": "d123313dbf8b2036acb6a0313caae708cf80a47093f4ecd5264cc5fdb21da286",
+      "sourceHash": "5b3e68c491be2e728b3da0ff81ceccd6eb7492a878b442fb538c7293193d046d",
       "locales": {
         "de": {
           "available": true,
@@ -5443,7 +5446,7 @@
           }
         }
       },
-      "sourceRevision": "77b49b48fde305dfc5f17c9e31aabdfcecd7d940",
+      "sourceRevision": "15f33ca11ab1cfc5c302eebe046de3b54fa1968f",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -6230,11 +6233,11 @@
       "owner": "ORISO-Docs",
       "lifecycle": "archived",
       "source": "oriso-platform/security-hardening.mdx",
-      "sourceHash": "6eea0e47c8d7ee6061ee495b5b249fd5ead7d4fef137eb60ddfe7db586fbb352",
+      "sourceHash": "88798b4920b3fb2adb94b9e0904006660d5ef50ef08565998e2269b64f269a3c",
       "locales": {
         "de": {
           "available": true,
-          "translationState": "current",
+          "translationState": "stale",
           "sectionAliases": {
             "security-hardening": "security-hardening",
             "sicherheit-verbessern": "security-hardening",
@@ -6258,7 +6261,7 @@
         },
         "en": {
           "available": true,
-          "translationState": "current",
+          "translationState": "stale",
           "sectionAliases": {
             "security-hardening": "security-hardening",
             "kubernetes-security": "kubernetes-security",
@@ -6272,7 +6275,7 @@
           }
         }
       },
-      "sourceRevision": "b928ed9591892b9fe9b0a038890b3beac241422d",
+      "sourceRevision": "59e0ba8123a1ce0bc950b3faecf620664b68eba5",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
