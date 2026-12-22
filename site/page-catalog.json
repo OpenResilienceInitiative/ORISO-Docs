@@ -1829,12 +1829,12 @@
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-043-live-chat-queue-presence-and-one-running-chat-per-counsellor.md",
           "sourceHash": "4d8fc9ea6d519c1eb419b92987d07282b918a4929c28b5158242669e5c2d3269",
-          "reviewedAt": "2026-12-22"
+          "reviewedAt": "2026-12-23"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-043-live-chat-queue-presence-and-one-running-chat-per-counsellor.md",
           "sourceHash": "4d8fc9ea6d519c1eb419b92987d07282b918a4929c28b5158242669e5c2d3269",
-          "reviewedAt": "2026-12-22"
+          "reviewedAt": "2026-12-23"
         }
       }
     },
@@ -1851,13 +1851,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md",
-          "sourceHash": "1b9ec4bf0c45923b3847533e40f93b29a4e2a79f1b1806cff64b50b45ac6752b",
-          "reviewedAt": "2026-12-22"
+          "sourceHash": "fcdfae3bdbde4b08db1d2d746745929588039351301238682462c6949537cb60",
+          "reviewedAt": "2026-12-23"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md",
-          "sourceHash": "1b9ec4bf0c45923b3847533e40f93b29a4e2a79f1b1806cff64b50b45ac6752b",
-          "reviewedAt": "2026-12-22"
+          "sourceHash": "fcdfae3bdbde4b08db1d2d746745929588039351301238682462c6949537cb60",
+          "reviewedAt": "2026-12-23"
         }
       }
     },
@@ -1874,13 +1874,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md",
-          "sourceHash": "5725f52c7a36c12c0bd797340b46aa4eba0c704f7bd2b3ce1d40b907925e6acb",
-          "reviewedAt": "2026-12-22"
+          "sourceHash": "67b8cc5e5dac88157773c6c61f20bea321e910b149d48096a57c664feb50e431",
+          "reviewedAt": "2026-12-23"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md",
-          "sourceHash": "5725f52c7a36c12c0bd797340b46aa4eba0c704f7bd2b3ce1d40b907925e6acb",
-          "reviewedAt": "2026-12-22"
+          "sourceHash": "67b8cc5e5dac88157773c6c61f20bea321e910b149d48096a57c664feb50e431",
+          "reviewedAt": "2026-12-23"
         }
       }
     },
@@ -1966,13 +1966,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/README.md",
-          "sourceHash": "5b3e68c491be2e728b3da0ff81ceccd6eb7492a878b442fb538c7293193d046d",
-          "reviewedAt": "2026-12-22"
+          "sourceHash": "b0d27397df9a8cffd52bd4451b51a2e769dcf8d86f1b51cbc51b2313d90693e3",
+          "reviewedAt": "2026-12-23"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/README.md",
-          "sourceHash": "5b3e68c491be2e728b3da0ff81ceccd6eb7492a878b442fb538c7293193d046d",
-          "reviewedAt": "2026-12-22"
+          "sourceHash": "b0d27397df9a8cffd52bd4451b51a2e769dcf8d86f1b51cbc51b2313d90693e3",
+          "reviewedAt": "2026-12-23"
         }
       }
     },
