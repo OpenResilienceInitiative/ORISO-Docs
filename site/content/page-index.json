@@ -2591,7 +2591,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/coding-standards.mdx",
-      "sourceHash": "c26054702b2fabbf2c00795937e5a16cdde80526896f07f38a6084f06e68d96a",
+      "sourceHash": "371452b17851cee0032b37e0790d9aa02dfe9fb98736fc92b67b90809b417230",
       "locales": {
         "de": {
           "available": true,
@@ -2639,7 +2639,7 @@
           }
         }
       },
-      "sourceRevision": "942d332059398de180865d6e6fbd97513ba8bece",
+      "sourceRevision": "d3c13c8b54c30c0d186a1a6ab9cafb30482811c4",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -4260,7 +4260,7 @@
           }
         }
       },
-      "sourceRevision": "049a1e91612cf237fe6fc9ee45f84e33d585164c",
+      "sourceRevision": "ce3dd2d19dd587857487d38ff709b32c28695222",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -8124,7 +8124,7 @@
           }
         }
       },
-      "sourceRevision": "b6e762a30fe1a3427c41b9200b3acf82412766ee",
+      "sourceRevision": "13ee44349d8bda6eb3d0d9eb0cc912aac0df8186",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
