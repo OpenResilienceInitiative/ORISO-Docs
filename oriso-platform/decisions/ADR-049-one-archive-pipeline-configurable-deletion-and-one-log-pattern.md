@@ -1,23 +1,25 @@
 # ADR-049: One archive pipeline, configurable deletion settings and one log pattern
 
-- **Status:** Accepted by the product owner. Decisions D1–D4 on 2026-12-11 ([round 1](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2926#issuecomment-7620835592)); decisions D5–D8 the same day ([round 2](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2926#issuecomment-7621869972)), relayed by the coordinating session. Decided 2026-12-12 by the product owner: the five [follow-up points](https://github.com/OpenResilienceInitiative/ORISO-Docs/pull/329#issuecomment-7627619019) (inactivity and retention deletions, accounts with several chat types, deletions requested before the rollout, admin access to the settings history, the Live Chat upper limit), now written into D1, D2, D4, D7 and the archive principle. The preset values (D7) are proposals awaiting legal review.
-- **Date:** 2026-12-11 (decisions D1–D8); amended 2026-12-12 (the five follow-up points)
+- **Status:** Accepted by the product owner. Decisions D1–D4 on 2026-12-11 ([round 1](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2926#issuecomment-7620835592)); decisions D5–D8 the same day ([round 2](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2926#issuecomment-7621869972)), relayed by the coordinating session. Decided 2026-12-12 by the product owner: the five [follow-up points](https://github.com/OpenResilienceInitiative/ORISO-Docs/pull/329#issuecomment-7627619019) (inactivity and retention deletions, accounts with several chat types, deletions requested before the rollout, admin access to the settings history, the Live Chat upper limit), now written into D1, D2, D4, D7 and the archive principle. Decided 2026-12-22 by the product owner: every retention period belongs in the global settings, from "immediately" or half a minute upwards ([ORISO-UserService#1115](https://github.com/OpenResilienceInitiative/ORISO-UserService/issues/1115), [ORISO-Frontend#2730](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2730)); written into D1, D7 and D9. The preset values (D7) are proposals awaiting legal review.
+- **Date:** 2026-12-11 (decisions D1–D8); amended 2026-12-12 (the five follow-up points) and 2026-12-22 (every period in the settings, D9)
 - **Decision owner:** Frank Gerhardt (product owner)
 - **Amends:** [ADR-044](ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md) decisions 2 and 3 (the fixed 48 hours become the Live Chat value of D7, preset 48 h; the guest dialog shows the configured value). ADR-044 decision 8 stands.
 - **Related:** [ADR-044](ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md) (live chat 48 h), [ADR-016](ADR-016-team-besprechung-side-room-hard-close-at-accept.md) (team discussion archive), [ADR-029 §4](ADR-029-direct-links-knock-first-admission-and-temporary-accounts.md) (lifetimes of temporary accounts), [ADR-042](ADR-042-appointment-data-retention-and-field-encryption.md) (appointment retention), DSFA §6.18
 - **Issues and PRs:** [ORISO-Frontend#2974](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2974) (safety window, customer requirement of 10 Dec), [ORISO-Admin#1368](https://github.com/OpenResilienceInitiative/ORISO-Admin/issues/1368) (log tabs), [ORISO-Admin#1367](https://github.com/OpenResilienceInitiative/ORISO-Admin/issues/1367) (change history), [ORISO-Frontend#2469](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2469) and [ORISO-Admin#1754](https://github.com/OpenResilienceInitiative/ORISO-Admin/issues/1754) (sign-in), plan in [ORISO-Frontend#2926](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2926#issuecomment-7623290669)
 
-## Implementation status (19 Dec 2026)
+## Implementation status (22 Dec 2026)
 
 This ADR records decisions. Not all of them are built. Items marked **(planned, not built yet)** below describe the target, not today's behaviour.
 
 - In review, not merged: the read window and the undo when an advice seeker deletes a single chat ([ORISO-UserService#1936](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1936)); the stored deletion settings with their change log ([ORISO-UserService#1941](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1941)). Of the per-chat-type values, only the Mail Beratung read window is in effect there.
+- In review, not merged, on top of it: seconds, "immediately" and "off" for the stored periods, and the case handover retention as a stored setting ([ORISO-UserService#1115](https://github.com/OpenResilienceInitiative/ORISO-UserService/issues/1115)).
 - Planned, not built yet:
   - read-only enforced in Matrix (power levels); today the counsellor can still send in the room;
   - the counsellor's notice with the end date;
   - one window for account and single-chat deletion; account deletion still uses the fixed `deletion.readOnlyWindow.hours` (48 h);
   - the configurable Live Chat value; the Live Chat deletion is still the fixed 48 h of ADR-044;
-  - the read window for Gesprächskreis and Interne Gruppenchats; no deletion path reaches it yet.
+  - the read window for Gesprächskreis and Interne Gruppenchats; no deletion path reaches it yet;
+  - the periods that D9 lists as still outside the settings.
 
 ## In plain words
 
@@ -35,7 +37,7 @@ All deletion rules sit in one card "Löschen" in the global settings, grouped in
 
 ## Decision
 
-**D1 – Read window after an advice seeker deletes.** The window is configurable from 1 minute to 30 days. It applies the same way to deleting the account and to deleting a single chat **(planned, not built yet: account deletion still uses the fixed 48 h)**. During the window the counsellor reads but cannot write, edit or reply **(planned, not built yet: enforcement in Matrix)**. The counsellor gets a notice with the end date **(planned, not built yet)**. The advice seeker sees the effective window in a standard dialog (`M3Dialog`) before and after confirming ("in 1 Minute", "nach 14 Tagen"). When an advice seeker deletes their account, each conversation keeps the read window of its own chat type (D7); the deletion dialog names the longest of these windows.
+**D1 – Read window after an advice seeker deletes.** The window is configurable from "immediately" to 30 days, in whole seconds (D9). It cannot be switched off, because the advice seeker's deletion would then never be carried out. It applies the same way to deleting the account and to deleting a single chat **(planned, not built yet: account deletion still uses the fixed 48 h)**. During the window the counsellor reads but cannot write, edit or reply **(planned, not built yet: enforcement in Matrix)**. The counsellor gets a notice with the end date **(planned, not built yet)**. The advice seeker sees the effective window in a standard dialog (`M3Dialog`) before and after confirming ("in 1 Minute", "nach 14 Tagen"). When an advice seeker deletes their account, each conversation keeps the read window of its own chat type (D7); the deletion dialog names the longest of these windows.
 
 **D2 – Whom a change affects.** A change to a setting that affects counsellors, admins or other staff applies at once to everyone. A change to a setting that affects advice seekers applies only to what starts after saving (new accounts, new conversations, new deletions). Whatever is already running keeps its value. Each value shows "Gilt seit … · sofort für Beratende" or "Gilt seit … · für neue Ratsuchende". A deletion's due date is fixed when the deletion is requested. Advice seekers who requested deletion before the rollout therefore keep the 48 hours they were told.
 
@@ -59,6 +61,7 @@ All deletion rules sit in one card "Löschen" in the global settings, grouped in
 | Gesprächskreis: delete after the last date / read window | 30 days / 14 days | 14 days / 7 days |
 | Interne Gruppenchats: delete archived meeting after | 90 days | 30 days |
 | Notice "Gelöschte:r Ratsuchende:r" | 30 days | 14 days |
+| Finished case handover records: delete after their creation | 12 months (365 days) | 12 months (365 days) |
 | Sign-out after inactivity: advice seekers / counsellors / admins | 30 / 30 / 30 min | 15 / 15 / 15 min |
 | "Angemeldet bleiben": advice seekers / counsellors / admins | on, 30 days / on, 30 days / off | on, 7 days / off / off |
 
@@ -68,7 +71,14 @@ These values are proposals. The data-protection officer and Caritas review them 
 
 **D8 – Layout.** The global settings get one large card "Löschen" in the pattern of the Funktionszugriff page (`TileSections`): sections Konten, Chats nach Art, Archiv and Anmeldung, each sub-card with a plain description, its value, its D2 label and a link to its details and history. Storybook components only.
 
-**Archive principle (from the requirement, part of every decision above).** Every deletion passes through the archive, even with a one-minute window. In the archive the conversation is read-only for everyone. One job deletes from the archive when the date is due and writes the Löschprotokoll. Deletions driven by inactivity or by a retention period skip the read window: they do not pass through the archive window but are carried out on the due date, because no extra window may start after the due date (DSFA §6.18.1).
+**D9 – Every period is a setting (decided 2026-12-22).** No retention or deletion period is fixed in code or in an environment variable. Each one is a value in the "Löschen" card, with its history in the configuration log. The product owner does not decide single periods again; a new feature that deletes something brings its own value, with a default, into this card and into the D7 table.
+
+- **Values.** A period is stored as an ISO-8601 duration in whole seconds, for example `PT30S`, `PT48H` or `P365D`. `PT0S` means "immediately". `OFF` means "never delete automatically"; it is allowed for every retention and for the notice, but not for a read window (D1).
+- **How exact.** The jobs that apply these values run every minute. "Immediately" and "30 seconds" therefore mean: with the next run, about a minute later at most.
+- **Case handover records.** Finished requests and handovers are deleted 12 months (365 days) after they were created. Records that still drive a workflow stay: a pending decision, a running co-access, a handover that can be taken back, a queued repair. This replaces `CASE_HANDOVER_RETENTION_DAYS`, which was off by default. The data-protection officer's approval of the period is still open. The DSFA (§6.13) names six months as the binding lower limit for this log; the card accepts shorter values, so going below it is the operator's responsibility.
+- **Still outside the settings (planned, not built yet).** In-app notifications (90 days after reading, 365 days at most), call observations and call bindings (30 days), message statistics (731 days), the account deletion window (48 h) and the team discussion archive (90 days), among others, are still environment values. They move into the card with the same three kinds of value.
+
+**Archive principle (from the requirement, part of every decision above).** Every deletion passes through the archive, even when the window is "immediately". In the archive the conversation is read-only for everyone. One job deletes from the archive when the date is due and writes the Löschprotokoll. Deletions driven by inactivity or by a retention period skip the read window: they do not pass through the archive window but are carried out on the due date, because no extra window may start after the due date (DSFA §6.18.1).
 
 **Log pattern.** Every log tab uses the same filter bar (Von/Bis, Träger, Beratungsstelle, type, reset), the Storybook `DataTable` and the same columns where they make sense: time, Träger, Beratungsstelle, who, affected person, change. People are shown by display name, never by login or e-mail. Every change to a global setting is logged with who, when and old → new. Fallübergaben and Fallteilung stay separate tabs: the first logs handover requests per case, the second logs a Beratungsstelle's change of its case-sharing model.
 
@@ -79,6 +89,7 @@ These values are proposals. The data-protection officer and Caritas review them 
 - **D3:** only the counsellor restores (rejected: it would override the advice seeker's own deletion request); nobody restores (rejected: no undo after a mistake).
 - **D6:** at once for every group (rejected for advice seekers under D2); never for running sign-ins (rejected: a security switch must work).
 - **D7:** one window for every chat type (rejected: the product owner wants each type configurable).
+- **D9:** whole minutes as the smallest step (rejected: the product owner wants half a minute and "immediately"); 0 for "off", as the environment variables do (rejected: 0 would mean both "delete at once" and "never delete").
 
 ## Consequences
 

@@ -1,23 +1,25 @@
 # ADR-049: Eine Archiv-Pipeline, einstellbare Löschregeln und ein einheitliches Protokollmuster
 
-- **Status:** Angenommen durch den Product Owner. Entscheidungen D1–D4 am 2026-12-11 ([Runde 1](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2926#issuecomment-7620835592)); Entscheidungen D5–D8 am selben Tag ([Runde 2](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2926#issuecomment-7621869972)), übermittelt durch die koordinierende Sitzung. Am 2026-12-12 vom Product Owner entschieden: die fünf [offenen Punkte](https://github.com/OpenResilienceInitiative/ORISO-Docs/pull/329#issuecomment-7627619019) (Löschung wegen Inaktivität oder Aufbewahrungsfrist, Konten mit Chats verschiedener Art, vor der Umstellung beantragte Löschungen, Einsicht der Admins in den Einstellungsverlauf, Obergrenze beim Live Chat). Sie stehen jetzt in D1, D2, D4, D7 und im Archivprinzip. Die Werte der Voreinstellungen (D7) sind Vorschläge und warten auf die rechtliche Prüfung.
-- **Datum:** 2026-12-11 (Entscheidungen D1–D8); ergänzt am 2026-12-12 (die fünf Folgepunkte)
+- **Status:** Angenommen durch den Product Owner. Entscheidungen D1–D4 am 2026-12-11 ([Runde 1](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2926#issuecomment-7620835592)); Entscheidungen D5–D8 am selben Tag ([Runde 2](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2926#issuecomment-7621869972)), übermittelt durch die koordinierende Sitzung. Am 2026-12-12 vom Product Owner entschieden: die fünf [offenen Punkte](https://github.com/OpenResilienceInitiative/ORISO-Docs/pull/329#issuecomment-7627619019) (Löschung wegen Inaktivität oder Aufbewahrungsfrist, Konten mit Chats verschiedener Art, vor der Umstellung beantragte Löschungen, Einsicht der Admins in den Einstellungsverlauf, Obergrenze beim Live Chat). Sie stehen jetzt in D1, D2, D4, D7 und im Archivprinzip. Am 2026-12-22 vom Product Owner entschieden: Jede Aufbewahrungsfrist gehört in die globalen Einstellungen, ab „sofort“ oder einer halben Minute ([ORISO-UserService#1115](https://github.com/OpenResilienceInitiative/ORISO-UserService/issues/1115), [ORISO-Frontend#2730](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2730)); es steht in D1, D7 und D9. Die Werte der Voreinstellungen (D7) sind Vorschläge und warten auf die rechtliche Prüfung.
+- **Datum:** 2026-12-11 (Entscheidungen D1–D8); ergänzt am 2026-12-12 (die fünf Folgepunkte) und am 2026-12-22 (jede Frist in den Einstellungen, D9)
 - **Entscheidungsverantwortlich:** Frank Gerhardt (Product Owner)
 - **Ändert:** [ADR-044](ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md) Entscheidungen 2 und 3 (die festen 48 Stunden werden zum Live-Chat-Wert aus D7, Voreinstellung 48 h; der Dialog für Gäste zeigt den eingestellten Wert). ADR-044 Entscheidung 8 bleibt bestehen.
 - **Bezug:** [ADR-044](ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md) (Live-Chat 48 h), [ADR-016](ADR-016-team-besprechung-side-room-hard-close-at-accept.md) (Archiv der Teambesprechung), [ADR-029 §4](ADR-029-direct-links-knock-first-admission-and-temporary-accounts.md) (Lebensdauer temporärer Konten), [ADR-042](ADR-042-appointment-data-retention-and-field-encryption.md) (Aufbewahrung von Terminen), DSFA §6.18
 - **Issues und PRs:** [ORISO-Frontend#2974](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2974) (Sicherheitsfenster, Kundenanforderung vom 10. Dez.), [ORISO-Admin#1368](https://github.com/OpenResilienceInitiative/ORISO-Admin/issues/1368) (Protokoll-Tabs), [ORISO-Admin#1367](https://github.com/OpenResilienceInitiative/ORISO-Admin/issues/1367) (Änderungsverlauf), [ORISO-Frontend#2469](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2469) und [ORISO-Admin#1754](https://github.com/OpenResilienceInitiative/ORISO-Admin/issues/1754) (Anmeldung), Plan in [ORISO-Frontend#2926](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2926#issuecomment-7623290669)
 
-## Umsetzungsstand (19.12.2026)
+## Umsetzungsstand (22.12.2026)
 
 Diese ADR hält Entscheidungen fest. Nicht alle sind umgesetzt. Punkte mit **(geplant / noch nicht umgesetzt)** beschreiben das Ziel, nicht das heutige Verhalten.
 
 - In Prüfung, nicht gemergt: das Lesefenster und das Rückgängigmachen, wenn eine ratsuchende Person einen einzelnen Chat löscht ([ORISO-UserService#1936](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1936)); die gespeicherten Löscheinstellungen mit ihrem Änderungsprotokoll ([ORISO-UserService#1941](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1941)). Von den Werten je Chat-Art wirkt dort nur das Lesefenster der Mail Beratung.
+- In Prüfung, nicht gemergt, darauf aufbauend: Sekunden, „sofort“ und „aus“ für die gespeicherten Fristen sowie die Aufbewahrung der Fallübergaben als gespeicherte Einstellung ([ORISO-UserService#1115](https://github.com/OpenResilienceInitiative/ORISO-UserService/issues/1115)).
 - Geplant / noch nicht umgesetzt:
   - Schreibschutz in Matrix (Power Levels); heute kann die beratende Person im Raum noch senden;
   - der Hinweis mit dem Enddatum für die beratende Person;
   - ein Fenster für Konto- und Chat-Löschung; die Kontolöschung nutzt weiter das feste `deletion.readOnlyWindow.hours` (48 h);
   - der einstellbare Live-Chat-Wert; der Live Chat wird weiter nach den festen 48 h aus ADR-044 gelöscht;
-  - das Lesefenster für Gesprächskreis und Interne Gruppenchats; noch kein Löschweg erreicht es.
+  - das Lesefenster für Gesprächskreis und Interne Gruppenchats; noch kein Löschweg erreicht es;
+  - die Fristen, die laut D9 noch außerhalb der Einstellungen liegen.
 
 ## In einfachen Worten
 
@@ -35,7 +37,7 @@ Alle Löschregeln stehen in einer Karte „Löschen“ in den globalen Einstellu
 
 ## Entscheidung
 
-**D1 – Lesefenster, nachdem eine ratsuchende Person gelöscht hat.** Das Fenster ist von 1 Minute bis 30 Tage einstellbar. Es gilt gleich für das Löschen des Kontos und für das Löschen eines einzelnen Chats **(geplant / noch nicht umgesetzt: die Kontolöschung nutzt weiter die festen 48 h)**. Während des Fensters kann die beratende Person lesen, aber nicht schreiben, bearbeiten oder antworten **(geplant / noch nicht umgesetzt: Durchsetzung in Matrix)**. Sie erhält einen Hinweis mit dem Enddatum **(geplant / noch nicht umgesetzt)**. Die ratsuchende Person sieht das wirksame Fenster vor und nach dem Bestätigen in einem Standarddialog (`M3Dialog`) („in 1 Minute“, „nach 14 Tagen“). Löscht eine ratsuchende Person ihr Konto, behält jedes Gespräch das Lesefenster seiner Chat-Art (D7); der Löschdialog nennt das längste dieser Fenster.
+**D1 – Lesefenster, nachdem eine ratsuchende Person gelöscht hat.** Das Fenster ist von „sofort“ bis 30 Tage einstellbar, in ganzen Sekunden (D9). Es lässt sich nicht ausschalten, denn sonst würde die Löschung der ratsuchenden Person nie ausgeführt. Es gilt gleich für das Löschen des Kontos und für das Löschen eines einzelnen Chats **(geplant / noch nicht umgesetzt: die Kontolöschung nutzt weiter die festen 48 h)**. Während des Fensters kann die beratende Person lesen, aber nicht schreiben, bearbeiten oder antworten **(geplant / noch nicht umgesetzt: Durchsetzung in Matrix)**. Sie erhält einen Hinweis mit dem Enddatum **(geplant / noch nicht umgesetzt)**. Die ratsuchende Person sieht das wirksame Fenster vor und nach dem Bestätigen in einem Standarddialog (`M3Dialog`) („in 1 Minute“, „nach 14 Tagen“). Löscht eine ratsuchende Person ihr Konto, behält jedes Gespräch das Lesefenster seiner Chat-Art (D7); der Löschdialog nennt das längste dieser Fenster.
 
 **D2 – Wen eine Änderung betrifft.** Eine Änderung an einer Einstellung, die Beratende, Admins oder andere Mitarbeitende betrifft, gilt sofort für alle. Eine Änderung an einer Einstellung, die Ratsuchende betrifft, gilt nur für das, was nach dem Speichern beginnt (neue Konten, neue Gespräche, neue Löschungen). Was bereits läuft, behält seinen Wert. Jeder Wert zeigt „Gilt seit … · sofort für Beratende“ oder „Gilt seit … · für neue Ratsuchende“. Das Fälligkeitsdatum einer Löschung steht fest, sobald sie beantragt wird. Wer die Löschung vor der Umstellung beantragt hat, behält deshalb die zugesagten 48 Stunden.
 
@@ -59,6 +61,7 @@ Alle Löschregeln stehen in einer Karte „Löschen“ in den globalen Einstellu
 | Gesprächskreis: löschen nach dem letzten Termin / Lesefenster | 30 Tage / 14 Tage | 14 Tage / 7 Tage |
 | Interne Gruppenchats: archivierte Besprechung löschen nach | 90 Tage | 30 Tage |
 | Hinweis „Gelöschte:r Ratsuchende:r“ | 30 Tage | 14 Tage |
+| Abgeschlossene Fallübergaben: löschen nach dem Erstellen | 12 Monate (365 Tage) | 12 Monate (365 Tage) |
 | Abmeldung nach Inaktivität: Ratsuchende / Beratende / Admins | 30 / 30 / 30 min | 15 / 15 / 15 min |
 | „Angemeldet bleiben“: Ratsuchende / Beratende / Admins | an, 30 Tage / an, 30 Tage / aus | an, 7 Tage / aus / aus |
 
@@ -68,7 +71,14 @@ Diese Werte sind Vorschläge. Die bzw. der Datenschutzbeauftragte und die Carita
 
 **D8 – Aufbau.** Die globalen Einstellungen erhalten eine große Karte „Löschen“ nach dem Muster der Seite Funktionszugriff (`TileSections`): Abschnitte Konten, Chats nach Art, Archiv und Anmeldung, jede Unterkarte mit einer verständlichen Beschreibung, ihrem Wert, ihrer D2-Angabe und einem Link zu Details und Verlauf. Nur Storybook-Komponenten.
 
-**Archivprinzip (aus der Anforderung, Teil jeder Entscheidung oben).** Jede Löschung läuft über das Archiv, auch mit einem Fenster von einer Minute. Im Archiv ist das Gespräch für alle schreibgeschützt. Ein einziger Job löscht aus dem Archiv, wenn das Datum fällig ist, und schreibt das Löschprotokoll. Löschungen wegen Inaktivität oder nach Ablauf einer Aufbewahrungsfrist überspringen das Lesefenster: Sie durchlaufen kein Archivfenster, sondern erfolgen am Fälligkeitstag, denn nach dem Fälligkeitstag darf kein zusätzliches Fenster beginnen (DSFA §6.18.1).
+**D9 – Jede Frist ist eine Einstellung (entschieden am 2026-12-22).** Keine Aufbewahrungs- oder Löschfrist steht fest im Code oder in einer Umgebungsvariable. Jede ist ein Wert in der Karte „Löschen“, mit ihrem Verlauf im Konfigurationsprotokoll. Der Product Owner entscheidet einzelne Fristen nicht noch einmal; eine neue Funktion, die etwas löscht, bringt ihren Wert mit einem Standard in diese Karte und in die Tabelle aus D7.
+
+- **Werte.** Eine Frist wird als ISO-8601-Dauer in ganzen Sekunden gespeichert, zum Beispiel `PT30S`, `PT48H` oder `P365D`. `PT0S` heißt „sofort“. `OFF` heißt „nie automatisch löschen“; das ist bei jeder Aufbewahrungsfrist und beim Hinweis erlaubt, aber nicht bei einem Lesefenster (D1).
+- **Wie genau.** Die Jobs, die diese Werte anwenden, laufen jede Minute. „Sofort“ und „30 Sekunden“ heißen deshalb: mit dem nächsten Lauf, höchstens etwa eine Minute später.
+- **Fallübergaben.** Abgeschlossene Anfragen und Übergaben werden 12 Monate (365 Tage) nach dem Erstellen gelöscht. Was noch einen Ablauf steuert, bleibt: eine offene Entscheidung, ein laufender Mitzugriff, eine Übergabe, die zurückgeholt werden kann, eine wartende Reparatur. Das ersetzt `CASE_HANDOVER_RETENTION_DAYS`; der Wert war standardmäßig aus. Die Freigabe der Frist durch die bzw. den Datenschutzbeauftragten ist noch offen. Die DSFA (§6.13) nennt sechs Monate als verbindliche Untergrenze für dieses Protokoll; die Karte nimmt auch kürzere Werte an, darunter zu gehen verantwortet also der Betreiber.
+- **Noch außerhalb der Einstellungen (geplant / noch nicht umgesetzt).** In-App-Benachrichtigungen (90 Tage nach dem Lesen, höchstens 365 Tage), Anrufbeobachtungen und Anrufbindungen (30 Tage), Nachrichtenstatistik (731 Tage), das Fenster der Kontolöschung (48 h) und das Archiv der Teambesprechung (90 Tage) sind, neben anderen, noch Umgebungswerte. Sie wandern mit denselben drei Arten von Werten in die Karte.
+
+**Archivprinzip (aus der Anforderung, Teil jeder Entscheidung oben).** Jede Löschung läuft über das Archiv, auch wenn das Fenster „sofort“ ist. Im Archiv ist das Gespräch für alle schreibgeschützt. Ein einziger Job löscht aus dem Archiv, wenn das Datum fällig ist, und schreibt das Löschprotokoll. Löschungen wegen Inaktivität oder nach Ablauf einer Aufbewahrungsfrist überspringen das Lesefenster: Sie durchlaufen kein Archivfenster, sondern erfolgen am Fälligkeitstag, denn nach dem Fälligkeitstag darf kein zusätzliches Fenster beginnen (DSFA §6.18.1).
 
 **Protokollmuster.** Jeder Protokoll-Tab nutzt dieselbe Filterleiste (Von/Bis, Träger, Beratungsstelle, Art, Zurücksetzen), die Storybook-`DataTable` und, wo sinnvoll, dieselben Spalten: Zeit, Träger, Beratungsstelle, wer, betroffene Person, Änderung. Personen erscheinen mit Anzeigenamen, nie mit Login oder E-Mail. Jede Änderung an einer globalen Einstellung wird mit wer, wann und alt → neu protokolliert. Fallübergaben und Fallteilung bleiben getrennte Tabs: Der erste protokolliert Übergabeanfragen je Fall, der zweite die Änderung des Fallteilungsmodells einer Beratungsstelle.
 
@@ -79,6 +89,7 @@ Diese Werte sind Vorschläge. Die bzw. der Datenschutzbeauftragte und die Carita
 - **D3:** nur die beratende Person stellt wieder her (verworfen: würde den Löschwunsch der ratsuchenden Person übergehen); niemand stellt wieder her (verworfen: kein Rückgängigmachen nach einem Fehler).
 - **D6:** sofort für jede Gruppe (für Ratsuchende nach D2 verworfen); nie für laufende Anmeldungen (verworfen: ein Sicherheitsschalter muss wirken).
 - **D7:** ein Fenster für jede Chat-Art (verworfen: der Product Owner will jede Art einzeln einstellen können).
+- **D9:** ganze Minuten als kleinster Schritt (verworfen: der Product Owner will eine halbe Minute und „sofort“); 0 für „aus“, wie bei den Umgebungsvariablen (verworfen: 0 hieße dann „sofort löschen“ und zugleich „nie löschen“).
 
 ## Folgen
 
