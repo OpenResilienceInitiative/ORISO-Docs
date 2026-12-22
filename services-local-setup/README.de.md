@@ -1,6 +1,6 @@
 # ORISO lokal entwickeln
 
-[English](README.md) · [Ausführliches Runbook (Englisch)](ORISO-local-development-runbook.md)
+[English](README.md) · [Ausführliches Runbook (Englisch)](ORISO-local-development-runbook.md) · [Cloud-Sitzungen (Englisch)](cloud-sessions.md)
 
 Der Runner startet die lokale Basis für API- und Admin-Entwicklung: vier Java-Dienste, Admin, einen lokalen Gateway, Keycloak, MariaDB, MongoDB, Redis, RabbitMQ und den lokalen SMTP-Auffangdienst Mailpit. Tabellen und Entwicklungsdaten erzeugen die Liquibase-Master der jeweiligen Dienste. Kopierte SQL-Schemas werden nicht benötigt. Chat, Anrufe, ausgehende E-Mails, DPA-Unterzeichnung und spezielle Keycloak-Registrierungsabläufe gehören nicht zu dieser Basis.
 
