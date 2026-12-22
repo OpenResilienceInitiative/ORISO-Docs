@@ -13,7 +13,7 @@ Diese ADR hält Entscheidungen fest. Nicht alle sind umgesetzt. Punkte mit **(ge
 
 - In Prüfung, nicht gemergt: das Lesefenster und das Rückgängigmachen, wenn eine ratsuchende Person einen einzelnen Chat löscht ([ORISO-UserService#1936](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1936)); die gespeicherten Löscheinstellungen mit ihrem Änderungsprotokoll ([ORISO-UserService#1941](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1941)). Von den Werten je Chat-Art wirkt dort nur das Lesefenster der Mail Beratung.
 - In Prüfung, nicht gemergt, darauf aufbauend: Sekunden, „sofort“ und „aus“ für die gespeicherten Fristen sowie die Aufbewahrung der Fallübergaben als gespeicherte Einstellung ([ORISO-UserService#1115](https://github.com/OpenResilienceInitiative/ORISO-UserService/issues/1115)).
-- Am 22. Dezember 2026 in `dev` gemergt: die Frist für den Live Chat, 2 bis 48 ganze Stunden, gespeichert in UserService ([ORISO-UserService#1997](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1997)). Sie ist noch kein Wert auf der Karte „Löschen“ mit eigener Historie.
+- Am 22. Dezember 2026 in `dev` gemergt: die Frist für den Live Chat, 2 bis 48 ganze Stunden, gespeichert in UserService ([ORISO-UserService#1997](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1997)). Sie lässt sich über die API setzen; das Feld in den Admin-Seiten ist in Prüfung ([ORISO-Admin#1790](https://github.com/OpenResilienceInitiative/ORISO-Admin/pull/1790)). Sie ist noch kein Wert auf der Karte „Löschen“ mit eigener Historie.
 - Geplant / noch nicht umgesetzt:
   - Schreibschutz in Matrix (Power Levels); heute kann die beratende Person im Raum noch senden;
   - der Hinweis mit dem Enddatum für die beratende Person;

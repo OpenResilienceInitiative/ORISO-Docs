@@ -1851,12 +1851,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md",
-          "sourceHash": "b1a2a3e9becf5d9ccd77bfbd3cd004b708e152063cd3ccba9471cf9c0efdf5cd",
+          "sourceHash": "f0dea0845e3448610ac22cd960edc2385304296653e8bffaebd8739d703de79c",
           "reviewedAt": "2026-12-23"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md",
-          "sourceHash": "b1a2a3e9becf5d9ccd77bfbd3cd004b708e152063cd3ccba9471cf9c0efdf5cd",
+          "sourceHash": "f0dea0845e3448610ac22cd960edc2385304296653e8bffaebd8739d703de79c",
           "reviewedAt": "2026-12-23"
         }
       }
@@ -1966,12 +1966,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern.md",
-          "sourceHash": "b8ec4dd04463afce30e8d3f4b2f19e00be4d06aed2dadc122d102231691700a5",
+          "sourceHash": "517ac2027bdec98a52dd8e73d2e3522a5fe2d808dae445795c6d97bfc527700c",
           "reviewedAt": "2026-12-23"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern.md",
-          "sourceHash": "b8ec4dd04463afce30e8d3f4b2f19e00be4d06aed2dadc122d102231691700a5",
+          "sourceHash": "517ac2027bdec98a52dd8e73d2e3522a5fe2d808dae445795c6d97bfc527700c",
           "reviewedAt": "2026-12-23"
         }
       }

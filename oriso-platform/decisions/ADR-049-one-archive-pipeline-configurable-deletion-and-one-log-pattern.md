@@ -13,7 +13,7 @@ This ADR records decisions. Not all of them are built. Items marked **(planned, 
 
 - In review, not merged: the read window and the undo when an advice seeker deletes a single chat ([ORISO-UserService#1936](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1936)); the stored deletion settings with their change log ([ORISO-UserService#1941](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1941)). Of the per-chat-type values, only the Mail Beratung read window is in effect there.
 - In review, not merged, on top of it: seconds, "immediately" and "off" for the stored periods, and the case handover retention as a stored setting ([ORISO-UserService#1115](https://github.com/OpenResilienceInitiative/ORISO-UserService/issues/1115)).
-- Merged into `dev` on 22 December 2026: the live-chat period, 2 to 48 whole hours, stored in UserService ([ORISO-UserService#1997](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1997)). It is not yet a value in the "Löschen" card with its own history.
+- Merged into `dev` on 22 December 2026: the live-chat period, 2 to 48 whole hours, stored in UserService ([ORISO-UserService#1997](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1997)). It can be set through the API; the field in the admin pages is in review ([ORISO-Admin#1790](https://github.com/OpenResilienceInitiative/ORISO-Admin/pull/1790)). It is not yet a value in the "Löschen" card with its own history.
 - Planned, not built yet:
   - read-only enforced in Matrix (power levels); today the counsellor can still send in the room;
   - the counsellor's notice with the end date;
