@@ -792,13 +792,13 @@
       "translations": {
         "en": {
           "path": "site/translations/en/oriso-platform/coding-standards.mdx",
-          "sourceHash": "c26054702b2fabbf2c00795937e5a16cdde80526896f07f38a6084f06e68d96a",
-          "reviewedAt": "2026-11-21"
+          "sourceHash": "371452b17851cee0032b37e0790d9aa02dfe9fb98736fc92b67b90809b417230",
+          "reviewedAt": "2026-12-22"
         },
         "de": {
           "path": "site/translations/de/oriso-platform/coding-standards.mdx",
-          "sourceHash": "c26054702b2fabbf2c00795937e5a16cdde80526896f07f38a6084f06e68d96a",
-          "reviewedAt": "2026-11-21"
+          "sourceHash": "371452b17851cee0032b37e0790d9aa02dfe9fb98736fc92b67b90809b417230",
+          "reviewedAt": "2026-12-22"
         }
       }
     },

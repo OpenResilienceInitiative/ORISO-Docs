@@ -19,6 +19,7 @@ const preDev = [
 ];
 const forbidden = [
     ['claims a repository has no dev branch', /has no dev branch/i],
+    ['sends pull requests to main', /(?<!\b(never|not)\b[^.]{0,30})((PRs?|pull requests?)( (should|must|always))? (targets?|go(es)? (to|into))|open( a)? (PRs?|pull requests?) (against|into|to))( the)?( (release|integration) branch)? main\b/i],
     ['sends pull requests to pre-dev', /(integrates? (on|into)|(PRs?|pull requests?) targets?( the)?( integration branch)?) pre-dev/i],
 ];
 

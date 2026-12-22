@@ -47,6 +47,8 @@ const weakenings = [
         'oriso-platform/coding-standards.mdx',
         (s) => `${s}\nORISO-E2E is the exception and integrates\ninto \`pre-dev\`.\n`,
     ],
+    ['pull requests sent to main', 'AGENTS.md', (s) => `${s}\nPRs target \`main\`.\n`],
+    ['an instruction to open PRs against main', 'CONTRIBUTING.md', (s) => `${s}\nOpen a pull request against \`main\`.\n`],
 ];
 
 for (const [name, file, change] of weakenings) {
@@ -57,6 +59,14 @@ for (const [name, file, change] of weakenings) {
         });
     });
 }
+
+test('accepts a ban on pull requests to main', () => {
+    withSources(
+        'AGENTS.md',
+        (s) => `${s}\nNever open a PR against \`main\`.\n`,
+        (result) => assert.equal(result.status, 0, result.stdout),
+    );
+});
 
 test('checks sibling checkouts only when they are mapped', () => {
     const sibling = mkdtempSync(join(tmpdir(), 'agent-policy-repo-'));
