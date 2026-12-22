@@ -8,12 +8,16 @@
   Organisationsnamen in Entscheidung 4.
 - **Änderung:** 2026-10-02 — Frank hat entschieden, dass E-Mail-Farben derselben Design-Token-Logik folgen
   wie das Web-Frontend; das ersetzt Entscheidung 3 (siehe die Änderung weiter unten).
+- **Änderung:** 2026-12-11 — Frank hat entschieden, dass auch Benachrichtigungs-Mails Name und Logo
+  des Trägers tragen, und nimmt in Kauf, dass ein Betreff auf dem Sperrbildschirm den Träger nennt
+  (siehe die Änderung weiter unten).
 - **Entscheider:** Frank (Produkt) + KI (Engineering)
 - **Bezug:** `ADR-010` (plattformgesteuerte Freigabeliste für das Erscheinungsbild pro Mandant); `ADR-024`
   (Benachrichtigungsmatrix); `ADR-025` (Ersatz des Upstream-Mailpfads); EPIC `ORISO-Frontend#828`;
   `ORISO-Frontend#862` (diese Entscheidung); `ORISO-TenantService#154` (Akzentfeld);
   `ORISO-TenantService#269` und `ORISO-UserService#1229` (an den Mandanten gebundene Logo-Route, zusammengeführt
-  am 2026-09-22)
+  am 2026-09-22); `ORISO-Frontend#2926` (Entscheidung B, 2026-12-11) und `ORISO-UserService#1934`
+  (Trägername in Benachrichtigungs-Mails)
 - **Geltungsbereich:** Welche Markenwerte ausgehende E-Mails verwenden, woher sie kommen und was passiert,
   wenn sie fehlen oder unbrauchbar sind; der datierte Nachtrag unten legt außerdem fest, wem der
   Sender-Transport gehört.
@@ -236,6 +240,36 @@ Frontend, Admin und UserService und braucht deshalb eine eigene Entscheidung.
 Implementierungsstand: zum Zeitpunkt dieser Änderung auf `dev` nicht implementiert. Der generierte
 TenantService-Client von UserService enthält `accent` und `signal` noch nicht.
 
+## Änderung — Name und Logo des Trägers auch in Benachrichtigungs-Mails (angenommen 2026-12-11)
+
+Frank hat am 11. Dezember entschieden (ORISO-Frontend#2926, Entscheidung B), dass
+Benachrichtigungs-Mails Name und Logo des Trägers tragen wie jede andere Träger-Mail. Das betrifft die
+Mails „Neue Nachricht“ und „Anfrage angenommen“ an Ratsuchende, den Add-on-Hinweis sowie die
+Hinweise zu internen Chats und Feedback an Beratende. Bisher ersetzten diese Mails den Namen des
+Trägers durch den Plattformnamen (`offeringName`), im Betreff (damals „Neue Nachricht auf …“) und
+in der Wortmarke im Kopf.
+
+**Wortlaut des Betreffs (Frank, 12. Dezember, ORISO-Frontend#2926):** Der Betreff lautet `Neue
+Nachricht bei <Trägername>` — „bei“, nicht „auf“ und nicht „von“. Die anderen Sprachen verwenden ihre
+Entsprechung von „bei der Organisation“: en „New message at …“, fr „Nouveau message chez …“, ru
+„Новое сообщение в …“, tr „… bünyesinde yeni mesaj“; ti behält „ሓድሽ መልእኽቲ ኣብ …“, das bereits
+„bei“ bedeutet. Das gilt für `neue-nachricht-beratung`, `rueckmeldung` und `mitteilung` in jeder
+Tonalität.
+
+**Abwägung, von Frank angenommen:** Der Betreff kann auf einem Sperrbildschirm oder einem geteilten
+Gerät sichtbar sein. Er zeigt jetzt allen, die ihn sehen, mit welchem Träger die Person in Kontakt
+steht, und damit womöglich, welche Art von Hilfe sie sucht (siehe den Kontext Ratsuchender in
+ADR-024). Der Mail-Text bleibt fallneutral: kein Thema, kein Name der Beratung, keine Fallnummer und
+kein Nachrichtentext, wie bisher.
+
+Umsetzung: ORISO-UserService `NotificationMailComposer`, `AdviceSeekerReplyEmailService`,
+`InternalChatEmailService` und `FeedbackMessageEmailService` überschreiben `platformName` nicht mehr.
+Die Anbieterzeile im Fuß nennt die eigene Organisation des Trägers, wie in anderen Träger-Mails
+(`OrisoEmailBrand.valuesForTenantMail`; `TenantEmailBrandValues` im Composer). Gespeicherte
+Trägernamen werden HTML-dekodiert und von Steuerzeichen bereinigt, bevor sie in einen Betreff gelangen.
+
+Implementierungsstand: zum Zeitpunkt dieser Änderung nicht auf `dev`; offen als ORISO-UserService#1934.
+
 ## Folgen
 
 - Katalog-E-Mails erhalten das Mandantenbranding, sobald Entscheidung 1 umgesetzt ist. Auf `dev` gilt das derzeit nur für Einladungs-E-Mails.
@@ -243,6 +277,9 @@ TenantService-Client von UserService enthält `accent` und `signal` noch nicht.
   ein Feld. Bis eines existiert, verwendet Deutsch überall die formelle Variante; `de-du` ist nur in Storybook erreichbar.
 - Eine Trägerfarbe wird nicht mehr abgelehnt, weil sie hell ist (Änderung 2026-10-02); nur ein ungültiger
   oder nahezu grauer Wert führt zum Rückfall, und der Rückfall wird protokolliert.
+- Der Betreff einer Benachrichtigung nennt den Träger (Änderung 2026-12-11). Auf einem Sperrbildschirm
+  oder einem geteilten Gerät kann das zeigen, mit welchem Träger und damit mit welcher Art von Hilfe eine
+  Person in Kontakt steht. Frank hat das angenommen; der Mail-Text bleibt fallneutral.
 - `ADR-010` regelt, was ein Träger am Erscheinungsbild der Anwendung ändern darf; diese ADR regelt, was
   davon in einer E-Mail ankommt. Bei Widersprüchen gilt die engere Regel: Ein Wert, den ADR-010 in der
   Anwendung erlaubt, kann aus den beiden oben genannten Gründen in einer E-Mail weiterhin abgelehnt werden.

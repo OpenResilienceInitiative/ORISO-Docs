@@ -7,12 +7,15 @@
   for installation; this supersedes the organisation-name fallback in decision 4.
 - **Amendment:** 2026-10-02 — Frank chose that mail colours follow the same design-token
   logic as the web frontend; this supersedes decision 3 (see the amendment below).
+- **Amendment:** 2026-12-11 — Frank chose that notification mails carry the Träger's name and
+  logo too, accepting that a lock-screen subject names the Träger (see the amendment below).
 - **Deciders:** Frank (product) + AI (engineering)
 - **Related:** `ADR-010` (platform-controlled per-tenant appearance allowlist); `ADR-024`
   (notification matrix); `ADR-025` (replacing the upstream mail path); EPIC `ORISO-Frontend#828`;
   `ORISO-Frontend#862` (this decision); `ORISO-TenantService#154` (the accent field);
   `ORISO-TenantService#269` and `ORISO-UserService#1229` (tenant-pinned logo route, merged
-  2026-09-22)
+  2026-09-22); `ORISO-Frontend#2926` (decision B, 2026-12-11) and `ORISO-UserService#1934`
+  (Träger name in notification mails)
 - **Scope:** which brand values an outgoing mail uses, where they come from, and what happens when
   they are absent or unusable; the dated addendum below also fixes sender transport ownership.
 
@@ -222,6 +225,33 @@ UserService, so it needs its own decision.
 Implementation status: not implemented on `dev` at the time of this amendment. UserService's
 generated TenantService client does not yet carry `accent` and `signal`.
 
+## Amendment — the Träger's name and logo in notification mails too (accepted 2026-12-11)
+
+Frank decided on 11 Dec (ORISO-Frontend#2926, decision B) that notification mails carry the
+Träger's name and logo like every other Träger mail. This covers the advice seeker's "new message"
+and "enquiry accepted" mails, the add-on notice, and the counsellors' internal-chat and feedback
+notices. Until now these mails replaced the Träger's name with the platform name
+(`offeringName`), in the subject (then "Neue Nachricht auf …") and in the header wordmark.
+
+**Subject wording (Frank, 12 Dec, ORISO-Frontend#2926):** the subject reads `Neue Nachricht bei
+<Trägername>` — "bei", not "auf" and not "von". The other languages use their equivalent of
+"at/with the organisation": en "New message at …", fr "Nouveau message chez …", ru "Новое сообщение
+в …", tr "… bünyesinde yeni mesaj"; ti keeps "ሓድሽ መልእኽቲ ኣብ …", which already means "at". This
+applies to `neue-nachricht-beratung`, `rueckmeldung` and `mitteilung` in every tone.
+
+**Trade-off, accepted by Frank:** the subject can show on a lock screen or a shared device. It now
+tells anyone who sees it which Träger the person is in contact with, and so possibly which kind of
+help they seek (see the advice-seeker context in ADR-024). The mail body stays case-neutral: no
+topic, counsellor name, case reference or message text, as before.
+
+Implementation: ORISO-UserService `NotificationMailComposer`, `AdviceSeekerReplyEmailService`,
+`InternalChatEmailService` and `FeedbackMessageEmailService` no longer overwrite `platformName`.
+The offered-by line in the footer names the Träger's own organisation, as in other Träger
+mails (`OrisoEmailBrand.valuesForTenantMail`; `TenantEmailBrandValues` in the composer). Stored
+Träger names are HTML-decoded and stripped of control characters before they go into a subject.
+
+Implementation status: not on `dev` at the time of this amendment; open as ORISO-UserService#1934.
+
 ## Consequences
 
 - Catalogue mails become tenant-branded once decision 1 lands; on `dev` today only invite mails are.
@@ -230,6 +260,9 @@ generated TenantService client does not yet carry `accent` and `signal`.
   reachable only in Storybook.
 - A Träger colour is no longer rejected for being light (amendment 2026-10-02); only an invalid or
   near-grey value falls back, and the fallback is logged.
+- A notification subject names the Träger (amendment 2026-12-11). On a lock screen or a shared
+  device this can show which Träger, and so which kind of help, a person is in contact with. Frank
+  accepted this; the mail body stays case-neutral.
 - `ADR-010` governs what a Träger may change in the app's appearance; this ADR governs what of that
   reaches a mail. Where they disagree, the narrower rule wins — a value that ADR-010 allows in the app
   may still be refused in a mail, for the two reasons above.
