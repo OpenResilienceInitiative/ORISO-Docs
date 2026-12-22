@@ -17,7 +17,7 @@ Diese ADR hält Entscheidungen fest. Nicht alle sind umgesetzt. Punkte mit **(ge
   - der Hinweis mit dem Enddatum für die beratende Person;
   - ein Fenster für Konto- und Chat-Löschung; die Kontolöschung nutzt weiter das feste `deletion.readOnlyWindow.hours` (48 h);
   - der einstellbare Live-Chat-Wert; der Live Chat wird weiter nach den festen 48 h aus ADR-044 gelöscht;
-  - das Lesefenster für Gesprächskreis und Interne Gruppenchats; noch kein Löschweg erreicht es.
+  - das Lesefenster für Interne Gruppenchats; noch kein Löschweg erreicht es. Das für Gesprächskreise ist mit ORISO-Frontend#2730 in Prüfung.
 
 ## In einfachen Worten
 
@@ -69,6 +69,8 @@ Diese Werte sind Vorschläge. Die bzw. der Datenschutzbeauftragte und die Carita
 **D8 – Aufbau.** Die globalen Einstellungen erhalten eine große Karte „Löschen“ nach dem Muster der Seite Funktionszugriff (`TileSections`): Abschnitte Konten, Chats nach Art, Archiv und Anmeldung, jede Unterkarte mit einer verständlichen Beschreibung, ihrem Wert, ihrer D2-Angabe und einem Link zu Details und Verlauf. Nur Storybook-Komponenten.
 
 **Archivprinzip (aus der Anforderung, Teil jeder Entscheidung oben).** Jede Löschung läuft über das Archiv, auch mit einem Fenster von einer Minute. Im Archiv ist das Gespräch für alle schreibgeschützt. Ein einziger Job löscht aus dem Archiv, wenn das Datum fällig ist, und schreibt das Löschprotokoll. Löschungen wegen Inaktivität oder nach Ablauf einer Aufbewahrungsfrist überspringen das Lesefenster: Sie durchlaufen kein Archivfenster, sondern erfolgen am Fälligkeitstag, denn nach dem Fälligkeitstag darf kein zusätzliches Fenster beginnen (DSFA §6.18.1).
+
+**Gelöschter Gesprächskreis (Frank, 22.12.2026, [ORISO-Frontend#2730](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2730)).** Nur die beratende Person, der ein Gesprächskreis gehört, kann ihn löschen. Der Kreis geht zuerst ins Archiv: Alle kommenden Termine werden sofort abgesagt, alle im Kreis bekommen eine Absage per E-Mail, ein laufender Anruf endet, und der Chat ist für alle nur noch lesbar (in Matrix durchgesetzt). Nach dem Lesefenster für Gesprächskreise (D7), gerechnet ab der Löschung, löscht der Job den Kreis mit allen seinen Räumen und schreibt das Löschprotokoll. Das Fenster steht mit der Löschung fest (D2). Ein gelöschter Kreis lässt sich nicht wiederherstellen, weil die Absagen schon verschickt sind. Beratende im Kreis finden ihn in ihrem Archiv; Ratsuchende haben kein Archiv und behalten den Eintrag mit dem Löschdatum, bis er weg ist. **(In Prüfung, nicht gemergt.)**
 
 **Protokollmuster.** Jeder Protokoll-Tab nutzt dieselbe Filterleiste (Von/Bis, Träger, Beratungsstelle, Art, Zurücksetzen), die Storybook-`DataTable` und, wo sinnvoll, dieselben Spalten: Zeit, Träger, Beratungsstelle, wer, betroffene Person, Änderung. Personen erscheinen mit Anzeigenamen, nie mit Login oder E-Mail. Jede Änderung an einer globalen Einstellung wird mit wer, wann und alt → neu protokolliert. Fallübergaben und Fallteilung bleiben getrennte Tabs: Der erste protokolliert Übergabeanfragen je Fall, der zweite die Änderung des Fallteilungsmodells einer Beratungsstelle.
 

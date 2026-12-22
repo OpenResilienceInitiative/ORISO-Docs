@@ -17,7 +17,7 @@ This ADR records decisions. Not all of them are built. Items marked **(planned, 
   - the counsellor's notice with the end date;
   - one window for account and single-chat deletion; account deletion still uses the fixed `deletion.readOnlyWindow.hours` (48 h);
   - the configurable Live Chat value; the Live Chat deletion is still the fixed 48 h of ADR-044;
-  - the read window for Gesprächskreis and Interne Gruppenchats; no deletion path reaches it yet.
+  - the read window for Interne Gruppenchats; no deletion path reaches it yet. The one for Gesprächskreis is in review with ORISO-Frontend#2730.
 
 ## In plain words
 
@@ -69,6 +69,8 @@ These values are proposals. The data-protection officer and Caritas review them 
 **D8 – Layout.** The global settings get one large card "Löschen" in the pattern of the Funktionszugriff page (`TileSections`): sections Konten, Chats nach Art, Archiv and Anmeldung, each sub-card with a plain description, its value, its D2 label and a link to its details and history. Storybook components only.
 
 **Archive principle (from the requirement, part of every decision above).** Every deletion passes through the archive, even with a one-minute window. In the archive the conversation is read-only for everyone. One job deletes from the archive when the date is due and writes the Löschprotokoll. Deletions driven by inactivity or by a retention period skip the read window: they do not pass through the archive window but are carried out on the due date, because no extra window may start after the due date (DSFA §6.18.1).
+
+**Deleted Gesprächskreis (Frank, 22 Dec 2026, [ORISO-Frontend#2730](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/2730)).** Only the counsellor who owns a Gesprächskreis can delete it. The circle goes to the archive first: every upcoming date is cancelled at once, everyone in the circle gets one cancellation mail, a running call ends, and the chat becomes read-only for everyone (enforced in Matrix). After the Gesprächskreis read window (D7), counted from the deletion, the job deletes the circle with all its rooms and writes the Löschprotokoll. The window is fixed when the circle is deleted (D2). A deleted circle cannot be restored, because its cancellations are already sent. Counsellors in the circle find it in their archive; advice seekers have no archive and keep the entry, marked with its deletion date, until it is gone. **(In review, not merged.)**
 
 **Log pattern.** Every log tab uses the same filter bar (Von/Bis, Träger, Beratungsstelle, type, reset), the Storybook `DataTable` and the same columns where they make sense: time, Träger, Beratungsstelle, who, affected person, change. People are shown by display name, never by login or e-mail. Every change to a global setting is logged with who, when and old → new. Fallübergaben and Fallteilung stay separate tabs: the first logs handover requests per case, the second logs a Beratungsstelle's change of its case-sharing model.
 
