@@ -24,40 +24,19 @@ Kubernetes provides additional security layers:
 
 Change all default passwords to strong, unique passwords.
 
-**Change Keycloak Admin Password:**
+**Keycloak**
 
-```bash
-KEYCLOAK_POD=$(kubectl get pods -n caritas -l app=keycloak -o jsonpath="{.items[0].metadata.name}")
+1. Use the private administration route and a named administrator with MFA. Confirm a second authorised recovery path before rotating credentials.
+2. In the master realm, set a unique password from the approved secret manager and revoke existing sessions. Verify a fresh sign-in before retiring temporary bootstrap access.
+3. Reconcile the operator-managed bootstrap configuration. Changing a Kubernetes Secret alone does not reset an existing realm account.
 
-kubectl exec -n caritas $KEYCLOAK_POD -- \
-  /opt/keycloak/bin/kcadm.sh config credentials \
-  --server http://localhost:8080 \
-  --realm master \
-  --user admin \
-  --password admin
+**MariaDB**
 
-kubectl exec -n caritas $KEYCLOAK_POD -- \
-  /opt/keycloak/bin/kcadm.sh update users/$(kubectl exec -n caritas $KEYCLOAK_POD -- \
-  /opt/keycloak/bin/kcadm.sh get users -r master -q username=admin --fields id --format csv | tail -n 1) \
-  -r master -s 'credentials=[{"type":"password","value":"NEW_STRONG_PASSWORD","temporary":false}]'
-```
+1. Confirm a tested restore point. Inventory database consumers and plan a maintenance window with the database operator.
+2. Use the operator's rotation procedure to change the database accounts and their managed secrets together. Use separate credentials for the administrator and the application. Restarting a pod does not update passwords in an existing database.
+3. Roll out dependent workloads and verify fresh connections and application health before retiring old access.
 
-**Change MariaDB Root Password:**
-
-```bash
-# Update Kubernetes secret
-kubectl create secret generic mariadb-secrets -n caritas \
-  --from-literal=MYSQL_ROOT_PASSWORD=NEW_STRONG_PASSWORD \
-  --from-literal=MYSQL_PASSWORD=NEW_STRONG_PASSWORD \
-  --dry-run=client -o yaml | kubectl apply -f -
-
-# Restart MariaDB to pick up new password
-kubectl rollout restart deployment/oriso-platform-mariadb -n caritas
-```
-
-<Warning>
-Update Helm values with new password and restart all services that use MariaDB.
-</Warning>
+Keep passwords out of command arguments, shell history, manifests in Git and logs.
 
 </Step>
 
