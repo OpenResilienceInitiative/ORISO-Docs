@@ -81,7 +81,7 @@ test('reader sees DDD responsibility and evidence scope without treating draft t
   assert.ok(html.includes('Technical mappings'));
   assert.ok(html.includes('Graph target has not been verified for the selected release.'));
   assert.ok(!html.includes('href="/agency-service/?'));
-  assert.ok(html.includes('https://github.com/OpenResilienceInitiative/ORISO-Docs/blob/ea60b56d7f7aa85c9fdfa17d67d0368bee7ad95b/oriso-platform/decisions/ADR-023-platform-services-agreement-and-traeger-governance.md'));
+  assert.ok(html.includes('https://github.com/OpenResilienceInitiative/ORISO-Docs/blob/b51fadfa34318348a0cdd99698240c8602cb19b7/oriso-platform/decisions/ADR-023-platform-services-agreement-and-traeger-governance.md'));
   assert.ok(!html.includes('https://github.com/OpenResilienceInitiative/ORISO-Docs/blob/7b544fbb0faca5ec941db4369855b4bcfa28207c/oriso-platform/decisions/ADR-023-platform-services-agreement-and-traeger-governance.md'));
   assert.ok(html.includes('Legacy code review'));
   assert.ok(html.includes('migration-candidate'));
@@ -108,4 +108,32 @@ test('actual source and graph outcomes and compatibility explanations render in 
   delete missing.concepts.find(c => c.id === 'provider').deprecatedTerms[0].reason.de;
   assert.throws(() => renderGlossary(missing), /provider.*reason.de/);
   assert.throws(() => renderGlossary(catalog, {sourceBindings: [{conceptId: concept.id, sourceIndex: 0, ...binding, reasonKey: 'unknown'}]}), /Unknown glossary reason/);
+});
+
+test('the index pairs translated labels at a single destination and exposes project abbreviations', () => {
+  const html = renderGlossary(catalog);
+  for (const [id, labels] of [['provider', ['Träger','Provider']], ['work-package', ['Arbeitspaket', 'Work package', 'AP']]]) {
+    const row = html.split(`data-concept-id="${id}"`)[1].split('</li>')[0];
+    assert.equal(row.split('<a ').length, 2);
+    assert.ok(row.includes('glossary-translation'));
+    for (const label of labels) assert.ok(row.includes('>' + label + '<'));
+  }
+});
+
+test('read-only terminology review links each bilingual target to its concept and exact evidence', () => {
+  const html = renderGlossary(catalog);
+  for (const row of catalog.namingReview.rows) {
+    const card = html.split(`id="naming-${row.id}"`)[1]?.split('</article>')[0];
+    assert.ok(card?.includes(`href="#${row.concept}"`), row.id);
+    for (const value of Object.values(row.target)) assert.ok(card.includes(value));
+    for (const s of row.sources) {
+      assert.ok(card.includes(`https://github.com/OpenResilienceInitiative/${s.repository}/blob/${s.revision}/${s.path}#L${s.line}`));
+    }
+  }
+  assert.ok(html.includes('data-decision="proposal"'));
+  assert.ok(html.includes('data-decision="distinct"'));
+  assert.ok(html.includes('data-decision="agreed"'));
+  const unsafe = structuredClone(catalog);
+  unsafe.namingReview.rows[0].note.en = '<img src=x onerror=alert(1)>';
+  assert.ok(!renderGlossary(unsafe).includes('<img src=x'));
 });

@@ -3,16 +3,16 @@
 - **Status:** Proposed — 2026-12-04. Records decisions delivered on `dev` (finish, list); archive across tenants is in the open PR [ORISO-UserService#1879](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1879). Awaiting the product owner's acceptance of this text.
 - **Date:** 2026-12-04
 - **Decision owner:** Frank Gerhardt (product owner)
-- **Related:** [ADR-008](ADR-008-supervision-role-and-side-channel-confidentiality.md) decision 1 (no cross-Träger reach for supervision), [ADR-009](ADR-009-global-topic-category-ownership-and-ai-assisted-translation.md) (platform-level topics, technical tenant 0), [ADR-043](ADR-043-live-chat-queue-presence-and-one-running-chat-per-counsellor.md), [ADR-044](ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md)
+- **Related:** [ADR-008](ADR-008-supervision-role-and-side-channel-confidentiality.md) decision 1 (no cross-provider reach for supervision), [ADR-009](ADR-009-global-topic-category-ownership-and-ai-assisted-translation.md) (platform-level topics, technical tenant 0), [ADR-043](ADR-043-live-chat-queue-presence-and-one-running-chat-per-counsellor.md), [ADR-044](ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md)
 - **Issues and PRs:** [ORISO-UserService#1870](https://github.com/OpenResilienceInitiative/ORISO-UserService/issues/1870); [ORISO-UserService#1869](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1869), [ORISO-UserService#1871](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1871); accept across tenants since [ORISO-Frontend#774](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/774); archive [ORISO-UserService#1879](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1879)
 
 ## In plain words
 
-Each Träger (tenant) sees only its own conversations. A topic live chat breaks that pattern: the guest starts it in one tenant, and a counsellor of another Träger who serves the topic may accept it. This record sets the rule for live chats: **the counsellor who is directly assigned to that anonymous chat** may see it in their list, end it and archive it. Nobody else of that Träger reaches it. Members-only conversations have their own, older exception for their participants (see Context).
+Each provider sees only its own conversations. A topic live chat breaks that pattern: the guest starts it in one tenant, and a counsellor of another provider who serves the topic may accept it. This record sets the rule for live chats: **the counsellor who is directly assigned to that anonymous chat** may see it in their list, end it and archive it. Nobody else of that provider reaches it. Members-only conversations have their own, older exception for their participants (see Context).
 
 ## Context
 
-Topics are platform-level. A guest who opens a topic live chat gets a session in the guest's tenant. When a counsellor of another Träger accepts it, the session's agency becomes theirs, but `tenant_id` stays with the guest. UserService filters every load by id and every list by the caller's tenant (`TenantScopedLoadByIdListener`). So the accepted chat was in no list, and "Chat beenden" answered 404 while the guest's chat kept running (Dev, 4 December 2026). Accepting already worked across tenants. Two cross-tenant paths existed before this record and are wider than it: opening by id (`getDirectlyAssignedSessionsByIdsCrossTenant`) admits any session the counsellor advises or is a members-only participant of, not only anonymous ones; and `participantSessionAcrossTenants` opens members-only chats to participants of another Träger.
+Topics are platform-level. A guest who opens a topic live chat gets a session in the guest's tenant. When a counsellor of another provider accepts it, the session's agency becomes theirs, but `tenant_id` stays with the guest. UserService filters every load by id and every list by the caller's tenant (`TenantScopedLoadByIdListener`). So the accepted chat was in no list, and "Chat beenden" answered 404 while the guest's chat kept running (Dev, 4 December 2026). Accepting already worked across tenants. Two cross-tenant paths existed before this record and are wider than it: opening by id (`getDirectlyAssignedSessionsByIdsCrossTenant`) admits any session the counsellor advises or is a members-only participant of, not only anonymous ones; and `participantSessionAcrossTenants` opens members-only chats to participants of another provider.
 
 ## Decision
 
@@ -24,7 +24,7 @@ Topics are platform-level. A guest who opens a topic live chat gets a session in
 ## Considered options
 
 - **Move the session to the counsellor's tenant on accept.** Clean for the counsellor, but cuts the guest off from their own chat. Rejected.
-- **Lift the tenant filter for live chats in general.** Would make every live chat of every Träger visible to every counsellor. Rejected; it contradicts the line ADR-008 draws for supervision.
+- **Lift the tenant filter for live chats in general.** Would make every live chat of every provider visible to every counsellor. Rejected; it contradicts the line ADR-008 draws for supervision.
 - **Run topic live chats in the technical tenant.** A larger change to guest creation (ADR-038) and topic routing. Not chosen now.
 
 ## Consequences

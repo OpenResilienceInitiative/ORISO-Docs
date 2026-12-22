@@ -7,16 +7,16 @@
 
 ## Context
 
-ADR-014 made agencies multi-topic again: one Beratungsstelle may host several Fachbereiche.
-Caritas, as an operator, needs the opposite rule on its platform: every Beratungsstelle carries
-exactly one Fachbereich. Other operators still need multi-topic agencies, so the data model must
+ADR-014 made agencies multi-topic again: one counselling centre may host several departments.
+Caritas, as an operator, needs the opposite rule on its platform: every counselling centre carries
+exactly one department. Other operators still need multi-topic agencies, so the data model must
 not change.
 
 ## Decision
 
 1. **One global switch, default off.** The platform setting `oneTopicPerAgencyEnabled` lives in
    the application settings (ConsultingTypeService, `/settings` and `/settingsadmin`). It is a
-   platform-level policy only: there is no per-Träger or per-agency override.
+   platform-level policy only: there is no per-provider or per-agency override.
 2. **The data model stays multi-topic.** `agency_topic` and `UNIQUE(agency_id, topic_id)` are
    unchanged. The switch is enforced where topics are written (AgencyService agency create and
    update), not in the schema.

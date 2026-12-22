@@ -9,7 +9,7 @@
 > means shared legal text objects and topic-before-consent.
 
 > **Extended 2026-08-16 by `ADR-021`.** Nothing here is reversed. ADR-021 adds what this record
-> does not cover: the **platform level above the Träger**, a **generic version history** for legal
+> does not cover: the **platform level above the provider**, a **generic version history** for legal
 > texts (today only the AVV has one), and the **consent sentence as a field of the DPP**. The
 > topic-before-consent invariant below is unchanged and is the reason Gate 2 in `ADR-022` can
 > resolve a department document at all.
@@ -34,7 +34,7 @@ individualised Impressum + DPP. But two of its implementation choices turned out
 result the domain actually needs:
 
 1. **The single-select admin topic picker** (ADR-003 decision #3, shipped as ORISO-Admin PR #244)
-   forces one topic per agency. Real Beratungsstellen host several independent Fachbereiche under
+   forces one topic per agency. Real counselling centres host several independent departments under
    one roof; modelling that as one agency per topic would multiply the same real-world entity
    (same address maintained N times) and corrupt any future resource management. The DB never
    forbade multi-topic agencies — `UNIQUE(agency_id, topic_id)` only forbids the *same* topic
@@ -42,7 +42,7 @@ result the domain actually needs:
    also presupposes multi-topic agencies.
 2. **Inline legal-text storage** (the 2026-07-07 reconcile: keep `agency_topic.content_dpp` /
    `content_imprint` inline, drop the `dpp_id`/`imprint_id` references) makes sharing impossible:
-   one DPP that legally covers four Fachbereiche must be pasted and maintained four times — the
+   one DPP that legally covers four departments must be pasted and maintained four times — the
    same duplication disease at the text level.
 
 Additionally, the QDL direct-link flow (QDL-02, #183) planned the topic pop-up *after* account
@@ -52,9 +52,9 @@ consent means the client consented to the wrong (tenant-fallback) document.
 
 Three invariants drive this decision (Frank, 2026-07-16):
 
-- **No duplicated real-world entities.** One Beratungsstelle = one agency row, however many
+- **No duplicated real-world entities.** One counselling centre = one agency row, however many
   topics it serves.
-- **Flexible legal-text assignment.** One text may cover many Fachbereiche, or each may have its
+- **Flexible legal-text assignment.** One text may cover many departments, or each may have its
   own — an authoring decision, not a schema constraint; never maintained in N copies.
 - **Unambiguous consent.** It must always be clear which counselling body a consultant belongs to
   and exactly which legal texts the help-seeker consents to.
@@ -85,7 +85,7 @@ Three invariants drive this decision (Frank, 2026-07-16):
 ## Consequences
 
 **Positive:** no phantom duplicate agencies (addresses maintained once; resource management stays
-accurate); "one text for four Fachbereiche" is a pointer, not four copies; consent is always
+accurate); "one text for four departments" is a pointer, not four copies; consent is always
 against the resolvable department document; the QDL epic's center QR (`aid`) and department QR
 (`aid`+`tid`) map 1:1 onto the model; the client-side `DepartmentLegalSection` keeps working
 unchanged (only the backend resolution source changes).
@@ -97,7 +97,7 @@ required; QDL-02 (#183) must reorder its pop-up.
 
 ## Alternatives considered
 
-- **One agency per topic ("Design B"):** rejected — duplicates the same physical Beratungsstelle
+- **One agency per topic ("Design B"):** rejected — duplicates the same physical counselling centre
   per topic, multiplies address maintenance, and fabricates entities that do not exist in the
   real world, corrupting resource management.
 - **Keep inline per-department texts:** rejected — sharing one legally identical text across

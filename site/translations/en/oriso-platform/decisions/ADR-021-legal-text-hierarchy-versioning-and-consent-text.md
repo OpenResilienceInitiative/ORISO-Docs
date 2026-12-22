@@ -6,10 +6,10 @@
 - **Related:** `ADR-003` (Department = Agency × Topic carries imprint + DPP) and `ADR-014`
   (shared legal-text objects, topic-before-consent) — **both extended by this ADR, neither
   superseded**; `ADR-022` (consent gates in counselling sessions — the runtime half of this
-  decision); `ADR-023` (platform-to-Träger governance); `CONTEXT-legal-documents.md`;
+  decision); `ADR-023` (platform-to-provider governance); `CONTEXT-legal-documents.md`;
   `PLAN-dsfa-living-document-2026-08-13.md`
 - **Scope note:** this ADR is about the *documents*. When they are shown, and how a help-seeker's
-  agreement is recorded, is `ADR-022`. What the platform and a Träger sign between themselves is
+  agreement is recorded, is `ADR-022`. What the platform and a provider sign between themselves is
   `ADR-023`.
 
 ---
@@ -33,20 +33,20 @@ the flow.
 | # | Level | Storage | Fields |
 |---|---|---|---|
 | 1 | Platform operator | "main tenant" under single-domain multitenancy, `SingleDomainTenantOverrideService` | `contentImpressum`, `contentPrivacy` |
-| 2 | Träger (tenant) | `tenant` | same two, plus `contentPrivacyActivationDate` |
-| 3 | Beratungsstelle (agency) | `agency` | `contentDpp`, `contentImprint` (agency-wide, deliberately without publication status) |
-| 4 | Fachbereich (Department = agency × topic) | `agency_topic` | `contentDpp`, `contentImprint`, each with its own publication status |
+| 2 | provider (technical tenant) | `tenant` | same two, plus `contentPrivacyActivationDate` |
+| 3 | counselling centre (agency) | `agency` | `contentDpp`, `contentImprint` (agency-wide, deliberately without publication status) |
+| 4 | department (agency × topic) | `agency_topic` | `contentDpp`, `contentImprint`, each with its own publication status |
 
 Resolution runs upward: `DepartmentLegalService` takes the published department text, else the
 agency-wide text (lines 65–66 / 75–76). Level 1 versus level 2 is decided by the application
-setting `legalContentChangesBySingleTenantAdminsAllowed`; when it is on, a Träger **replaces** the
+setting `legalContentChangesBySingleTenantAdminsAllowed`; when it is on, a provider **replaces** the
 platform text rather than adding to it.
 
 **There is no version history for legal texts.** `legal_text` carries only
 `publication_status` DRAFT/PUBLISHED and no archive table. The only versioned legal object in the
 whole system is the AVV (`tenant_dpa_version`, TenantService changeset 0018, endpoint
 `/tenantadmin/{id}/dpa/versions`). Publishing a new DPP or imprint overwrites the previous wording
-without trace — so today no Träger can prove which policy was in force on a given date.
+without trace — so today no provider can prove which policy was in force on a given date.
 
 **The editor already supports versions; only the data source is missing.** `M3RichTextEditor`
 implements the full version UI (selection, "online since", "adopt as new draft", comparison), but
@@ -61,7 +61,7 @@ PlaceholderTemplate module with `{{Beratungsstelle}}`, `{{Thema}}`, `{{legal_lin
 Storybook component without a backing feature.
 
 **Inheritance is asymmetric.** Department → agency is resolved server-side by
-`DepartmentLegalService`; → Träger happens client-side (Admin `mergeTranslatedContent`, Frontend
+`DepartmentLegalService`; → provider happens client-side (Admin `mergeTranslatedContent`, Frontend
 `pickConsentPrivacyContent`).
 
 **Additional constraints found:** `legal_text.kind` is a free `varchar(20)` with no CHECK
@@ -71,11 +71,11 @@ where `${...}` can invoke object methods.
 
 ## Decision
 
-1. **The ladder has four levels and the platform level is named.** Platform operator → Träger →
-   Beratungsstelle → Fachbereich, resolved bottom-up with fallback. Any document reference in code,
+1. **The ladder has four levels and the platform level is named.** Platform operator → provider →
+   counselling centre → department, resolved bottom-up with fallback. Any document reference in code,
    tickets, or UI states its level. "The privacy policy" without a level is not a valid statement.
 
-2. **Replacing is sufficient; the guarantee moves into validation.** A Träger text replaces the
+2. **Replacing is sufficient; the guarantee moves into validation.** A provider text replaces the
    platform text rather than being appended to it. One sentence, one checkbox. What protects the
    platform's mandatory disclosures is **not** a legal stacking rule but a technical one: a consent
    text **cannot be published** unless it contains the `{{legal_links}}` token — validated
@@ -101,7 +101,7 @@ where `${...}` can invoke object methods.
    deployment configuration (`LegalLinksProvider` / `settings.legalLinks`) and the backend does not
    know them.
 
-6. **Token syntax is `{{key}}`, never Freemarker `${key}`.** Träger-authored text must never pass
+6. **Token syntax is `{{key}}`, never Freemarker `${key}`.** Provider-authored text must never pass
    through Freemarker: `${...}` can call object methods there, which makes tenant-authored content a
    template-injection surface. A plain `{{key}}` replacement cannot do that by construction. The
    product consequently carries two dialects — `${}` for the existing DPP placeholders
@@ -110,14 +110,14 @@ where `${...}` can invoke object methods.
 
 7. **The imprint is an information duty and never a consent gate.** It requires guaranteed
    reachability on every level; it is never ticked, never blocks, and never triggers re-consent.
-   Only the DPP (and, between platform and Träger, the documents in ADR-023) are consent-bearing.
+   Only the DPP (and, between platform and provider, the documents in ADR-023) are consent-bearing.
 
 8. **The platform template and the platform's own governing document are separate objects.** The
-   template that pre-fills a Träger's consent text carries no legal force; the main tenant's own
-   DPP governs whenever no Träger is resolved. Editing the template must never change the document
+   template that pre-fills a provider's consent text carries no legal force; the main tenant's own
+   DPP governs whenever no provider is resolved. Editing the template must never change the document
    in force for unassigned visitors.
 
-9. **Inheritance becomes server-side end to end.** The department → agency → Träger → platform
+9. **Inheritance becomes server-side end to end.** The department → agency → provider → platform
    chain resolves in one place on the server. The present client-side half (Admin
    `mergeTranslatedContent`, Frontend `pickConsentPrivacyContent`) is a defect source that the
    consent text would otherwise inherit.
@@ -125,7 +125,7 @@ where `${...}` can invoke object methods.
 ## Consequences
 
 **Positive:** every legal document has a resolvable level and a provable history; the "which text
-applied when" question becomes answerable for the first time; the consent sentence becomes a Träger
+applied when" question becomes answerable for the first time; the consent sentence becomes a provider
 responsibility without the platform losing its mandatory disclosures; one version pointer covers
 both the policy and its consent wording (see ADR-022); the existing editor UI is reused as-is.
 
@@ -136,7 +136,7 @@ that already support it.
 
 ## Alternatives considered
 
-- **Append the Träger text to the platform sentence, or show two checkboxes.** Rejected: two
+- **Append the provider text to the platform sentence, or show two checkboxes.** Rejected: two
   documents governing the same processing eventually contradict each other, and two ticks is a worse
   user experience. Liability is instead secured by decision 2.
 - **`legal_text.kind = CONSENT` as its own object with its own `consent_id` slots.** Migration-free

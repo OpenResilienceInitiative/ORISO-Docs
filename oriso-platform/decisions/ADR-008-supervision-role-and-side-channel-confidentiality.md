@@ -11,7 +11,7 @@
 
 Verification (2026-06-28) corrected two assumptions:
 
-1. **Supervision reach is well-built, not an unbounded global IDOR.** There are two distinct things: (A) a cosmetic frontend flag `isSupervisorView = consultant.id !== userData.userId` (UI only); and (B) the *real* feature — a `SessionSupervisor` entity + **real Matrix membership**. `addSupervisor` (`SessionSupervisorFacade`) genuinely `inviteUserToRoom` + `setUserPowerLevel(10, read-only observer)` + `joinRoom`; read paths are gated by `isSupervisor(consultant, session)` = `findBySessionIdAndSupervisorConsultantIdAndIsActiveTrue`. So a supervisor reaches **exactly the sessions explicitly assigned to them**, and the add-gate is **agency-scoped** — *not* cross-Träger, *not* all-cases. The "built globally" impression is the cosmetic flag (A); the real reach (B) is per-session and agency-bounded.
+1. **Supervision reach is well-built, not an unbounded global IDOR.** There are two distinct things: (A) a cosmetic frontend flag `isSupervisorView = consultant.id !== userData.userId` (UI only); and (B) the *real* feature — a `SessionSupervisor` entity + **real Matrix membership**. `addSupervisor` (`SessionSupervisorFacade`) genuinely `inviteUserToRoom` + `setUserPowerLevel(10, read-only observer)` + `joinRoom`; read paths are gated by `isSupervisor(consultant, session)` = `findBySessionIdAndSupervisorConsultantIdAndIsActiveTrue`. So a supervisor reaches **exactly the sessions explicitly assigned to them**, and the add-gate is **agency-scoped** — *not* cross-provider, *not* all-cases. The "built globally" impression is the cosmetic flag (A); the real reach (B) is per-session and agency-bounded.
 
 2. **The real risk is the side-channel direction, and it is HIGH for U25 minors.** A supervisor legitimately *reading* the client room is intended. The breach is the reverse: the supervisor's feedback (`[SUPERVISOR_FEEDBACK]` prefix) **and** the coordinator↔peer asides (`[VISIBLE_TO:uid…]` prefix) are posted into the **same room as the minor** and hidden **only** by a React `return null` (`MessageItemComponent.tsx`). The Matrix retrieval path filters nothing (`getRoomMessages` streams every event); Megolm is now on but does not help here — the minor is a legitimate room member and decrypts every event; there is no server ACL — so the full plaintext aside is **delivered to the minor's own client** and is trivially recoverable (DevTools, network tab, any non-ORISO Matrix client). For a suicidal minor, an exposed clinical aside or supervisor critique is a safeguarding hazard, not a cosmetic bug. This is the concrete form of the "Matrix isn't deep enough = technical debt" question.
 
@@ -19,7 +19,7 @@ A second, lesser risk (AXIS 2): the `addSupervisor` authority gate is "assigned 
 
 ## Decision (proposed)
 
-1. **Keep reach per-session-explicit and agency-scoped.** Do **not** widen supervision to cross-agency/cross-Träger "global" oversight; that re-opens the unscoped-access leak class ORISO already suffered. If cross-agency oversight is a genuine U25 requirement, it must get an explicit tenant-aware design, not a relaxed `areFromSameAgency` check.
+1. **Keep reach per-session-explicit and agency-scoped.** Do **not** widen supervision to cross-agency/cross-provider "global" oversight; that re-opens the unscoped-access leak class ORISO already suffered. If cross-agency oversight is a genuine U25 requirement, it must get an explicit tenant-aware design, not a relaxed `areFromSameAgency` check.
 2. **Stop relying on in-room prefixes for confidentiality. Move all side-channels to a separate room.** Supervisor↔counsellor feedback and coordinator↔peer asides live in a **separate Matrix room the client is never invited to**. The supervisor still joins the client room read-only for observation; only their *feedback* moves out. This is **transport-agnostic** — it does **not** wait for the Megolm/homeserver rebuild (ADR-005).
 3. **Treat `[VISIBLE_TO:]`/`[SUPERVISOR_FEEDBACK]` visual hiding as non-confidential.** It may remain as a UX affordance only where every room member is *allowed* to see the content; it must never be the boundary protecting a minor from a clinical aside.
 4. **Tighten add-supervisor authority + record consent/justification**, mirroring the Case-Handover (CAR-CHO-01) reason+consent+audit pattern: restrict who may attach a supervisor, require a recorded justification, and disclose supervision to the ratsuchende (via the agency's privacy policy + Impressum on chat entry). Exact disclosure wording is pending the data-protection officer; the disclose-vs-conceal toggle is trivial to add.
@@ -40,7 +40,7 @@ A second, lesser risk (AXIS 2): the `addSupervisor` authority gate is "assigned 
 
 - ~~Is visual-only hiding acceptable as an interim before U25 onboards real minors, or is the separate-room exclusion a hard pre-launch blocker?~~ **Resolved (Frank, 2026-06-30):** there is **no 30.06 go-live**; go-live is **2026-10-01** and **U25 will include real minors**. The separate-room exclusion is a **hard pre-go-live blocker** (must land before 2026-10-01), not an acceptable interim — but it has runway (the late-June two weeks are build time, not a launch). It stays transport-agnostic, so it does **not** wait on the ADR-005 homeserver rebuild; build it within the runway.
 - ~~Who may attach a supervisor, and must the ratsuchende/guardian consent or be able to veto?~~ **Resolved twice, see below:** authority resolved 2026-07-04 (US#302); consent/veto resolved 2026-07-13 (this addendum).
-- Is cross-agency/cross-Träger supervision a real requirement, or is agency-scoped (current) correct?
+- Is cross-agency/cross-provider supervision a real requirement, or is agency-scoped (current) correct?
 - Audit/retention: is the `SessionSupervisor` addedDate/removedDate row sufficient, or is a richer "who supervised which minor's case when" record required?
 
 ## Addendum 2026-07-13 (grill-with-docs): standing auto-assignment + unified opt-out consent
@@ -62,7 +62,7 @@ Prompted by a Shazia bug report about Supervision "bleeding into" Case Handover.
 
 **Not yet done (follow-ups):** the FE opt-out toggle UI; the Admin-board column UI (backend + DTO are ready); auto-attach on **re-assignment** (`AssignSessionFacade.assignSession`) and on Case-Handover takeover — currently only enquiry-accept auto-attaches, so a case that changes hands does not pick up the new counsellor's standing supervisor (open question, may be intended); the reasons endpoint still exposes the now-informational `clientConsentRequired` per reason (left intact to avoid an uncoordinated FE contract change).
 
-**Still open:** cross-agency/cross-Träger scope; audit/retention sufficiency (both carried over, unchanged by this addendum).
+**Still open:** cross-agency/cross-provider scope; audit/retention sufficiency (both carried over, unchanged by this addendum).
 
 ## Addendum 2026-09-05: standing supervision is always on — inform, do not offer an opt-out
 

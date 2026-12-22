@@ -839,12 +839,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-001-counselling-modalities-as-modules.md",
-          "sourceHash": "143e02e2a3b4be54c799b5daba15ae6e73db5bfca6d509e887553a83015e4f33",
+          "sourceHash": "6fc92bf5c1be4355ac00a70bf38e07d143c8fae3993523a3c3434003c4a04e5e",
           "reviewedAt": "2026-09-30"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-001-counselling-modalities-as-modules.md",
-          "sourceHash": "143e02e2a3b4be54c799b5daba15ae6e73db5bfca6d509e887553a83015e4f33",
+          "sourceHash": "6fc92bf5c1be4355ac00a70bf38e07d143c8fae3993523a3c3434003c4a04e5e",
           "reviewedAt": "2026-09-30"
         }
       }
@@ -862,12 +862,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-002-silent-room-membership-and-access-control-curtain.md",
-          "sourceHash": "078ccb147a0f3c6728406765588a10515f1184afb364747991f4e3c07ea0926b",
+          "sourceHash": "040b364e236e60329a71e38a4089cdf20dceb3232ce5d159a703987c95b56698",
           "reviewedAt": "2026-11-26"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-002-silent-room-membership-and-access-control-curtain.md",
-          "sourceHash": "078ccb147a0f3c6728406765588a10515f1184afb364747991f4e3c07ea0926b",
+          "sourceHash": "040b364e236e60329a71e38a4089cdf20dceb3232ce5d159a703987c95b56698",
           "reviewedAt": "2026-11-26"
         }
       }
@@ -885,12 +885,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-003-department-as-unique-agency-topic-with-imprint-dpp.md",
-          "sourceHash": "6d53c0bd5ca5add81de147b6c01e83719693f6ca1a46ec218b60f7a297adc169",
+          "sourceHash": "447a07afc96749bbdb749cfa4cb3b2d29ffc58f3de10a8ecb31336a961276076",
           "reviewedAt": "2026-09-30"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-003-department-as-unique-agency-topic-with-imprint-dpp.md",
-          "sourceHash": "6d53c0bd5ca5add81de147b6c01e83719693f6ca1a46ec218b60f7a297adc169",
+          "sourceHash": "447a07afc96749bbdb749cfa4cb3b2d29ffc58f3de10a8ecb31336a961276076",
           "reviewedAt": "2026-09-30"
         }
       }
@@ -908,12 +908,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-004-chat-keep-custom-ui-adopt-matrix-sdk-megolm.md",
-          "sourceHash": "7142c1c6b9d038957cff1867bdba485de1a51d064163f6b7f2e4181f027f4e3e",
+          "sourceHash": "6a5c02ed7fffe283bd712f3061fac102aea39eb1c99a0dcc08bbe1ebcafc3441",
           "reviewedAt": "2026-09-30"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-004-chat-keep-custom-ui-adopt-matrix-sdk-megolm.md",
-          "sourceHash": "7142c1c6b9d038957cff1867bdba485de1a51d064163f6b7f2e4181f027f4e3e",
+          "sourceHash": "6a5c02ed7fffe283bd712f3061fac102aea39eb1c99a0dcc08bbe1ebcafc3441",
           "reviewedAt": "2026-09-30"
         }
       }
@@ -1000,12 +1000,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-008-supervision-role-and-side-channel-confidentiality.md",
-          "sourceHash": "1a4b13f53d710106beb8fdeae50f2ea7cf2a66724dd1bb648e5848f3835c46ab",
+          "sourceHash": "1d8dae1f25219e8a61da0150b88c10cc3524599b456ddf04933173355054690b",
           "reviewedAt": "2026-09-30"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-008-supervision-role-and-side-channel-confidentiality.md",
-          "sourceHash": "1a4b13f53d710106beb8fdeae50f2ea7cf2a66724dd1bb648e5848f3835c46ab",
+          "sourceHash": "1d8dae1f25219e8a61da0150b88c10cc3524599b456ddf04933173355054690b",
           "reviewedAt": "2026-09-30"
         }
       }
@@ -1023,12 +1023,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-009-global-topic-category-ownership-and-ai-assisted-translation.md",
-          "sourceHash": "ee942ef7848f0a45b83ff2e8684aed45016a89174f3c6a86c64005c58b6a91c1",
+          "sourceHash": "fb3d6e2649d4eb993e9f625b40d44900e3cfc463ddacc540880ef12ed4fc3cea",
           "reviewedAt": "2026-09-30"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-009-global-topic-category-ownership-and-ai-assisted-translation.md",
-          "sourceHash": "ee942ef7848f0a45b83ff2e8684aed45016a89174f3c6a86c64005c58b6a91c1",
+          "sourceHash": "fb3d6e2649d4eb993e9f625b40d44900e3cfc463ddacc540880ef12ed4fc3cea",
           "reviewedAt": "2026-09-30"
         }
       }
@@ -1046,12 +1046,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-010-platform-controlled-per-tenant-appearance-allowlist.md",
-          "sourceHash": "72884c967f4fa89a83e965d51aa84e7c027f6309b09376ebe1895247b4ad2bab",
+          "sourceHash": "1d02f04eb4f1f769183fc8ff8cb7b1e2b8790fa72786473816dbc10e12a50e5d",
           "reviewedAt": "2026-09-30"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-010-platform-controlled-per-tenant-appearance-allowlist.md",
-          "sourceHash": "72884c967f4fa89a83e965d51aa84e7c027f6309b09376ebe1895247b4ad2bab",
+          "sourceHash": "1d02f04eb4f1f769183fc8ff8cb7b1e2b8790fa72786473816dbc10e12a50e5d",
           "reviewedAt": "2026-09-30"
         }
       }
@@ -1138,12 +1138,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-014-shared-legal-text-objects-multi-topic-agencies-topic-before-consent.md",
-          "sourceHash": "2e2b95153271e550dd19d12e0b6293bbba908130f0b273668a2dde829cd7de91",
+          "sourceHash": "504c17c4cf9ecc28a72aa81b2d65c0aeec9ccc5d15f1548facdb95723ecfff7d",
           "reviewedAt": "2026-10-05"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-014-shared-legal-text-objects-multi-topic-agencies-topic-before-consent.md",
-          "sourceHash": "2e2b95153271e550dd19d12e0b6293bbba908130f0b273668a2dde829cd7de91",
+          "sourceHash": "504c17c4cf9ecc28a72aa81b2d65c0aeec9ccc5d15f1548facdb95723ecfff7d",
           "reviewedAt": "2026-10-05"
         }
       }
@@ -1184,12 +1184,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-016-team-besprechung-side-room-hard-close-at-accept.md",
-          "sourceHash": "83783d084cee7626fe5032fb6e7319def0f709213fdce59a9ea3075f6b41d216",
+          "sourceHash": "6a2625ec1101628aa09c1f615f29029cf2260e1384625c2aafdb41c23aa77673",
           "reviewedAt": "2026-11-23"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-016-team-besprechung-side-room-hard-close-at-accept.md",
-          "sourceHash": "83783d084cee7626fe5032fb6e7319def0f709213fdce59a9ea3075f6b41d216",
+          "sourceHash": "6a2625ec1101628aa09c1f615f29029cf2260e1384625c2aafdb41c23aa77673",
           "reviewedAt": "2026-11-23"
         }
       }
@@ -1230,12 +1230,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-018-erstantwort-as-one-persisted-event-rendered-as-carimat-bubbles.md",
-          "sourceHash": "436b149705e51324ad394595c9a3acb3421a7abe0daee792bd8d8847f051d8a4",
+          "sourceHash": "d180a91e6be46a54d5c2b5d59af0959f05ba498922045100ca82e83784f25ef6",
           "reviewedAt": "2026-11-03"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-018-erstantwort-as-one-persisted-event-rendered-as-carimat-bubbles.md",
-          "sourceHash": "436b149705e51324ad394595c9a3acb3421a7abe0daee792bd8d8847f051d8a4",
+          "sourceHash": "d180a91e6be46a54d5c2b5d59af0959f05ba498922045100ca82e83784f25ef6",
           "reviewedAt": "2026-11-03"
         }
       }
@@ -1299,12 +1299,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-021-legal-text-hierarchy-versioning-and-consent-text.md",
-          "sourceHash": "a53eb190f22fe95d1326d1fd5b15952ed9cfb92285c0c23a49564956a96075ec",
+          "sourceHash": "5be5d14276ae4a66372292bd7b26cc4bcc01e58e21efa349c8d5383d6c9c1f42",
           "reviewedAt": "2026-09-30"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-021-legal-text-hierarchy-versioning-and-consent-text.md",
-          "sourceHash": "a53eb190f22fe95d1326d1fd5b15952ed9cfb92285c0c23a49564956a96075ec",
+          "sourceHash": "5be5d14276ae4a66372292bd7b26cc4bcc01e58e21efa349c8d5383d6c9c1f42",
           "reviewedAt": "2026-09-30"
         }
       }
@@ -1322,12 +1322,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-022-consent-gates-and-re-consent-in-counselling-sessions.md",
-          "sourceHash": "40fb8b0b0be61ba86b01618cc17481b0b472abde26f4bade50da7a3ea9e5b772",
+          "sourceHash": "acce79a62b44e98dca4ea4ae8be006569fd87b8fd63baa1bc65d43eed694f7a5",
           "reviewedAt": "2026-11-04"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-022-consent-gates-and-re-consent-in-counselling-sessions.md",
-          "sourceHash": "40fb8b0b0be61ba86b01618cc17481b0b472abde26f4bade50da7a3ea9e5b772",
+          "sourceHash": "acce79a62b44e98dca4ea4ae8be006569fd87b8fd63baa1bc65d43eed694f7a5",
           "reviewedAt": "2026-11-04"
         }
       }
@@ -1345,12 +1345,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-023-platform-services-agreement-and-traeger-governance.md",
-          "sourceHash": "abbedd2d5f9703dd9ba8ab57ba5ba08a7ffd26f6aa86bde0ff4cc0fb60cb2cb9",
+          "sourceHash": "5c0dca90ca11561c79d842ca9caeb8229079f914eae0e6490674c16a516d81a0",
           "reviewedAt": "2026-10-28"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-023-platform-services-agreement-and-traeger-governance.md",
-          "sourceHash": "abbedd2d5f9703dd9ba8ab57ba5ba08a7ffd26f6aa86bde0ff4cc0fb60cb2cb9",
+          "sourceHash": "5c0dca90ca11561c79d842ca9caeb8229079f914eae0e6490674c16a516d81a0",
           "reviewedAt": "2026-10-28"
         }
       }
@@ -1414,12 +1414,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-026-tenant-branding-contract-for-email.md",
-          "sourceHash": "0dc8ec32b21d31847343babc2b806c7a1a2b2389a44ea4ed4dc3771f9361a2a9",
+          "sourceHash": "1071125317453138ef015a81ceace7f192352db549f91d817c623bd6cff57d58",
           "reviewedAt": "2026-10-04"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-026-tenant-branding-contract-for-email.md",
-          "sourceHash": "0dc8ec32b21d31847343babc2b806c7a1a2b2389a44ea4ed4dc3771f9361a2a9",
+          "sourceHash": "1071125317453138ef015a81ceace7f192352db549f91d817c623bd6cff57d58",
           "reviewedAt": "2026-10-04"
         }
       }
@@ -1437,12 +1437,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-014-amendment-2026-09-25-one-topic-per-agency-policy.md",
-          "sourceHash": "14e117299cc86b1674d78f014795d0dd0e39051e395b12fe51b6352ff8b58e6c",
+          "sourceHash": "a790c7d040f2cf5812f5213be3df8f05983663168cccaa9265a917c131dcdcc3",
           "reviewedAt": "2026-12-04"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-014-amendment-2026-09-25-one-topic-per-agency-policy.md",
-          "sourceHash": "14e117299cc86b1674d78f014795d0dd0e39051e395b12fe51b6352ff8b58e6c",
+          "sourceHash": "a790c7d040f2cf5812f5213be3df8f05983663168cccaa9265a917c131dcdcc3",
           "reviewedAt": "2026-12-04"
         }
       }
@@ -1460,12 +1460,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-027-restricted-task-identities-and-keycloak-commands.md",
-          "sourceHash": "6ba6092bd9b52fd7a5e81ddbdcf129262ed7f6a165ff89c87b5fe405c50b4267",
+          "sourceHash": "4eeee78a80b2194ce16d75cde6fec8e790e573e392994352c2dec5c624fd14a0",
           "reviewedAt": "2026-12-04"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-027-restricted-task-identities-and-keycloak-commands.md",
-          "sourceHash": "6ba6092bd9b52fd7a5e81ddbdcf129262ed7f6a165ff89c87b5fe405c50b4267",
+          "sourceHash": "4eeee78a80b2194ce16d75cde6fec8e790e573e392994352c2dec5c624fd14a0",
           "reviewedAt": "2026-12-04"
         }
       }
@@ -1506,12 +1506,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-029-direct-links-knock-first-admission-and-temporary-accounts.md",
-          "sourceHash": "c75cd59d24a9d36142009987b915f2f81b111cb53c4e0418b4d65b259e588c6e",
+          "sourceHash": "7d9b0dabfe042e71265189784b3be8c62da9fdb6f7110f81ea669941023a8e11",
           "reviewedAt": "2026-12-04"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-029-direct-links-knock-first-admission-and-temporary-accounts.md",
-          "sourceHash": "c75cd59d24a9d36142009987b915f2f81b111cb53c4e0418b4d65b259e588c6e",
+          "sourceHash": "7d9b0dabfe042e71265189784b3be8c62da9fdb6f7110f81ea669941023a8e11",
           "reviewedAt": "2026-12-04"
         }
       }
@@ -1575,12 +1575,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-032-counsellor-calendar-module-and-external-calendar-sync.md",
-          "sourceHash": "1e73584e9acf93e8a09b8454e4b4199903cc4a9f234beb402259ae1e9e9cee8a",
+          "sourceHash": "1d4983139bdb8b9e85a0a4de898754300aa3d7b844e95411d70ceec67ff730f2",
           "reviewedAt": "2026-12-04"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-032-counsellor-calendar-module-and-external-calendar-sync.md",
-          "sourceHash": "1e73584e9acf93e8a09b8454e4b4199903cc4a9f234beb402259ae1e9e9cee8a",
+          "sourceHash": "1d4983139bdb8b9e85a0a4de898754300aa3d7b844e95411d70ceec67ff730f2",
           "reviewedAt": "2026-12-04"
         }
       }
@@ -1621,12 +1621,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-034-addons-optional-services-with-their-own-ui.md",
-          "sourceHash": "871bd3c19a3b7e079b5dc2dfb4e1aef383dff509947ea055e98852ef56eb49d9",
+          "sourceHash": "57953c41eeccb2aefc0a9e1cf973670ccc849429b9dc2cad52d4a8218e9d98f3",
           "reviewedAt": "2026-12-04"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-034-addons-optional-services-with-their-own-ui.md",
-          "sourceHash": "871bd3c19a3b7e079b5dc2dfb4e1aef383dff509947ea055e98852ef56eb49d9",
+          "sourceHash": "57953c41eeccb2aefc0a9e1cf973670ccc849429b9dc2cad52d4a8218e9d98f3",
           "reviewedAt": "2026-12-04"
         }
       }
@@ -1644,12 +1644,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-035-read-only-statistics-reader-role.md",
-          "sourceHash": "96ba9516b6165bccbb58dcdda14e05a1358ac60155fbb62d4673c7236f6aef5d",
+          "sourceHash": "981e853b6e62de9ef441babf1ea37a49c626c742607da10305f62ed0939a108e",
           "reviewedAt": "2026-12-09"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-035-read-only-statistics-reader-role.md",
-          "sourceHash": "96ba9516b6165bccbb58dcdda14e05a1358ac60155fbb62d4673c7236f6aef5d",
+          "sourceHash": "981e853b6e62de9ef441babf1ea37a49c626c742607da10305f62ed0939a108e",
           "reviewedAt": "2026-12-09"
         }
       }
@@ -1667,12 +1667,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-036-configurable-conversation-modules-and-one-question-model.md",
-          "sourceHash": "509464b979917ff714bb0351903c22c9aacb25c31f53a928bc4852b51cb54504",
+          "sourceHash": "6deed271407c6301d00f90f8f67f93ee858dc528dabfcdad882276e5736ccbe6",
           "reviewedAt": "2026-12-04"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-036-configurable-conversation-modules-and-one-question-model.md",
-          "sourceHash": "509464b979917ff714bb0351903c22c9aacb25c31f53a928bc4852b51cb54504",
+          "sourceHash": "6deed271407c6301d00f90f8f67f93ee858dc528dabfcdad882276e5736ccbe6",
           "reviewedAt": "2026-12-04"
         }
       }
@@ -1690,12 +1690,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-036-delivery-plan.md",
-          "sourceHash": "8d98e6e3f75d767a441434779b5f90e1682c81f87b9a9b0541966eae41b98861",
+          "sourceHash": "0d8d6dab31a10274e0bbed78118338140e7fd2f1eb2c0653d6ef15cba5c6332e",
           "reviewedAt": "2026-12-04"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-036-delivery-plan.md",
-          "sourceHash": "8d98e6e3f75d767a441434779b5f90e1682c81f87b9a9b0541966eae41b98861",
+          "sourceHash": "0d8d6dab31a10274e0bbed78118338140e7fd2f1eb2c0653d6ef15cba5c6332e",
           "reviewedAt": "2026-12-04"
         }
       }
@@ -1782,12 +1782,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-041-generated-display-name-and-user-id-for-every-advice-seeker.md",
-          "sourceHash": "22339470abe4faba2e430a7589abcd219040bdcb941df61a432642d242be45a2",
+          "sourceHash": "ba2b3ef4ee36ff67de8c9ed09b396db3bb553fbc0d5b8756deab077835a46768",
           "reviewedAt": "2026-12-10"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-041-generated-display-name-and-user-id-for-every-advice-seeker.md",
-          "sourceHash": "22339470abe4faba2e430a7589abcd219040bdcb941df61a432642d242be45a2",
+          "sourceHash": "ba2b3ef4ee36ff67de8c9ed09b396db3bb553fbc0d5b8756deab077835a46768",
           "reviewedAt": "2026-12-10"
         }
       }
@@ -1805,13 +1805,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-042-appointment-data-retention-and-field-encryption.md",
-          "sourceHash": "c30922f7454dc578e3d548ea8450cfa487fbd43820deacb44ed7216caa6684bb",
-          "reviewedAt": "2026-12-15"
+          "sourceHash": "c38220138d8088dc2b4e4f603adb7f018faa8c10b9fb1d707d72cecb31662c42",
+          "reviewedAt": "2026-12-22"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-042-appointment-data-retention-and-field-encryption.md",
-          "sourceHash": "c30922f7454dc578e3d548ea8450cfa487fbd43820deacb44ed7216caa6684bb",
-          "reviewedAt": "2026-12-15"
+          "sourceHash": "c38220138d8088dc2b4e4f603adb7f018faa8c10b9fb1d707d72cecb31662c42",
+          "reviewedAt": "2026-12-22"
         }
       }
     },
@@ -1874,12 +1874,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md",
-          "sourceHash": "9347fa1cd0780a2a2993de95c344cfbd98e7f6fef6cdaf9b69eb7f0fe2b378f9",
+          "sourceHash": "78536e3eab28a89f486d9632b5eb5f815f67ae834eafe484edb59ab6e8bdce89",
           "reviewedAt": "2026-12-09"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md",
-          "sourceHash": "9347fa1cd0780a2a2993de95c344cfbd98e7f6fef6cdaf9b69eb7f0fe2b378f9",
+          "sourceHash": "78536e3eab28a89f486d9632b5eb5f815f67ae834eafe484edb59ab6e8bdce89",
           "reviewedAt": "2026-12-09"
         }
       }
@@ -1920,12 +1920,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-047-two-factor-authentication-optional-for-advice-seekers.md",
-          "sourceHash": "66f91a830d300ad9efe66ba3f898a5b012bb10dc5fb1cf2a9c4ce2e6561721f7",
+          "sourceHash": "0be352ef9eb7ae44ac146f374214ae4d426e6f1f64971f9b31a8d530348aaa41",
           "reviewedAt": "2026-12-11"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-047-two-factor-authentication-optional-for-advice-seekers.md",
-          "sourceHash": "66f91a830d300ad9efe66ba3f898a5b012bb10dc5fb1cf2a9c4ce2e6561721f7",
+          "sourceHash": "0be352ef9eb7ae44ac146f374214ae4d426e6f1f64971f9b31a8d530348aaa41",
           "reviewedAt": "2026-12-11"
         }
       }
@@ -1943,12 +1943,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk.md",
-          "sourceHash": "ddc07de63c51d35fe91c5c1743c0b70643aecb8e000d279583686840ced7e65b",
+          "sourceHash": "1c5c8a790312357aa83dc6f7602cb80215e5b64463bdb0f2a5a83d195f24b746",
           "reviewedAt": "2026-12-11"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk.md",
-          "sourceHash": "ddc07de63c51d35fe91c5c1743c0b70643aecb8e000d279583686840ced7e65b",
+          "sourceHash": "1c5c8a790312357aa83dc6f7602cb80215e5b64463bdb0f2a5a83d195f24b746",
           "reviewedAt": "2026-12-11"
         }
       }

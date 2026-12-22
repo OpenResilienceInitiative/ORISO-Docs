@@ -34,6 +34,35 @@ function source(s,field) {
   } else fail(`${field}.binding`,'unknown source binding');
 }
 export function graphMappingType(mapping) { return mapping.mode==='domain-concept'?'concept':mapping.nodeId.startsWith('document:')?'document':'file'; }
+function validateNamingReview(review, concepts) {
+  date(review?.reviewedAt,'namingReview.reviewedAt');
+  array(review.rows,'namingReview.rows');
+  if (!review.rows.length) fail('namingReview.rows','expected reviewed terms');
+  const seen = new Set(['review','search','status','reset','count']);
+  for (const row of review.rows) {
+    const field = 'namingReview.' + row.id;
+    if (typeof row.id !== 'string' || !ID.test(row.id) || seen.has(row.id)) fail(field,'invalid or duplicate decision');
+    seen.add(row.id);
+    if (row.searchTerms !== undefined) {
+      array(row.searchTerms,field + '.searchTerms');
+      for (const term of row.searchTerms) text(term,field + '.searchTerms');
+    }
+    if (!concepts.has(row.concept)) fail(field,'unknown concept');
+    if (!['agreed','proposal','distinct'].includes(row.status)) fail(field,'unknown decision status');
+    bilingual(row.target,field + '.target');
+    bilingual(row.note,field + '.note');
+    array(row.sources,field + '.sources');
+    if (!row.sources.length) fail(field,'missing code evidence');
+    for (const source of row.sources) {
+      if (!/^ORISO-[A-Za-z]+$/.test(source.repository) || !SHA.test(source.revision))
+        fail(field,'expected a pinned ORISO repository');
+      path(source.path,field + '.path');
+      if (!Number.isSafeInteger(source.line) || source.line < 1) fail(field,'expected a line number');
+      text(source.symbol,field + '.symbol');
+    }
+  }
+}
+
 /** Public content-validation seam. Valid content is separate from delivery evidence. */
 export function validateGlossary(data) {
   if (!data || data.schemaVersion !== 1) fail('schemaVersion','expected 1');
@@ -99,6 +128,7 @@ export function validateGlossary(data) {
       }
     }
   }
+  validateNamingReview(data.namingReview, ids);
   array(data.reconciliation,'reconciliation');
   if(!Number.isInteger(data.inputCoverage?.bjornRows)||data.reconciliation.length!==data.inputCoverage.bjornRows) fail('reconciliation',`expected all ${data.inputCoverage?.bjornRows ?? 'declared'} partner input rows`);
   array(data.inputCoverage?.seedConceptIds,'inputCoverage.seedConceptIds');
