@@ -5160,7 +5160,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md",
-      "sourceHash": "b1a2a3e9becf5d9ccd77bfbd3cd004b708e152063cd3ccba9471cf9c0efdf5cd",
+      "sourceHash": "f0dea0845e3448610ac22cd960edc2385304296653e8bffaebd8739d703de79c",
       "locales": {
         "de": {
           "available": true,
@@ -5199,7 +5199,7 @@
           }
         }
       },
-      "sourceRevision": "201cbdcd61ed405bc9ed7ccf7a1f9509bd8e2f0f",
+      "sourceRevision": "9eede849c8ea12552733e92b648a2c89877c508b",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -5419,7 +5419,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern.md",
-      "sourceHash": "b8ec4dd04463afce30e8d3f4b2f19e00be4d06aed2dadc122d102231691700a5",
+      "sourceHash": "517ac2027bdec98a52dd8e73d2e3522a5fe2d808dae445795c6d97bfc527700c",
       "locales": {
         "de": {
           "available": true,
@@ -5458,7 +5458,7 @@
           }
         }
       },
-      "sourceRevision": "d834773fe841a5f85b4eabd6167611554498dc94",
+      "sourceRevision": "9eede849c8ea12552733e92b648a2c89877c508b",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
