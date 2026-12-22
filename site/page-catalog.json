@@ -1954,6 +1954,29 @@
       }
     },
     {
+      "id": "oriso-platform/decisions/ADR-050-forward-messages-only-between-internal-group-chats",
+      "source": "oriso-platform/decisions/ADR-050-forward-messages-only-between-internal-group-chats.md",
+      "route": "decisions/adr-050",
+      "aliases": [
+        "oriso-platform/decisions/ADR-050-forward-messages-only-between-internal-group-chats",
+        "oriso-platform/decisions/ADR-050-forward-messages-only-between-internal-group-chats.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-050-forward-messages-only-between-internal-group-chats.md",
+          "sourceHash": "3098e6c3476c88703dbebd8e8ccc1417abf580a0f7e1c2a0a7e22593266ed759",
+          "reviewedAt": "2026-12-22"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-050-forward-messages-only-between-internal-group-chats.md",
+          "sourceHash": "3098e6c3476c88703dbebd8e8ccc1417abf580a0f7e1c2a0a7e22593266ed759",
+          "reviewedAt": "2026-12-22"
+        }
+      }
+    },
+    {
       "id": "oriso-platform/decisions/README",
       "source": "oriso-platform/decisions/README.md",
       "route": "decisions",
@@ -1966,13 +1989,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/README.md",
-          "sourceHash": "d123313dbf8b2036acb6a0313caae708cf80a47093f4ecd5264cc5fdb21da286",
-          "reviewedAt": "2026-12-19"
+          "sourceHash": "ef01eafdfeb014b1f00c952629e0dfc4d50b8391700a26c3c6398df1a4fb4b8e",
+          "reviewedAt": "2026-12-22"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/README.md",
-          "sourceHash": "d123313dbf8b2036acb6a0313caae708cf80a47093f4ecd5264cc5fdb21da286",
-          "reviewedAt": "2026-12-19"
+          "sourceHash": "ef01eafdfeb014b1f00c952629e0dfc4d50b8391700a26c3c6398df1a4fb4b8e",
+          "reviewedAt": "2026-12-22"
         }
       }
     },

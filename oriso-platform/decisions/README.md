@@ -90,6 +90,8 @@ New decisions in this section are repository-owned records and are not part of t
   — accepted by the product owner 2026-12-10 (ORISO-Docs#322, finding 3). 2FA stays optional for advice seekers as an accepted risk; the app will recommend it from the next visit after the first enquiry.
 - [`ADR-048-password-sealed-recovery-key-copy-accepted-risk.md`](ADR-048-password-sealed-recovery-key-copy-accepted-risk.md)
   — accepted by the product owner 2026-12-10 (ORISO-Docs#322, finding 5). The password-sealed recovery-key copy (LOGIN_PASSWORD mode) stays; a server that captures passwords at login is an accepted risk; Träger with high protection needs choose RECOVERY_KEY for new accounts. Builds on Frontend ADR-019 (silent key backup, proposed), not on this series' ADR-019.
+- [`ADR-050-forward-messages-only-between-internal-group-chats.md`](ADR-050-forward-messages-only-between-internal-group-chats.md)
+  — accepted by the product owner 2026-12-11 and 2026-12-12 (ORISO-Frontend#2926), recorded 2026-12-22 (ORISO-Frontend#3001, #3071). Counsellors forward messages only from one internal group chat to another; a message from a conversation with an advice seeker never leaves its case, and a supervision room is never a target. The technical session behind an internal chat does not make it a case. ADR-049 is held by its open PR (#329).
 
 ## Known issues
 
