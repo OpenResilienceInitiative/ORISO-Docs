@@ -1851,12 +1851,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md",
-          "sourceHash": "f0dea0845e3448610ac22cd960edc2385304296653e8bffaebd8739d703de79c",
+          "sourceHash": "b933af5cac1a7b4c7c0549e8ef6ea3a8023a3e76022167031046f66978824d99",
           "reviewedAt": "2026-12-23"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md",
-          "sourceHash": "f0dea0845e3448610ac22cd960edc2385304296653e8bffaebd8739d703de79c",
+          "sourceHash": "b933af5cac1a7b4c7c0549e8ef6ea3a8023a3e76022167031046f66978824d99",
           "reviewedAt": "2026-12-23"
         }
       }

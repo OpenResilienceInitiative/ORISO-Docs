@@ -37,7 +37,7 @@ Counsellors still need a short look back after a chat, for example to write a no
 ## Consequences
 
 - Archiving a live chat does not keep it. Counsellors who want to keep something must write it down elsewhere within 48 hours.
-- Live chats that were archived before decision 4 was deployed are kept, because archiving meant keeping at that time (product owner, 2026-12-09). The clean-up keeps the guest account and all of that guest's chats. Dearchiving such a chat ends the exception: it becomes DONE and the configured period (48 hours by default) starts then, because its end was not recorded.
+- Live chats that were archived before decision 4 was deployed are kept, because archiving meant keeping at that time (product owner, 2026-12-09). The clean-up keeps the guest account and all of that guest's chats. The exception ends when the last such chat of the guest is dearchived. A dearchived chat becomes DONE and the configured period (48 hours by default) starts then, because its end was not recorded.
 - A counsellor whose guest has gone silent can free the one running-chat place (ADR-043) at once by archiving, without waiting for the guest.
 - Dearchiving a live chat changes no visible list and cannot restart the conversation or delay the deletion. A guest who wants to talk again starts a new live chat.
 - Archiving is a second way for the counsellor to end a running chat besides "Chat beenden" (ADR-043 decision 8); both follow the same 409 and 404 rules.
@@ -51,7 +51,7 @@ The product owner decided both on 2026-12-09, after the first draft of this reco
 
 ## How we check it
 
-- UserService: tests that DONE and IN_ARCHIVE anonymous sessions are deletion candidates after the window, and that a registered session is not; that archiving a running live chat ends it first; that dearchiving a live chat sets DONE; and that live chats archived before the deploy are kept. With ORISO-UserService#2011: that dearchiving and a case handover do not move `liveChatDeletionDate` or the clean-up time of a chat with a recorded end; and that a chat archived before the deploy gets its first deletion date when it is dearchived.
+- UserService: tests that DONE and IN_ARCHIVE anonymous sessions are deletion candidates after the window, and that a registered session is not; that archiving a running live chat ends it first; that dearchiving a live chat sets DONE; and that live chats archived before the deploy are kept. With ORISO-UserService#2011: that dearchiving and a case handover do not move `liveChatDeletionDate` or the clean-up time of an ended chat, including chats that ended before #2011 (the migration takes their current `updateDate` as the end); and that a chat archived before the deploy gets its first deletion date when it is dearchived and none of the guest's other such chats is still archived.
 - Frontend: `LiveChatDeletionNote` stories on `dev`; the stories `LiveChatInTheArchive` and `LiveChatInTheArchiveOnThePhone` came with ORISO-Frontend#2857.
 - On Dev: end a live chat, find it under "Archiv" with a date at most 48 hours ahead, and check that it is gone after that date.
 - On Dev: archive a running live chat and check that the guest sees the end dialog; dearchive an archived live chat and check that it stays read-only in "Archiv" with the same deletion date.
