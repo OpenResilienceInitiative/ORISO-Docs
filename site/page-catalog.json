@@ -1851,13 +1851,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md",
-          "sourceHash": "81fa6657dd8416869b2f559a91812bad017b062022eb0ca887181a0b5df4c94d",
-          "reviewedAt": "2026-12-09"
+          "sourceHash": "d73a1b874143689579686b8d211fa834f250f2dd307dafb606614e0f37b10041",
+          "reviewedAt": "2026-12-11"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md",
-          "sourceHash": "81fa6657dd8416869b2f559a91812bad017b062022eb0ca887181a0b5df4c94d",
-          "reviewedAt": "2026-12-09"
+          "sourceHash": "d73a1b874143689579686b8d211fa834f250f2dd307dafb606614e0f37b10041",
+          "reviewedAt": "2026-12-11"
         }
       }
     },
@@ -1954,6 +1954,29 @@
       }
     },
     {
+      "id": "oriso-platform/decisions/ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern",
+      "source": "oriso-platform/decisions/ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern.md",
+      "route": "decisions/adr-049",
+      "aliases": [
+        "oriso-platform/decisions/ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern",
+        "oriso-platform/decisions/ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern.md",
+          "sourceHash": "02234e50338b21bcffe9b06a907eb5670a87e68cb5fd69febfcdfdcbcc35998d",
+          "reviewedAt": "2026-12-22"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern.md",
+          "sourceHash": "02234e50338b21bcffe9b06a907eb5670a87e68cb5fd69febfcdfdcbcc35998d",
+          "reviewedAt": "2026-12-22"
+        }
+      }
+    },
+    {
       "id": "oriso-platform/decisions/README",
       "source": "oriso-platform/decisions/README.md",
       "route": "decisions",
@@ -1966,13 +1989,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/README.md",
-          "sourceHash": "d123313dbf8b2036acb6a0313caae708cf80a47093f4ecd5264cc5fdb21da286",
-          "reviewedAt": "2026-12-19"
+          "sourceHash": "9c7c29e591f96d4ae61b35c5c0938d3e3feca13cb289bc76b319e6aec8d18f5f",
+          "reviewedAt": "2026-12-22"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/README.md",
-          "sourceHash": "d123313dbf8b2036acb6a0313caae708cf80a47093f4ecd5264cc5fdb21da286",
-          "reviewedAt": "2026-12-19"
+          "sourceHash": "9c7c29e591f96d4ae61b35c5c0938d3e3feca13cb289bc76b319e6aec8d18f5f",
+          "reviewedAt": "2026-12-22"
         }
       }
     },
