@@ -1,6 +1,6 @@
 # ADR-043: Live-chat queue presence, a held place, and one running chat per counsellor
 
-- **Status:** Proposed — 2026-12-04. Records decisions already delivered on `dev`; awaiting the product owner's acceptance of this text.
+- **Status:** Accepted by Frank (product owner) — 2026-12-22. Proposed 2026-12-04; the decisions are delivered on `dev`.
 - **Date:** 2026-12-04 (product decisions taken at and after the Staging demo of 3 December 2026)
 - **Decision owner:** Frank Gerhardt (product owner)
 - **Amends:** [ADR-007](ADR-007-live-chat-availability-and-liveness.md) decision 4 (strict FIFO)
@@ -9,7 +9,7 @@
 
 ## In plain words
 
-A guest who is waiting for a live chat and walks away no longer blocks everyone behind them. The guest counts as **asleep**: they keep their place for 15 minutes, but the counsellor serves the next **awake** person first. A guest who is gone for 15 minutes loses the place, and their temporary account is deleted. A counsellor runs **one** live chat at a time; accepting the next person ends the current chat first.
+A guest who is waiting for a live chat and walks away no longer blocks everyone behind them. The guest counts as **asleep**: they keep their place for 15 minutes, but the counsellor serves the next **awake** person first. A guest who is gone for 15 minutes loses the place, and their temporary account is deleted. A counsellor runs **one** live chat at a time; accepting the next person, after a confirmation, ends the current chat.
 
 ## Context
 
@@ -21,12 +21,12 @@ Presence has to be decided somewhere. The browser knows whether the page is visi
 
 1. **The guest's poll is the sign of life.** The waiting page polls every 4 seconds while it is visible and pauses while it is hidden. The server records the last poll. When the visible page has not been touched for 3 minutes, the page reports its idle time and the server backdates the last sign of life by that amount (never further back than the hold window).
 2. **Awake or asleep.** A guest whose last sign of life is older than 15 seconds is **asleep**. "People ahead of you" counts awake guests only. The counsellor's queue card shows a sleeping guest with a moon and the minutes until the place is lost.
-3. **FIFO among the awake.** Accepting stays first-in-first-out, but only awake earlier guests block a later one. This replaces "strict FIFO" in ADR-007 decision 4.
+3. **FIFO among the awake.** Accepting stays first-in-first-out, but only awake earlier guests block a later one. A sleeping guest cannot be accepted while anyone awake waits in the same queue; when nobody is awake, they can (product owner, 2026-12-09). This replaces "strict FIFO" in ADR-007 decision 4.
 4. **The place is held for 15 minutes.** A guest who comes back within 15 minutes of the last activity, also after closing the browser, gets their place back. After 15 minutes the place is gone and is not revived by a late poll.
 5. **Expired guests are deleted.** Every minute one replica deletes guests who are anonymous, have only NEW and unassigned sessions, and have been silent for more than 15 minutes. The check is repeated under the row lock, so a guest who was accepted or came back in the meantime stays.
 6. **The guest is told.** The page warns before the guest becomes inactive (30 seconds before, with sound and speech in the app language where the browser has a voice), tells them how long the place is held, warns one minute before the end, and sends them back to the first screen of the invite link when the place is gone.
 7. **One running live chat per counsellor.** Accepting a new guest while a chat runs asks first, then accepts the new guest and ends the old chat. Leaving a running chat offers: end and accept the next awake person, end, or keep it running.
-8. **One way to end.** The counsellor's menu says "Chat beenden"; the guest's menu says "Konto löschen" for the same step. Both run the same finish path. A finish that the server answers with 409 (already ended) counts as ended. A 404 does not: the error stays visible, because a 404 can also mean the counsellor's tenant cannot see the chat (ADR-045).
+8. **One way to end.** The counsellor's menu says "Chat beenden"; the guest's menu says "Konto löschen" for the same step. Both run the same finish path. A finish that the server answers with 409 (already ended) counts as ended. A 404 does not: the error stays visible, because it does not prove that the chat ended. It means that the chat does not exist or that this counsellor is not assigned to it (ADR-045 decision 4).
 
 The numbers are configuration (`live.chat.queue.activePeriodMinutes=15`, `asleepAfterSeconds=15`, `idleAfterSeconds=180`, `heartbeatThrottleSeconds=3`, `expiredGuestCleanup.cron`), not constants.
 
