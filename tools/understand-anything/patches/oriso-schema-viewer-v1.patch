@@ -36,10 +36,10 @@ index 56f4363..7c66f2c 100644
 +  });
 +});
 diff --git a/understand-anything-plugin/packages/core/src/schema.ts b/understand-anything-plugin/packages/core/src/schema.ts
-index a4c308a..5789a73 100644
+index e05b4d6..53a1c4d 100644
 --- a/understand-anything-plugin/packages/core/src/schema.ts
 +++ b/understand-anything-plugin/packages/core/src/schema.ts
-@@ -2,6 +2,7 @@ import { z } from "zod";
+@@ -4,6 +4,7 @@ export { AnalysisReportSchema, AnalysisFailureSchema } from "./analysis-report.j
  
  // Edge types (38 values across 9 categories)
  export const EdgeTypeSchema = z.enum([
@@ -47,16 +47,16 @@ index a4c308a..5789a73 100644
    "imports", "exports", "contains", "inherits", "implements",  // Structural
    "calls", "subscribes", "publishes", "middleware",             // Behavioral
    "reads_from", "writes_to", "transforms", "validates",        // Data flow
-@@ -446,7 +447,7 @@ export const GraphEdgeSchema = z.object({
+@@ -448,7 +449,7 @@ export const GraphEdgeSchema = z.object({
    direction: z.enum(["forward", "backward", "bidirectional"]),
    description: z.string().optional(),
    weight: z.number().min(0).max(1),
 -});
 +}).passthrough();
  
- export const LayerSchema = z.object({
-   id: z.string(),
-@@ -469,18 +470,21 @@ export const ProjectMetaSchema = z.object({
+ export const ContainerLabelSchema = z.object({
+   name: z.string().min(1),
+@@ -477,19 +478,22 @@ export const ProjectMetaSchema = z.object({
    frameworks: z.array(z.string()),
    description: z.string(),
    analyzedAt: z.string(),
@@ -77,12 +77,13 @@ index a4c308a..5789a73 100644
    edges: z.array(GraphEdgeSchema),
    layers: z.array(LayerSchema),
    tour: z.array(TourStepSchema),
+   analysis: AnalysisReportSchema.optional(),
 -});
 +}).passthrough();
  
  export interface GraphIssue {
    level: "auto-corrected" | "dropped" | "fatal";
-@@ -567,6 +571,23 @@ export function validateGraph(data: unknown): ValidationResult {
+@@ -576,6 +580,23 @@ export function validateGraph(data: unknown): ValidationResult {
      return { success: false, issues: [], fatal, errors: buildErrors([], fatal) };
    }
  
@@ -143,7 +144,7 @@ index a4ba545..48c269f 100644
  
    updateNodes(nodes: GraphNode[]): void {
 diff --git a/understand-anything-plugin/packages/core/src/types.ts b/understand-anything-plugin/packages/core/src/types.ts
-index 28cadca..281f18f 100644
+index 42a6154..5743d39 100644
 --- a/understand-anything-plugin/packages/core/src/types.ts
 +++ b/understand-anything-plugin/packages/core/src/types.ts
 @@ -9,6 +9,7 @@ export type NodeType =
@@ -154,7 +155,7 @@ index 28cadca..281f18f 100644
    | "imports" | "exports" | "contains" | "inherits" | "implements"  // Structural
    | "calls" | "subscribes" | "publishes" | "middleware"              // Behavioral
    | "reads_from" | "writes_to" | "transforms" | "validates"         // Data flow
-@@ -100,13 +101,16 @@ export interface ProjectMeta {
+@@ -132,7 +133,8 @@ export interface ProjectMeta {
    frameworks: string[];
    description: string;
    analyzedAt: string;
@@ -164,6 +165,8 @@ index 28cadca..281f18f 100644
  }
  
  // Root KnowledgeGraph
+@@ -160,7 +162,9 @@ export interface AnalysisReport {
+ 
  export interface KnowledgeGraph {
    version: string;
 -  kind?: "codebase" | "knowledge" | "design";
@@ -174,7 +177,7 @@ index 28cadca..281f18f 100644
    nodes: GraphNode[];
    edges: GraphEdge[];
 diff --git a/understand-anything-plugin/packages/dashboard/src/App.tsx b/understand-anything-plugin/packages/dashboard/src/App.tsx
-index 887477b..4284ad1 100644
+index 188e488..f366ba1 100644
 --- a/understand-anything-plugin/packages/dashboard/src/App.tsx
 +++ b/understand-anything-plugin/packages/dashboard/src/App.tsx
 @@ -1,3 +1,4 @@
@@ -182,7 +185,7 @@ index 887477b..4284ad1 100644
  import { useEffect, useState, useMemo, useCallback, lazy, Suspense } from "react";
  import { validateGraph } from "@understand-anything/core/schema";
  import type { GraphIssue } from "@understand-anything/core/schema";
-@@ -497,8 +498,9 @@ function DashboardContent({
+@@ -511,8 +512,9 @@ function DashboardContent({
  
    return (
      <div className="h-screen w-screen flex flex-col bg-root text-text-primary noise-overlay">
@@ -193,15 +196,15 @@ index 887477b..4284ad1 100644
          {/* Left — fixed */}
          <div className="flex items-center gap-3 sm:gap-5 shrink-0 min-w-0">
            <h1 className="font-heading text-base sm:text-lg text-text-primary tracking-wide truncate max-w-[160px] sm:max-w-[220px] lg:max-w-none">
-@@ -677,7 +679,7 @@ function DashboardContent({
+@@ -691,7 +693,7 @@ function DashboardContent({
        <SearchBar />
  
        {/* Graph freshness warning banner */}
 -      {!loadError && <StalenessBanner freshness={graphFreshness} />}
 +      {!loadError && graph?.schemaVersion !== 'oriso.ua.graph/v1' && <StalenessBanner freshness={graphFreshness} />}
+       {!loadError && <AnalysisBanner analysis={graph?.analysis} />}
  
        {/* Validation warning banner */}
-       {allIssues.length > 0 && !loadError && (
 diff --git a/understand-anything-plugin/packages/dashboard/src/__tests__/edgeCategories.test.ts b/understand-anything-plugin/packages/dashboard/src/__tests__/edgeCategories.test.ts
 index eea6ef6..7f4a4e3 100644
 --- a/understand-anything-plugin/packages/dashboard/src/__tests__/edgeCategories.test.ts
@@ -289,10 +292,10 @@ index e0d4f1c..af514fb 100644
    );
  }
 diff --git a/understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx b/understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx
-index ef2ffe8..7081d5c 100644
+index 890fd22..4d82d6d 100644
 --- a/understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx
 +++ b/understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx
-@@ -298,7 +298,8 @@ function useOverviewGraph() {
+@@ -300,7 +300,8 @@ function useOverviewGraph() {
        id: `le-${i}`,
        source: agg.sourceLayerId,
        target: agg.targetLayerId,
@@ -302,7 +305,7 @@ index ef2ffe8..7081d5c 100644
        style: {
          stroke: "rgba(212,165,116,0.4)",
          strokeWidth: Math.min(1 + Math.log2(agg.count + 1), 5),
-@@ -597,7 +598,8 @@ function useLayerDetailTopology(): LayerDetailTopology & {
+@@ -612,7 +613,8 @@ function useLayerDetailTopology(): LayerDetailTopology & {
          id: `agg-${i}`,
          source: agg.sourceContainerId,
          target: agg.targetContainerId,
@@ -312,7 +315,7 @@ index ef2ffe8..7081d5c 100644
          style: baseStyle,
          labelStyle: {
            fill: diffMode ? "rgba(163,151,135,0.3)" : "#a39787",
-@@ -1249,7 +1251,7 @@ function useLayerDetailGraph() {
+@@ -1264,7 +1266,7 @@ function useLayerDetailGraph() {
            source: realSrc,
            target: realTgt,
            label: m.type,
@@ -321,7 +324,7 @@ index ef2ffe8..7081d5c 100644
            labelStyle: { fill: "#a39787", fontSize: 10 },
          });
        }
-@@ -1267,7 +1269,7 @@ function useLayerDetailGraph() {
+@@ -1282,7 +1284,7 @@ function useLayerDetailGraph() {
          source: e.source,
          target: e.target,
          label: e.type,
@@ -331,7 +334,7 @@ index ef2ffe8..7081d5c 100644
        });
      }
 diff --git a/understand-anything-plugin/packages/dashboard/src/components/MobileLayout.tsx b/understand-anything-plugin/packages/dashboard/src/components/MobileLayout.tsx
-index e292bcc..f327ee4 100644
+index f3fdd18..864db5a 100644
 --- a/understand-anything-plugin/packages/dashboard/src/components/MobileLayout.tsx
 +++ b/understand-anything-plugin/packages/dashboard/src/components/MobileLayout.tsx
 @@ -1,3 +1,4 @@
@@ -339,7 +342,7 @@ index e292bcc..f327ee4 100644
  import { lazy, Suspense, useEffect, useState } from "react";
  import type { GraphIssue } from "@understand-anything/core/schema";
  import { useDashboardStore } from "../store";
-@@ -82,6 +83,7 @@ export default function MobileLayout({
+@@ -83,6 +84,7 @@ export default function MobileLayout({
  
    return (
      <div className="h-screen w-screen flex flex-col bg-root text-text-primary noise-overlay">
@@ -347,15 +350,15 @@ index e292bcc..f327ee4 100644
        {/* Top bar */}
        <header className="flex items-center gap-2 px-3 h-12 shrink-0 bg-surface border-b border-border-subtle">
          <button
-@@ -136,7 +138,7 @@ export default function MobileLayout({
+@@ -137,7 +139,7 @@ export default function MobileLayout({
        {searchOpen && <SearchBar />}
  
        {/* Graph freshness warning */}
 -      {!loadError && <StalenessBanner freshness={graphFreshness} />}
 +      {!loadError && graph?.schemaVersion !== 'oriso.ua.graph/v1' && <StalenessBanner freshness={graphFreshness} />}
+       {!loadError && <AnalysisBanner analysis={graph?.analysis} />}
  
        {/* Validation warnings */}
-       {allIssues.length > 0 && !loadError && <WarningBanner issues={allIssues} />}
 diff --git a/understand-anything-plugin/packages/dashboard/src/components/NodeInfo.tsx b/understand-anything-plugin/packages/dashboard/src/components/NodeInfo.tsx
 index a92ad73..ebbd6bc 100644
 --- a/understand-anything-plugin/packages/dashboard/src/components/NodeInfo.tsx
@@ -1161,15 +1164,15 @@ index 08adb7b..28fc2dd 100644
    const value = useMemo(
      () => ({
 diff --git a/understand-anything-plugin/packages/dashboard/src/locales/index.ts b/understand-anything-plugin/packages/dashboard/src/locales/index.ts
-index 27f022c..ec8b429 100644
+index 80aa2c6..35e230c 100644
 --- a/understand-anything-plugin/packages/dashboard/src/locales/index.ts
 +++ b/understand-anything-plugin/packages/dashboard/src/locales/index.ts
-@@ -5,11 +5,13 @@ import ja from "./ja";
- import ko from "./ko";
+@@ -6,11 +6,13 @@ import ko from "./ko";
  import ru from "./ru";
+ import vi from "./vi";
  
--export type LocaleKey = "en" | "zh" | "zh-TW" | "ja" | "ko" | "ru";
-+export type LocaleKey = "en" | "de" | "zh" | "zh-TW" | "ja" | "ko" | "ru";
+-export type LocaleKey = "en" | "zh" | "zh-TW" | "ja" | "ko" | "ru" | "vi";
++export type LocaleKey = "en" | "de" | "zh" | "zh-TW" | "ja" | "ko" | "ru" | "vi";
  export type Locale = typeof en;
  
  export const locales: Record<LocaleKey, Locale> = {
@@ -1179,7 +1182,7 @@ index 27f022c..ec8b429 100644
    zh,
    "zh-TW": zhTW,
    ja,
-@@ -24,6 +26,7 @@ export function getLocale(key: LocaleKey): Locale {
+@@ -26,6 +28,7 @@ export function getLocale(key: LocaleKey): Locale {
  export function resolveLocaleKey(lang: string | undefined): LocaleKey {
    if (!lang) return "en";
    const normalized = lang.toLowerCase().replace(/[_\s]/g, "-");
@@ -1307,7 +1310,7 @@ index 0000000..127dceb
 +export type OrisoLocale = typeof orisoLocales.en;
 +export const germanTourLabels = {noTour: "Keine Tour verfügbar", noTourHint: "Für diese Generation wurde keine Tour erstellt.", projectTour: "Projekt-Tour", steps: "Schritte", guidedWalkthrough: "Geführter Überblick", startTour: "Tour starten", tour: "Tour", exitTour: "Tour beenden", prev: "Zurück", next: "Weiter", finish: "Abschließen"};
 diff --git a/understand-anything-plugin/packages/dashboard/src/store.ts b/understand-anything-plugin/packages/dashboard/src/store.ts
-index 884f428..7224ea6 100644
+index 096c0f1..4969f17 100644
 --- a/understand-anything-plugin/packages/dashboard/src/store.ts
 +++ b/understand-anything-plugin/packages/dashboard/src/store.ts
 @@ -29,11 +29,11 @@ export const ALL_COMPLEXITIES: Complexity[] = ["simple", "moderate", "complex"];
@@ -1326,10 +1329,10 @@ index 884f428..7224ea6 100644
    domain: ["contains_flow", "flow_step", "cross_domain"],
    knowledge: ["cites", "contradicts", "builds_on", "exemplifies", "categorized_under", "authored_by"],
 diff --git a/understand-anything-plugin/packages/dashboard/vite.config.ts b/understand-anything-plugin/packages/dashboard/vite.config.ts
-index 22391bc..91271ff 100644
+index 21b7b76..1ed9ba1 100644
 --- a/understand-anything-plugin/packages/dashboard/vite.config.ts
 +++ b/understand-anything-plugin/packages/dashboard/vite.config.ts
-@@ -290,6 +290,16 @@ type DashboardViteConfig = UserConfig & {
+@@ -450,6 +450,16 @@ type DashboardViteConfig = UserConfig & {
  };
  
  const config: DashboardViteConfig = {
@@ -1346,3 +1349,16 @@ index 22391bc..91271ff 100644
    test: {
      environment: "node",
      include: ["src/**/__tests__/**/*.test.ts"],
+diff --git a/understand-anything-plugin/packages/dashboard/src/__tests__/locales.test.ts b/understand-anything-plugin/packages/dashboard/src/__tests__/locales.test.ts
+index 5d05727..a0105a3 100644
+--- a/understand-anything-plugin/packages/dashboard/src/__tests__/locales.test.ts
++++ b/understand-anything-plugin/packages/dashboard/src/__tests__/locales.test.ts
+@@ -35,7 +35,7 @@ describe("locales", () => {
+   });
+ 
+   it("lists every locale in the record", () => {
+-    expect(Object.keys(locales).sort()).toEqual(["en", "ja", "ko", "ru", "vi", "zh", "zh-TW"]);
++    expect(Object.keys(locales).sort()).toEqual(["de", "en", "ja", "ko", "ru", "vi", "zh", "zh-TW"]);
+   });
+ 
+   it("returns the Vietnamese locale via getLocale", () => {

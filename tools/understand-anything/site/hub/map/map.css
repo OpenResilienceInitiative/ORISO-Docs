@@ -1,31 +1,25 @@
+@import url("/assets/viewer-theme.css");
+
 /* Gestaltung nach understand.oriso.org (hub.css) */
 :root{
-  --brand:#A5231D; --brand-deep:#6E1410; --brand-wash:#FBEDEB; --brand-line:#E7B9B5;
-  --paper:#FBF9F7; --card:#FFFFFF; --sunken:#F3EFEB; --line:#E4DDD7;
   --ink:#1C1B1B; --ink-2:rgba(28,27,27,.68); --ink-3:rgba(28,27,27,.52);
   --ok:#1F6B3A; --ok-wash:#E6F3EA; --ok-line:#B9DCC5;
   --warn:#8A5A00; --warn-wash:#FDF3DD; --warn-line:#D9BD78;
   --info:#1F4E79; --info-wash:#E8F0F8; --info-line:#9DBAD9;
-  --on-brand:#FFFFFF;
   /* Ebenen */
   --c-same:#CFC7C0; --c-rew:#A79D95; --c-gone:transparent; --c-gone-edge:#8E847C;
   --c-b:#1F4E79; --c-x:#A5231D; --c-t:#2E7D4F; --c-told:#B9C9BE;
   --tile-gap:var(--card);
   --label-bg:rgba(255,255,255,.93);
-  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --radius:6px; --maxw:1240px; --pad:28px;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --brand:#E4665F; --brand-deep:#F0A09B; --brand-wash:#3A1C1A; --brand-line:#5A2C29;
-    --paper:#171514; --card:#1F1C1B; --sunken:#262221; --line:#3A3432;
     --ink:#F1ECE8; --ink-2:rgba(241,236,232,.74); --ink-3:rgba(241,236,232,.56);
     --ok:#7FD09A; --ok-wash:#1B2F22; --ok-line:#2E4D38;
     --warn:#F2C465; --warn-wash:#3A2E12; --warn-line:#7A6326;
     --info:#8FB8E8; --info-wash:#1A2A3C; --info-line:#3A5C80;
-    --on-brand:#1C1B1B;
     --c-same:#4B4542; --c-rew:#6E655F; --c-gone-edge:#8E847C;
     --c-b:#2F6496; --c-x:#A8352E; --c-t:#3C8F5E; --c-told:#3D4A42;
     --label-bg:rgba(31,28,27,.92);
@@ -33,13 +27,10 @@
   }
 }
 :root[data-theme="dark"]{
-  --brand:#E4665F; --brand-deep:#F0A09B; --brand-wash:#3A1C1A; --brand-line:#5A2C29;
-  --paper:#171514; --card:#1F1C1B; --sunken:#262221; --line:#3A3432;
   --ink:#F1ECE8; --ink-2:rgba(241,236,232,.74); --ink-3:rgba(241,236,232,.56);
   --ok:#7FD09A; --ok-wash:#1B2F22; --ok-line:#2E4D38;
   --warn:#F2C465; --warn-wash:#3A2E12; --warn-line:#7A6326;
   --info:#8FB8E8; --info-wash:#1A2A3C; --info-line:#3A5C80;
-  --on-brand:#1C1B1B;
   --c-same:#4B4542; --c-rew:#6E655F; --c-gone-edge:#8E847C;
   --c-b:#2F6496; --c-x:#A8352E; --c-t:#3C8F5E; --c-told:#3D4A42;
   --label-bg:rgba(31,28,27,.92);

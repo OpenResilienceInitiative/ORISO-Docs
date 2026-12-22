@@ -16,9 +16,12 @@ mapfile -t VIEWER_SERVICES <<<"$VIEWER_SERVICE_LIST"
 [ "${#VIEWER_SERVICES[@]}" -gt 0 ] && [ -n "${VIEWER_SERVICES[0]}" ] || { echo "activate.sh: no approved viewer services in bindings" >&2; exit 1; }
 # Start the viewers one at a time and wait for each to answer HTTP: starting all of them at once raced the public
 # readback and exhausted memory on a small host (ORISO-Docs#258).
+if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+  printf '\n### Viewer startup memory\n\n| Viewer | Startup | Peak (MiB) | At HTTP readiness (MiB) | Source |\n| --- | --- | ---: | ---: | --- |\n' >> "$GITHUB_STEP_SUMMARY" || true
+fi
 for service in "${VIEWER_SERVICES[@]}"; do
   docker compose -f "$UNDERSTAND_COMPOSE_FILE" up -d --force-recreate "$service"
-  python3 tools/understand-anything/hosted-viewer/wait_for_viewer.py --compose "$UNDERSTAND_COMPOSE_FILE" --service "$service"
+  python3 tools/understand-anything/hosted-viewer/wait_for_viewer.py --compose "$UNDERSTAND_COMPOSE_FILE" --service "$service" --record-memory
 done
 node tools/understand-anything/site/hub/publication.mjs --install --artifact "$RUNNER_TEMP/ua-artifact/hub" --destination "$UNDERSTAND_HUB_ROOT" --current-link "$UNDERSTAND_HUB_CURRENT" --origin https://understand.oriso.org --revision "$REVISION"
 printf 'readback\n' > "$RUNNER_TEMP/ua-activation-phase"

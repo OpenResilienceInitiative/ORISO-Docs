@@ -525,13 +525,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/docs/platform/understand-anything.md",
-          "sourceHash": "9fbf8b9743b7d5f776db645c2406652af8df51657e16ae3ac4093367e9789d38",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "df8216310584827e8810ff6dedd136faa016cdc8d6364ce9c840dfcbea04a796",
+          "reviewedAt": "2026-12-16"
         },
         "en": {
           "path": "site/translations/en/docs/platform/understand-anything.md",
-          "sourceHash": "9fbf8b9743b7d5f776db645c2406652af8df51657e16ae3ac4093367e9789d38",
-          "reviewedAt": "2026-09-30"
+          "sourceHash": "df8216310584827e8810ff6dedd136faa016cdc8d6364ce9c840dfcbea04a796",
+          "reviewedAt": "2026-12-16"
         }
       }
     },
@@ -1529,13 +1529,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-030-activity-timeline-read-state-filters-and-preview.md",
-          "sourceHash": "56706d33ce677a4ccc692dbc60eee3092c57fa9ece2d4c4b361deb1896778082",
-          "reviewedAt": "2026-12-10"
+          "sourceHash": "6b59572439350b86b3240a7b9c18e09309332fabe89c51f39ebd23444c1f8e2f",
+          "reviewedAt": "2026-12-19"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-030-activity-timeline-read-state-filters-and-preview.md",
-          "sourceHash": "56706d33ce677a4ccc692dbc60eee3092c57fa9ece2d4c4b361deb1896778082",
-          "reviewedAt": "2026-12-10"
+          "sourceHash": "6b59572439350b86b3240a7b9c18e09309332fabe89c51f39ebd23444c1f8e2f",
+          "reviewedAt": "2026-12-19"
         }
       }
     },
@@ -1805,13 +1805,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-042-appointment-data-retention-and-field-encryption.md",
-          "sourceHash": "705dd91e0b0d41a6611df17b97d49ade8daba759d94d53c9bfd384fef4755873",
-          "reviewedAt": "2026-12-07"
+          "sourceHash": "c38220138d8088dc2b4e4f603adb7f018faa8c10b9fb1d707d72cecb31662c42",
+          "reviewedAt": "2026-12-22"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-042-appointment-data-retention-and-field-encryption.md",
-          "sourceHash": "705dd91e0b0d41a6611df17b97d49ade8daba759d94d53c9bfd384fef4755873",
-          "reviewedAt": "2026-12-07"
+          "sourceHash": "c38220138d8088dc2b4e4f603adb7f018faa8c10b9fb1d707d72cecb31662c42",
+          "reviewedAt": "2026-12-22"
         }
       }
     },
@@ -1966,13 +1966,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/README.md",
-          "sourceHash": "b0eb4d0820c1caf557a49c497f312ddacddd246647ab83122e112486a54f1fe0",
-          "reviewedAt": "2026-12-10"
+          "sourceHash": "d123313dbf8b2036acb6a0313caae708cf80a47093f4ecd5264cc5fdb21da286",
+          "reviewedAt": "2026-12-19"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/README.md",
-          "sourceHash": "b0eb4d0820c1caf557a49c497f312ddacddd246647ab83122e112486a54f1fe0",
-          "reviewedAt": "2026-12-10"
+          "sourceHash": "d123313dbf8b2036acb6a0313caae708cf80a47093f4ecd5264cc5fdb21da286",
+          "reviewedAt": "2026-12-19"
         }
       }
     },

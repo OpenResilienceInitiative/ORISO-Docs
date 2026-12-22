@@ -43,10 +43,10 @@ index af514fb..481a233 100644
        <Handle type="source" position={Position.Bottom} className="!bg-text-muted !w-2 !h-2" />
      </div>
 diff --git a/understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx b/understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx
-index 7081d5c..f0c8786 100644
+index 4d82d6d..78242b2 100644
 --- a/understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx
 +++ b/understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx
-@@ -301,10 +301,10 @@ function useOverviewGraph() {
+@@ -303,10 +303,10 @@ function useOverviewGraph() {
        label: agg.edgeTypes.some(type => ["calls_unconfirmed", "mentions", "proposes_for"].includes(type)) ? `${agg.count} · hints` : `${agg.count}`,
        ariaLabel: `Summary of ${agg.count} relationships: ${agg.edgeTypes.join(", ")}. Expand for direction and evidence.`,
        style: {
@@ -59,7 +59,7 @@ index 7081d5c..f0c8786 100644
      }));
  
      const dims = new Map<string, { width: number; height: number }>();
-@@ -589,9 +589,9 @@ function useLayerDetailTopology(): LayerDetailTopology & {
+@@ -604,9 +604,9 @@ function useLayerDetailTopology(): LayerDetailTopology & {
      // container, so just fade everything in diff mode at this stage).
      const aggEdges: Edge[] = interContainerAggregated.map((agg, i) => {
        const baseStyle = diffMode
@@ -71,7 +71,7 @@ index 7081d5c..f0c8786 100644
              strokeWidth: Math.min(1 + Math.log2(agg.count + 1), 5),
            };
        return {
-@@ -602,7 +602,7 @@ function useLayerDetailTopology(): LayerDetailTopology & {
+@@ -617,7 +617,7 @@ function useLayerDetailTopology(): LayerDetailTopology & {
          ariaLabel: `Summary of ${agg.count} relationships: ${agg.edgeTypes.join(", ")}. Expand for direction and evidence.`,
          style: baseStyle,
          labelStyle: {
@@ -80,7 +80,7 @@ index 7081d5c..f0c8786 100644
            fontSize: 11,
          },
        };
-@@ -642,7 +642,7 @@ function useLayerDetailTopology(): LayerDetailTopology & {
+@@ -657,7 +657,7 @@ function useLayerDetailTopology(): LayerDetailTopology & {
            id: `e-${portalEdgeIdx++}`,
            source: atomId,
            target: `portal:${portal.layerId}`,
@@ -89,7 +89,7 @@ index 7081d5c..f0c8786 100644
            animated: false,
          });
        }
-@@ -1251,8 +1251,8 @@ function useLayerDetailGraph() {
+@@ -1266,8 +1266,8 @@ function useLayerDetailGraph() {
            source: realSrc,
            target: realTgt,
            label: m.type,
@@ -100,7 +100,7 @@ index 7081d5c..f0c8786 100644
          });
        }
      }
-@@ -1269,8 +1269,8 @@ function useLayerDetailGraph() {
+@@ -1284,8 +1284,8 @@ function useLayerDetailGraph() {
          source: e.source,
          target: e.target,
          label: e.type,
@@ -111,7 +111,7 @@ index 7081d5c..f0c8786 100644
        });
      }
      return out;
-@@ -1295,10 +1295,10 @@ function useLayerDetailGraph() {
+@@ -1310,10 +1310,10 @@ function useLayerDetailGraph() {
        if ((edge.style as Record<string, unknown>)?.strokeDasharray) return edge;
  
        if (isSelectedEdge) {
@@ -124,7 +124,7 @@ index 7081d5c..f0c8786 100644
      });
    }, [expandedEdges, topo.portalEdges, selectedNodeId]);
  
-@@ -1587,7 +1587,7 @@ function GraphViewInner() {
+@@ -1602,7 +1602,7 @@ function GraphViewInner() {
              zIndex: 10,
            }}
          >

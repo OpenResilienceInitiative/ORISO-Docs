@@ -1742,7 +1742,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "docs/platform/understand-anything.md",
-      "sourceHash": "9fbf8b9743b7d5f776db645c2406652af8df51657e16ae3ac4093367e9789d38",
+      "sourceHash": "df8216310584827e8810ff6dedd136faa016cdc8d6364ce9c840dfcbea04a796",
       "locales": {
         "de": {
           "available": true,
@@ -1778,7 +1778,7 @@
           }
         }
       },
-      "sourceRevision": "c8dd52928ab0e32b4e6aaf26b293a6ccea80ed0d",
+      "sourceRevision": "d33cb700da0910e14f7914a39bf948b53ec46526",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -4357,7 +4357,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-030-activity-timeline-read-state-filters-and-preview.md",
-      "sourceHash": "56706d33ce677a4ccc692dbc60eee3092c57fa9ece2d4c4b361deb1896778082",
+      "sourceHash": "6b59572439350b86b3240a7b9c18e09309332fabe89c51f39ebd23444c1f8e2f",
       "locales": {
         "de": {
           "available": true,
@@ -4399,7 +4399,7 @@
           }
         }
       },
-      "sourceRevision": "189c4c3c2965f84b9424579fda82d364b2624cd4",
+      "sourceRevision": "77b49b48fde305dfc5f17c9e31aabdfcecd7d940",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -5416,7 +5416,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/README.md",
-      "sourceHash": "b0eb4d0820c1caf557a49c497f312ddacddd246647ab83122e112486a54f1fe0",
+      "sourceHash": "d123313dbf8b2036acb6a0313caae708cf80a47093f4ecd5264cc5fdb21da286",
       "locales": {
         "de": {
           "available": true,
@@ -5443,7 +5443,7 @@
           }
         }
       },
-      "sourceRevision": "b379eb23fadfec18b0820dc07dbde20c9aa56eaa",
+      "sourceRevision": "77b49b48fde305dfc5f17c9e31aabdfcecd7d940",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },

@@ -1,6 +1,6 @@
 ---
 title: "How we keep the docs honest: Understand Anything"
-description: A knowledge graph per repository plus one cross-service platform graph, rebuilt automatically — what it is, what we get out of it, and how a documentation page is derived from it.
+description: The released repository, platform and supergraph views and how ORISO uses them as source evidence for documentation and feature work.
 ---
 
 # How we keep the docs honest: Understand Anything
@@ -14,7 +14,9 @@ Public dashboards: **[understand.oriso.org](https://understand.oriso.org/)**
 
 ## What it is
 
-Two layers of graph, built by different means and useful for different questions.
+Repository graphs describe the code inside each repository. The Platform graph connects
+services and business flows. The ORISO Supergraph aggregates repository detail for
+exploration in the dashboard.
 
 ```mermaid
 flowchart LR
@@ -57,14 +59,15 @@ parser can infer.
 **The platform graph** sits on top and answers the questions a single repository cannot.
 It is deliberately slim and high-signal: **17 services, 372 endpoint nodes, 126 database
 tables and 74 documents**, connected by `exposes`, `consumes`, `calls`, `owns`, `governs`
-and `deploys` edges. Its six layers are Services, API Endpoints, Frontend Callers, Admin
+and `deploys` edges. Its layers include Services, Capabilities, API Endpoints, Frontend Callers, Admin
 Callers, Data, and Decisions & Docs.
 
 ## What we get out of it
 
-**A fresh structural picture.** The graphs are rebuilt automatically, not on demand, so
-"the map" is at most a couple of hours behind the branch it tracks. Nobody has to
-remember to regenerate anything before writing a page.
+**Source evidence for each platform release.** Graph publication follows the stable
+platform release and its exact repository tags and commits. The hub identifies the
+installed generation. The nightly development build supplies a separate graph artifact
+for newer commits.
 
 **Cross-service sight lines.** The interesting bugs live between repositories. The
 platform graph makes those edges explicit and, more usefully, makes the *missing* edges
@@ -83,10 +86,10 @@ Those numbers are not trivia. "187 of our own endpoints have no caller in the gr
 concrete list to walk when you want to delete code, and "16 frontend calls point at an
 endpoint that does not exist" is a bug list you can hand to a sprint.
 
-**Prose you can read instead of a diagram.** Beyond the structural pass, a deeper run
-writes narrative descriptions of what a component does and how it participates in a
-flow — thousands of described nodes across the repositories. That is what makes the
-dashboards browsable rather than merely correct.
+**Business logic for feature work.** Authored capabilities and reviewed walkthroughs
+connect flow steps, error handling, implementation and test sources. Coverage varies
+by capability. Check the provenance of each claim, the product feature spec where
+available, and the current code before deriving acceptance criteria or implementing changes.
 
 ## Where the dashboards are
 
@@ -134,8 +137,8 @@ makes it true.
   proof of absence of a call.
 - Endpoints are extracted from the OpenAPI contracts and from Spring annotations. A route
   registered by neither will not appear.
-- The per-repository graphs track an integration branch, which may be slightly ahead of
-  or behind the branch you have checked out.
+- Each released repository graph describes the exact revision in the platform release.
+  A development checkout can contain later changes.
 - The graph describes structure, not behaviour. It will tell you that
   `AgencyService` calls `TenantService`; it will not tell you whether the call is
   correct.

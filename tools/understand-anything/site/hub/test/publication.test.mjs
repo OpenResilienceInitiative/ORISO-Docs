@@ -59,6 +59,8 @@ for(const s of JSON.parse(fs.readFileSync(path.join(artifact,'status.json'))).so
  assert.equal(manifest.scope,'understand-hub');assert.ok(!manifest.files.some(f=>/legal|test/.test(f.path)&&!/^features\/(admin-legal-(management|agreement|imprint|privacy)|legal-texts)\.html$/.test(f.path)));assert.ok(manifest.files.some(f=>f.path==='features/legal-texts.html'));assert.ok(manifest.files.some(f=>f.path==='glossary/catalog.json'));assert.ok(manifest.files.some(f=>f.path==='glossary/bindings.json'));assert.equal(manifest.glossary.documentationRevision,revision);assert.ok(fs.readFileSync(path.join(artifact,'glossary/index.html'),'utf8').includes('Platform Services Agreement'));assert.ok(manifest.glossary.sourceBindings>0);
  for(const mapFile of ['map/index.html','map/map.js','map/board-agg.js','map/jobs.js','map/plan-ui.js','map/views.js','map/map.css',...['counts','descriptions','drill','epics','links','zoom','milestones','criteria','health','ideas'].map(n=>`map/data/${n}.json`)])assert.ok(manifest.files.some(f=>f.path===mapFile),'map file published: '+mapFile);assert.ok(!manifest.files.some(f=>/^map\/.*(build-map-data|fixtures)/.test(f.path)));{const criteria=JSON.parse(fs.readFileSync(path.join(artifact,'map/data/criteria.json')));assert.equal(criteria.capabilities['email-templates'].effective.matched,'email');assert.ok(JSON.parse(fs.readFileSync(path.join(artifact,'map/data/links.json'))).optional.includes('criteria.json'),'criteria.json is announced to the map');}
  const publishedStatus=JSON.parse(fs.readFileSync(path.join(artifact,'status.json')));
+ assert.ok(manifest.files.some(f=>f.path==='assets/viewer-theme.css'),'shared viewer theme is sealed for publication');
+ for(const p of ['assets/hub.css','map/map.css'])assert.match(fs.readFileSync(path.join(artifact,p),'utf8'),/@import url\("\/assets\/viewer-theme\.css"\)/);
  assert.deepEqual(publishedStatus.aggregates.map(g=>g.repository),['ORISO-Platform','ORISO-Supergraph']);
  for(const aggregate of publishedStatus.aggregates){
   assert.equal(aggregate.sourceCommits['ORISO-Docs'],manifest.glossary.documentationRevision);
@@ -86,6 +88,15 @@ test('actual canonical-source and locale output drift fail before artifact gener
  // Use the actual renderer on a disposable source root.
  for(const locale of ['de','en'])fs.writeFileSync(path.join(hub,locale+'.html'),renderFeatures(data,locale));fs.writeFileSync(path.join(hub,'index.html'),renderFeatures(data,'de'));
  for(const f of data.features.filter(f=>f.hubPage))fs.writeFileSync(path.join(hub,f.id.split('/').pop()+'.html'),renderFeaturePage(f));
+ assert.equal(validateSources(temp).features.length,17);
+ const repeatedSource = path.join(temp,data.features[0].source), reviewedBytes = fs.readFileSync(repeatedSource);
+ const commitSource = () => {
+  execFileSync('git',['-C',temp,'add','--',repeatedSource]);
+  execFileSync('git',['-C',temp,'-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','Source history fixture']);
+ };
+ fs.appendFileSync(repeatedSource,'\nTemporary source edit\n');commitSource();
+ assert.throws(()=>validateSources(temp),/Stale hub source binding/);
+ fs.writeFileSync(repeatedSource,reviewedBytes);commitSource();
  assert.equal(validateSources(temp).features.length,17);
  fs.appendFileSync(path.join(hub,'notifications.html'),'changed');assert.throws(()=>validateSources(temp),/Hub feature page differs/);fs.writeFileSync(path.join(hub,'notifications.html'),renderFeaturePage(data.features.find(f=>f.id==='product/features/notifications')));
  fs.writeFileSync(path.join(hub,'orphan.html'),'x');assert.throws(()=>validateSources(temp),/without catalogue entry/);fs.rmSync(path.join(hub,'orphan.html'));

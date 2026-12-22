@@ -23,7 +23,7 @@ const sourceRoot=fs.realpathSync(reuse?JSON.parse(fs.readFileSync(path.join(reus
 const generation=path.join(sourceRoot,'graph-generation'),manifest=JSON.parse(fs.readFileSync(path.join(generation,'manifest.json')));
 const artifact=path.join(out,'viewer');buildViewerArtifact({dist:path.join(upstream,'understand-anything-plugin/packages/dashboard/dist'),out:artifact,revision:manifest.release.lock.documentationRevision});
 const hub=path.join(out,'hub');fs.mkdirSync(path.join(hub,'assets'),{recursive:true});
-for(const file of ['index.html','assets/status.js','assets/lang.js','assets/hub.css'])fs.copyFileSync(path.join(here,'../site/hub',file),path.join(hub,file));
+for(const file of ['index.html','assets/status.js','assets/lang.js','assets/hub.css','assets/viewer-theme.css'])fs.copyFileSync(path.join(here,'../site/hub',file),path.join(hub,file));
 const binding=fs.existsSync(path.join(out,'fullscale-binding.json'))?JSON.parse(fs.readFileSync(path.join(out,'fullscale-binding.json'))):null;
 const realSources=binding?.repositories?Object.fromEntries(Object.entries(binding.repositories).map(([name,record])=>[name,record.sourceSHA])):binding?.sourceSHA?{'ORISO-UserService':binding.sourceSHA}:{};
 const syntheticSources=manifest.sources.length-Object.keys(realSources).length;
@@ -38,7 +38,7 @@ for(const [repository,basePath] of [['ORISO-UserService','/user-service/'],['ORI
  const started=performance.now(),server=await startViewer({artifact,sourceRoot,repository,basePath,port:0});servers.push(server);services.set(basePath,server.address().port);
  fs.appendFileSync(path.join(out,'startup.jsonl'),JSON.stringify({repository,startedInMs:Math.round(performance.now()-started),fixture:true})+'\n');
 }
-const allowed=new Set(['index.html','status.json','assets/hub.css','assets/lang.js','assets/status.js']);
+const allowed=new Set(['index.html','status.json','assets/hub.css','assets/viewer-theme.css','assets/lang.js','assets/status.js']);
 const gateway=http.createServer((req,res)=>{
  const pathname=new URL(req.url,'http://localhost').pathname;
  for(const [basePath,targetPort] of services)if(pathname.startsWith(basePath)){

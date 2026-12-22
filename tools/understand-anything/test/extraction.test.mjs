@@ -4,6 +4,8 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { createJavaExtractor, createProjectExtraction, attachSourceEvidence } from '../lib/extraction.mjs';
 
 function fixture(files) {
@@ -14,6 +16,35 @@ function fixture(files) {
   }
   return { root, files: Object.keys(files), close: () => rmSync(root, { recursive: true, force: true }) };
 }
+
+test('malformed JSON test fixtures stay discoverable while malformed application config fails', () => {
+  const file = 'src/test/resources/broken-settings.json';
+  const malformed = '{ "value":';
+  const f = fixture({ [file]: malformed });
+  try {
+    const git = (...args) => execFileSync('git', ['-C', f.root, ...args], {stdio:'pipe'});
+    const commit = () => {
+      git('add', 'src');
+      git('-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'Fixture');
+    };
+    const script = fileURLToPath(new URL('../ua-generate.mjs', import.meta.url));
+    const output = join(f.root, 'out');
+    const generate = () => spawnSync(process.execPath, [script, f.root, 'Fixture', output], {encoding:'utf8'});
+    git('init', '-q');
+    commit();
+    const valid = generate();
+    assert.equal(valid.status, 0, valid.stderr);
+    const graph = JSON.parse(readFileSync(join(output, 'knowledge-graph.json')));
+    assert.ok(graph.nodes.some(node => node.filePath === file && node.tags.includes('test-fixture')));
+
+    mkdirSync(join(f.root, 'src/main/resources'), {recursive:true});
+    writeFileSync(join(f.root, 'src/main/resources/application.json'), malformed);
+    commit();
+    const invalid = generate();
+    assert.notEqual(invalid.status, 0);
+    assert.match(invalid.stderr, /Source analysis failed for src\/main\/resources\/application\.json/);
+  } finally { f.close(); }
+});
 
 async function parser() {
   assert.ok(process.env.UA_CORE, 'UA_CORE must select the real pinned core for integration tests');
