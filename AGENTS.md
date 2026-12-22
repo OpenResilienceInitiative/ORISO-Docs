@@ -23,3 +23,17 @@ Reuse existing labels; leave unmapped roles unchanged. See `docs/agents/triage-l
 ### Domain docs
 
 Single-context; shared knowledge stays in the project Core. See `docs/agents/domain.md`.
+
+## Delivery rules
+
+The shared policy is `oriso-platform/coding-standards.mdx` ("Git" and "AI agent delivery rules").
+The essentials:
+
+- Branch from `dev`; pull requests target `dev`. `main` is the release branch.
+- An agent never merges a pull request, and requests reviewers when it opens one.
+- Pre-Dev is changed only on an explicit, per-task instruction from Frank naming Pre-Dev.
+  Before swapping anything there, record the previous image reference and its
+  `imagePullPolicy`, put both back before reporting done, and say so in the report.
+- State where a change was verified.
+
+`node tools/agent-policy/check.mjs` checks that these instructions still agree.

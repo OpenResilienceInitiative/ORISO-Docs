@@ -2591,7 +2591,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/coding-standards.mdx",
-      "sourceHash": "c26054702b2fabbf2c00795937e5a16cdde80526896f07f38a6084f06e68d96a",
+      "sourceHash": "371452b17851cee0032b37e0790d9aa02dfe9fb98736fc92b67b90809b417230",
       "locales": {
         "de": {
           "available": true,
@@ -2639,7 +2639,7 @@
           }
         }
       },
-      "sourceRevision": "942d332059398de180865d6e6fbd97513ba8bece",
+      "sourceRevision": "d3c13c8b54c30c0d186a1a6ab9cafb30482811c4",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -4260,7 +4260,7 @@
           }
         }
       },
-      "sourceRevision": "049a1e91612cf237fe6fc9ee45f84e33d585164c",
+      "sourceRevision": "ce3dd2d19dd587857487d38ff709b32c28695222",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -5039,7 +5039,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-042-appointment-data-retention-and-field-encryption.md",
-      "sourceHash": "705dd91e0b0d41a6611df17b97d49ade8daba759d94d53c9bfd384fef4755873",
+      "sourceHash": "c38220138d8088dc2b4e4f603adb7f018faa8c10b9fb1d707d72cecb31662c42",
       "locales": {
         "de": {
           "available": true,
@@ -5070,7 +5070,9 @@
             "consequences": "consequences",
             "folgen": "consequences",
             "implementation-slices": "implementation-slices",
-            "umsetzungsschritte": "implementation-slices"
+            "umsetzungsschritte": "implementation-slices",
+            "amendment-2026-12-15--free-texts-and-group-appointments-are-encrypted-too": "amendment-2026-12-15--free-texts-and-group-appointments-are-encrypted-too",
+            "nachtrag-2026-12-15--freitexte-und-gruppentermine-werden-ebenfalls-verschlüsselt": "amendment-2026-12-15--free-texts-and-group-appointments-are-encrypted-too"
           }
         },
         "en": {
@@ -5089,11 +5091,12 @@
             "what-this-protects-against-and-what-not": "what-this-protects-against-and-what-not",
             "considered-options-rejected": "considered-options-rejected",
             "consequences": "consequences",
-            "implementation-slices": "implementation-slices"
+            "implementation-slices": "implementation-slices",
+            "amendment-2026-12-15--free-texts-and-group-appointments-are-encrypted-too": "amendment-2026-12-15--free-texts-and-group-appointments-are-encrypted-too"
           }
         }
       },
-      "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
+      "sourceRevision": "ac2c1dfc3774aa16c14f67e89d2c25ba47474dd6",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -6230,11 +6233,11 @@
       "owner": "ORISO-Docs",
       "lifecycle": "archived",
       "source": "oriso-platform/security-hardening.mdx",
-      "sourceHash": "6eea0e47c8d7ee6061ee495b5b249fd5ead7d4fef137eb60ddfe7db586fbb352",
+      "sourceHash": "88798b4920b3fb2adb94b9e0904006660d5ef50ef08565998e2269b64f269a3c",
       "locales": {
         "de": {
           "available": true,
-          "translationState": "current",
+          "translationState": "stale",
           "sectionAliases": {
             "security-hardening": "security-hardening",
             "sicherheit-verbessern": "security-hardening",
@@ -6258,7 +6261,7 @@
         },
         "en": {
           "available": true,
-          "translationState": "current",
+          "translationState": "stale",
           "sectionAliases": {
             "security-hardening": "security-hardening",
             "kubernetes-security": "kubernetes-security",
@@ -6272,7 +6275,7 @@
           }
         }
       },
-      "sourceRevision": "b928ed9591892b9fe9b0a038890b3beac241422d",
+      "sourceRevision": "59e0ba8123a1ce0bc950b3faecf620664b68eba5",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -8121,7 +8124,7 @@
           }
         }
       },
-      "sourceRevision": "b6e762a30fe1a3427c41b9200b3acf82412766ee",
+      "sourceRevision": "13ee44349d8bda6eb3d0d9eb0cc912aac0df8186",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
