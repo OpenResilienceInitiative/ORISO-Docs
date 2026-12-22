@@ -39,6 +39,7 @@ const weakenings = [
     ['another integration branch', 'AGENTS.md', (s) => s.replace('target `dev`', 'target `pre-dev`')],
     ['a dropped release branch', 'AGENTS.md', (s) => s.replace('`main` is the release branch', '')],
     ['PreDev without naming it', 'AGENTS.md', (s) => s.replace('naming Pre-Dev', '')],
+    ['a standing Pre-Dev permission', 'AGENTS.md', (s) => s.replace('explicit, per-task instruction', 'instruction')],
     ['no imagePullPolicy record', 'AGENTS.md', (s) => s.replace('`imagePullPolicy`', 'settings')],
     ['no restoration', 'oriso-platform/coding-standards.mdx', (s) => s.replace('put both back', 'keep them')],
     ['a missing-branch claim', 'CONTRIBUTING.md', (s) => `${s}\nORISO-E2E has no \`dev\` branch.\n`],

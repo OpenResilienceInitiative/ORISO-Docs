@@ -13,7 +13,7 @@ const branches = [
     ['main is the release branch', /\bmain\b is (the )?release|releases?[^.]{0,30}\bmain\b/i],
 ];
 const preDev = [
-    ['Pre-Dev needs an instruction from Frank naming it', /instruction from Frank (that names|naming) Pre-?Dev/i],
+    ['Pre-Dev needs an explicit, per-task instruction from Frank naming it', /explicit,? per-task instruction from Frank (that names|naming) Pre-?Dev/i],
     ['record the image reference and imagePullPolicy', /record[^.]{0,60}image[^.]{0,40}imagePullPolicy/i],
     ['restore both', /(put both back|restore both)/i],
 ];
