@@ -5419,7 +5419,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern.md",
-      "sourceHash": "f0ba3f88432ee88998fdd4249a9639e87116cfc9ed519694f2f2baa061189e85",
+      "sourceHash": "b8ec4dd04463afce30e8d3f4b2f19e00be4d06aed2dadc122d102231691700a5",
       "locales": {
         "de": {
           "available": true,
@@ -5458,7 +5458,7 @@
           }
         }
       },
-      "sourceRevision": "b99f4597843c5012941f34a74f66fc6d51f3c59b",
+      "sourceRevision": "d834773fe841a5f85b4eabd6167611554498dc94",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
