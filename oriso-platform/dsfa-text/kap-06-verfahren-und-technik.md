@@ -824,9 +824,12 @@ bestehen folgende Verfahren:
   Fallübergabe-Anträge, Agenturzuordnungen, den Eintrag in der Pseudonym-Registrierung, mobile
   Gerätekennungen und schließlich den Kontodatensatz. Eine Aussetzung der Löschung ist für
   drei bis höchstens zwölf Monate möglich und wird mit Grund dokumentiert. Beschlossen und noch
-  nicht umgesetzt (ADR-049): Das lesende Schutzfenster wird je Gesprächsart einstellbar (eine
-  Minute bis 30 Tage, Voreinstellung für die Mail-Beratung 14 Tage, vorbehaltlich rechtlicher
-  Prüfung) und gilt auch, wenn Ratsuchende nur einen einzelnen Chat löschen. In dieser Zeit können Beratende den Verlauf lesen und extern dokumentieren, aber
+  nicht umgesetzt (ADR-049): Das lesende Schutzfenster wird je Gesprächsart einstellbar (von
+  „sofort“ bis 30 Tage in ganzen Sekunden, etwa auch 30 Sekunden; nicht abschaltbar;
+  Voreinstellung für die Mail-Beratung 14 Tage, vorbehaltlich rechtlicher Prüfung) und gilt
+  auch, wenn Ratsuchende nur einen einzelnen Chat löschen. Die anwendenden Jobs laufen minütlich;
+  „sofort“ und 30 Sekunden bedeuten daher: mit dem nächsten Lauf, höchstens etwa eine Minute
+  später. In dieser Zeit können Beratende den Verlauf lesen und extern dokumentieren, aber
   nicht schreiben. Jede Löschung führt zuerst ins Archiv und wird von dort vollzogen. Löschungen
   wegen Inaktivität oder nach Ablauf einer Aufbewahrungsfrist beginnen kein Lesefenster, sondern
   erfolgen am Fälligkeitstag (Abschnitt 6.18.1). Das Fälligkeitsdatum steht mit dem Löschantrag
