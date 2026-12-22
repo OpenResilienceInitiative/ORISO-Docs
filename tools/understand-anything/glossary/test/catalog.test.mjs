@@ -89,7 +89,7 @@ test('recent decision vocabulary has one bilingual record with an explicit ADR a
     ['Warteraum', 'Waiting room', '029'],
     ['Kalendersynchronisierung', 'Calendar sync', '032'],
     ['Anzeigename', 'Display name', '041'],
-    ['Live-Chat-Warteschlange', 'Live chat queue', '043', 'proposed'],
+    ['Live-Chat-Warteschlange', 'Live chat queue', '043'],
     ['Wiederherstellungsschlüssel', 'Recovery key', '048']
   ]) {
     const matches = data.concepts.filter(c => c.de.term === de || c.en.term === en);

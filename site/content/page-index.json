@@ -5160,7 +5160,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md",
-      "sourceHash": "fcdfae3bdbde4b08db1d2d746745929588039351301238682462c6949537cb60",
+      "sourceHash": "b1a2a3e9becf5d9ccd77bfbd3cd004b708e152063cd3ccba9471cf9c0efdf5cd",
       "locales": {
         "de": {
           "available": true,
@@ -5199,7 +5199,7 @@
           }
         }
       },
-      "sourceRevision": "a0f4b4cbb28ec144243c89989da948a43c77c068",
+      "sourceRevision": "201cbdcd61ed405bc9ed7ccf7a1f9509bd8e2f0f",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -5410,6 +5410,59 @@
       "factsStatus": "source-only"
     },
     {
+      "id": "oriso-platform/decisions/ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern",
+      "route": "decisions/adr-049",
+      "aliases": [
+        "oriso-platform/decisions/ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern",
+        "oriso-platform/decisions/ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "source": "oriso-platform/decisions/ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern.md",
+      "sourceHash": "02234e50338b21bcffe9b06a907eb5670a87e68cb5fd69febfcdfdcbcc35998d",
+      "locales": {
+        "de": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-049-one-archive-pipeline-configurable-deletion-settings-and-one-log-pattern": "adr-049-one-archive-pipeline-configurable-deletion-settings-and-one-log-pattern",
+            "adr-049-eine-archiv-pipeline-einstellbare-löschregeln-und-ein-einheitliches-protokollmuster": "adr-049-one-archive-pipeline-configurable-deletion-settings-and-one-log-pattern",
+            "implementation-status-22-dec-2026": "implementation-status-22-dec-2026",
+            "umsetzungsstand-22122026": "implementation-status-22-dec-2026",
+            "in-plain-words": "in-plain-words",
+            "in-einfachen-worten": "in-plain-words",
+            "context": "context",
+            "kontext": "context",
+            "decision": "decision",
+            "entscheidung": "decision",
+            "considered-options": "considered-options",
+            "betrachtete-optionen": "considered-options",
+            "consequences": "consequences",
+            "folgen": "consequences",
+            "how-we-check-it": "how-we-check-it",
+            "wie-wir-es-prüfen": "how-we-check-it"
+          }
+        },
+        "en": {
+          "available": true,
+          "translationState": "current",
+          "sectionAliases": {
+            "adr-049-one-archive-pipeline-configurable-deletion-settings-and-one-log-pattern": "adr-049-one-archive-pipeline-configurable-deletion-settings-and-one-log-pattern",
+            "implementation-status-22-dec-2026": "implementation-status-22-dec-2026",
+            "in-plain-words": "in-plain-words",
+            "context": "context",
+            "decision": "decision",
+            "considered-options": "considered-options",
+            "consequences": "consequences",
+            "how-we-check-it": "how-we-check-it"
+          }
+        }
+      },
+      "sourceRevision": "fd0a358fa6a827deaa0ad2fc0d4cf81dd94b20b2",
+      "sourceState": "committed",
+      "factsStatus": "source-only"
+    },
+    {
       "id": "oriso-platform/decisions/README",
       "route": "decisions",
       "aliases": [
@@ -5419,7 +5472,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/README.md",
-      "sourceHash": "b0d27397df9a8cffd52bd4451b51a2e769dcf8d86f1b51cbc51b2313d90693e3",
+      "sourceHash": "466914854f972208580ffa496f48b3ea894baa4a27238620bfb1556308daef8a",
       "locales": {
         "de": {
           "available": true,
@@ -5446,7 +5499,7 @@
           }
         }
       },
-      "sourceRevision": "a0f4b4cbb28ec144243c89989da948a43c77c068",
+      "sourceRevision": "201cbdcd61ed405bc9ed7ccf7a1f9509bd8e2f0f",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -8647,8 +8700,8 @@
     }
   ],
   "coverage": {
-    "currentPages": 104,
-    "completePairs": 104,
+    "currentPages": 105,
+    "completePairs": 105,
     "missing": [],
     "stale": []
   }
