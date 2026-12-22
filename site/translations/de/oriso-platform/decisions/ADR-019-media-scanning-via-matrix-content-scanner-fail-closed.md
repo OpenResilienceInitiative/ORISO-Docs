@@ -1,6 +1,6 @@
 # ADR-019 — Medienprüfung über matrix-content-scanner: im Fehlerfall gesperrt, austauschbare KI-Prüfung
 
-**Status:** Angenommen · **Datum:** 2026-07-18 · **Ergänzt:** 2026-12-01 (E2EE-Nachtrag, siehe Ende)
+**Status:** Angenommen · **Datum:** 2026-07-18 · **Ergänzt:** 2026-12-01 (E2EE-Nachtrag), 2026-12-22 (KI-Prüfung pro Raum, siehe Ende)
 
 > **Am 2026-08-08 von ADR-014 umnummeriert (ORISO-Docs#73).** Zwei angenommene ADRs trugen beide die Nummer 014, weshalb jeder Querverweis auf „ADR-014“ mehrdeutig war. Der spätere der beiden — dieser, angenommen am 2026-07-18 — erhielt die neue Nummer. `ADR-014-shared-legal-text-objects-…` (angenommen am 2026-07-16) behält 014. Eingehende Verweise in `0 - Docs` wurden entsprechend angepasst.
 
@@ -73,3 +73,35 @@ Der Scanner hält den Klartext jedes geprüften Anhangs kurzzeitig. Das ist bei 
 
 - **Aktivierung zur Laufzeit.** Der Client-Code bleibt wirkungslos, bis eine Umgebung die Scanner-URL in der Frontend-Laufzeitkonfiguration setzt. Stand 2026-12-01 betreibt keine Umgebung den Scanner; das Dev-Overlay lässt ihn weg. Die Aktivierung braucht eine Entscheidung über die Umgebung und die Freigabe des Betriebs (ORISO-Helm#305 für Pre-Dev).
 - **Abnahme zur Laufzeit** aus ORISO-Frontend#1072: Ein verschlüsseltes sauberes Bild erhält ein echtes ClamAV-Urteil, und EICAR in einem verschlüsselten Raum wird serverseitig gesperrt. Das lässt sich erst zeigen, wenn ein Scanner läuft.
+
+## Nachtrag 2026-12-22 — die KI-Prüfung gilt pro Raum, und ungeklärte Bilder lassen sich auf eigenes Risiko öffnen
+
+**Tracking:** ORISO-Frontend#2976 · **Entschieden vom Product Owner am 9. und 10. Dezember 2026.**
+
+### Warum
+
+In anonymen Live-Chats (oft mit Minderjährigen) und in Selbsthilfegruppen kann jemand ein Nackt- oder Gewaltbild schicken, und alle im Raum sehen es sofort. Dafür gibt es die KI-Prüfung dieses ADR. In ihrer ursprünglichen Form galt sie aber für alles oder nichts: Der Scanner kannte den Raum nicht, deshalb wirkten die Schalter pro Träger und Chat-Typ im Admin (`featureMediaAiScan*`) nicht. Eingeschaltet ginge jedes Bild an Mistral, auch aus der Supervision. Ausgeschaltet wäre keine Gruppe geschützt.
+
+Zwei weitere Lücken: Eine Prüfung, die nicht laufen konnte (Anbieter nicht erreichbar oder Modell unsicher), sperrte das Bild ohne Ausweg. Und der Client konnte „abgelehnt“ nicht von „nicht beurteilt“ unterscheiden, weil matrix-content-scanner auf jeden Fehlercode des Prüfskripts mit `403 MCS_MEDIA_NOT_CLEAN` antwortet.
+
+### Entscheidung
+
+1. **Zwei Prüfpfade.** Der bestehende Scanner bleibt und prüft nur auf Viren. Eine zweite Instanz (`media-scanner-ai`, unter `/_media_ai/…`) prüft auf Viren und danach mit der KI. Beide bleiben im Sinne dieses ADR im Fehlerfall gesperrt: Keine gibt eine Datei frei, die sie nicht freigegeben hat.
+2. **Der Client des Empfängers wählt den Pfad nach der Einstellung des Raums.** Das Frontend liest `featureMediaAiScan<ChatType>Enabled` über die Kaskade der Gesprächsfunktionen. Ist der Schalter an, aber kein KI-Pfad konfiguriert, bleibt das Bild gesperrt.
+3. **Ein Ergebnis-Endpunkt nennt den Grund.** Das Prüfskript der KI-Instanz hält pro Medien-ID ein Wort fest (`clean`, `virus`, `unsafe`, `uncertain`, `unavailable`). Ein Begleitdienst liefert es lesend unter `/_media_ai/verdict/<server>/<mediaId>` aus. Das Modell antwortet jetzt `SAFE`, `UNSAFE` oder `UNSURE`. `UNSURE` ist Exit-Code 3 (wird gecacht, sperrt).
+4. **Download auf eigenes Risiko, die bewusste Ausnahme von Eigenschaft 1.** Bei `uncertain`, `unavailable` oder wenn der KI-Pfad nicht antwortet, darf jede Person im Raum das Bild nach ausdrücklicher Bestätigung über den reinen Virenpfad herunterladen. Inline angezeigt wird es nie. Bei `unsafe` und `virus` gibt es diesen Weg nicht: Niemand kann diese Bilder öffnen, auch Beraterinnen und Berater nicht.
+5. **Einwilligung.** Vor dem ersten Bild in einem Raum mit eingeschalteter Prüfung bestätigt die sendende Person einen Hinweis. Die Einwilligung wird pro Person und Raum im UserService gespeichert und lässt sich im Menüpunkt „Einwilligungen“ der Sitzung widerrufen. Ist der Schalter aus, gibt es keinen Hinweis, und nichts geht an Mistral.
+
+### Beispiel
+
+In der Selbsthilfegruppe „Trauer“ ist der Schalter an, in der Supervision aus. Ein Mitglied schickt ein Nacktbild. Die Clients der anderen holen es über den KI-Pfad, Pixtral antwortet `UNSAFE`, und alle sehen eine graue Kachel, die sich nicht öffnen lässt. Die Gruppe sieht trotzdem, dass etwas geschickt wurde. Das ist oft ein Hinweis auf eine Krise. Ein unscharfes Foto eines Briefes bekommt `UNSURE`: Die Kachel sagt, dass die Prüfung unsicher war, und bietet „Auf eigenes Risiko herunterladen“ an. In der Supervision durchlaufen dieselben Bilder nur die Virenprüfung, ohne Verzögerung und ohne dass Daten an Mistral gehen.
+
+Ohne diesen Nachtrag gäbe es nur die KI-Prüfung für alle Räume (Supervisionsbilder gehen an Mistral, die Admin-Schalter wirken nicht) oder für keinen (kein Schutz für die Gruppen, die ihn brauchen).
+
+### Folgen
+
+- Welcher Pfad genutzt wird, setzt der Client des Empfängers durch. Ein veränderter Client könnte in einem Raum mit eingeschaltetem Schalter den Virenpfad abfragen. Das ist akzeptiert: Die KI-Prüfung schützt Menschen davor, belastende Bilder versehentlich zu sehen. Sie ist keine Zugriffskontrolle. Virenprüfung und die gesperrte direkte Medienroute bleiben für jeden Client serverseitig durchgesetzt.
+- Der Ergebnis-Endpunkt verrät das Ergebnis zu einer Medien-ID allen, die die ID kennen. Medien-IDs sind zufällig und geben Mitgliedern ohnehin die Datei selbst. Das Ergebnis ist weniger als das.
+- Mistral sieht nur Bilder aus Räumen mit eingeschaltetem Schalter, und nur nach Einwilligung der sendenden Person.
+- Code: ORISO-Helm (zweite Scanner-Instanz, Ergebnis-Begleitdienst), ORISO-UserService (Einwilligungs-API), ORISO-Frontend (Pfadwahl, Zustände, Einwilligungsdialog). Die Aktivierung in einer Umgebung braucht weiterhin den unterschriebenen AVV mit dem Unterauftragsverarbeiter (ORISO-Admin#734) und eine ausdrückliche Entscheidung des Betreibers.
+
