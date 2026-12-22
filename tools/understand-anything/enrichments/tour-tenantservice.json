@@ -57,12 +57,12 @@
     {
       "order": 6,
       "title": "Writing a tenant safely",
-      "description": "On the write path TenantInputSanitizer scrubs incoming HTML, TenantFacadeChangeDetectionService works out what actually changed, and TenantFacadeDependentSettingsOverrideService forces dependent settings off when their prerequisite is disabled. TenantService then performs the persistence.",
+      "description": "TenantInputSanitizer cleans incoming HTML. TenantFacadeChangeDetectionService identifies changed settings and TenantService saves them. TenantSettings keeps topics and the registration filter enabled, including when an older client submits different values.",
       "nodeIds": [
         "flow:tenant-crud",
         "file:src/main/java/com/vi/tenantservice/api/validation/TenantInputSanitizer.java",
         "file:src/main/java/com/vi/tenantservice/api/facade/TenantFacadeChangeDetectionService.java",
-        "file:src/main/java/com/vi/tenantservice/api/facade/TenantFacadeDependentSettingsOverrideService.java",
+        "file:src/main/java/com/vi/tenantservice/api/model/TenantSettings.java",
         "file:src/main/java/com/vi/tenantservice/api/service/TenantService.java"
       ]
     },

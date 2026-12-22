@@ -47,14 +47,14 @@
     {
       "id": "concept:tenant-settings-and-admin-controls",
       "name": "Tenant Settings and Admin Controls",
-      "summary": "TenantSettings and TenantSetting describe the per-tenant feature switches persisted as JSON on the tenant row, while TenantAdminControlsEntity plus TenantAdminControlsSettings and TenantAdminAllowedPermissionTogglesSettings define which of those switches a tenant admin is allowed to change at all. TenantAdminControlsService serves GET/PUT /tenantadmin/controls, and TenantFacadeDependentSettingsOverrideService forces dependent settings off when their prerequisite is disabled.",
+      "summary": "TenantSettings and TenantSetting describe the per-tenant feature switches persisted as JSON on the tenant row, while TenantAdminControlsEntity plus TenantAdminControlsSettings and TenantAdminAllowedPermissionTogglesSettings define which of those switches a tenant admin is allowed to change at all. TenantAdminControlsService serves GET/PUT /tenantadmin/controls. Topics and the registration topic filter are always on. Editing a tenant cannot disable them.",
       "tags": ["settings", "allowlist", "tenant-admin"],
       "related": [
         "src/main/java/com/vi/tenantservice/api/model/TenantSettings.java",
         "src/main/java/com/vi/tenantservice/api/model/TenantAdminControlsEntity.java",
         "src/main/java/com/vi/tenantservice/api/model/TenantAdminAllowedPermissionTogglesSettings.java",
         "src/main/java/com/vi/tenantservice/api/service/TenantAdminControlsService.java",
-        "src/main/java/com/vi/tenantservice/api/facade/TenantFacadeDependentSettingsOverrideService.java",
+        "src/main/java/com/vi/tenantservice/api/converter/TenantConverter.java",
         "endpoint:api/tenantservice.yaml:PUT /tenantadmin/controls"
       ]
     },
