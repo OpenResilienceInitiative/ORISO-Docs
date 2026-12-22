@@ -1,9 +1,9 @@
 # ADR-030: Aktivitätszeitstrahl — alles auf einmal als gelesen markieren, datengetriebene Familienfilter, funktionierende Detailvorschau
 
-- **Status:** Vorgeschlagen — Entwurf aus ORISO-Frontend #1200 (Analyseauftrag), 2026-09-05; am 2026-10-28 als ADR-030 nummeriert und Entscheidung 2 an die Produktentscheidung vom 2026-10-21 (ORISO-Frontend #1824) angepasst. Braucht die Produktfreigabe (Frank), bevor sie als maßgeblich gilt.
+- **Status:** Angenommen von Frank (Produkt): die Nachtragsentscheidungen D1–D7 am 2026-12-04, die Entscheidungen 1–3 bestätigt am 2026-12-19. Verlauf: Entwurf aus ORISO-Frontend #1200 (Analyseauftrag), 2026-09-05; am 2026-10-28 als ADR-030 nummeriert und Entscheidung 2 an die Produktentscheidung vom 2026-10-21 (ORISO-Frontend #1824) angepasst; der Satz zum Anrufbeitritt in Entscheidung 2 am 2026-12-04 durch D4 ersetzt.
 - **Nummerierung:** zuerst als „ADR-019“ entworfen (ORISO-Docs PR #108); ADR-019 ist die Entscheidung zum Medienscan, daher ist dieser ADR jetzt ADR-030.
-- **Datum:** 2026-09-05 (aktualisiert 2026-10-28)
-- **Entscheider:** Frank (Produkt) + KI (Engineering) — ausstehend
+- **Datum:** 2026-09-05 (aktualisiert 2026-10-28; D1–D7 angenommen 2026-12-04; Entscheidungen 1–3 bestätigt 2026-12-19)
+- **Entscheider:** Frank (Produkt) + KI (Engineering)
 - **Bezug:** `ORISO-Frontend/CONTEXT.md` (Glossar zum Aktivitätszeitstrahl), `oriso-platform/dsfa-analysis/dsfa-deepdive-notification-center.md` (DSFA-Vertiefung 3, 2026-08-14: Schema `event_notification`, `PATCH read-all`, Vorschaumodus fest auf NONE, `read_date` als Aktivitätsprofil), ADR-012 (Reihenfolge von Future Timeline / Aktivitätszeitstrahl), ADR-018 (ein Eintrag im Aktivitätszeitstrahl pro Erstantwort; Ausnahme vom Filter für Systembenachrichtigungen), ADR-004/ADR-005 (Matrix + Megolm), die referenzierte, aber unveröffentlichte ADR-AT-01 „Storage & E2EE Boundary“ (OrisoPlan WP-06), ORISO-Frontend-Issues #1200, #847, #845, #929, #1824 (Implementierungs-PR ORISO-Frontend#1851)
 - **Auslöser:** Der MVP-Showstopper-Bericht (2026-08, „Timeline view“) stellte drei Funktionsfragen — was die Doppelhaken-Schaltfläche tut, welchen Status der im Detailbereich eingebettete Chat darstellt und wo die erweiterte Leiste mit Filterschaltflächen ist — und verlangte Antworten „gemäß den ADRs“. Keine ADR deckte sie ab: ADR-AT-01/02/03 werden von `CONTEXT.md` und ADR-012 zitiert, existieren aber nur in OrisoPlan, nicht in diesem Repository. Diese ADR hält die Entscheidungen fest, die der Code bereits umsetzt, damit die Fragen einen zitierbaren Ort haben.
 
@@ -22,7 +22,7 @@ Verifiziert auf `OpenResilienceInitiative/ORISO-Frontend@dev` (2026-09-05):
 ## Entscheidung
 
 1. **Alles als gelesen markieren ist nur eine Operation auf Aktivitätsereignissen.** „Alle als gelesen markieren“ setzt `read_date` auf allen `event_notification`-Zeilen der Person über UserService `PATCH /users/event-notifications/read-all` (auf die eigene Person beschränkt; DSFA-Vertiefung §1.4). Sie DARF Matrix-Lesebestätigungen, Ungelesen-Badges im Chat oder den Sitzungszustand NICHT berühren; diese gehören zum Zeitverlauf des Matrix-Raums, der etwas anderes ist (`CONTEXT.md` „Timeline collision“). Die Schaltfläche bleibt sichtbar und ist nur aktiviert, solange die **serverseitige Gesamtzahl ungelesener Einträge** (`unreadCount`, mit dem Feed geliefert und vom Client live gespiegelt) größer als null ist; andernfalls ist sie deaktiviert, statt beim Klick still nichts zu tun. Sie DARF NICHT allein aus der geladenen Seite abgeleitet werden, weil der Feed paginiert ist und ältere Seiten noch ungelesene Ereignisse enthalten können (#1200, Review-Befund). Die Beschriftung bleibt „Alle als gelesen markieren“; falls die Mehrdeutigkeit von „Benachrichtigung“ Verwirrung stiftet, ist die Lösung eine Textänderung („Alle Aktivitäten als gelesen markieren“), über die das Produkt entscheidet, keine Verhaltensänderung.
-2. **Der eingebettete Chat im Detailbereich ist eine funktionierende Vorschau, die den Raum nie für sich beansprucht.** *(Am 2026-10-28 an die Produktentscheidung vom 2026-10-21 angepasst, ORISO-Frontend #1824. Der Entwurf vom 2026-09-05 machte die Vorschau schreibgeschützt; dieser Teil ist ersetzt.)* Die Vorschau wird clientseitig aus der eigenen Matrix-Synchronisation der Person befüllt (ADR-AT-01) und kann ältere Nachrichten bei Bedarf nachladen (#929, ORISO-Frontend PR #1819). Aus ihr heraus kann eine Person antworten, reagieren, eigene Nachrichten bearbeiten und löschen und in Threads antworten, pro Raumart beschränkt auf das, was das Gespräch selbst erlaubt (Tabelle pro Raum in #1824; noch nicht angenommene Anfragen und der Mitzugriff bei Fallübergabe bleiben schreibgeschützt). Die Invariante, die das sicher macht, ist unverändert: **Die Vorschau registriert nie eine aktive Ansicht und ändert nie das global aktive Element**, sodass der Server weiterhin Zeitstrahl-Einträge für diesen Raum erzeugt, während er in der Vorschau angezeigt wird (Räume, die überhaupt keine Zeitstrahl-Einträge erzeugen, wie der Supervisions-Nebenraum, bis #1824 Slice S6 das Gegenteil beweist, sind nicht betroffen). Gelesen wird nur ausdrücklich: Das Öffnen der Vorschau markiert nichts. Das Gespräch gilt als gelesen nach dem ersten Schreiben, Reagieren oder Bearbeiten aus der Vorschau oder nach „Gespräch als gelesen markieren“ (#1824 D2). Neue Zeitstrahl-Karten für einen Raum, dessen Vorschau sichtbar ist, werden nur als Aktivität als gesehen markiert, ohne Matrix-Lesebestätigung (#1824 D1). Alles, was den Zeitstrahl verlassen würde — ein archiviertes Gespräch wieder öffnen, einem Anruf beitreten, Einrichtung von Einwilligung und Benachrichtigungen — bleibt im Gespräch und wird über das **Aktionsziel** des Ereignisses erreicht.
+2. **Der eingebettete Chat im Detailbereich ist eine funktionierende Vorschau, die den Raum nie für sich beansprucht.** *(Am 2026-10-28 an die Produktentscheidung vom 2026-10-21 angepasst, ORISO-Frontend #1824. Der Entwurf vom 2026-09-05 machte die Vorschau schreibgeschützt; dieser Teil ist ersetzt.)* Die Vorschau wird clientseitig aus der eigenen Matrix-Synchronisation der Person befüllt (ADR-AT-01) und kann ältere Nachrichten bei Bedarf nachladen (#929, ORISO-Frontend PR #1819). Aus ihr heraus kann eine Person antworten, reagieren, eigene Nachrichten bearbeiten und löschen und in Threads antworten, pro Raumart beschränkt auf das, was das Gespräch selbst erlaubt (Tabelle pro Raum in #1824; noch nicht angenommene Anfragen und der Mitzugriff bei Fallübergabe bleiben schreibgeschützt). Die Invariante, die das sicher macht, ist unverändert: **Die Vorschau registriert nie eine aktive Ansicht und ändert nie das global aktive Element**, sodass der Server weiterhin Zeitstrahl-Einträge für diesen Raum erzeugt, während er in der Vorschau angezeigt wird (Räume, die überhaupt keine Zeitstrahl-Einträge erzeugen, wie der Supervisions-Nebenraum, bis #1824 Slice S6 das Gegenteil beweist, sind nicht betroffen). Gelesen wird nur ausdrücklich: Das Öffnen der Vorschau markiert nichts. Das Gespräch gilt als gelesen nach dem ersten Schreiben, Reagieren oder Bearbeiten aus der Vorschau oder nach „Gespräch als gelesen markieren“ (#1824 D2). Neue Zeitstrahl-Karten für einen Raum, dessen Vorschau sichtbar ist, werden nur als Aktivität als gesehen markiert, ohne Matrix-Lesebestätigung (#1824 D1). Alles, was den Zeitstrahl verlassen würde — ein archiviertes Gespräch wieder öffnen, Einrichtung von Einwilligung und Benachrichtigungen — bleibt im Gespräch und wird über das **Aktionsziel** des Ereignisses erreicht. *(Einem Anruf beitreten: am 2026-12-04 durch D4 im Nachtrag ersetzt — beigetreten wird über die eigene Anrufnachricht des Chats in der Vorschau, die das globale Anruf-Popup öffnet.)*
 
 3. **Familien-Chips sind datengetrieben, und es gibt keinen Chip „Alle“.** Die vollständige Filtermenge sind die sieben Ereignisfamilien der Deskriptor-Registry plus der davon unabhängige Schalter Ungelesen und die clientseitige Suche. Chips werden nur für Familien angezeigt, die im geladenen Feed vorkommen; die leere Auswahl ist „alles“. Eine Familie hinzuzufügen bedeutet, Ereignistypen zur Deskriptor-Registry hinzuzufügen, nicht die Werkzeugleiste zu bearbeiten. Die Anforderung aus ADR-018 — eine Ausnahme für die Erstantwort in dem Filter, der Systembenachrichtigungen aus dem Feed entfernt — bleibt von dieser ADR unberührt.
 
@@ -43,7 +43,7 @@ Verifiziert auf `OpenResilienceInitiative/ORISO-Frontend@dev` (2026-09-05):
 
 ## Nachtrag 2026-12-09 — Ereignisinventar, eine Karte pro Anruf, Detailbereich, neue Ereignisse, Renderstabilität
 
-- **Status:** Angenommen von Frank (Produkt) am 2026-12-04 (Entscheidungen D1–D7, Grilling-Sitzung); festgehalten am 2026-12-09. Die Entscheidungen 1–3 oben bleiben unverändert.
+- **Status:** Angenommen von Frank (Produkt) am 2026-12-04 (Entscheidungen D1–D7, Grilling-Sitzung); festgehalten am 2026-12-09. Die Entscheidungen 1–3 oben bleiben in Kraft (von Frank am 2026-12-19 bestätigt); nur der Satz zum Anrufbeitritt in Entscheidung 2 wird durch D4 ersetzt.
 - **Belege:** Audit auf `ORISO-Frontend@dev` 075cfbb94 und `ORISO-UserService@dev` d4bb35fdc, gemessen in der gemeinsamen Dev-Umgebung als beratende Person (Desktop 1440 und Telefon 390). Inventar: 49 Ereignistypen in der Deskriptor-Registry (`src/components/notificationsCenter/eventDescriptors/registry.ts`), erzeugt von UserService `EventNotificationService` und den Anrufdiensten (`MatrixCallLifecycleService`, `MatrixCallObservationService`).
 
 ### Befunde, die diesen Nachtrag ausgelöst haben
@@ -67,23 +67,27 @@ Verifiziert auf `OpenResilienceInitiative/ORISO-Frontend@dev` (2026-09-05):
 
 - **D1 — Eine Karte pro Anruf.** Der Zeitstrahl fasst `call.invited`, `call.started`, `call.ended` und `call.missed` mit derselben `callId` zu einer Karte mit dem jeweils neuesten Zustand zusammen. „Beitreten“ erscheint nur, solange der Anruf läuft. Danach zeigt die Karte „Verpasst · Zurückrufen“ oder „Beendet · Dauer“. Die Zeilen in `event_notification` werden weiterhin nur angehängt; das Zusammenfassen ist eine Projektion auf der Leseseite.
 - **D2 — Geltungsbereich der Live-Regel.** D1 gilt vorerst nur für Audio- und Videoanrufe. Gruppentermine (`group_chat.*`), Anklopfen und der Warteraum behalten ihre bisherigen Karten.
-- **D3 — 1:1-Termine kommen in den Zeitstrahl.** Vier Ereignisse bekommen einen Schreiber in UserService:
+- **D3 — 1:1-Termine kommen in den Zeitstrahl.** Sechs Ereignisse bekommen einen Schreiber in UserService:
   - „beginnt jetzt“, mit „Beitreten“;
-  - gebucht / verschoben / abgesagt;
+  - gebucht;
+  - verschoben;
+  - abgesagt;
   - eine Erinnerung im Voraus;
   - die Tagesübersicht (`appointment.briefing`).
   Die Nutzdaten bleiben textfrei (ADR-AT-01); der Datenschutz folgt ADR-042.
 - **D4 — Der Detailbereich zeigt immer den Chat.** Für Anrufereignisse wird die Gesprächsvorschau gezeigt wie bei jedem anderen Gesprächsereignis. Beigetreten wird über die eigene Anrufnachricht des Chats, die „Beitreten“ trägt und das globale Anruf-Popup (`GroupCallWidget`) öffnet. Nur wenn es keinen sichtbaren Chatraum gibt, zeigt der Bereich eine eigene, bereichsfüllende „Beitreten“-Karte. Der Zeitstrahl bettet nie einen Anruf-iframe ein.
 - **D5 — Vier neue betriebliche Ereignisse für Berater:innen:** Anfrage zugewiesen, direkte Anfrage, Feedback, Teamwechsel. Jedes braucht einen Schreiber in UserService und einen Deskriptor im Frontend (Familie, Symbol, i18n, Aktionsziel).
 - **D6 — Die alten Handover-Typen entfernen.** Die Deskriptoren `handover.requested`, `handover.partial`, `handover.all_confirmed`, `handover.auto_confirmed` und `handover.denied` und ihre i18n werden gelöscht. Alte Zeilen, falls vorhanden, werden über die generische Ersatzkarte dargestellt.
-- **D7 — Eigene Symbole.** Jedes Ereignis, das sich ein Symbol leiht oder das generische nutzt, bekommt ein eigenes Symbol aus dem Symbolkatalog, mit einer Storybook-Story:
-  - Anklopfen;
-  - Termin gebucht / verschoben / beginnt jetzt;
-  - Gruppenchat eröffnet / abgesagt;
-  - Chat beendet;
-  - Wartung;
-  - gelöschter Chat;
-  - doppeltes Thema.
+- **D7 — Eigene Symbole.** Jedes Ereignis, das sich ein Symbol leiht oder das generische nutzt, bekommt ein eigenes Symbol aus dem Symbolkatalog, mit einer Storybook-Story. Das betrifft die neun Ereignistypen aus dem Audit:
+  - Anklopfen (`call.knock.requested`);
+  - Gruppenchat-Erinnerung / eröffnet / abgesagt (`group_chat.reminder`, `group_chat.opened`, `group_chat.cancelled`);
+  - Erstantwort (`first_response.received`, ADR-018);
+  - Chat beendet (`conversation.finished`);
+  - doppeltes Thema (`topic_duplicate.started`);
+  - Wartung (`service.notice.planned`);
+  - gelöschter Chat (`session.asker_deleted`).
+
+  Außerdem jedes Termin-Ereignis aus D3, das noch kein eigenes Symbol hat (beim Audit: gebucht, verschoben, beginnt jetzt).
 - **R — Renderstabilität (technische Regel).** Ein Poll, der unveränderte Daten liefert, DARF weder die Objektidentität ändern noch Zeilen oder den Detailbereich neu rendern. Der Provider-Wert wird memoisiert. Zeilen werden nach ID und Aktualisierungszeit memoisiert. Der Detailbereich entscheidet zwischen Vorschau und Textdetail erst, wenn seine Eingaben feststehen, und wechselt für dieselbe Auswahl nie hin und her.
 
 ### Folgen

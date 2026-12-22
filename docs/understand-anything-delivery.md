@@ -41,20 +41,17 @@ established that the scheduled run still produced anything.
 
 ## What runs now
 
-`.github/workflows/ua-graph-refresh.yml`, daily and on demand:
+ORISO-Helm dispatches `platform-release-published` after publishing a stable
+platform release and its source manifest.
 
-1. Installs the pinned toolchain from `tools/understand-anything/` inside the
-   Node image named in `toolchain.lock.json`.
-2. Reads the input inventory from `bundle.pipeline.REPOS` — the tooling stays
-   the single source of truth — and clones each input at its pinned branch.
-3. Builds one complete generation, then runs `bundle refresh verify`, which
-   re-fetches every source ref and checks the full SHA in the manifest. That is
-   the difference between "a generation exists" and "this generation is the code
-   that is on `dev` right now".
-4. Publishes each graph as a release asset on the rolling `ua-graph-latest`
-   tag of this repository.
-
-Measured: a full 16-input generation takes **under three minutes**.
+1. `.github/workflows/ua-graph-refresh.yml` installs the pinned toolchain and
+   builds from the release manifest's exact repository tags and full SHAs.
+2. `bundle refresh verify` re-fetches those refs and verifies the full source vector.
+3. The workflow publishes attested public graph archives on the rolling
+   `ua-graph-latest` tag of this repository.
+4. `.github/workflows/ua-public-site.yml` installs the release-bound hub and
+   viewer separately and verifies the public routes. The scheduled alarm checks
+   whether the latest platform release went live.
 
 Consumers fetch over plain HTTPS, no credential:
 
@@ -135,7 +132,7 @@ from them — are withheld from the public channel.
 A graph carries two kinds of knowledge, and only one of them is regenerated.
 
 **Structural** — files, symbols, call relationships — is re-derived from source
-every run and is current the moment the run is green.
+every run and is bound to the exact source vector of the release.
 
 **Semantic** — the summaries in `tools/understand-anything/enrichments/*.json` —
 is not. `lib/semantic-claims.mjs` promotes a claim to `source-current` only when
@@ -156,8 +153,8 @@ the gap stays visible instead of being implied away by a green tick.
 
 ## Operating it
 
-- **Force a refresh:** run the workflow from the Actions tab. Clear `publish` to
-  build and check a generation without touching the channel.
+- **Re-run a release:** use the manual workflow input with the exact published
+  release manifest. The same source and publication checks apply.
 - **Check what consumers are getting:** the job summary lists every repository
   with its node and edge counts and its semantic split. The manifest is attached
   as an artifact for 30 days.

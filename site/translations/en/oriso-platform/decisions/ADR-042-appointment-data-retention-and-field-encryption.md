@@ -6,6 +6,7 @@
 - **Scope:** ORISO-UserService, ORISO-Frontend
 - **Supersedes:** none
 - **Superseded-by:** none
+- **Amended:** 2026-12-15: free texts and group appointments are encrypted too, see [Amendment 2026-12-15](#amendment-2026-12-15--free-texts-and-group-appointments-are-encrypted-too) at the end (ORISO-UserService#1947).
 - **Gate:** no deletion run in any environment with real people's data until the retention question below is answered by the data-protection officer and Caritas (decision 6).
 - **Related:** [ADR-020](ADR-020-scheduled-calls-secure-invitations-and-unified-contact-calendar.md) (appointments, contact calendar), [ADR-032](ADR-032-counsellor-calendar-module-and-external-calendar-sync.md) (calendar module, ICS feed, busy import), [ADR-033](ADR-033-direkteinladung-direct-invitation-with-optional-appointment.md) (direct invitation with appointment), DSFA §6.2.6 (`oriso-platform/dsfa-text/kap-06-verfahren-und-technik.md`), analysis `oriso-platform/dsfa-analysis/dsfa-deepdive-termine.md`.
 
@@ -130,3 +131,17 @@ Before the first deletion run with real data, the data-protection officer and Ca
 5. **Query rewrite:** in-memory filtering, per-counsellor booking lock, request-expiry and absence jobs, blind index for idempotent create. Concurrency tests for double booking stay green.
 6. **Frontend:** calendar notice for deleted history, "last appointment on / n appointments" in the conversation, local reminder clean-up.
 7. **DSFA and records:** §6.2.6, the deletion concept (Annex 2) and the record of processing updated once slices 1–5 are live.
+
+## Amendment 2026-12-15 — free texts and group appointments are encrypted too
+
+Decision 4 is extended by ORISO-UserService#1947, released in UserService v2.0.21. People type these free texts themselves, so they can hold names or reasons. They are now stored encrypted with the same cipher, associated data, tenant data key and key version as the times:
+
+- `calendar_move_proposal.reason`;
+- `agency_invite_link.name` and `agency_invite_link.notes` (direct links, ADR-033);
+- `calendar_group_appointment.title`, and also its start, end and kind. Group appointments in the calendar came after decision 4 and were not covered. Their queries now select by owner and filter the times in memory, like the 1:1 queries.
+
+- **Associated data for direct links.** The database assigns `agency_invite_link.id` on insert, so it does not exist yet when the value is encrypted. Each link gets a random `crypto_row_id` instead, which is bound as associated data.
+- **Plaintext columns.** The background job encrypts existing rows and empties their plaintext columns, and reads use the encrypted columns. The plaintext columns themselves are dropped in a later release.
+- **Retention.** Move proposals follow decision 2. Direct-link name and notes, and group appointments, have no retention period yet: they stay as long as the link or the group appointment exists. The period is decided separately (ORISO-UserService#1947).
+
+One-to-one appointments have no stored title (the Frontend builds it), so nothing else changes. Group series times on `chat` stay unencrypted, as decided in decision 4.

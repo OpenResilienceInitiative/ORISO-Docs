@@ -68,7 +68,9 @@ Kalenderprogramme enthält nur „ORISO-Termin“ und die Zeit, keine Namen und 
 
 Gespeichert werden je Termin das Beratungsgespräch, Beginn, Ende, Status und Art. Gespeichert
 werden außerdem Verschiebe-Vorschläge, Termine zwischen Beratenden und Abwesenheiten mit einer
-optionalen Notiz. Gesprächsinhalte enthält ein Termin nicht. Die Termindaten sind **nicht
+optionalen Notiz. Hinzu kommen Freitexte, die von Hand eingegeben werden: der Grund eines
+Verschiebe-Vorschlags, Name und Notiz einer Direkteinladung und der Titel eines Gruppentermins.
+Gesprächsinhalte enthält ein Termin nicht. Die Termindaten sind **nicht
 Ende-zu-Ende-verschlüsselt**: Der Server braucht die Zeiten für Kalender, freie Zeiten, den
 Schutz vor Doppelbuchungen, Erinnerungen, das automatische Ablehnen unbeantworteter Anfragen,
 Abwesenheiten, das Kalender-Abonnement und die Statistik. Terminhinweise im Gespräch selbst
@@ -86,6 +88,11 @@ Verschlüsselung schützt gegen reinen Datenbankzugriff und abgeflossene Sicheru
 nicht gegen einen kompromittierten Anwendungsdienst. Dass es zu einem Gespräch Termine gibt,
 bleibt erkennbar. Bis zur Umsetzung sind beide Punkte als Maßnahmen geführt (Abschnitt 6.18,
 Kapitel 10). Termine von Gruppenchats sind in Abschnitt 6.2.3 beschrieben.
+
+Umgesetzt ist seit UserService v2.0.21 die Verschlüsselung der genannten Freitexte sowie von
+Beginn, Ende und Art der Gruppentermine, mit demselben Verfahren und Schlüssel (ADR-042,
+Nachtrag 2026-12-15). Für Name und Notiz einer Direkteinladung und für Gruppentermine ist noch
+keine Löschfrist festgelegt; sie bleiben gespeichert, solange der Link oder der Termin besteht.
 
 ## 6.3 Registrierung, Anonymität und Pseudonymität der Ratsuchenden
 
@@ -180,12 +187,31 @@ erneut erscheint; ein technischer Zwang besteht insoweit nicht.
 > Erststart importiert und anschließend zur Laufzeit durch Skripte verändert; keine der im
 > Quellcode versionierten Konfigurationsdateien ist daher für den Live-Zustand autoritativ. Für
 > die abschließende Fassung dieser DSFA ist ein Export des Live-Realms erforderlich. Aus den
-> versionierten Ständen ergibt sich ferner, dass ein automatischer Anmeldeschutz gegen
-> systematisches Durchprobieren (Brute-Force-Sperre) **nicht aktiviert** ist — was zugleich
-> bedeutet, dass keine Fehlversuchs- und IP-Historie gespeichert wird — und dass die
-> Gültigkeitsdauer von Zugriffstoken mit fünf Stunden großzügig bemessen ist. Eine
-> Passwortrichtlinie (Mindestlänge, Zeichenklassen) ist aus den Repositorien **nicht belegbar**
-> und darf in dieser DSFA nicht behauptet werden, bevor sie am Live-System nachgewiesen ist.
+> versionierten Ständen ergibt sich ferner, dass die Gültigkeitsdauer von Zugriffstoken mit fünf
+> Stunden großzügig bemessen ist.
+
+**Anmeldeschutz und Passwortrichtlinie.** Für die folgenden zwei Einstellungen liegt ein
+Nachweis am Live-Realm der Entwicklungsumgebung vor (Auslesen der gespeicherten
+Realm-Konfiguration und Verhaltensprüfung am 08.12.2026); in allen versionierten Kopien der
+Realm-Konfiguration sind dieselben Werte hinterlegt.
+
+- *Brute-Force-Sperre:* aktiviert, mit **zeitlich begrenzter, nicht dauerhafter** Sperre. Nach
+  15 Fehlversuchen wird das Konto vorübergehend gesperrt; die Wartezeit steigt in Schritten von
+  60 Sekunden bis höchstens 15 Minuten. Zusätzlich führen Fehlversuche in kürzerem Abstand als
+  einer Sekunde zu einer Wartezeit. Während der Sperre wird auch das richtige Passwort mit
+  derselben neutralen Meldung abgewiesen wie ein falsches, sodass die Sperre nach außen keine
+  Kontoinformation preisgibt. Fehlversuche mit dem zweiten Faktor zählen ebenfalls; die bloße
+  Aufforderung zur Eingabe des zweiten Faktors zählt nicht.
+- *Passwortrichtlinie:* Mindestlänge **16 Zeichen**, ohne Vorgaben zu Zeichenklassen, ohne
+  Passworthistorie und ohne Abgleich mit bekannt gewordenen Passwörtern (Entscheidung vom
+  30.10.2026: eine einheitliche Regel). Das Identitätsmanagement weist kürzere Passwörter auch
+  beim administrativen Setzen zurück; die Anwendung prüft die Mindestlänge bei Registrierung und
+  Zurücksetzen zusätzlich selbst.
+
+Mit der Brute-Force-Sperre führt das Identitätsmanagement je Konto einen Fehlversuchszähler mit
+dem Zeitpunkt und der **IP-Adresse des letzten Fehlversuchs**. Der Zähler wird zwölf Stunden nach
+dem letzten Fehlversuch zurückgesetzt. Die Abstimmung dieser Werte mit dem Betreiber steht noch
+aus.
 
 ## 6.6 Verarbeitung der IP-Adresse und Protokollierung im Transportweg
 
@@ -726,7 +752,32 @@ den Protokollbestand.
 vorbereitet; der Export ist im Auslieferungsstand **standardmäßig und in der Produktivumgebung
 deaktiviert**. In der Vorabumgebung werden ausschließlich Metriken exportiert, keine
 Ablaufverfolgungen. Vor einer Aktivierung ist zu prüfen, ob Ablaufverfolgungen Pfade mit
-Kennungen tragen; Aufbewahrung und Zugriffsschutz der Beobachtungsplattform sind festzulegen.
+Kennungen tragen; die Aufbewahrung der Beobachtungsplattform ist festzulegen. Ihren Zugriffsschutz
+beschreibt der folgende Absatz.
+
+**Betriebsoberflächen.** Neben der Anwendung bestehen Oberflächen für Betrieb und Entwicklung. Im
+Auslieferungsstand sind sie wie folgt geschützt:
+
+- *Oberfläche der Beobachtungsplattform (SigNoz):* standardmäßig nicht installiert. In der
+  Produktivkonfiguration ist zusätzlich ihr öffentlicher Zugang abgeschaltet; erreichbar ist sie
+  dann nur über eine lokale Portweiterleitung mit Zugang zum Cluster und eine Anmeldung an der
+  Plattform selbst.
+- *Statusübersicht der Dienste (Health Dashboard):* standardmäßig nur mit Anmeldung
+  (HTTP-Basisauthentifizierung) erreichbar; die Auslieferung bricht ab, wenn das dafür nötige
+  Geheimnis fehlt. Ein Betrieb ohne Anmeldung ist nur im öffentlichen Modus zulässig, der das
+  Verzeichnis der Container-Abbilder, die Dienstadressen und die Rohdaten der Zustandsprüfung
+  zurückhält.
+- *Komponentendokumentation (Storybook):* standardmäßig abgeschaltet und in der
+  Produktivkonfiguration nicht aktiviert; bei Aktivierung ist die Basisauthentifizierung zwingend.
+  Sie enthält ausschließlich Beispieldaten.
+- Eine Verwaltungsoberfläche für den Zwischenspeicher (Redis Commander) und eine eigene Statusseite
+  früherer Bereitstellungen sind im Auslieferungsstand nicht mehr enthalten.
+
+In der Entwicklungsumgebung sind Statusübersicht und Komponentendokumentation nach Entscheidung
+des Produktverantwortlichen vom 25.11.2026 bewusst ohne Anmeldung erreichbar; sie zeigen dort nur
+Dienstnamen und Betriebszustand bzw. Beispieldaten. **Maßnahme:** Wo die Oberfläche der
+Beobachtungsplattform öffentlich erreichbar ist, ist sie zusätzlich zur Anmeldung an der
+Plattform auf Ebene des Zugangs zu schützen (Anmeldung, Adressfreigabe oder Abschaltung).
 
 **Fehlermeldungen aus dem Browser.** Die Anwendung kann Fehlermeldungen aus dem Browser an den
 Server melden (Meldungstext, aufgerufene Adresse, Browserkennung, Aufrufkette, Korrelationskennung,

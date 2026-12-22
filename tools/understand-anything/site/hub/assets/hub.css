@@ -1,23 +1,16 @@
-/* ORISO Understand — gemeinsames Stylesheet für Startseite und Feature-Seiten.
-   Gestaltung folgt den Rechtsseiten (/legal/dsfa/): weiße Kopfkarte mit rotem
-   Rand, rote Rubrik, Kapitel-Chips, Meta-Karte, Inter + JetBrains Mono. */
+@import url("/assets/viewer-theme.css");
+
+/* ORISO Understand — gemeinsames Stylesheet für Startseite und Feature-Seiten. */
 
 :root{
-  --brand:#A5231D; --brand-deep:#6E1410; --brand-wash:#FBEDEB; --brand-line:#E7B9B5;
-  --paper:#FBF9F7; --card:#FFFFFF; --sunken:#F3EFEB; --line:#E4DDD7;
   --ink:#1C1B1B; --ink-2:rgba(28,27,27,.66); --ink-3:rgba(28,27,27,.46);
   --ok:#1F6B3A; --ok-wash:#E6F3EA; --ok-line:#B9DCC5;
   --warn:#8A5A00; --warn-wash:#FDF3DD; --warn-line:#ECD9A8;
   --info:#1F4E79; --info-wash:#E8F0F8; --info-line:#B9CEE6;
-  --on-brand:#FFFFFF;
-  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --radius:6px; --maxw:1120px; --pad:28px;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --brand:#E4665F; --brand-deep:#F0A09B; --brand-wash:#3A1C1A; --brand-line:#5A2C29;
-    --paper:#171514; --card:#1F1C1B; --sunken:#262221; --line:#3A3432;
     --ink:#F1ECE8; --ink-2:rgba(241,236,232,.70); --ink-3:rgba(241,236,232,.50);
     --ok:#7FD09A; --ok-wash:#1B2F22; --ok-line:#2E4D38;
     --warn:#F2C465; --warn-wash:#3A2E12; --warn-line:#5C4A1E;
@@ -25,8 +18,6 @@
   }
 }
 :root[data-theme="dark"]{
-  --brand:#E4665F; --brand-deep:#F0A09B; --brand-wash:#3A1C1A; --brand-line:#5A2C29;
-  --paper:#171514; --card:#1F1C1B; --sunken:#262221; --line:#3A3432;
   --ink:#F1ECE8; --ink-2:rgba(241,236,232,.70); --ink-3:rgba(241,236,232,.50);
   --ok:#7FD09A; --ok-wash:#1B2F22; --ok-line:#2E4D38;
   --warn:#F2C465; --warn-wash:#3A2E12; --warn-line:#5C4A1E;

@@ -1346,13 +1346,13 @@ function drawKpis(){
 }
 function drawHow(){
   var c = de() ? [
-   ['Was diese Karte schon nutzt','Verwandte Fähigkeiten stammen aus den <code>imports</code>- und <code>calls</code>-Kanten des ORISO-Supergraphen (<code>.understand-anything/oriso-super-graph.json</code>). Je Block sind die passenden Konzept- und Ablauf-Knoten genannt. Storybook-Listen kommen aus den veröffentlichten <code>index.json</code>, Testlisten aus dem Quelltext auf Zweig dev, Epics aus den GitHub-Issues.'],
-   ['Feature-Beschreibungen','Jeder Block verweist auf <code>understand.oriso.org/features/&lt;slug&gt;.html</code>. Veröffentlicht ist heute nur die Seite zur Fallübergabe; die übrigen stehen als „in Arbeit“ da und werden zu Links, sobald sie erreichbar sind (Prüfung beim Bauen dieser Seite).'],
-   ['So wird die Karte Teil von Understand','1. Zuordnung Datei → Block als <code>capabilities.json</code> neben den Graphen legen. 2. Der nächtliche Lauf (<code>ua-nightly-full.sh</code>) zählt Zahlen, Testlisten und Stories je Block neu und exportiert die Epics samt Reifegrad. 3. Diese Seite als Startgrafik der Hub-Seite einbinden. 4. Ein Viewer-Parameter <code>?node=…</code> würde jeden Graph-Verweis direkt auf seinen Knoten springen lassen.']
+   ['Quellen der Karte','Die Karte verbindet Fähigkeiten, Graphknoten, bekannte Implementierungs- und Teststellen sowie Planungsdaten aus GitHub.'],
+   ['Feature-Beschreibungen','Verfügbare Feature-Seiten sind im jeweiligen Block verlinkt. Prüfe die Beschreibung und die verknüpften Quellen, wenn du ein Feature weiterentwickelst.'],
+   ['Graph-Veröffentlichung','Hub und Viewer werden für einen Plattform-Release aus dessen Quellrevisionen erstellt. Graph-Links öffnen den passenden Knoten, wenn die Zuordnung vorliegt.']
   ] : [
-   ['What this map already uses','Related capabilities come from the <code>imports</code> and <code>calls</code> edges of the ORISO super-graph (<code>.understand-anything/oriso-super-graph.json</code>). Each block names the matching concept and flow nodes. Storybook lists come from the published <code>index.json</code>, test lists from the source on branch dev, epics from the GitHub issues.'],
-   ['Feature descriptions','Each block points to <code>understand.oriso.org/features/&lt;slug&gt;.html</code>. Today only the case handover page is published; the others show as “in progress” and become links once they are reachable (checked when this page is built).'],
-   ['How the map becomes part of Understand','1. Store the file → block mapping as <code>capabilities.json</code> next to the graph. 2. The nightly run (<code>ua-nightly-full.sh</code>) recounts figures, test lists and stories per block and exports the epics with their maturity. 3. Embed this page as the main graphic of the hub page. 4. A viewer parameter <code>?node=…</code> would let each graph link jump straight to its node.']
+   ['Map sources','The map connects capabilities, graph nodes, known implementation and test references, and GitHub planning data.'],
+   ['Feature descriptions','Available feature pages are linked from their blocks. Check the description and its linked sources before changing a feature.'],
+   ['Published version','The hub and viewers are built from the source revisions in a platform release. Graph links open the matched node when a mapping is available.']
   ];
   document.getElementById('how').innerHTML = c.map(function(x){ return '<div class="howc"><h3>'+esc(x[0])+'</h3><p>'+x[1]+'</p></div>'; }).join('');
 }

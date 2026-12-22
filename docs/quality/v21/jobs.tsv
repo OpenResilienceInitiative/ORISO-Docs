@@ -1,0 +1,412 @@
+repo	run_id	job	start_utc	end_utc	result	start_offset_s	duration_s
+Frontend	50029040230	Enquiry team panel browser regression	2026-12-17T10:13:53Z	2026-12-17T10:21:15Z	success	4	442
+Frontend	50029040230	Storybook component tests (part 3/4)	2026-12-17T10:13:53Z	2026-12-17T10:24:12Z	success	4	619
+Frontend	50029040230	Cypress suite and login fold (browser E2E)	2026-12-17T10:13:53Z	2026-12-17T10:32:35Z	success	4	1122
+Frontend	50029040230	Unit tests (part 4/4)	2026-12-17T10:13:53Z	2026-12-17T10:20:23Z	success	4	390
+Frontend	50029040230	lint, type-check, build and Docker validation	2026-12-17T10:13:53Z	2026-12-17T10:21:06Z	success	4	433
+Frontend	50029040230	Storybook component tests (part 4/4)	2026-12-17T10:13:53Z	2026-12-17T10:20:34Z	success	4	401
+Frontend	50029040230	Storybook component tests (part 1/4)	2026-12-17T10:13:58Z	2026-12-17T10:23:02Z	success	9	544
+Frontend	50029040230	Storybook component tests (part 2/4)	2026-12-17T10:13:58Z	2026-12-17T10:26:09Z	success	9	731
+Frontend	50029040230	Unit tests (part 1/4)	2026-12-17T10:13:58Z	2026-12-17T10:19:58Z	success	9	360
+Frontend	50029040230	Unit tests (part 3/4)	2026-12-17T10:14:01Z	2026-12-17T10:20:16Z	success	12	375
+Frontend	50029040230	Unit tests (part 2/4)	2026-12-17T10:14:04Z	2026-12-17T10:19:25Z	success	15	321
+Frontend	50029040230	lint, type-check, test, build and Docker validation	2026-12-17T10:21:09Z	2026-12-17T10:21:12Z	success	440	3
+Frontend	50029040230	Storybook component tests (interactions + a11y)	2026-12-17T10:26:12Z	2026-12-17T10:26:14Z	success	743	2
+Frontend	50001680941	Unit tests (part 3/4)	2026-12-17T07:48:05Z	2026-12-17T07:53:19Z	success	5	314
+Frontend	50001680941	Unit tests (part 1/4)	2026-12-17T07:32:55Z	2026-12-17T07:38:41Z	success	-905	346
+Frontend	50001680941	Unit tests (part 2/4)	2026-12-17T07:32:55Z	2026-12-17T07:39:42Z	success	-905	407
+Frontend	50001680941	Storybook component tests (part 4/4)	2026-12-17T07:32:56Z	2026-12-17T07:39:17Z	success	-904	381
+Frontend	50001680941	Enquiry team panel browser regression	2026-12-17T07:32:56Z	2026-12-17T07:40:38Z	success	-904	462
+Frontend	50001680941	Storybook component tests (part 1/4)	2026-12-17T07:32:56Z	2026-12-17T07:42:32Z	success	-904	576
+Frontend	50001680941	Cypress suite and login fold (browser E2E)	2026-12-17T07:32:56Z	2026-12-17T07:47:20Z	success	-904	864
+Frontend	50001680941	lint, type-check, build and Docker validation	2026-12-17T07:32:55Z	2026-12-17T07:39:44Z	success	-905	409
+Frontend	50001680941	Storybook component tests (interactions + a11y)	2026-12-17T07:42:35Z	2026-12-17T07:42:38Z	success	-325	3
+Frontend	50001680941	Storybook component tests (part 3/4)	2026-12-17T07:32:56Z	2026-12-17T07:42:16Z	success	-904	560
+Frontend	50001680941	Storybook component tests (part 2/4)	2026-12-17T07:32:56Z	2026-12-17T07:41:27Z	success	-904	511
+Frontend	50001680941	Unit tests (part 4/4)	2026-12-17T07:33:01Z	2026-12-17T07:39:53Z	success	-899	412
+Frontend	50001680941	lint, type-check, test, build and Docker validation	2026-12-17T07:53:26Z	2026-12-17T07:53:30Z	success	326	4
+Frontend	49946177113	Cypress suite and login fold (browser E2E)	2026-12-17T00:57:26Z	2026-12-17T01:11:20Z	success	4	834
+Frontend	49946177113	lint, type-check, build and Docker validation	2026-12-17T00:57:26Z	2026-12-17T01:04:04Z	success	4	398
+Frontend	49946177113	Storybook component tests (part 4/4)	2026-12-17T00:57:26Z	2026-12-17T01:07:29Z	success	4	603
+Frontend	49946177113	Unit tests (part 4/4)	2026-12-17T00:57:25Z	2026-12-17T01:02:14Z	success	3	289
+Frontend	49946177113	Storybook component tests (part 1/4)	2026-12-17T00:57:25Z	2026-12-17T01:06:32Z	success	3	547
+Frontend	49946177113	Enquiry team panel browser regression	2026-12-17T00:57:25Z	2026-12-17T01:05:12Z	success	3	467
+Frontend	49946177113	Unit tests (part 3/4)	2026-12-17T00:57:25Z	2026-12-17T01:02:18Z	success	3	293
+Frontend	49946177113	Storybook component tests (part 3/4)	2026-12-17T00:57:25Z	2026-12-17T01:05:13Z	success	3	468
+Frontend	49946177113	Storybook component tests (part 2/4)	2026-12-17T00:57:26Z	2026-12-17T01:05:45Z	success	4	499
+Frontend	49946177113	Unit tests (part 1/4)	2026-12-17T00:57:25Z	2026-12-17T01:03:38Z	success	3	373
+Frontend	49946177113	Unit tests (part 2/4)	2026-12-17T00:57:25Z	2026-12-17T01:03:28Z	success	3	363
+Frontend	49946177113	lint, type-check, test, build and Docker validation	2026-12-17T01:04:07Z	2026-12-17T01:04:10Z	success	405	3
+Frontend	49946177113	Storybook component tests (interactions + a11y)	2026-12-17T01:07:32Z	2026-12-17T01:07:36Z	success	610	4
+Frontend	49945744631	lint, type-check, build and Docker validation	2026-12-17T00:54:35Z	2026-12-17T00:59:30Z	success	4	295
+Frontend	49945744631	Enquiry team panel browser regression	2026-12-17T00:54:35Z	2026-12-17T01:00:15Z	success	4	340
+Frontend	49945744631	Storybook component tests (part 2/4)	2026-12-17T00:54:35Z	2026-12-17T01:04:21Z	success	4	586
+Frontend	49945744631	Storybook component tests (part 4/4)	2026-12-17T00:54:56Z	2026-12-17T01:02:34Z	success	25	458
+Frontend	49945744631	Storybook component tests (part 3/4)	2026-12-17T00:54:35Z	2026-12-17T01:05:57Z	success	4	682
+Frontend	49945744631	Storybook component tests (part 1/4)	2026-12-17T00:54:35Z	2026-12-17T01:02:21Z	success	4	466
+Frontend	49945744631	Cypress suite and login fold (browser E2E)	2026-12-17T00:54:35Z	2026-12-17T01:10:06Z	success	4	931
+Frontend	49945744631	Unit tests (part 4/4)	2026-12-17T00:54:35Z	2026-12-17T01:01:07Z	success	4	392
+Frontend	49945744631	Unit tests (part 3/4)	2026-12-17T00:54:35Z	2026-12-17T00:59:35Z	success	4	300
+Frontend	49945744631	Unit tests (part 2/4)	2026-12-17T00:54:35Z	2026-12-17T00:59:39Z	success	4	304
+Frontend	49945744631	Unit tests (part 1/4)	2026-12-17T00:54:35Z	2026-12-17T01:00:21Z	success	4	346
+Frontend	49945744631	lint, type-check, test, build and Docker validation	2026-12-17T01:01:10Z	2026-12-17T01:01:14Z	success	399	4
+Frontend	49945744631	Storybook component tests (interactions + a11y)	2026-12-17T01:05:59Z	2026-12-17T01:06:02Z	success	688	3
+Frontend	49890961315	lint, type-check, build and Docker validation	2026-12-16T19:58:15Z	2026-12-16T20:04:08Z	success	3	353
+Frontend	49890961315	Enquiry team panel browser regression	2026-12-16T19:58:15Z	2026-12-16T20:03:50Z	success	3	335
+Frontend	49890961315	Unit tests (part 4/4)	2026-12-16T19:58:15Z	2026-12-16T20:04:49Z	success	3	394
+Frontend	49890961315	Storybook component tests (part 1/4)	2026-12-16T19:58:16Z	2026-12-16T20:06:31Z	success	4	495
+Frontend	49890961315	Unit tests (part 3/4)	2026-12-16T19:58:15Z	2026-12-16T20:05:26Z	success	3	431
+Frontend	49890961315	Storybook component tests (part 2/4)	2026-12-16T19:58:16Z	2026-12-16T20:07:53Z	success	4	577
+Frontend	49890961315	Cypress suite and login fold (browser E2E)	2026-12-16T19:58:15Z	2026-12-16T20:11:44Z	success	3	809
+Frontend	49890961315	Unit tests (part 1/4)	2026-12-16T19:58:16Z	2026-12-16T20:06:14Z	success	4	478
+Frontend	49890961315	Storybook component tests (part 4/4)	2026-12-16T19:58:18Z	2026-12-16T20:05:52Z	success	6	454
+Frontend	49890961315	Storybook component tests (part 3/4)	2026-12-16T19:58:16Z	2026-12-16T20:09:45Z	success	4	689
+Frontend	49890961315	Unit tests (part 2/4)	2026-12-16T19:58:15Z	2026-12-16T20:02:51Z	success	3	276
+Frontend	49890961315	lint, type-check, test, build and Docker validation	2026-12-16T20:06:17Z	2026-12-16T20:06:20Z	success	485	3
+Frontend	49890961315	Storybook component tests (interactions + a11y)	2026-12-16T20:09:48Z	2026-12-16T20:09:50Z	success	696	2
+Frontend	49860820765	Enquiry team panel browser regression	2026-12-16T17:34:52Z	2026-12-16T17:41:56Z	success	22	424
+Frontend	49860820765	Storybook component tests (part 4/4)	2026-12-16T17:34:52Z	2026-12-16T17:44:50Z	success	22	598
+Frontend	49860820765	Unit tests (part 3/4)	2026-12-16T17:34:53Z	2026-12-16T17:41:39Z	success	23	406
+Frontend	49860820765	Storybook component tests (part 1/4)	2026-12-16T17:34:53Z	2026-12-16T17:44:43Z	success	23	590
+Frontend	49860820765	Unit tests (part 2/4)	2026-12-16T17:34:52Z	2026-12-16T17:39:33Z	success	22	281
+Frontend	49860820765	Cypress suite and login fold (browser E2E)	2026-12-16T17:34:52Z	2026-12-16T17:50:36Z	success	22	944
+Frontend	49860820765	Storybook component tests (part 3/4)	2026-12-16T17:34:53Z	2026-12-16T17:46:30Z	success	23	697
+Frontend	49860820765	lint, type-check, build and Docker validation	2026-12-16T17:34:52Z	2026-12-16T17:39:34Z	success	22	282
+Frontend	49860820765	Unit tests (part 4/4)	2026-12-16T17:34:52Z	2026-12-16T17:40:35Z	success	22	343
+Frontend	49860820765	Storybook component tests (part 2/4)	2026-12-16T17:34:53Z	2026-12-16T17:44:19Z	success	23	566
+Frontend	49860820765	Unit tests (part 1/4)	2026-12-16T17:34:52Z	2026-12-16T17:41:31Z	success	22	399
+Frontend	49860820765	lint, type-check, test, build and Docker validation	2026-12-16T17:41:41Z	2026-12-16T17:41:44Z	success	431	3
+Frontend	49860820765	Storybook component tests (interactions + a11y)	2026-12-16T17:46:33Z	2026-12-16T17:46:36Z	success	723	3
+Frontend	49832376142	lint, type-check, build and Docker validation	2026-12-16T15:25:19Z	2026-12-16T15:31:31Z	success	4	372
+Frontend	49832376142	Unit tests (part 4/4)	2026-12-16T15:25:19Z	2026-12-16T15:31:20Z	success	4	361
+Frontend	49832376142	Storybook component tests (part 4/4)	2026-12-16T15:25:19Z	2026-12-16T15:33:38Z	success	4	499
+Frontend	49832376142	Storybook component tests (part 3/4)	2026-12-16T15:25:19Z	2026-12-16T15:33:37Z	success	4	498
+Frontend	49832376142	Enquiry team panel browser regression	2026-12-16T15:25:19Z	2026-12-16T15:33:16Z	success	4	477
+Frontend	49832376142	Storybook component tests (part 2/4)	2026-12-16T15:25:19Z	2026-12-16T15:36:20Z	success	4	661
+Frontend	49832376142	Unit tests (part 3/4)	2026-12-16T15:25:19Z	2026-12-16T15:32:32Z	success	4	433
+Frontend	49832376142	Cypress suite and login fold (browser E2E)	2026-12-16T15:25:19Z	2026-12-16T15:44:15Z	success	4	1136
+Frontend	49832376142	Storybook component tests (part 1/4)	2026-12-16T15:25:19Z	2026-12-16T15:36:38Z	success	4	679
+Frontend	49832376142	Unit tests (part 1/4)	2026-12-16T15:25:19Z	2026-12-16T15:32:59Z	success	4	460
+Frontend	49832376142	Unit tests (part 2/4)	2026-12-16T15:25:19Z	2026-12-16T15:31:10Z	success	4	351
+Frontend	49832376142	lint, type-check, test, build and Docker validation	2026-12-16T15:33:01Z	2026-12-16T15:33:04Z	success	466	3
+Frontend	49832376142	Storybook component tests (interactions + a11y)	2026-12-16T15:36:41Z	2026-12-16T15:36:46Z	success	686	5
+Frontend	49831029675	lint, type-check, build and Docker validation	2026-12-16T15:19:17Z	2026-12-16T15:24:33Z	success	4	316
+Frontend	49831029675	Cypress suite and login fold (browser E2E)	2026-12-16T15:19:18Z	2026-12-16T15:33:34Z	success	5	856
+Frontend	49831029675	Storybook component tests (part 1/4)	2026-12-16T15:19:17Z	2026-12-16T15:28:42Z	success	4	565
+Frontend	49831029675	Storybook component tests (part 4/4)	2026-12-16T15:19:17Z	2026-12-16T15:27:50Z	success	4	513
+Frontend	49831029675	Unit tests (part 4/4)	2026-12-16T15:19:21Z	2026-12-16T15:24:07Z	success	8	286
+Frontend	49831029675	Enquiry team panel browser regression	2026-12-16T15:19:17Z	2026-12-16T15:24:40Z	success	4	323
+Frontend	49831029675	Unit tests (part 1/4)	2026-12-16T15:19:24Z	2026-12-16T15:27:36Z	success	11	492
+Frontend	49831029675	Unit tests (part 2/4)	2026-12-16T15:19:18Z	2026-12-16T15:24:07Z	success	5	289
+Frontend	49831029675	Storybook component tests (part 3/4)	2026-12-16T15:19:22Z	2026-12-16T15:30:57Z	success	9	695
+Frontend	49831029675	Unit tests (part 3/4)	2026-12-16T15:19:17Z	2026-12-16T15:26:33Z	success	4	436
+Frontend	49831029675	Storybook component tests (part 2/4)	2026-12-16T15:19:17Z	2026-12-16T15:28:40Z	success	4	563
+Frontend	49831029675	lint, type-check, test, build and Docker validation	2026-12-16T15:27:40Z	2026-12-16T15:27:45Z	success	507	5
+Frontend	49831029675	Storybook component tests (interactions + a11y)	2026-12-16T15:31:00Z	2026-12-16T15:31:04Z	success	707	4
+Frontend	49829142493	lint, type-check, build and Docker validation	2026-12-16T15:10:53Z	2026-12-16T15:17:41Z	success	4	408
+Frontend	49829142493	Unit tests (part 2/4)	2026-12-16T15:10:53Z	2026-12-16T15:17:45Z	success	4	412
+Frontend	49829142493	Storybook component tests (part 3/4)	2026-12-16T15:10:53Z	2026-12-16T15:19:38Z	success	4	525
+Frontend	49829142493	Unit tests (part 4/4)	2026-12-16T15:11:09Z	2026-12-16T15:15:58Z	success	20	289
+Frontend	49829142493	Cypress suite and login fold (browser E2E)	2026-12-16T15:10:53Z	2026-12-16T15:30:27Z	success	4	1174
+Frontend	49829142493	Storybook component tests (part 1/4)	2026-12-16T15:10:53Z	2026-12-16T15:18:30Z	success	4	457
+Frontend	49829142493	Storybook component tests (part 2/4)	2026-12-16T15:10:53Z	2026-12-16T15:26:35Z	success	4	942
+Frontend	49829142493	Unit tests (part 3/4)	2026-12-16T15:10:54Z	2026-12-16T15:16:06Z	success	5	312
+Frontend	49829142493	Storybook component tests (part 4/4)	2026-12-16T15:10:53Z	2026-12-16T15:18:11Z	success	4	438
+Frontend	49829142493	Enquiry team panel browser regression	2026-12-16T15:10:53Z	2026-12-16T15:19:30Z	success	4	517
+Frontend	49829142493	Unit tests (part 1/4)	2026-12-16T15:10:53Z	2026-12-16T15:18:14Z	success	4	441
+Frontend	49829142493	lint, type-check, test, build and Docker validation	2026-12-16T15:18:17Z	2026-12-16T15:18:20Z	success	448	3
+Frontend	49829142493	Storybook component tests (interactions + a11y)	2026-12-16T15:26:38Z	2026-12-16T15:26:41Z	success	949	3
+Frontend	49812574333	Enquiry team panel browser regression	2026-12-16T13:52:37Z	2026-12-16T13:58:54Z	success	5	377
+Frontend	49812574333	Storybook component tests (part 3/4)	2026-12-16T13:52:35Z	2026-12-16T14:00:52Z	success	3	497
+Frontend	49812574333	Unit tests (part 2/4)	2026-12-16T13:52:35Z	2026-12-16T13:59:26Z	success	3	411
+Frontend	49812574333	Unit tests (part 4/4)	2026-12-16T13:52:35Z	2026-12-16T13:58:51Z	success	3	376
+Frontend	49812574333	Storybook component tests (part 1/4)	2026-12-16T13:52:36Z	2026-12-16T14:00:22Z	success	4	466
+Frontend	49812574333	Storybook component tests (part 4/4)	2026-12-16T13:52:35Z	2026-12-16T13:59:18Z	success	3	403
+Frontend	49812574333	Unit tests (part 3/4)	2026-12-16T13:52:35Z	2026-12-16T14:00:02Z	success	3	447
+Frontend	49812574333	Cypress suite and login fold (browser E2E)	2026-12-16T13:52:35Z	2026-12-16T14:08:09Z	success	3	934
+Frontend	49812574333	lint, type-check, build and Docker validation	2026-12-16T13:52:35Z	2026-12-16T13:59:12Z	success	3	397
+Frontend	49812574333	Unit tests (part 1/4)	2026-12-16T13:52:36Z	2026-12-16T13:58:17Z	success	4	341
+Frontend	49812574333	Storybook component tests (part 2/4)	2026-12-16T13:52:35Z	2026-12-16T14:02:09Z	success	3	574
+Frontend	49812574333	lint, type-check, test, build and Docker validation	2026-12-16T14:00:05Z	2026-12-16T14:00:09Z	success	453	4
+Frontend	49812574333	Storybook component tests (interactions + a11y)	2026-12-16T14:02:12Z	2026-12-16T14:02:15Z	success	580	3
+Frontend	49807513098	Cypress suite and login fold (browser E2E)	2026-12-16T13:28:01Z	2026-12-16T13:46:25Z	success	86	1104
+Frontend	49807513098	Enquiry team panel browser regression	2026-12-16T13:26:40Z	2026-12-16T13:32:34Z	success	5	354
+Frontend	49807513098	Storybook component tests (part 4/4)	2026-12-16T13:26:40Z	2026-12-16T13:34:06Z	success	5	446
+Frontend	49807513098	lint, type-check, build and Docker validation	2026-12-16T13:26:40Z	2026-12-16T13:33:30Z	success	5	410
+Frontend	49807513098	Unit tests (part 2/4)	2026-12-16T13:26:41Z	2026-12-16T13:31:30Z	success	6	289
+Frontend	49807513098	Unit tests (part 4/4)	2026-12-16T13:26:40Z	2026-12-16T13:32:24Z	success	5	344
+Frontend	49807513098	Storybook component tests (part 1/4)	2026-12-16T13:26:40Z	2026-12-16T13:35:45Z	success	5	545
+Frontend	49807513098	Storybook component tests (part 3/4)	2026-12-16T13:26:40Z	2026-12-16T13:36:46Z	success	5	606
+Frontend	49807513098	Storybook component tests (part 2/4)	2026-12-16T13:26:40Z	2026-12-16T13:38:05Z	success	5	685
+Frontend	49807513098	Unit tests (part 3/4)	2026-12-16T13:28:53Z	2026-12-16T13:36:20Z	success	138	447
+Frontend	49807513098	Unit tests (part 1/4)	2026-12-16T13:29:11Z	2026-12-16T13:34:54Z	success	156	343
+Frontend	49807513098	lint, type-check, test, build and Docker validation	2026-12-16T13:36:24Z	2026-12-16T13:36:28Z	success	589	4
+Frontend	49807513098	Storybook component tests (interactions + a11y)	2026-12-16T13:38:08Z	2026-12-16T13:38:12Z	success	693	4
+Frontend	49807483700	Enquiry team panel browser regression	2026-12-16T13:27:49Z	2026-12-16T13:34:21Z	success	84	392
+Frontend	49807483700	lint, type-check, build and Docker validation	2026-12-16T13:31:29Z	2026-12-16T13:36:54Z	success	304	325
+Frontend	49807483700	Storybook component tests (part 4/4)	2026-12-16T13:29:23Z	2026-12-16T13:37:19Z	success	178	476
+Frontend	49807483700	Unit tests (part 4/4)	2026-12-16T13:29:59Z	2026-12-16T13:37:16Z	success	214	437
+Frontend	49807483700	Storybook component tests (part 3/4)	2026-12-16T13:31:26Z	2026-12-16T13:43:09Z	success	301	703
+Frontend	49807483700	Storybook component tests (part 1/4)	2026-12-16T13:31:28Z	2026-12-16T13:38:46Z	success	303	438
+Frontend	49807483700	Unit tests (part 3/4)	2026-12-16T13:31:16Z	2026-12-16T13:38:32Z	success	291	436
+Frontend	49807483700	Unit tests (part 1/4)	2026-12-16T13:32:14Z	2026-12-16T13:39:15Z	success	349	421
+Frontend	49807483700	Unit tests (part 2/4)	2026-12-16T13:32:36Z	2026-12-16T13:39:29Z	success	371	413
+Frontend	49807483700	Cypress suite and login fold (browser E2E)	2026-12-16T13:31:13Z	2026-12-16T13:45:32Z	success	288	859
+Frontend	49807483700	Storybook component tests (part 2/4)	2026-12-16T13:32:12Z	2026-12-16T13:40:49Z	success	347	517
+Frontend	49807483700	lint, type-check, test, build and Docker validation	2026-12-16T13:39:32Z	2026-12-16T13:39:35Z	success	787	3
+Frontend	49807483700	Storybook component tests (interactions + a11y)	2026-12-16T13:43:11Z	2026-12-16T13:43:25Z	success	1006	14
+Frontend	49807454590	lint, type-check, build and Docker validation	2026-12-16T13:26:19Z	2026-12-16T13:32:48Z	success	4	389
+Frontend	49807454590	Unit tests (part 2/4)	2026-12-16T13:26:19Z	2026-12-16T13:32:43Z	success	4	384
+Frontend	49807454590	Cypress suite and login fold (browser E2E)	2026-12-16T13:26:40Z	2026-12-16T13:39:51Z	success	25	791
+Frontend	49807454590	Enquiry team panel browser regression	2026-12-16T13:26:19Z	2026-12-16T13:33:00Z	success	4	401
+Frontend	49807454590	Unit tests (part 4/4)	2026-12-16T13:26:19Z	2026-12-16T13:32:45Z	success	4	386
+Frontend	49807454590	Storybook component tests (part 4/4)	2026-12-16T13:26:19Z	2026-12-16T13:33:15Z	success	4	416
+Frontend	49807454590	Storybook component tests (part 1/4)	2026-12-16T13:26:19Z	2026-12-16T13:34:36Z	success	4	497
+Frontend	49807454590	Storybook component tests (part 2/4)	2026-12-16T13:26:19Z	2026-12-16T13:37:09Z	success	4	650
+Frontend	49807454590	Unit tests (part 3/4)	2026-12-16T13:26:19Z	2026-12-16T13:33:45Z	success	4	446
+Frontend	49807454590	Storybook component tests (part 3/4)	2026-12-16T13:26:19Z	2026-12-16T13:36:22Z	success	4	603
+Frontend	49807454590	Unit tests (part 1/4)	2026-12-16T13:26:19Z	2026-12-16T13:33:51Z	success	4	452
+Frontend	49807454590	lint, type-check, test, build and Docker validation	2026-12-16T13:33:54Z	2026-12-16T13:33:57Z	success	459	3
+Frontend	49807454590	Storybook component tests (interactions + a11y)	2026-12-16T13:37:12Z	2026-12-16T13:37:15Z	success	657	3
+Frontend	49807426707	lint, type-check, build and Docker validation	2026-12-16T13:26:11Z	2026-12-16T13:31:26Z	success	4	315
+Frontend	49807426707	Storybook component tests (part 1/4)	2026-12-16T13:26:10Z	2026-12-16T13:34:20Z	success	3	490
+Frontend	49807426707	Storybook component tests (part 4/4)	2026-12-16T13:26:10Z	2026-12-16T13:35:01Z	success	3	531
+Frontend	49807426707	Unit tests (part 4/4)	2026-12-16T13:26:11Z	2026-12-16T13:31:00Z	success	4	289
+Frontend	49807426707	Unit tests (part 1/4)	2026-12-16T13:26:16Z	2026-12-16T13:33:46Z	success	9	450
+Frontend	49807426707	Storybook component tests (part 2/4)	2026-12-16T13:26:11Z	2026-12-16T13:36:38Z	success	4	627
+Frontend	49807426707	Storybook component tests (part 3/4)	2026-12-16T13:26:11Z	2026-12-16T13:34:45Z	success	4	514
+Frontend	49807426707	Enquiry team panel browser regression	2026-12-16T13:26:11Z	2026-12-16T13:32:11Z	success	4	360
+Frontend	49807426707	Unit tests (part 3/4)	2026-12-16T13:26:11Z	2026-12-16T13:33:24Z	success	4	433
+Frontend	49807426707	Cypress suite and login fold (browser E2E)	2026-12-16T13:26:11Z	2026-12-16T13:44:44Z	success	4	1113
+Frontend	49807426707	Unit tests (part 2/4)	2026-12-16T13:26:11Z	2026-12-16T13:30:58Z	success	4	287
+Frontend	49807426707	lint, type-check, test, build and Docker validation	2026-12-16T13:33:49Z	2026-12-16T13:33:53Z	success	462	4
+Frontend	49807426707	Storybook component tests (interactions + a11y)	2026-12-16T13:36:41Z	2026-12-16T13:36:45Z	success	634	4
+Frontend	49807311242	Enquiry team panel browser regression	2026-12-16T13:26:12Z	2026-12-16T13:33:50Z	success	41	458
+Frontend	49807311242	Unit tests (part 3/4)	2026-12-16T13:26:12Z	2026-12-16T13:32:23Z	success	41	371
+Frontend	49807311242	Storybook component tests (part 2/4)	2026-12-16T13:26:12Z	2026-12-16T13:37:25Z	success	41	673
+Frontend	49807311242	Cypress suite and login fold (browser E2E)	2026-12-16T13:26:12Z	2026-12-16T13:40:05Z	success	41	833
+Frontend	49807311242	Unit tests (part 1/4)	2026-12-16T13:26:13Z	2026-12-16T13:34:09Z	success	42	476
+Frontend	49807311242	Storybook component tests (part 3/4)	2026-12-16T13:26:12Z	2026-12-16T13:35:11Z	success	41	539
+Frontend	49807311242	Storybook component tests (part 4/4)	2026-12-16T13:26:12Z	2026-12-16T13:35:26Z	success	41	554
+Frontend	49807311242	Unit tests (part 4/4)	2026-12-16T13:26:28Z	2026-12-16T13:31:19Z	success	57	291
+Frontend	49807311242	Storybook component tests (part 1/4)	2026-12-16T13:26:12Z	2026-12-16T13:37:16Z	success	41	664
+Frontend	49807311242	Unit tests (part 2/4)	2026-12-16T13:26:21Z	2026-12-16T13:31:10Z	success	50	289
+Frontend	49807311242	lint, type-check, build and Docker validation	2026-12-16T13:26:13Z	2026-12-16T13:33:37Z	success	42	444
+Frontend	49807311242	lint, type-check, test, build and Docker validation	2026-12-16T13:34:11Z	2026-12-16T13:34:14Z	success	520	3
+Frontend	49807311242	Storybook component tests (interactions + a11y)	2026-12-16T13:37:33Z	2026-12-16T13:37:37Z	success	722	4
+Frontend	49797833854	Enquiry team panel browser regression	2026-12-16T12:34:57Z	2026-12-16T12:42:39Z	success	3	462
+Frontend	49797833854	Cypress suite and login fold (browser E2E)	2026-12-16T12:34:57Z	2026-12-16T12:50:25Z	success	3	928
+Frontend	49797833854	lint, type-check, build and Docker validation	2026-12-16T12:34:57Z	2026-12-16T12:40:40Z	success	3	343
+Frontend	49797833854	Unit tests (part 3/4)	2026-12-16T12:34:57Z	2026-12-16T12:42:19Z	success	3	442
+Frontend	49797833854	Unit tests (part 1/4)	2026-12-16T12:34:57Z	2026-12-16T12:43:15Z	success	3	498
+Frontend	49797833854	Storybook component tests (part 1/4)	2026-12-16T12:34:58Z	2026-12-16T12:43:14Z	success	4	496
+Frontend	49797833854	Storybook component tests (part 4/4)	2026-12-16T12:34:57Z	2026-12-16T12:41:51Z	success	3	414
+Frontend	49797833854	Storybook component tests (part 3/4)	2026-12-16T12:34:57Z	2026-12-16T12:46:12Z	success	3	675
+Frontend	49797833854	Storybook component tests (part 2/4)	2026-12-16T12:34:57Z	2026-12-16T12:45:23Z	success	3	626
+Frontend	49797833854	Unit tests (part 4/4)	2026-12-16T12:34:57Z	2026-12-16T12:40:31Z	success	3	334
+Frontend	49797833854	Unit tests (part 2/4)	2026-12-16T12:34:57Z	2026-12-16T12:39:20Z	success	3	263
+Frontend	49797833854	lint, type-check, test, build and Docker validation	2026-12-16T12:43:18Z	2026-12-16T12:43:22Z	success	504	4
+Frontend	49797833854	Storybook component tests (interactions + a11y)	2026-12-16T12:46:14Z	2026-12-16T12:46:17Z	success	680	3
+Frontend	49796444702	lint, type-check, build and Docker validation	2026-12-16T12:27:29Z	2026-12-16T12:33:50Z	success	3	381
+Frontend	49796444702	Cypress suite and login fold (browser E2E)	2026-12-16T12:27:29Z	2026-12-16T12:47:08Z	success	3	1179
+Frontend	49796444702	Storybook component tests (part 4/4)	2026-12-16T12:27:30Z	2026-12-16T12:35:10Z	success	4	460
+Frontend	49796444702	Unit tests (part 4/4)	2026-12-16T12:27:29Z	2026-12-16T12:32:20Z	success	3	291
+Frontend	49796444702	Storybook component tests (part 2/4)	2026-12-16T12:27:29Z	2026-12-16T12:36:46Z	success	3	557
+Frontend	49796444702	Unit tests (part 1/4)	2026-12-16T12:27:29Z	2026-12-16T12:33:17Z	success	3	348
+Frontend	49796444702	Storybook component tests (part 1/4)	2026-12-16T12:27:29Z	2026-12-16T12:38:38Z	success	3	669
+Frontend	49796444702	Storybook component tests (part 3/4)	2026-12-16T12:27:29Z	2026-12-16T12:38:36Z	success	3	667
+Frontend	49796444702	Enquiry team panel browser regression	2026-12-16T12:27:30Z	2026-12-16T12:33:31Z	success	4	361
+Frontend	49796444702	Unit tests (part 3/4)	2026-12-16T12:27:29Z	2026-12-16T12:34:42Z	success	3	433
+Frontend	49796444702	Unit tests (part 2/4)	2026-12-16T12:27:29Z	2026-12-16T12:32:10Z	success	3	281
+Frontend	49796444702	lint, type-check, test, build and Docker validation	2026-12-16T12:34:45Z	2026-12-16T12:34:47Z	success	439	2
+Frontend	49796444702	Storybook component tests (interactions + a11y)	2026-12-16T12:38:42Z	2026-12-16T12:38:45Z	success	676	3
+Frontend	49787836959	Cypress suite and login fold (browser E2E)	2026-12-16T11:38:59Z	2026-12-16T11:57:33Z	success	4	1114
+Frontend	49787836959	Unit tests (part 1/4)	2026-12-16T11:38:59Z	2026-12-16T11:44:46Z	success	4	347
+Frontend	49787836959	Storybook component tests (part 1/4)	2026-12-16T11:38:58Z	2026-12-16T11:46:54Z	success	3	476
+Frontend	49787836959	Storybook component tests (part 2/4)	2026-12-16T11:38:58Z	2026-12-16T11:50:02Z	success	3	664
+Frontend	49787836959	lint, type-check, build and Docker validation	2026-12-16T11:38:58Z	2026-12-16T11:45:14Z	success	3	376
+Frontend	49787836959	Unit tests (part 3/4)	2026-12-16T11:38:58Z	2026-12-16T11:43:43Z	success	3	285
+Frontend	49787836959	Storybook component tests (part 3/4)	2026-12-16T11:38:58Z	2026-12-16T11:48:40Z	success	3	582
+Frontend	49787836959	Enquiry team panel browser regression	2026-12-16T11:38:59Z	2026-12-16T11:46:58Z	success	4	479
+Frontend	49787836959	Unit tests (part 2/4)	2026-12-16T11:38:58Z	2026-12-16T11:45:38Z	success	3	400
+Frontend	49787836959	Storybook component tests (part 4/4)	2026-12-16T11:38:58Z	2026-12-16T11:46:59Z	success	3	481
+Frontend	49787836959	Unit tests (part 4/4)	2026-12-16T11:38:58Z	2026-12-16T11:43:26Z	success	3	268
+Frontend	49787836959	lint, type-check, test, build and Docker validation	2026-12-16T11:45:41Z	2026-12-16T11:45:44Z	success	406	3
+Frontend	49787836959	Storybook component tests (interactions + a11y)	2026-12-16T11:50:05Z	2026-12-16T11:50:07Z	success	670	2
+Frontend	49746876552	lint, type-check, build and Docker validation	2026-12-16T07:47:23Z	2026-12-16T07:54:46Z	success	27	443
+Frontend	49746876552	Unit tests (part 2/4)	2026-12-16T07:47:23Z	2026-12-16T07:53:21Z	success	27	358
+Frontend	49746876552	Cypress suite and login fold (browser E2E)	2026-12-16T07:47:23Z	2026-12-16T08:03:17Z	success	27	954
+Frontend	49746876552	Storybook component tests (part 3/4)	2026-12-16T07:47:23Z	2026-12-16T07:56:30Z	success	27	547
+Frontend	49746876552	Unit tests (part 1/4)	2026-12-16T07:47:23Z	2026-12-16T07:52:57Z	success	27	334
+Frontend	49746876552	Unit tests (part 3/4)	2026-12-16T07:47:23Z	2026-12-16T07:52:32Z	success	27	309
+Frontend	49746876552	Enquiry team panel browser regression	2026-12-16T07:47:23Z	2026-12-16T07:53:56Z	success	27	393
+Frontend	49746876552	Unit tests (part 4/4)	2026-12-16T07:47:24Z	2026-12-16T07:53:26Z	success	28	362
+Frontend	49746876552	Storybook component tests (part 4/4)	2026-12-16T07:47:23Z	2026-12-16T07:56:37Z	success	27	554
+Frontend	49746876552	Storybook component tests (part 1/4)	2026-12-16T07:47:23Z	2026-12-16T07:56:12Z	success	27	529
+Frontend	49746876552	Storybook component tests (part 2/4)	2026-12-16T07:47:23Z	2026-12-16T07:56:14Z	success	27	531
+Frontend	49746876552	lint, type-check, test, build and Docker validation	2026-12-16T07:54:49Z	2026-12-16T07:54:51Z	success	473	2
+Frontend	49746876552	Storybook component tests (interactions + a11y)	2026-12-16T07:56:39Z	2026-12-16T07:56:41Z	success	583	2
+Frontend	49619363017	Cypress suite and login fold (browser E2E)	2026-12-15T18:48:43Z	2026-12-15T19:04:22Z	success	23	939
+Frontend	49619363017	Storybook component tests (interactions + a11y)	2026-12-15T18:48:43Z	2026-12-15T19:17:10Z	success	23	1707
+Frontend	49619363017	lint, type-check, test, build and Docker validation	2026-12-15T18:48:43Z	2026-12-15T19:22:24Z	success	23	2021
+Frontend	49619363017	Enquiry team panel browser regression	2026-12-15T18:48:43Z	2026-12-15T18:54:10Z	success	23	327
+UserService	49832456433	required integration tests	2026-12-16T15:25:40Z	2026-12-16T15:44:46Z	success	3	1146
+UserService	49832456433	integration tests with the tenant filter on	2026-12-16T15:25:41Z	2026-12-16T15:30:08Z	success	4	267
+UserService	49832456433	mariadb-contract / MariaDB schema, statistics, scheduler lease and replica contracts	2026-12-16T15:25:41Z	2026-12-16T15:35:26Z	success	4	585
+UserService	49832456433	test, build and Docker validation	2026-12-16T15:25:41Z	2026-12-16T15:35:37Z	success	4	596
+UserService	49832456433	api-contract-diff (non-blocking)	2026-12-16T15:25:40Z	2026-12-16T15:25:54Z	success	3	14
+UserService	49832456433	Redis shared-state contracts	2026-12-16T15:25:40Z	2026-12-16T15:27:38Z	success	3	118
+UserService	49832456433	notification-smtp-contract / Actual STARTTLS notification receipts	2026-12-16T15:25:41Z	2026-12-16T15:27:44Z	success	4	123
+UserService	49832456433	required PreDev CI	2026-12-16T15:44:50Z	2026-12-16T15:44:54Z	success	1153	4
+UserService	49806232238	integration tests with the tenant filter on	2026-12-16T13:20:04Z	2026-12-16T13:26:52Z	success	3	408
+UserService	49806232238	test, build and Docker validation	2026-12-16T13:20:04Z	2026-12-16T13:28:45Z	success	3	521
+UserService	49806232238	api-contract-diff (non-blocking)	2026-12-16T13:20:04Z	2026-12-16T13:20:18Z	success	3	14
+UserService	49806232238	notification-smtp-contract / Actual STARTTLS notification receipts	2026-12-16T13:20:04Z	2026-12-16T13:21:56Z	success	3	112
+UserService	49806232238	Redis shared-state contracts	2026-12-16T13:20:04Z	2026-12-16T13:22:10Z	success	3	126
+UserService	49806232238	required integration tests	2026-12-16T13:20:05Z	2026-12-16T13:37:39Z	success	4	1054
+UserService	49806232238	mariadb-contract / MariaDB schema, statistics, scheduler lease and replica contracts	2026-12-16T13:20:10Z	2026-12-16T13:32:09Z	success	9	719
+UserService	49806232238	required PreDev CI	2026-12-16T13:37:42Z	2026-12-16T13:37:44Z	success	1061	2
+UserService	49803246443	api-contract-diff (non-blocking)	2026-12-16T13:04:30Z	2026-12-16T13:04:45Z	success	3	15
+UserService	49803246443	required integration tests	2026-12-16T13:04:30Z	2026-12-16T13:27:47Z	success	3	1397
+UserService	49803246443	test, build and Docker validation	2026-12-16T13:04:31Z	2026-12-16T13:13:42Z	success	4	551
+UserService	49803246443	Redis shared-state contracts	2026-12-16T13:04:30Z	2026-12-16T13:06:51Z	success	3	141
+UserService	49803246443	mariadb-contract / MariaDB schema, statistics, scheduler lease and replica contracts	2026-12-16T13:04:30Z	2026-12-16T13:14:47Z	success	3	617
+UserService	49803246443	integration tests with the tenant filter on	2026-12-16T13:04:31Z	2026-12-16T13:10:16Z	success	4	345
+UserService	49803246443	notification-smtp-contract / Actual STARTTLS notification receipts	2026-12-16T13:04:51Z	2026-12-16T13:06:45Z	success	24	114
+UserService	49803246443	required PreDev CI	2026-12-16T13:28:04Z	2026-12-16T13:28:07Z	success	1417	3
+UserService	49800446517	api-contract-diff (non-blocking)	2026-12-16T12:49:20Z	2026-12-16T12:49:33Z	success	3	13
+UserService	49800446517	test, build and Docker validation	2026-12-16T12:49:21Z	2026-12-16T12:58:50Z	success	4	569
+UserService	49800446517	required integration tests	2026-12-16T12:49:26Z	2026-12-16T13:15:47Z	success	9	1581
+UserService	49800446517	notification-smtp-contract / Actual STARTTLS notification receipts	2026-12-16T12:49:21Z	2026-12-16T12:51:02Z	success	4	101
+UserService	49800446517	Redis shared-state contracts	2026-12-16T12:49:21Z	2026-12-16T12:50:49Z	success	4	88
+UserService	49800446517	mariadb-contract / MariaDB schema, statistics, scheduler lease and replica contracts	2026-12-16T12:49:26Z	2026-12-16T13:02:42Z	success	9	796
+UserService	49800446517	integration tests with the tenant filter on	2026-12-16T12:49:21Z	2026-12-16T12:55:02Z	success	4	341
+UserService	49800446517	required PreDev CI	2026-12-16T13:15:49Z	2026-12-16T13:15:53Z	success	1592	4
+UserService	49799565559	Redis shared-state contracts	2026-12-16T12:44:32Z	2026-12-16T12:46:50Z	success	3	138
+UserService	49799565559	integration tests with the tenant filter on	2026-12-16T12:44:32Z	2026-12-16T12:50:55Z	success	3	383
+UserService	49799565559	required integration tests	2026-12-16T12:44:32Z	2026-12-16T13:06:57Z	success	3	1345
+UserService	49799565559	test, build and Docker validation	2026-12-16T12:44:33Z	2026-12-16T12:54:28Z	success	4	595
+UserService	49799565559	api-contract-diff (non-blocking)	2026-12-16T12:44:32Z	2026-12-16T12:44:45Z	success	3	13
+UserService	49799565559	notification-smtp-contract / Actual STARTTLS notification receipts	2026-12-16T12:44:33Z	2026-12-16T12:46:28Z	success	4	115
+UserService	49799565559	mariadb-contract / MariaDB schema, statistics, scheduler lease and replica contracts	2026-12-16T12:44:32Z	2026-12-16T12:55:12Z	success	3	640
+UserService	49799565559	required PreDev CI	2026-12-16T13:07:01Z	2026-12-16T13:07:03Z	success	1352	2
+UserService	49797834597	api-contract-diff (non-blocking)	2026-12-16T12:34:57Z	2026-12-16T12:35:11Z	success	3	14
+UserService	49797834597	integration tests with the tenant filter on	2026-12-16T12:34:57Z	2026-12-16T12:41:45Z	success	3	408
+UserService	49797834597	required integration tests	2026-12-16T12:35:03Z	2026-12-16T12:59:27Z	success	9	1464
+UserService	49797834597	Redis shared-state contracts	2026-12-16T12:34:57Z	2026-12-16T12:36:29Z	success	3	92
+UserService	49797834597	test, build and Docker validation	2026-12-16T12:35:02Z	2026-12-16T12:45:35Z	success	8	633
+UserService	49797834597	mariadb-contract / MariaDB schema, statistics, scheduler lease and replica contracts	2026-12-16T12:34:58Z	2026-12-16T12:44:35Z	success	4	577
+UserService	49797834597	notification-smtp-contract / Actual STARTTLS notification receipts	2026-12-16T12:34:57Z	2026-12-16T12:37:15Z	success	3	138
+UserService	49797834597	required PreDev CI	2026-12-16T12:59:30Z	2026-12-16T12:59:34Z	success	1476	4
+UserService	49550199372	integration tests with the tenant filter on	2026-12-15T13:23:25Z	2026-12-15T13:28:45Z	success	4	320
+UserService	49550199372	api-contract-diff (non-blocking)	2026-12-15T13:23:25Z	2026-12-15T13:23:42Z	success	4	17
+UserService	49550199372	test, build and Docker validation	2026-12-15T13:23:25Z	2026-12-15T13:35:40Z	success	4	735
+UserService	49550199372	required integration tests	2026-12-15T13:23:25Z	2026-12-15T13:40:56Z	success	4	1051
+UserService	49550199372	Redis shared-state contracts	2026-12-15T13:23:25Z	2026-12-15T13:25:42Z	success	4	137
+UserService	49550199372	mariadb-contract / MariaDB schema, statistics, scheduler lease and replica contracts	2026-12-15T13:23:25Z	2026-12-15T13:31:13Z	success	4	468
+UserService	49550199372	notification-smtp-contract / Actual STARTTLS notification receipts	2026-12-15T13:23:24Z	2026-12-15T13:24:57Z	success	3	93
+UserService	49550199372	required PreDev CI	2026-12-15T13:40:59Z	2026-12-15T13:41:03Z	success	1058	4
+UserService	49549991132	Redis shared-state contracts	2026-12-15T13:22:19Z	2026-12-15T13:23:52Z	success	4	93
+UserService	49549991132	required integration tests	2026-12-15T13:22:19Z	2026-12-15T13:45:56Z	success	4	1417
+UserService	49549991132	integration tests with the tenant filter on	2026-12-15T13:22:19Z	2026-12-15T13:29:17Z	success	4	418
+UserService	49549991132	api-contract-diff (non-blocking)	2026-12-15T13:22:19Z	2026-12-15T13:22:33Z	success	4	14
+UserService	49549991132	test, build and Docker validation	2026-12-15T13:22:19Z	2026-12-15T13:31:49Z	success	4	570
+UserService	49549991132	mariadb-contract / MariaDB schema, statistics, scheduler lease and replica contracts	2026-12-15T13:22:19Z	2026-12-15T13:31:20Z	success	4	541
+UserService	49549991132	notification-smtp-contract / Actual STARTTLS notification receipts	2026-12-15T13:22:19Z	2026-12-15T13:23:53Z	success	4	94
+UserService	49549991132	required PreDev CI	2026-12-15T13:45:59Z	2026-12-15T13:46:03Z	success	1424	4
+UserService	49537092328	integration tests with the tenant filter on	2026-12-15T12:12:07Z	2026-12-15T12:16:28Z	success	6	261
+UserService	49537092328	notification-smtp-contract / Actual STARTTLS notification receipts	2026-12-15T12:12:08Z	2026-12-15T12:14:15Z	success	7	127
+UserService	49537092328	required integration tests	2026-12-15T12:12:07Z	2026-12-15T12:36:23Z	success	6	1456
+UserService	49537092328	Redis shared-state contracts	2026-12-15T12:12:07Z	2026-12-15T12:13:59Z	success	6	112
+UserService	49537092328	test, build and Docker validation	2026-12-15T12:12:07Z	2026-12-15T12:20:24Z	success	6	497
+UserService	49537092328	api-contract-diff (non-blocking)	2026-12-15T12:12:07Z	2026-12-15T12:12:21Z	success	6	14
+UserService	49537092328	mariadb-contract / MariaDB schema, statistics, scheduler lease and replica contracts	2026-12-15T12:12:07Z	2026-12-15T12:21:10Z	success	6	543
+UserService	49537092328	required PreDev CI	2026-12-15T12:36:26Z	2026-12-15T12:36:28Z	success	1465	2
+UserService	49296389125	Redis shared-state contracts	2026-12-14T13:41:22Z	2026-12-14T13:42:51Z	success	1067	89
+UserService	49296389125	test, build and Docker validation	2026-12-14T13:44:09Z	2026-12-14T13:52:58Z	success	1234	529
+UserService	49296389125	required integration tests	2026-12-14T13:46:28Z	2026-12-14T14:09:16Z	success	1373	1368
+UserService	49296389125	api-contract-diff (non-blocking)	2026-12-14T13:46:53Z	2026-12-14T13:47:06Z	success	1398	13
+UserService	49296389125	integration tests with the tenant filter on	2026-12-14T13:46:07Z	2026-12-14T13:52:56Z	success	1352	409
+UserService	49296389125	mariadb-contract / MariaDB schema, statistics, scheduler lease and replica contracts	2026-12-14T13:33:36Z	2026-12-14T13:42:20Z	success	601	524
+UserService	49296389125	notification-smtp-contract / Actual STARTTLS notification receipts	2026-12-14T13:25:26Z	2026-12-14T13:27:46Z	success	111	140
+UserService	49296389125	required PreDev CI	2026-12-14T14:09:54Z	2026-12-14T14:09:57Z	success	2779	3
+UserService	49287647049	integration tests with the tenant filter on	2026-12-14T12:54:47Z	2026-12-14T13:01:32Z	success	1117	405
+UserService	49287647049	notification-smtp-contract / Actual STARTTLS notification receipts	2026-12-14T12:54:53Z	2026-12-14T12:56:26Z	success	1123	93
+UserService	49287647049	Redis shared-state contracts	2026-12-14T13:07:17Z	2026-12-14T13:09:22Z	success	1867	125
+UserService	49287647049	test, build and Docker validation	2026-12-14T13:06:42Z	2026-12-14T13:17:25Z	success	1832	643
+UserService	49287647049	api-contract-diff (non-blocking)	2026-12-14T13:10:30Z	2026-12-14T13:10:44Z	success	2060	14
+UserService	49287647049	required integration tests	2026-12-14T13:10:30Z	2026-12-14T13:37:51Z	success	2060	1641
+UserService	49287647049	mariadb-contract / MariaDB schema, statistics, scheduler lease and replica contracts	2026-12-14T13:04:04Z	2026-12-14T13:15:16Z	success	1674	672
+UserService	49287647049	required PreDev CI	2026-12-14T13:40:21Z	2026-12-14T13:40:23Z	success	3851	2
+UserService	49287147880	required integration tests	2026-12-14T12:52:17Z	2026-12-14T13:14:16Z	success	1135	1319
+UserService	49287147880	integration tests with the tenant filter on	2026-12-14T12:54:55Z	2026-12-14T13:01:25Z	success	1293	390
+UserService	49287147880	test, build and Docker validation	2026-12-14T12:57:37Z	2026-12-14T13:05:49Z	success	1455	492
+UserService	49287147880	api-contract-diff (non-blocking)	2026-12-14T13:07:23Z	2026-12-14T13:07:36Z	success	2041	13
+UserService	49287147880	notification-smtp-contract / Actual STARTTLS notification receipts	2026-12-14T12:57:49Z	2026-12-14T12:59:43Z	success	1467	114
+UserService	49287147880	Redis shared-state contracts	2026-12-14T13:01:28Z	2026-12-14T13:03:35Z	success	1686	127
+UserService	49287147880	mariadb-contract / MariaDB schema, statistics, scheduler lease and replica contracts	2026-12-14T13:10:18Z	2026-12-14T13:18:46Z	success	2216	508
+UserService	49287147880	required PreDev CI	2026-12-14T13:29:17Z	2026-12-14T13:29:19Z	success	3355	2
+UserService	49287140161	required integration tests	2026-12-14T13:00:06Z	2026-12-14T13:17:53Z	success	1607	1067
+UserService	49287140161	mariadb-contract / MariaDB schema, statistics, scheduler lease and replica contracts	2026-12-14T12:56:48Z	2026-12-14T13:05:17Z	success	1409	509
+UserService	49287140161	integration tests with the tenant filter on	2026-12-14T13:10:55Z	2026-12-14T13:18:03Z	success	2256	428
+UserService	49287140161	api-contract-diff (non-blocking)	2026-12-14T13:12:12Z	2026-12-14T13:12:24Z	success	2333	12
+UserService	49287140161	Redis shared-state contracts	2026-12-14T13:08:27Z	2026-12-14T13:10:24Z	success	2108	117
+UserService	49287140161	test, build and Docker validation	2026-12-14T13:03:53Z	2026-12-14T13:13:00Z	success	1834	547
+UserService	49287140161	notification-smtp-contract / Actual STARTTLS notification receipts	2026-12-14T12:53:38Z	2026-12-14T12:56:01Z	success	1219	143
+UserService	49287140161	required PreDev CI	2026-12-14T13:28:33Z	2026-12-14T13:28:37Z	success	3314	4
+UserService	49287118134	test, build and Docker validation	2026-12-14T12:55:07Z	2026-12-14T13:03:13Z	success	1316	486
+UserService	49287118134	integration tests with the tenant filter on	2026-12-14T13:02:01Z	2026-12-14T13:08:31Z	success	1730	390
+UserService	49287118134	api-contract-diff (non-blocking)	2026-12-14T12:58:28Z	2026-12-14T12:58:43Z	success	1517	15
+UserService	49287118134	notification-smtp-contract / Actual STARTTLS notification receipts	2026-12-14T12:50:45Z	2026-12-14T12:53:06Z	success	1054	141
+UserService	49287118134	required integration tests	2026-12-14T13:02:01Z	2026-12-14T13:25:12Z	success	1730	1391
+UserService	49287118134	mariadb-contract / MariaDB schema, statistics, scheduler lease and replica contracts	2026-12-14T12:51:54Z	2026-12-14T12:59:38Z	success	1123	464
+UserService	49287118134	Redis shared-state contracts	2026-12-14T13:05:34Z	2026-12-14T13:07:33Z	success	1943	119
+UserService	49287118134	required PreDev CI	2026-12-14T13:44:51Z	2026-12-14T13:44:53Z	success	4300	2
+UserService	49287076801	Redis shared-state contracts	2026-12-14T12:52:37Z	2026-12-14T12:54:47Z	success	1179	130
+UserService	49287076801	api-contract-diff (non-blocking)	2026-12-14T12:59:35Z	2026-12-14T12:59:49Z	success	1597	14
+UserService	49287076801	integration tests with the tenant filter on	2026-12-14T13:04:37Z	2026-12-14T13:10:27Z	success	1899	350
+UserService	49287076801	test, build and Docker validation	2026-12-14T13:09:19Z	2026-12-14T13:19:26Z	success	2181	607
+UserService	49287076801	mariadb-contract / MariaDB schema, statistics, scheduler lease and replica contracts	2026-12-14T12:49:31Z	2026-12-14T12:58:58Z	success	993	567
+UserService	49287076801	notification-smtp-contract / Actual STARTTLS notification receipts	2026-12-14T12:52:14Z	2026-12-14T12:53:52Z	success	1156	98
+UserService	49287076801	required integration tests	2026-12-14T13:09:37Z	2026-12-14T13:35:13Z	success	2199	1536
+UserService	49287076801	required PreDev CI	2026-12-14T13:46:52Z	2026-12-14T13:46:55Z	success	4434	3
+UserService	49286527816	test, build and Docker validation	2026-12-14T12:51:41Z	2026-12-14T13:01:07Z	success	1305	566
+UserService	49286527816	required integration tests	2026-12-14T13:26:51Z	2026-12-14T13:44:41Z	success	3415	1070
+UserService	49286527816	api-contract-diff (non-blocking)	2026-12-14T13:08:19Z	2026-12-14T13:08:35Z	success	2303	16
+UserService	49286527816	Redis shared-state contracts	2026-12-14T13:15:31Z	2026-12-14T13:17:38Z	success	2735	127
+UserService	49286527816	integration tests with the tenant filter on	2026-12-14T13:10:17Z	2026-12-14T13:14:47Z	success	2421	270
+UserService	49286527816	notification-smtp-contract / Actual STARTTLS notification receipts	2026-12-14T12:46:42Z	2026-12-14T12:48:51Z	success	1006	129
+UserService	49286527816	mariadb-contract / MariaDB schema, statistics, scheduler lease and replica contracts	2026-12-14T13:04:29Z	2026-12-14T13:11:54Z	success	2073	445
+UserService	49286527816	required PreDev CI	2026-12-14T13:45:30Z	2026-12-14T13:45:33Z	success	4534	3
+UserService	49286036133	test, build and Docker validation	2026-12-14T12:34:21Z	2026-12-14T12:45:02Z	success	433	641
+UserService	49286036133	api-contract-diff (non-blocking)	2026-12-14T12:42:21Z	2026-12-14T12:42:42Z	success	913	21
+UserService	49286036133	required integration tests	2026-12-14T12:51:23Z	2026-12-14T13:07:54Z	success	1455	991
+UserService	49286036133	Redis shared-state contracts	2026-12-14T12:54:24Z	2026-12-14T12:56:38Z	success	1636	134
+UserService	49286036133	integration tests with the tenant filter on	2026-12-14T13:03:15Z	2026-12-14T13:08:59Z	success	2167	344
+UserService	49286036133	mariadb-contract / MariaDB schema, statistics, scheduler lease and replica contracts	2026-12-14T12:50:13Z	2026-12-14T12:58:31Z	success	1385	498
+UserService	49286036133	notification-smtp-contract / Actual STARTTLS notification receipts	2026-12-14T12:48:44Z	2026-12-14T12:50:33Z	success	1296	109
+UserService	49286036133	required PreDev CI	2026-12-14T13:41:03Z	2026-12-14T13:41:05Z	success	4435	2
+UserService	49285834116	required integration tests	2026-12-14T12:26:45Z	2026-12-14T12:49:14Z	success	45	1349
+UserService	49285834116	test, build and Docker validation	2026-12-14T12:40:29Z	2026-12-14T12:50:10Z	success	869	581
+UserService	49285834116	Redis shared-state contracts	2026-12-14T12:34:49Z	2026-12-14T12:36:28Z	success	529	99
+UserService	49285834116	integration tests with the tenant filter on	2026-12-14T12:41:42Z	2026-12-14T12:47:11Z	success	942	329
+UserService	49285834116	api-contract-diff (non-blocking)	2026-12-14T12:49:51Z	2026-12-14T12:50:09Z	success	1431	18
+UserService	49285834116	mariadb-contract / MariaDB schema, statistics, scheduler lease and replica contracts	2026-12-14T12:30:17Z	2026-12-14T12:38:56Z	success	257	519
+UserService	49285834116	notification-smtp-contract / Actual STARTTLS notification receipts	2026-12-14T12:39:18Z	2026-12-14T12:41:27Z	success	798	129
+UserService	49285834116	required PreDev CI	2026-12-14T13:06:45Z	2026-12-14T13:06:47Z	success	2445	2
+UserService	49247572938	integration tests with the tenant filter on	2026-12-14T08:47:50Z	2026-12-14T08:52:41Z	success	3	291
+UserService	49247572938	mariadb-contract / MariaDB schema, statistics, scheduler lease and replica contracts	2026-12-14T08:47:50Z	2026-12-14T08:56:25Z	success	3	515
+UserService	49247572938	test, build and Docker validation	2026-12-14T08:47:50Z	2026-12-14T08:57:32Z	success	3	582
+UserService	49247572938	required integration tests	2026-12-14T08:47:50Z	2026-12-14T09:07:38Z	success	3	1188
+UserService	49247572938	notification-smtp-contract / Actual STARTTLS notification receipts	2026-12-14T08:47:50Z	2026-12-14T08:50:06Z	success	3	136
+UserService	49247572938	api-contract-diff (non-blocking)	2026-12-14T08:47:50Z	2026-12-14T08:48:08Z	success	3	18
+UserService	49247572938	Redis shared-state contracts	2026-12-14T08:47:50Z	2026-12-14T08:49:38Z	success	3	108
+UserService	49247572938	required PreDev CI	2026-12-14T09:07:41Z	2026-12-14T09:07:43Z	success	1194	2
+UserService	49142986075	required integration tests	2026-12-13T17:50:38Z	2026-12-13T18:12:58Z	success	3	1340
+UserService	49142986075	Redis shared-state contracts	2026-12-13T17:50:39Z	2026-12-13T17:52:54Z	success	4	135
+UserService	49142986075	test, build and Docker validation	2026-12-13T17:50:38Z	2026-12-13T17:59:15Z	success	3	517
+UserService	49142986075	api-contract-diff (non-blocking)	2026-12-13T17:50:38Z	2026-12-13T17:50:53Z	success	3	15
+UserService	49142986075	notification-smtp-contract / Actual STARTTLS notification receipts	2026-12-13T17:50:38Z	2026-12-13T17:52:23Z	success	3	105
+UserService	49142986075	integration tests with the tenant filter on	2026-12-13T17:50:39Z	2026-12-13T17:56:15Z	success	4	336
+UserService	49142986075	mariadb-contract / MariaDB schema, statistics, scheduler lease and replica contracts	2026-12-13T17:50:39Z	2026-12-13T18:01:13Z	success	4	634
+UserService	49142986075	required PreDev CI	2026-12-13T18:13:01Z	2026-12-13T18:13:04Z	success	1346	3

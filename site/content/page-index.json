@@ -1742,7 +1742,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "docs/platform/understand-anything.md",
-      "sourceHash": "9fbf8b9743b7d5f776db645c2406652af8df51657e16ae3ac4093367e9789d38",
+      "sourceHash": "df8216310584827e8810ff6dedd136faa016cdc8d6364ce9c840dfcbea04a796",
       "locales": {
         "de": {
           "available": true,
@@ -1778,7 +1778,7 @@
           }
         }
       },
-      "sourceRevision": "c8dd52928ab0e32b4e6aaf26b293a6ccea80ed0d",
+      "sourceRevision": "d33cb700da0910e14f7914a39bf948b53ec46526",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -4357,7 +4357,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-030-activity-timeline-read-state-filters-and-preview.md",
-      "sourceHash": "56706d33ce677a4ccc692dbc60eee3092c57fa9ece2d4c4b361deb1896778082",
+      "sourceHash": "6b59572439350b86b3240a7b9c18e09309332fabe89c51f39ebd23444c1f8e2f",
       "locales": {
         "de": {
           "available": true,
@@ -4399,7 +4399,7 @@
           }
         }
       },
-      "sourceRevision": "189c4c3c2965f84b9424579fda82d364b2624cd4",
+      "sourceRevision": "77b49b48fde305dfc5f17c9e31aabdfcecd7d940",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -5310,7 +5310,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-047-two-factor-authentication-optional-for-advice-seekers.md",
-      "sourceHash": "63a0bc80a5da31767fdc62710e00a36f5ce34771fd67de304b965763876fc91e",
+      "sourceHash": "66f91a830d300ad9efe66ba3f898a5b012bb10dc5fb1cf2a9c4ce2e6561721f7",
       "locales": {
         "de": {
           "available": true,
@@ -5349,7 +5349,7 @@
           }
         }
       },
-      "sourceRevision": "ee4ca8d475e55330e6ec59ad73fd916cbb222da4",
+      "sourceRevision": "8a2f3c29c5de5916f812fe0140fb949a663c9803",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -5363,7 +5363,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk.md",
-      "sourceHash": "56bec18aaa2a79b92fe2437759a8a06de98a67addc02c06c668a66c463d6bc62",
+      "sourceHash": "ddc07de63c51d35fe91c5c1743c0b70643aecb8e000d279583686840ced7e65b",
       "locales": {
         "de": {
           "available": true,
@@ -5402,7 +5402,7 @@
           }
         }
       },
-      "sourceRevision": "9ba798c2f0899715e504c0f009f4728d216133ba",
+      "sourceRevision": "7d2b5798aaf499a1573e97875ab5b9ae9477afd0",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -5416,7 +5416,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/README.md",
-      "sourceHash": "b0eb4d0820c1caf557a49c497f312ddacddd246647ab83122e112486a54f1fe0",
+      "sourceHash": "d123313dbf8b2036acb6a0313caae708cf80a47093f4ecd5264cc5fdb21da286",
       "locales": {
         "de": {
           "available": true,
@@ -5443,7 +5443,7 @@
           }
         }
       },
-      "sourceRevision": "b379eb23fadfec18b0820dc07dbde20c9aa56eaa",
+      "sourceRevision": "77b49b48fde305dfc5f17c9e31aabdfcecd7d940",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -6777,7 +6777,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "product/edge-cases.mdx",
-      "sourceHash": "1afef05b515897daae237f14b414c7813adbe8ddff901647fe3dd0ec10cafeb3",
+      "sourceHash": "c310a304a70eb0a8c71c52adf80eb886f1dd01e3999d6df11c96fa5b0e818b07",
       "locales": {
         "de": {
           "available": true,
@@ -6865,6 +6865,10 @@
             "912-ki---annotationsfälle": "912-ai--annotation-edge-cases",
             "913-notification--escalation-edge-cases": "913-notification--escalation-edge-cases",
             "913-benachrichtigungs--und-eskalationsfälle": "913-notification--escalation-edge-cases",
+            "914-account-recovery-edge-cases": "914-account-recovery-edge-cases",
+            "914-sonderfälle-bei-der-kontowiederherstellung": "914-account-recovery-edge-cases",
+            "9141-the-advice-seeker-forgot-their-password-and-left-no-e-mail-address": "9141-the-advice-seeker-forgot-their-password-and-left-no-e-mail-address",
+            "9141-die-ratsuchende-person-hat-ihr-passwort-vergessen-und-keine-e-mail-adresse-hinterlegt": "9141-the-advice-seeker-forgot-their-password-and-left-no-e-mail-address",
             "98-compact-what-happens-if-cheat-sheet": "98-compact-what-happens-if-cheat-sheet",
             "98-kurzübersicht-was-passiert-wenn": "98-compact-what-happens-if-cheat-sheet"
           }
@@ -6914,11 +6918,13 @@
             "911-group-chat-edge-cases": "911-group-chat-edge-cases",
             "912-ai--annotation-edge-cases": "912-ai--annotation-edge-cases",
             "913-notification--escalation-edge-cases": "913-notification--escalation-edge-cases",
+            "914-account-recovery-edge-cases": "914-account-recovery-edge-cases",
+            "9141-the-advice-seeker-forgot-their-password-and-left-no-e-mail-address": "9141-the-advice-seeker-forgot-their-password-and-left-no-e-mail-address",
             "98-compact-what-happens-if-cheat-sheet": "98-compact-what-happens-if-cheat-sheet"
           }
         }
       },
-      "sourceRevision": "a7e93a2b48a2d7f3b638d804a67d58e2f2210823",
+      "sourceRevision": "c832f8a0bfdef05e8128b3d7d4cfa18d0c6b010f",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -8291,7 +8297,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "product/roles-permissions.mdx",
-      "sourceHash": "442335bcfc35c73bfcfcb1b9341af19e8989df97481b223b4d59cbb8cca0f0c9",
+      "sourceHash": "cf23a961f996d0bdc2e03c421318692137d1cfb17d7a020747122998ea91bcad",
       "locales": {
         "de": {
           "available": true,
@@ -8357,7 +8363,7 @@
           }
         }
       },
-      "sourceRevision": "0810dc6e5ef3b054950876fa284a08c595ae84ef",
+      "sourceRevision": "48893a3c44e273790354002a48b6a6ca4c9a41ec",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },

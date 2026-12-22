@@ -9,9 +9,10 @@ Classification: generalizable method (any coding agent); the slash-command form 
 
 ## Working rule (before writing code for a ticket)
 
-1. **Graph first.** Query the repo graph and the platform graph (below) for the files,
-   functions, endpoints and tables the ticket touches. Do not start from `grep` over the
-   whole tree.
+1. **Graph first.** For Dev work, query the latest nightly Platform Graph with
+   `ua-pull --dev --query "<feature, symbol, or endpoint>" --limit 5`. For general
+   orientation, use `ua-pull --dev --overview`. If the graph is unavailable, inspect
+   the relevant checkout. Follow the returned paths into code and tests.
 2. **ADRs second.** Read the authoritative document before treating a graph edge as policy.
    `governs` requires accepted status, explicit service scope, accountable owner and a
    resolved non-superseded lifecycle. `mentions` and `proposes_for` are discovery hints,
@@ -22,12 +23,10 @@ Classification: generalizable method (any coding agent); the slash-command form 
 3. **UI only via Storybook.** Props come from the Storybook MCP (`docs-show`,
    `stories-preview`), never from guessing. Rules and hosts: `skills/storybook-routing/SKILL.md`
    and `skills/oriso-frontend-component-discipline/SKILL.md`.
-4. **Freshness is printed, not assumed.** Run `ua-pull --verify` (Dev-Kit). Shallow structure
-   is refreshed from `dev` by the PreDev schedule (`17 */2 * * *`, every two hours
-   at minute 17) and explicit manual runs; semantic depth carries its own review date.
-   Use `ua-pull --verify` to compare a fresh origin ref and the selected graph revision;
-   timestamps alone cannot certify freshness. Changed-source prose is stale until reviewed.
-   Never edit or commit generated graphs.
+4. **Source version.** Dev answers identify a nightly snapshot. Compare returned
+   source revisions with the checkout before making current-code claims. For a cached
+   release generation, `ua-pull --query "<terms>" --verify` checks the source ref
+   and full SHA. Changed-source prose is stale until reviewed.
 5. **Evidence in the PR.** Cite node ids, endpoint names and ADR names from the graph; add
    Storybook preview URLs for UI work.
 
@@ -46,21 +45,22 @@ Classification: generalizable method (any coding agent); the slash-command form 
   `deploys` (Helm → service), `depends_on` (service → service; `metadata.evidence` says calls
   and/or bundled spec). Node ids are prefixed `<Repo>::`. Counts live in `metadata.stats`,
   input commits in `metadata.sources` (both top-level keys of the graph, not under `project`).
-- Source of truth for both: the scheduled two-hourly or explicit manual build on PreDev
-  (`ssh predev /opt/oriso-understand/_rebuild/ua-refresh.sh`). `https://understand.oriso.org`
-  is a separate hosted nightly channel. Its publication may be stale and is not evidence
-  that the PreDev cache has the same generation or source revisions.
+- Public source of truth: the latest successfully installed platform release on
+  `https://understand.oriso.org`. For a known local release generation use
+  `ua-pull --generation <directory> --query "<terms>"`. Checkout copies are historical
+  unless explicitly revalidated.
 
 ## How to answer a question
 
-1. Resolve the repo and platform cache directories through `ua-pull --path` and
-   `ua-pull --platform-only --path`; verify their shared generation and full source revisions.
-   Repository-root graph copies are historical unless explicitly revalidated.
-   A different checkout is a failure unless deliberately requested with
-   `--allow-different-checkout`; then report `VALID-DIFFERENT-CHECKOUT` explicitly.
-   Print generation, source revision and semantic review date separately.
-2. Grep, don't load: search `"name"` and `"summary"` fields for the question's keywords in
-   **both** files; collect node ids.
+1. For Dev work, start with `ua-pull --dev --query "<terms>"`. The client checks
+   the nightly publication reference and reuses the downloaded Platform Graph until
+   the reference changes. For exact release work or repo-local graph detail, use a
+   known local generation. Cite the generation, source revision and semantic review
+   date separately.
+2. Use the bounded JSON to find capabilities, flows, implementation and test references.
+   For feature work, check the feature spec under `ORISO-Docs/product/features/` where
+   present. Verify acceptance criteria and behavior against the code, tests and accepted
+   ADRs. Record gaps where the graph lacks a reviewed flow or a source-linked requirement.
 3. Follow edges one hop in both files: `calls`, `exposes`, `owns`, `governs`, `documents`,
    `depends_on`; for repo-local detail use `imports`/`contains`. Follow ordered
    `contains_flow`/`flow_step`, `on_error`/`compensates` and `tested_by` only with their
@@ -74,8 +74,8 @@ Classification: generalizable method (any coding agent); the slash-command form 
 
 ## Do not
 
-- Do not run the plugin's `/understand` LLM rebuild inside ORISO repos — graphs come from
-  predev; a local rebuild burns tokens and diverges.
+- Use ORISO release generations for published graph evidence. The standalone
+  `/understand` LLM rebuild uses a different analysis pipeline.
 - Do not treat the aggregate `ORISO-Supergraph` or `oriso-super-graph-detailed.json` as input;
   they are dashboard artefacts.
 - Do not put secrets, hostnames with credentials, or tokens into graph files or this skill.

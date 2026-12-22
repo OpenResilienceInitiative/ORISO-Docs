@@ -1,6 +1,6 @@
 ---
 title: "Wie wir die Dokumentation verlässlich halten: Understand Anything"
-description: "Ein automatisch erneuerter Wissensgraph je Repository und ein serviceübergreifender Plattformgraph: ihr Aufbau, Nutzen und die Ableitung von Dokumentationsseiten."
+description: "Quellstand und Einsatz der veröffentlichten Repository- und Plattformgraphen für Dokumentation und Feature-Arbeit."
 ---
 
 # Wie wir die Dokumentation verlässlich halten: Understand Anything
@@ -11,7 +11,8 @@ Die Dokumentation eines Systems mit siebzehn veränderlichen Teilen veraltet mit
 
 ## Was das ist
 
-Zwei Graph-Ebenen, mit unterschiedlichen Verfahren erstellt und für unterschiedliche Fragen geeignet.
+Repository-Graphen beschreiben den Code je Repository. Der Plattformgraph verbindet
+Services und fachliche Abläufe. Der ORISO-Supergraph bündelt Repository-Details für das Dashboard.
 
 ```mermaid
 flowchart LR
@@ -45,11 +46,14 @@ flowchart LR
 
 **Der Graph je Repository** wird deterministisch aus allen von Git erfassten Dateien erstellt: tree-sitter verarbeitet Code, spezielle Parser verarbeiten YAML, Markdown, SQL und Shell. Daraus entstehen Knoten für Dateien, Klassen und Funktionen sowie `contains`-/`imports`-/`calls`-Kanten, eine heuristische Schichtenzuordnung und eine geführte Repository-Tour. Kein Sprachmodell ist beteiligt; derselbe Commit erzeugt daher immer denselben Graphen. Eine von Hand geschriebene Ergänzungsdatei pro Repository fügt fachliche Konzepte und Abläufe hinzu, die kein Parser ableiten kann.
 
-**Der Plattformgraph** baut darauf auf und beantwortet Fragen, die ein einzelnes Repository nicht beantworten kann. Er konzentriert sich bewusst auf wesentliche Informationen: **17 Services, 372 Endpunktknoten, 126 Datenbanktabellen und 74 Dokumente**, verbunden durch `exposes`-, `consumes`-, `calls`-, `owns`-, `governs`- und `deploys`-Kanten. Seine sechs Schichten sind Services, API-Endpunkte, Frontend-Aufrufer, Admin-Aufrufer, Daten sowie Entscheidungen und Dokumentation.
+**Der Plattformgraph** baut darauf auf und beantwortet Fragen, die ein einzelnes Repository nicht beantworten kann. Er konzentriert sich bewusst auf wesentliche Informationen: **17 Services, 372 Endpunktknoten, 126 Datenbanktabellen und 74 Dokumente**, verbunden durch `exposes`-, `consumes`-, `calls`-, `owns`-, `governs`- und `deploys`-Kanten. Zu seinen Schichten gehören Services, Fähigkeiten, API-Endpunkte, Frontend-Aufrufer, Admin-Aufrufer, Daten sowie Entscheidungen und Dokumentation.
 
 ## Was uns das bringt
 
-**Ein aktuelles Strukturbild.** Die Graphen werden automatisch neu erstellt. Die Übersicht liegt daher höchstens einige Stunden hinter dem verfolgten Branch. Vor dem Schreiben einer Seite muss niemand an eine manuelle Neuerstellung denken.
+**Quellbelege für jeden Plattform-Release.** Die öffentlichen Graphen folgen dem
+stabilen Plattform-Release und seinen festgelegten Repository-Tags und Commits.
+Der Hub nennt die installierte Generation. Für neuere Commits gibt es ein separates
+Graph-Artefakt aus dem nächtlichen Development-Lauf.
 
 **Ein Blick über Servicegrenzen.** Die interessanten Fehler entstehen zwischen Repositories. Der Plattformgraph zeigt diese Verbindungen ausdrücklich und macht auch die *fehlenden* Verbindungen sichtbar:
 
@@ -64,7 +68,10 @@ flowchart LR
 
 Diese Zahlen haben einen praktischen Nutzen. „187 eigene Endpunkte haben keinen Aufrufer im Graphen“ liefert eine konkrete Prüfliste für das Entfernen von Code. „16 Frontend-Aufrufe verweisen auf nicht vorhandene Endpunkte“ liefert eine Fehlerliste für einen Sprint.
 
-**Lesbare Texte ergänzen die Diagramme.** Zusätzlich zur Strukturanalyse beschreibt ein vertiefter Durchlauf die Aufgaben von Komponenten und ihre Beteiligung an Abläufen. Tausende Knoten in den Repositories erhalten solche Beschreibungen. Dadurch lassen sich die Dashboards gut erkunden.
+**Businesslogik für Feature-Arbeit.** Dokumentierte Fähigkeiten und geprüfte Abläufe
+verknüpfen Schritte, Fehlerbehandlung, Implementierung und Testquellen. Die Abdeckung
+hängt von der Fähigkeit ab. Prüfe die Herkunft der Aussagen, die Feature-Spezifikation
+und den aktuellen Code, bevor du Akzeptanzkriterien ableitest oder Änderungen umsetzt.
 
 ## Wo du die Dashboards findest
 
@@ -94,7 +101,7 @@ Für Beiträge gilt daher eine einfache Regel: **Behaupte nichts, das du nicht v
 
 - Der Graph ordnet Aufrufe anhand wörtlicher Pfadübereinstimmungen zu. Zur Laufzeit zusammengesetzte Aufrufe oder Vorlagen mit Parametern im Pfad bleiben „unbestätigt“, statt eine `calls`-Kante zu erzeugen — derzeit 44. Eine fehlende Kante beweist keinen fehlenden Aufruf.
 - Endpunkte werden aus OpenAPI-Verträgen und Spring-Annotationen ermittelt. Eine anders registrierte Route erscheint nicht.
-- Die Repository-Graphen verfolgen einen Integrationsbranch. Dieser kann etwas vor oder hinter deinem ausgecheckten Branch liegen.
+- Jeder veröffentlichte Repository-Graph beschreibt die Revision des Plattform-Releases. Ein Entwicklungs-Checkout kann neuere Änderungen enthalten.
 - Der Graph beschreibt Struktur, nicht Verhalten. Er zeigt, dass `AgencyService` den `TenantService` aufruft. Ob der Aufruf korrekt ist, zeigt er nicht.
 
 ## Weiterführendes
