@@ -13,11 +13,12 @@ Diese ADR hält Entscheidungen fest. Nicht alle sind umgesetzt. Punkte mit **(ge
 
 - In Prüfung, nicht gemergt: das Lesefenster und das Rückgängigmachen, wenn eine ratsuchende Person einen einzelnen Chat löscht ([ORISO-UserService#1936](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1936)); die gespeicherten Löscheinstellungen mit ihrem Änderungsprotokoll ([ORISO-UserService#1941](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1941)). Von den Werten je Chat-Art wirkt dort nur das Lesefenster der Mail Beratung.
 - In Prüfung, nicht gemergt, darauf aufbauend: Sekunden, „sofort“ und „aus“ für die gespeicherten Fristen sowie die Aufbewahrung der Fallübergaben als gespeicherte Einstellung ([ORISO-UserService#1115](https://github.com/OpenResilienceInitiative/ORISO-UserService/issues/1115)).
+- Am 22. Dezember 2026 in `dev` gemergt: die Frist für den Live Chat, 2 bis 48 ganze Stunden, gespeichert in UserService ([ORISO-UserService#1997](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1997)). Sie ist noch kein Wert auf der Karte „Löschen“ mit eigener Historie.
 - Geplant / noch nicht umgesetzt:
   - Schreibschutz in Matrix (Power Levels); heute kann die beratende Person im Raum noch senden;
   - der Hinweis mit dem Enddatum für die beratende Person;
   - ein Fenster für Konto- und Chat-Löschung; die Kontolöschung nutzt weiter das feste `deletion.readOnlyWindow.hours` (48 h);
-  - der einstellbare Live-Chat-Wert; der Live Chat wird weiter nach den festen 48 h aus ADR-044 gelöscht;
+  - der Live-Chat-Wert in Sekunden, als „sofort“ oder „aus“ und in den Voreinstellungen;
   - das Lesefenster für Gesprächskreis und Interne Gruppenchats; noch kein Löschweg erreicht es;
   - die Fristen, die laut D9 noch außerhalb der Einstellungen liegen.
 
@@ -65,7 +66,7 @@ Alle Löschregeln stehen in einer Karte „Löschen“ in den globalen Einstellu
 | Abmeldung nach Inaktivität: Ratsuchende / Beratende / Admins | 30 / 30 / 30 min | 15 / 15 / 15 min |
 | „Angemeldet bleiben“: Ratsuchende / Beratende / Admins | an, 30 Tage / an, 30 Tage / aus | an, 7 Tage / aus / aus |
 
-**(Geplant / noch nicht umgesetzt: Der Live-Chat-Wert ist nicht einstellbar; es gelten die festen 48 h aus ADR-044.)** Der Wert beim Live Chat ist die zugesagte Obergrenze, nicht der Zeitpunkt, zu dem der Job löscht. Bei der Voreinstellung 48 h löscht die Bereinigung nach 47 Stunden (2.820 Minuten) und läuft stündlich (ADR-044 Entscheidung 2); spätestens nach 48 Stunden ist der Chat also gelöscht.
+**(Teilweise umgesetzt: Seit dem 22. Dezember 2026 sind 2 bis 48 ganze Stunden einstellbar, ORISO-UserService#1997; ohne gespeicherten Wert gelten 48 h.)** Der Wert beim Live Chat ist die zugesagte Obergrenze, nicht der Zeitpunkt, zu dem der Job löscht. Bei der Voreinstellung 48 h löscht die Bereinigung nach 47 Stunden (2.820 Minuten) und läuft stündlich (ADR-044 Entscheidung 2); spätestens nach 48 Stunden ist der Chat also gelöscht.
 
 Diese Werte sind Vorschläge. Die bzw. der Datenschutzbeauftragte und die Caritas prüfen sie, bevor eine Umgebung mit Daten echter Personen eine Voreinstellung nutzt.
 
