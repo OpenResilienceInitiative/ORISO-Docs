@@ -474,12 +474,6 @@
     "described"
    ]
   },
-  "file:src/main/java/com/vi/tenantservice/api/facade/TenantFacadeDependentSettingsOverrideService.java": {
-   "summary": "Enforces settings that depend on each other (e.g. turning off 'topics in registration' when the topics feature itself is off) on tenant create/update.",
-   "tags": [
-    "described"
-   ]
-  },
   "file:src/main/java/com/vi/tenantservice/api/policy/LegacyPermissionPolicyMapper.java": {
    "summary": "Converts legacy boolean permission-policy fields/maps into the newer PolicyValue representation for backward compatibility.",
    "tags": [
