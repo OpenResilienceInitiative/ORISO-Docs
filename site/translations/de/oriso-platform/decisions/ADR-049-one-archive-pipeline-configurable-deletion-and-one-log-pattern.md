@@ -18,7 +18,9 @@ Diese ADR hält Entscheidungen fest. Nicht alle sind umgesetzt. Punkte mit **(ge
   - Schreibschutz in Matrix (Power Levels); heute kann die beratende Person im Raum noch senden;
   - der Hinweis mit dem Enddatum für die beratende Person;
   - ein Fenster für Konto- und Chat-Löschung; die Kontolöschung nutzt weiter das feste `deletion.readOnlyWindow.hours` (48 h);
-  - der Live-Chat-Wert in Sekunden, als „sofort“ oder „aus“ und in den Voreinstellungen;
+  - der Live-Chat-Wert in Sekunden, als „sofort“ und in den Voreinstellungen (48 h bleiben die Obergrenze, die dem Gast zugesagt ist, ADR-044);
+  - der Dialog für Gäste und die übrigen Live-Chat-Texte mit dem eingestellten Wert; heute nennen sie immer 48 Stunden;
+  - D2 für den Live-Chat-Wert; heute gilt eine Änderung auch für Chats, die schon beendet sind;
   - das Lesefenster für Gesprächskreis und Interne Gruppenchats; noch kein Löschweg erreicht es;
   - die Fristen, die laut D9 noch außerhalb der Einstellungen liegen.
 

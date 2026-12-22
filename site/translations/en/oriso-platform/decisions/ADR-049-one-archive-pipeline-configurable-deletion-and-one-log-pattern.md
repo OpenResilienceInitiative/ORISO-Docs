@@ -18,7 +18,9 @@ This ADR records decisions. Not all of them are built. Items marked **(planned, 
   - read-only enforced in Matrix (power levels); today the counsellor can still send in the room;
   - the counsellor's notice with the end date;
   - one window for account and single-chat deletion; account deletion still uses the fixed `deletion.readOnlyWindow.hours` (48 h);
-  - the Live Chat value in seconds, as "immediately" or "off", and in the presets;
+  - the Live Chat value in seconds, as "immediately", and in the presets (48 h stays the upper limit promised to the guest, ADR-044);
+  - the guest dialog and the other live-chat texts showing the configured value; today they always say 48 hours;
+  - D2 for the Live Chat value; today a change also applies to chats that have already ended;
   - the read window for Gesprächskreis and Interne Gruppenchats; no deletion path reaches it yet;
   - the periods that D9 lists as still outside the settings.
 
