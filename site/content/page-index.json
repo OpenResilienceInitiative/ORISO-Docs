@@ -4260,7 +4260,7 @@
           }
         }
       },
-      "sourceRevision": "ce3dd2d19dd587857487d38ff709b32c28695222",
+      "sourceRevision": "049a1e91612cf237fe6fc9ee45f84e33d585164c",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -5160,7 +5160,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md",
-      "sourceHash": "1b9ec4bf0c45923b3847533e40f93b29a4e2a79f1b1806cff64b50b45ac6752b",
+      "sourceHash": "fcdfae3bdbde4b08db1d2d746745929588039351301238682462c6949537cb60",
       "locales": {
         "de": {
           "available": true,
@@ -5199,7 +5199,7 @@
           }
         }
       },
-      "sourceRevision": "15f33ca11ab1cfc5c302eebe046de3b54fa1968f",
+      "sourceRevision": "a0f4b4cbb28ec144243c89989da948a43c77c068",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -5213,7 +5213,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md",
-      "sourceHash": "5725f52c7a36c12c0bd797340b46aa4eba0c704f7bd2b3ce1d40b907925e6acb",
+      "sourceHash": "67b8cc5e5dac88157773c6c61f20bea321e910b149d48096a57c664feb50e431",
       "locales": {
         "de": {
           "available": true,
@@ -5249,7 +5249,7 @@
           }
         }
       },
-      "sourceRevision": "15f33ca11ab1cfc5c302eebe046de3b54fa1968f",
+      "sourceRevision": "a0f4b4cbb28ec144243c89989da948a43c77c068",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -5419,7 +5419,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/README.md",
-      "sourceHash": "5b3e68c491be2e728b3da0ff81ceccd6eb7492a878b442fb538c7293193d046d",
+      "sourceHash": "b0d27397df9a8cffd52bd4451b51a2e769dcf8d86f1b51cbc51b2313d90693e3",
       "locales": {
         "de": {
           "available": true,
@@ -5446,7 +5446,7 @@
           }
         }
       },
-      "sourceRevision": "15f33ca11ab1cfc5c302eebe046de3b54fa1968f",
+      "sourceRevision": "a0f4b4cbb28ec144243c89989da948a43c77c068",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
@@ -8124,7 +8124,7 @@
           }
         }
       },
-      "sourceRevision": "13ee44349d8bda6eb3d0d9eb0cc912aac0df8186",
+      "sourceRevision": "b6e762a30fe1a3427c41b9200b3acf82412766ee",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
