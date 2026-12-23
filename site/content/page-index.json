@@ -5160,7 +5160,7 @@
       "owner": "ORISO-Docs",
       "lifecycle": "current",
       "source": "oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md",
-      "sourceHash": "6c2f2f7a054b9c8a385a4598a2f2fe8bfdc1d3cde1aa7778e91316e2d2e8b05b",
+      "sourceHash": "dd57df02b52d359071e05c00a9d5ab25f95b78b56dce9787bb01d59e720756a4",
       "locales": {
         "de": {
           "available": true,
@@ -5199,7 +5199,7 @@
           }
         }
       },
-      "sourceRevision": "0ecf6108ff89e466633e49983abd061c639f54ce",
+      "sourceRevision": "7400137634ad969f19d2c25b9c8798e4ace3bea1",
       "sourceState": "committed",
       "factsStatus": "source-only"
     },
