@@ -1,6 +1,6 @@
 # ADR-019 — Media scanning via matrix-content-scanner, fail-closed, pluggable AI check
 
-**Status:** Accepted · **Date:** 2026-07-18 · **Amended:** 2026-12-01 (E2EE addendum, see the end)
+**Status:** Accepted · **Date:** 2026-07-18 · **Amended:** 2026-12-01 (E2EE addendum), 2026-12-22 (AI check per room, see the end)
 
 > **Renumbered 2026-08-08 from ADR-014 (ORISO-Docs#73).** Two accepted ADRs both carried
 > the number 014, so every cross-reference to "ADR-014" was ambiguous. The later of the two —
@@ -128,4 +128,66 @@ that processes attachment plaintext.
 - **Runtime acceptance** from ORISO-Frontend#1072: an encrypted clean image receives a real ClamAV
   verdict, and EICAR inside an encrypted room is blocked server-side. This can only be shown once
   a scanner runs.
+
+## Amendment 2026-12-22 — the AI check applies per room, and people may open an unjudged picture at their own risk
+
+**Tracking:** ORISO-Frontend#2976 · **Decided by:** the product owner, 9–10 December 2026.
+
+### Why
+
+People in anonymous live chats (often minors) and in self-help groups can send a nude or violent
+picture, and everybody in the room sees it at once. The AI check of this ADR exists for exactly that
+case, but in its original form it was all or nothing: the scanner did not know the room, so the
+per-Träger, per-chat-type switches in the Admin (`featureMediaAiScan*`) had no effect. Switched on,
+every picture, supervision included, would go to Mistral; switched off, no group was protected.
+
+Two further gaps: a check that could not run (provider down, or the model unsure) blocked the
+picture with no way out, even when the person needed to see it, and the client could not tell
+"rejected" from "not judged", because matrix-content-scanner answers `403 MCS_MEDIA_NOT_CLEAN` for
+every non-zero exit of the scan script.
+
+### Decision
+
+1. **Two check paths.** The existing scanner stays and runs ClamAV only. A second instance
+   (`media-scanner-ai`, served under `/_media_ai/…`) runs ClamAV and then the AI check. Both are
+   fail-closed in the sense of this ADR: neither releases a file it has not cleared.
+2. **The recipient's client picks the path from the room's setting.** The Frontend resolves
+   `featureMediaAiScan<ChatType>Enabled` through the conversation feature cascade. If the switch is
+   on but no AI path is configured, the picture is withheld (not shown through the virus-only path).
+3. **A verdict endpoint names the reason.** The AI instance's scan script records one word per
+   media id (`clean`, `virus`, `unsafe`, `uncertain`, `unavailable`), and a read-only sidecar serves
+   it at `/_media_ai/verdict/<server>/<mediaId>`. The model now answers `SAFE`, `UNSAFE` or `UNSURE`;
+   `UNSURE` is exit code 3 (cached, blocks).
+4. **Own-risk download — the deliberate exception to property 1.** When the verdict is `uncertain`
+   or `unavailable`, or the AI path does not answer, anyone in the room may, after an explicit
+   confirmation, download the picture through the virus-only path. The picture is never shown
+   inline. `unsafe` and `virus` never offer this: nobody, counsellors included, can open them.
+5. **Consent.** Before the first picture in a room with the check on, the sender confirms a notice;
+   the consent is stored per person and room in the UserService and can be revoked in the session's
+   "Einwilligungen" menu item. With the switch off there is no notice and nothing goes to Mistral.
+
+### Example
+
+The self-help group "Trauer" has the switch on; supervision has it off. A member posts a nude
+picture: the other members' clients fetch it through the AI path, Pixtral answers `UNSAFE`, and
+everyone sees a grey tile that cannot be opened. The group still sees that something was sent,
+which often signals a crisis. A blurry photo of a letter gets `UNSURE`: the tile says the check
+was unsure and offers "Auf eigenes Risiko herunterladen". In supervision the same pictures only
+pass the virus scan, with no delay and no data going to Mistral.
+
+Without this amendment, the only options were the AI check for every room (supervision pictures to
+Mistral, Admin switches without effect) or for none (no protection for the groups that need it).
+
+### Consequences
+
+- Enforcement of *which* path is used moves to the recipient's client. A modified client could
+  request the virus-only path in a room with the switch on. This is accepted: the AI check protects
+  people from seeing harmful pictures by accident; it is not an access control. Virus scanning and
+  the blocked direct media route stay server-enforced for every client.
+- The verdict endpoint reveals the verdict for a media id to anyone who knows the id. Media ids are
+  random and already grant the file itself to members; the verdict is less than that.
+- Mistral sees only pictures from rooms whose switch is on, and only after the sender's consent.
+- Code: ORISO-Helm (second scanner instance, verdict sidecar), ORISO-UserService (consent API),
+  ORISO-Frontend (path choice, states, consent dialog). Activation on any environment still needs
+  the signed sub-processor agreement (ORISO-Admin#734) and an explicit operator decision.
 
