@@ -13,11 +13,12 @@ Diese ADR hält Entscheidungen fest. Nicht alle sind umgesetzt. Punkte mit **(ge
 
 - In Prüfung, nicht gemergt: das Lesefenster und das Rückgängigmachen, wenn eine ratsuchende Person einen einzelnen Chat löscht ([ORISO-UserService#1936](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1936)); die gespeicherten Löscheinstellungen mit ihrem Änderungsprotokoll ([ORISO-UserService#1941](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1941)). Von den Werten je Chat-Art wirkt dort nur das Lesefenster der Mail Beratung.
 - In Prüfung, nicht gemergt, darauf aufbauend: Sekunden, „sofort“ und „aus“ für die gespeicherten Fristen sowie die Aufbewahrung der Fallübergaben als gespeicherte Einstellung ([ORISO-UserService#1115](https://github.com/OpenResilienceInitiative/ORISO-UserService/issues/1115)).
+- In Prüfung, nicht gemergt, darauf aufbauend: Beide Live-Chat-Werte aus D7 wirken ([ORISO-UserService#2012](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/2012)) und stehen in der Karte ([ORISO-Admin#1790](https://github.com/OpenResilienceInitiative/ORISO-Admin/pull/1790)). Bis sie gemergt sind, gelten die festen 48 h aus ADR-044 und feste 6 h für vergessene Chats.
 - Geplant / noch nicht umgesetzt:
   - Schreibschutz in Matrix (Power Levels); heute kann die beratende Person im Raum noch senden;
   - der Hinweis mit dem Enddatum für die beratende Person;
   - ein Fenster für Konto- und Chat-Löschung; die Kontolöschung nutzt weiter das feste `deletion.readOnlyWindow.hours` (48 h);
-  - der einstellbare Live-Chat-Wert; der Live Chat wird weiter nach den festen 48 h aus ADR-044 gelöscht;
+  - die Ansichten für Gäste zeigen den eingestellten Live-Chat-Wert; heute nennen ihre Texte 48 Stunden;
   - das Lesefenster für Gesprächskreis und Interne Gruppenchats; noch kein Löschweg erreicht es;
   - die Fristen, die laut D9 noch außerhalb der Einstellungen liegen.
 
@@ -57,7 +58,7 @@ Alle Löschregeln stehen in einer Karte „Löschen“ in den globalen Einstellu
 | Registriert, nie geschrieben | 24 h | 24 h |
 | Temporäre Gastkonten: nach dem Gespräch / höchstens / Chat ohne Aktivität | 15 min / 24 h / 30 Tage | 5 min / 12 h / 14 Tage |
 | Mail Beratung: Lesefenster nach dem Löschen / archiviertes Gespräch löschen nach | 14 Tage / 12 Monate | 7 Tage / 6 Monate |
-| Live Chat: löschen nach dem Ende | 48 h | 24 h |
+| Live Chat: vergessenen Chat beenden nach der Annahme / löschen nach dem Ende | 6 h / 48 h | 6 h / 24 h |
 | Gesprächskreis: löschen nach dem letzten Termin / Lesefenster | 30 Tage / 14 Tage | 14 Tage / 7 Tage |
 | Interne Gruppenchats: archivierte Besprechung löschen nach | 90 Tage | 30 Tage |
 | Hinweis „Gelöschte:r Ratsuchende:r“ | 30 Tage | 14 Tage |
@@ -65,7 +66,9 @@ Alle Löschregeln stehen in einer Karte „Löschen“ in den globalen Einstellu
 | Abmeldung nach Inaktivität: Ratsuchende / Beratende / Admins | 30 / 30 / 30 min | 15 / 15 / 15 min |
 | „Angemeldet bleiben“: Ratsuchende / Beratende / Admins | an, 30 Tage / an, 30 Tage / aus | an, 7 Tage / aus / aus |
 
-**(Geplant / noch nicht umgesetzt: Der Live-Chat-Wert ist nicht einstellbar; es gelten die festen 48 h aus ADR-044.)** Der Wert beim Live Chat ist die zugesagte Obergrenze, nicht der Zeitpunkt, zu dem der Job löscht. Bei der Voreinstellung 48 h löscht die Bereinigung nach 47 Stunden (2.820 Minuten) und läuft stündlich (ADR-044 Entscheidung 2); spätestens nach 48 Stunden ist der Chat also gelöscht.
+Der Löschwert beim Live Chat ist die zugesagte Obergrenze: Spätestens dann ist der Chat gelöscht. Er gilt für jeden beendeten Live-Chat, auch wenn der Gast sein Konto behält ([ORISO-Admin#1366](https://github.com/OpenResilienceInitiative/ORISO-Admin/issues/1366)). Er reicht von „sofort“ bis 48 Stunden und lässt sich nicht ausschalten, weil die Ansichten für Gäste 48 Stunden zusagen; für einen längeren Wert müssen diese Ansichten zuerst den eingestellten Wert zeigen **(geplant / noch nicht umgesetzt)**.
+
+Ein Live-Chat, den niemand beendet, würde nie gelöscht. Er endet deshalb von selbst nach einer Frist von 1 bis 24 Stunden, gerechnet ab der Annahme, auch wenn noch geschrieben wird. Auch das lässt sich nicht ausschalten.
 
 Diese Werte sind Vorschläge. Die bzw. der Datenschutzbeauftragte und die Caritas prüfen sie, bevor eine Umgebung mit Daten echter Personen eine Voreinstellung nutzt.
 
@@ -73,7 +76,7 @@ Diese Werte sind Vorschläge. Die bzw. der Datenschutzbeauftragte und die Carita
 
 **D9 – Jede Frist ist eine Einstellung (entschieden am 2026-12-22).** Keine Aufbewahrungs- oder Löschfrist steht fest im Code oder in einer Umgebungsvariable. Jede ist ein Wert in der Karte „Löschen“, mit ihrem Verlauf im Konfigurationsprotokoll. Der Product Owner entscheidet einzelne Fristen nicht noch einmal; eine neue Funktion, die etwas löscht, bringt ihren Wert mit einem Standard in diese Karte und in die Tabelle aus D7.
 
-- **Werte.** Eine Frist wird als ISO-8601-Dauer in ganzen Sekunden gespeichert, zum Beispiel `PT30S`, `PT48H` oder `P365D`. `PT0S` heißt „sofort“. `OFF` heißt „nie automatisch löschen“; das ist bei jeder Aufbewahrungsfrist und beim Hinweis erlaubt, aber nicht bei einem Lesefenster (D1).
+- **Werte.** Eine Frist wird als ISO-8601-Dauer in ganzen Sekunden gespeichert, zum Beispiel `PT30S`, `PT48H` oder `P365D`. `PT0S` heißt „sofort“. `OFF` heißt „nie automatisch löschen“; das ist bei jeder Aufbewahrungsfrist und beim Hinweis erlaubt, aber nicht bei einem Lesefenster (D1) oder einem Live-Chat-Wert (D7).
 - **Wie genau.** Die Jobs, die diese Werte anwenden, laufen jede Minute. „Sofort“ und „30 Sekunden“ heißen deshalb: mit dem nächsten Lauf, höchstens etwa eine Minute später.
 - **Fallübergaben.** Abgeschlossene Anfragen und Übergaben werden 12 Monate (365 Tage) nach dem Erstellen gelöscht. Was noch einen Ablauf steuert, bleibt: eine offene Entscheidung, ein laufender Mitzugriff, eine Übergabe, die zurückgeholt werden kann, eine wartende Reparatur. Das ersetzt `CASE_HANDOVER_RETENTION_DAYS`; der Wert war standardmäßig aus. Die Freigabe der Frist durch die bzw. den Datenschutzbeauftragten ist noch offen. Die DSFA (§6.13) nennt sechs Monate als verbindliche Untergrenze für dieses Protokoll; die Karte nimmt auch kürzere Werte an, darunter zu gehen verantwortet also der Betreiber.
 - **Noch außerhalb der Einstellungen (geplant / noch nicht umgesetzt).** In-App-Benachrichtigungen (90 Tage nach dem Lesen, höchstens 365 Tage), Anrufbeobachtungen und Anrufbindungen (30 Tage), Nachrichtenstatistik (731 Tage), das Fenster der Kontolöschung (48 h) und das Archiv der Teambesprechung (90 Tage) sind, neben anderen, noch Umgebungswerte. Sie wandern mit denselben drei Arten von Werten in die Karte.

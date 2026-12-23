@@ -13,11 +13,12 @@ This ADR records decisions. Not all of them are built. Items marked **(planned, 
 
 - In review, not merged: the read window and the undo when an advice seeker deletes a single chat ([ORISO-UserService#1936](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1936)); the stored deletion settings with their change log ([ORISO-UserService#1941](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1941)). Of the per-chat-type values, only the Mail Beratung read window is in effect there.
 - In review, not merged, on top of it: seconds, "immediately" and "off" for the stored periods, and the case handover retention as a stored setting ([ORISO-UserService#1115](https://github.com/OpenResilienceInitiative/ORISO-UserService/issues/1115)).
+- In review, not merged, on top of it: both Live Chat values of D7 take effect ([ORISO-UserService#2012](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/2012)) and sit in the card ([ORISO-Admin#1790](https://github.com/OpenResilienceInitiative/ORISO-Admin/pull/1790)). Until they are merged, the fixed 48 h of ADR-044 and a fixed 6 h for forgotten chats apply.
 - Planned, not built yet:
   - read-only enforced in Matrix (power levels); today the counsellor can still send in the room;
   - the counsellor's notice with the end date;
   - one window for account and single-chat deletion; account deletion still uses the fixed `deletion.readOnlyWindow.hours` (48 h);
-  - the configurable Live Chat value; the Live Chat deletion is still the fixed 48 h of ADR-044;
+  - the guest's screens show the configured Live Chat value; today their texts say 48 hours;
   - the read window for Gesprächskreis and Interne Gruppenchats; no deletion path reaches it yet;
   - the periods that D9 lists as still outside the settings.
 
@@ -57,7 +58,7 @@ All deletion rules sit in one card "Löschen" in the global settings, grouped in
 | Registered, never wrote | 24 h | 24 h |
 | Temporary guest accounts: after the call / at most / chat without activity | 15 min / 24 h / 30 days | 5 min / 12 h / 14 days |
 | Mail Beratung: read window after deletion / delete archived conversation after | 14 days / 12 months | 7 days / 6 months |
-| Live Chat: delete after the end | 48 h | 24 h |
+| Live Chat: end a forgotten chat after its acceptance / delete after the end | 6 h / 48 h | 6 h / 24 h |
 | Gesprächskreis: delete after the last date / read window | 30 days / 14 days | 14 days / 7 days |
 | Interne Gruppenchats: delete archived meeting after | 90 days | 30 days |
 | Notice "Gelöschte:r Ratsuchende:r" | 30 days | 14 days |
@@ -65,7 +66,9 @@ All deletion rules sit in one card "Löschen" in the global settings, grouped in
 | Sign-out after inactivity: advice seekers / counsellors / admins | 30 / 30 / 30 min | 15 / 15 / 15 min |
 | "Angemeldet bleiben": advice seekers / counsellors / admins | on, 30 days / on, 30 days / off | on, 7 days / off / off |
 
-**(Planned, not built yet: the Live Chat value is not configurable; the fixed 48 h of ADR-044 apply.)** The Live Chat value is the promised upper limit, not the moment the job deletes. With the 48 h preset the clean-up deletes after 47 hours (2,820 minutes) and runs every hour (ADR-044 decision 2), so the chat is gone within 48 hours.
+The Live Chat deletion value is the promised upper limit: the chat is gone by then at the latest. It applies to every ended live chat, also when the guest keeps their account ([ORISO-Admin#1366](https://github.com/OpenResilienceInitiative/ORISO-Admin/issues/1366)). It goes from "immediately" to 48 hours and cannot be switched off, because the guest's screens promise 48 hours; a longer value needs those screens to show the configured value first **(planned, not built yet)**.
+
+A live chat that nobody ends would never reach its deletion. It therefore ends by itself after a period of 1 to 24 hours, counted from its acceptance, even while people are still writing. This cannot be switched off either.
 
 These values are proposals. The data-protection officer and Caritas review them before an environment with real people's data uses a preset.
 
@@ -73,7 +76,7 @@ These values are proposals. The data-protection officer and Caritas review them 
 
 **D9 – Every period is a setting (decided 2026-12-22).** No retention or deletion period is fixed in code or in an environment variable. Each one is a value in the "Löschen" card, with its history in the configuration log. The product owner does not decide single periods again; a new feature that deletes something brings its own value, with a default, into this card and into the D7 table.
 
-- **Values.** A period is stored as an ISO-8601 duration in whole seconds, for example `PT30S`, `PT48H` or `P365D`. `PT0S` means "immediately". `OFF` means "never delete automatically"; it is allowed for every retention and for the notice, but not for a read window (D1).
+- **Values.** A period is stored as an ISO-8601 duration in whole seconds, for example `PT30S`, `PT48H` or `P365D`. `PT0S` means "immediately". `OFF` means "never delete automatically"; it is allowed for every retention and for the notice, but not for a read window (D1) or a Live Chat value (D7).
 - **How exact.** The jobs that apply these values run every minute. "Immediately" and "30 seconds" therefore mean: with the next run, about a minute later at most.
 - **Case handover records.** Finished requests and handovers are deleted 12 months (365 days) after they were created. Records that still drive a workflow stay: a pending decision, a running co-access, a handover that can be taken back, a queued repair. This replaces `CASE_HANDOVER_RETENTION_DAYS`, which was off by default. The data-protection officer's approval of the period is still open. The DSFA (§6.13) names six months as the binding lower limit for this log; the card accepts shorter values, so going below it is the operator's responsibility.
 - **Still outside the settings (planned, not built yet).** In-app notifications (90 days after reading, 365 days at most), call observations and call bindings (30 days), message statistics (731 days), the account deletion window (48 h) and the team discussion archive (90 days), among others, are still environment values. They move into the card with the same three kinds of value.
