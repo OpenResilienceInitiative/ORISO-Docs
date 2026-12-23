@@ -1,6 +1,6 @@
 # ADR-045: Across tenants, only the directly assigned counsellor reaches an anonymous live chat
 
-- **Status:** Proposed — 2026-12-04. Records decisions delivered on `dev` (finish, list); archive across tenants is in the open PR [ORISO-UserService#1879](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1879). Awaiting the product owner's acceptance of this text.
+- **Status:** Accepted by Frank (product owner) — 2026-12-22. Proposed 2026-12-04; list, finish and archive are on `dev`. One gap is open: finish still admits some registered sessions (decision 2, [ORISO-UserService#1986](https://github.com/OpenResilienceInitiative/ORISO-UserService/issues/1986)).
 - **Date:** 2026-12-04
 - **Decision owner:** Frank Gerhardt (product owner)
 - **Related:** [ADR-008](ADR-008-supervision-role-and-side-channel-confidentiality.md) decision 1 (no cross-provider reach for supervision), [ADR-009](ADR-009-global-topic-category-ownership-and-ai-assisted-translation.md) (platform-level topics, technical tenant 0), [ADR-043](ADR-043-live-chat-queue-presence-and-one-running-chat-per-counsellor.md), [ADR-044](ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md)
@@ -17,8 +17,8 @@ Topics are platform-level. A guest who opens a topic live chat gets a session in
 ## Decision
 
 1. **The session stays in the guest's tenant.** It is not moved to the counsellor's tenant on accept, because the guest's account and finish claim live there and the guest would lose access to their own chat.
-2. **One narrow exception.** When the tenant-scoped load finds nothing and the caller is a counsellor, UserService looks the session up across tenants and accepts it only if the caller is its **directly assigned** counsellor. The list and archive take only **anonymous** sessions (`RegistrationType.ANONYMOUS`). Finish checks the registration in its permission check instead, which also admits the older anonymous-style registrations with postcode `00000`; such a session can be ended across tenants but is never listed.
-3. **It applies to list, finish and archive.** The counsellor's session list adds such chats; finish and archive run the whole operation in the technical tenant, as accept does, and restore the caller's tenant afterwards. Archive across tenants is in ORISO-UserService#1879 (open).
+2. **One narrow exception.** When the tenant-scoped load finds nothing and the caller is a counsellor, UserService looks the session up across tenants and accepts it only if the caller is its **directly assigned** counsellor. List, finish and archive take only **anonymous** sessions (`RegistrationType.ANONYMOUS`). This type marks a live-chat guest's session; it is not a second kind of account (ADR-038). Gap on 22 December 2026: finish on `dev` also admits registered sessions with postcode `00000`, for example guests of an invite link, and ending one disables that account. The product owner decided on 2026-12-22 that across tenants finish must refuse them with 403; ending a chat inside the counsellor's own tenant stays as it is ([ORISO-UserService#1986](https://github.com/OpenResilienceInitiative/ORISO-UserService/issues/1986)).
+3. **It applies to list, finish and archive.** The counsellor's session list adds such chats; finish and archive run the whole operation in the technical tenant, as accept does, and restore the caller's tenant afterwards. Archive across tenants came with ORISO-UserService#1879.
 4. **Everything else is refused, without revealing existence.** Another counsellor and a missing session get 404, not 403, so the answer does not reveal that a session of another tenant exists. A registered (non-anonymous) session of another tenant stays running and is refused per operation: finish answers 403 (only its assigned counsellor reaches that check), archive answers 404 (ORISO-UserService#1879). An advice seeker never triggers a lookup across tenants.
 
 ## Considered options
@@ -34,5 +34,5 @@ Topics are platform-level. A guest who opens a topic live chat gets a session in
 
 ## How we check it
 
-- UserService: `AcceptedLiveChatOfAnotherTenantListIT`, `FinishAcceptedLiveChatOfAnotherTenantIT` (assigned counsellor ends it; another counsellor 404; registered session 403; missing 404) and `ArchiveAcceptedLiveChatOfAnotherTenantIT` (ORISO-UserService#1879).
+- UserService: `AcceptedLiveChatOfAnotherTenantListIT`, `FinishAcceptedLiveChatOfAnotherTenantIT` (assigned counsellor ends it; another counsellor 404; registered session 403; missing 404; the case of a registered session with postcode `00000` comes with ORISO-UserService#1986) and `ArchiveAcceptedLiveChatOfAnotherTenantIT` (ORISO-UserService#1879).
 - On Dev: a guest enters through tenant A, a counsellor of tenant B accepts, sees the chat under "Live-Chat", ends it; a second counsellor of tenant B gets 404 for the same id.

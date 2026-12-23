@@ -6448,27 +6448,27 @@
       ],
       "editorialState": "source-backed",
       "context": {
-        "de": "Vorschlag für den Live-Chat",
-        "en": "Proposed live chat process"
+        "de": "Live-Chat (ADR-043)",
+        "en": "Live chat (ADR-043)"
       },
       "responsibility": {
         "de": "Der Server ermittelt die Reihenfolge anhand der Aktivität.",
         "en": "The server determines the order using guest activity."
       },
       "invariant": {
-        "de": "Laut Vorschlag behalten inaktive Gäste ihren Platz für 15 Minuten, ohne die übrigen Gäste aufzuhalten.",
-        "en": "The proposal holds an inactive guest’s place for 15 minutes while others can proceed."
+        "de": "Inaktive Gäste behalten ihren Platz für 15 Minuten, ohne die übrigen Gäste aufzuhalten.",
+        "en": "An inactive guest’s place is held for 15 minutes while others can proceed."
       },
       "sources": [
         {
           "repository": "ORISO-Docs",
           "path": "oriso-platform/decisions/ADR-043-live-chat-queue-presence-and-one-running-chat-per-counsellor.md",
-          "sourceRevision": "b51fadfa34318348a0cdd99698240c8602cb19b7",
-          "sourceHash": "d0a7d38656c5afda3f06509986cf940f474359c4a0e6f2318df9578fcdb0c6f1",
+          "sourceRevision": "15f33ca11ab1cfc5c302eebe046de3b54fa1968f",
+          "sourceHash": "4d8fc9ea6d519c1eb419b92987d07282b918a4929c28b5158242669e5c2d3269",
           "title": "ADR-043: Live-chat queue presence, a held place, and one running chat per counsellor",
-          "state": "proposed",
+          "state": "accepted",
           "binding": "reviewed",
-          "reviewedAt": "2026-12-16",
+          "reviewedAt": "2026-12-23",
           "reviewedBy": "coding-agent; terminology and source compatibility only"
         }
       ],
@@ -6481,8 +6481,8 @@
         }
       ],
       "editorialNote": {
-        "de": "Der ADR ist ein Vorschlag. Die beschriebene Regel ist noch nicht bestätigt.",
-        "en": "The ADR is a proposal. Its rule is awaiting confirmation."
+        "de": "ADR-043, am 22. Dezember 2026 angenommen.",
+        "en": "ADR-043, accepted on 22 December 2026."
       }
     },
     {

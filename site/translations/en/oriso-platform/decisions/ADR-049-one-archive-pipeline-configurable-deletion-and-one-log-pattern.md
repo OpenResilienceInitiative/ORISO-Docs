@@ -13,11 +13,14 @@ This ADR records decisions. Not all of them are built. Items marked **(planned, 
 
 - In review, not merged: the read window and the undo when an advice seeker deletes a single chat ([ORISO-UserService#1936](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1936)); the stored deletion settings with their change log ([ORISO-UserService#1941](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1941)). Of the per-chat-type values, only the Mail Beratung read window is in effect there.
 - In review, not merged, on top of it: seconds, "immediately" and "off" for the stored periods, and the case handover retention as a stored setting ([ORISO-UserService#1115](https://github.com/OpenResilienceInitiative/ORISO-UserService/issues/1115)).
+- Merged into `dev` on 22 December 2026: the live-chat period, 2 to 48 whole hours, stored in UserService ([ORISO-UserService#1997](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/1997)). It can be set through the API; the field in the admin pages is in review ([ORISO-Admin#1790](https://github.com/OpenResilienceInitiative/ORISO-Admin/pull/1790)). It is not yet a value in the "Löschen" card with its own history.
 - Planned, not built yet:
   - read-only enforced in Matrix (power levels); today the counsellor can still send in the room;
   - the counsellor's notice with the end date;
   - one window for account and single-chat deletion; account deletion still uses the fixed `deletion.readOnlyWindow.hours` (48 h);
-  - the configurable Live Chat value; the Live Chat deletion is still the fixed 48 h of ADR-044;
+  - the Live Chat value in seconds, as "immediately", and in the presets (48 h stays the upper limit promised to the guest, ADR-044);
+  - the guest dialog and the other live-chat texts showing the configured value; today they always say 48 hours;
+  - D2 for the Live Chat value; today a change also applies to chats that have already ended;
   - the read window for Gesprächskreis and Interne Gruppenchats; no deletion path reaches it yet;
   - the periods that D9 lists as still outside the settings.
 
@@ -65,7 +68,7 @@ All deletion rules sit in one card "Löschen" in the global settings, grouped in
 | Sign-out after inactivity: advice seekers / counsellors / admins | 30 / 30 / 30 min | 15 / 15 / 15 min |
 | "Angemeldet bleiben": advice seekers / counsellors / admins | on, 30 days / on, 30 days / off | on, 7 days / off / off |
 
-**(Planned, not built yet: the Live Chat value is not configurable; the fixed 48 h of ADR-044 apply.)** The Live Chat value is the promised upper limit, not the moment the job deletes. With the 48 h preset the clean-up deletes after 47 hours (2,820 minutes) and runs every hour (ADR-044 decision 2), so the chat is gone within 48 hours.
+**(Partly built: 2 to 48 whole hours can be set since 22 December 2026, ORISO-UserService#1997; without a stored value 48 h apply.)** The Live Chat value is the promised upper limit, not the moment the job deletes. With the 48 h preset the clean-up deletes after 47 hours (2,820 minutes) and runs every hour (ADR-044 decision 2), so the chat is gone within 48 hours.
 
 These values are proposals. The data-protection officer and Caritas review them before an environment with real people's data uses a preset.
 
