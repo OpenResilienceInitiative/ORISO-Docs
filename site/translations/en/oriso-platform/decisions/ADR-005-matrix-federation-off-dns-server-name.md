@@ -3,7 +3,7 @@
 - **Status:** Accepted — 2026-06-26 (grill-with-docs session). Timing fixed: the clean rebuild runs early July, before any SDK-crypto work and before real carrier onboarding.
 - **Date:** 2026-06-26
 - **Deciders:** Frank + neusta (ops own the homeserver/SSH access)
-- **Related:** [[1 Analysis/ADRS/ADR-004-chat-keep-custom-ui-adopt-matrix-sdk-megolm]] (SDK-Megolm adoption depends on stable MXIDs), findings K8-M09 / K8-M06 (insecure key handling) / DB-H04 / DB-M09 (bare-IP server_name baked into MXIDs)
+- **Related:** [ADR-004](ADR-004-chat-keep-custom-ui-adopt-matrix-sdk-megolm.md) (SDK-Megolm adoption depends on stable MXIDs), findings K8-M09 / K8-M06 (insecure key handling) / DB-H04 / DB-M09 (bare-IP server_name baked into MXIDs)
 
 ## PreDev implementation exception — 2026-07-11
 
@@ -31,7 +31,7 @@ Matrix federation in ORISO is currently **misconfigured, not deliberately off �
 ## Decision drivers
 
 - ORISO is a **closed counselling platform on a single homeserver**; there is no use case for federating with the open Matrix network, and federation only enlarges the attack surface.
-- **MXID stability is a hard prerequisite** for adopting matrix-js-sdk Megolm crypto ([[1 Analysis/ADRS/ADR-004-chat-keep-custom-ui-adopt-matrix-sdk-megolm]]): device keys and key backup bind to MXIDs, so the `server_name` must be final before crypto is enabled.
+- **MXID stability is a hard prerequisite** for adopting matrix-js-sdk Megolm crypto ([ADR-004](ADR-004-chat-keep-custom-ui-adopt-matrix-sdk-megolm.md)): device keys and key backup bind to MXIDs, so the `server_name` must be final before crypto is enabled.
 - No production users → no migration cost; delete + recreate is acceptable (consistent with the project's "pre-prod, skip migration" rule).
 
 ## Decision
@@ -88,7 +88,7 @@ Do a **clean homeserver rebuild** with:
   `91.99.183.160`. Changing it requires the clean rebuild (wipes MXIDs), which
   stays **owned by neusta/ops**. No AI action on that part: the homeserver
   rebuild itself is unowned infra.
-- The June-30 frontend work ([[1 Analysis/ADRS/ADR-004-chat-keep-custom-ui-adopt-matrix-sdk-megolm]])
+- The June-30 frontend work ([ADR-004](ADR-004-chat-keep-custom-ui-adopt-matrix-sdk-megolm.md))
   runs on the current bare-IP homeserver and does **not** touch crypto, so it is
   not blocked by this rebuild. The unrelated react-router v7 migration landing on
   `dev` (PR #329) has no bearing here.

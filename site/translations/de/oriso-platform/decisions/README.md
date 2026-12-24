@@ -2,6 +2,18 @@
 
 Dieses Verzeichnis enthält die Architekturentscheidungsprotokolle (ADRs) auf Plattformebene, importiert aus einem zuvor nicht von Git erfassten lokalen Ordner (`/Users/frankgerhardt/ORISO/0 - Docs/`, ausschließlich `ADR-*.md`-Dateien, ohne den Unterordner `_artifacts/`). Die Reihe wurde am 2026-08-17 erneut aus demselben lokalen Ordner synchronisiert (23 Dateien, ADR-001 bis ADR-023, eine je Nummer), damit die veröffentlichte Dokumentationswebsite den aktuellen Text anzeigt.
 
+## Ein ADR schreiben
+
+Eine Datei in diesem Ordner ist die einzige Quelle: GitHub, Obsidian und die Dokumentationsseite lesen sie.
+
+- Name `ADR-NNN-slug.md`, erste Überschrift `# ADR-NNN: Titel` und eine Zeile `**Status:**`.
+- Nur einfaches Markdown. Keine `[[Wikilinks]]` und keine `> [!note]`-Hinweisblöcke: Die funktionieren nur in Obsidian.
+  Auf ein anderes ADR verweist der Dateiname, zum Beispiel `[ADR-005](ADR-005-matrix-federation-off-dns-server-name.md)`.
+- Für Obsidian den Repository-Ordner als Vault öffnen und unter „Dateien und Links“ die Option
+  „`[[Wikilinks]]` verwenden“ ausschalten. Die Vault-Einstellungen in `.obsidian/` bleiben lokal.
+
+Die ersten beiden Regeln prüft die CI (`tools/docs-publication/test/adr-dialect.test.mjs`).
+
 ## Nach dem Import verfasste Entscheidungen
 
 - `ADR-020-scheduled-calls-secure-invitations-and-unified-contact-calendar.md` — angenommen am 2026-08-12; regelt sichere Anrufeinladungen, geplante Audio-/Videokontakte, Verfügbarkeit, den gemeinsamen Kontaktkalender und die Zukunftszeitleiste.

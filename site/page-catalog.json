@@ -908,12 +908,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-004-chat-keep-custom-ui-adopt-matrix-sdk-megolm.md",
-          "sourceHash": "6a5c02ed7fffe283bd712f3061fac102aea39eb1c99a0dcc08bbe1ebcafc3441",
+          "sourceHash": "b414caf4f60a16a9e9933172f0b4d31af4262d78445f1aeaf0e556b1d2a46038",
           "reviewedAt": "2026-09-30"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-004-chat-keep-custom-ui-adopt-matrix-sdk-megolm.md",
-          "sourceHash": "6a5c02ed7fffe283bd712f3061fac102aea39eb1c99a0dcc08bbe1ebcafc3441",
+          "sourceHash": "b414caf4f60a16a9e9933172f0b4d31af4262d78445f1aeaf0e556b1d2a46038",
           "reviewedAt": "2026-09-30"
         }
       }
@@ -931,12 +931,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-005-matrix-federation-off-dns-server-name.md",
-          "sourceHash": "1dac5804fb32bdc08fb19f3b4e266c66fff753b091b9dfd0a732c9ff26bcba0d",
+          "sourceHash": "50d47d91d4a664b7a3f7ae04c2a7e6e313359bb9c8856f2f0f24b61df5912851",
           "reviewedAt": "2026-09-30"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-005-matrix-federation-off-dns-server-name.md",
-          "sourceHash": "1dac5804fb32bdc08fb19f3b4e266c66fff753b091b9dfd0a732c9ff26bcba0d",
+          "sourceHash": "50d47d91d4a664b7a3f7ae04c2a7e6e313359bb9c8856f2f0f24b61df5912851",
           "reviewedAt": "2026-09-30"
         }
       }
@@ -1989,12 +1989,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/README.md",
-          "sourceHash": "9c7c29e591f96d4ae61b35c5c0938d3e3feca13cb289bc76b319e6aec8d18f5f",
+          "sourceHash": "60d0b53d506721633f5194192e4f00a7c281eb0fc3cdf678c358f81f1287e837",
           "reviewedAt": "2026-12-22"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/README.md",
-          "sourceHash": "9c7c29e591f96d4ae61b35c5c0938d3e3feca13cb289bc76b319e6aec8d18f5f",
+          "sourceHash": "60d0b53d506721633f5194192e4f00a7c281eb0fc3cdf678c358f81f1287e837",
           "reviewedAt": "2026-12-22"
         }
       }

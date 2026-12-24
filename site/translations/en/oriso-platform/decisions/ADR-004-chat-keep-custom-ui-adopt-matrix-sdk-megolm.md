@@ -3,7 +3,7 @@
 - **Status:** Accepted — 2026-06-26 (grill-with-docs session). June-30 scope and the crypto sequencing are fixed; the SDK-Megolm migration itself is scheduled, not yet built.
 - **Date:** 2026-06-26
 - **Deciders:** Frank (product + frontend) + AI (backend)
-- **Related:** [[1 Analysis/ADRS/ADR-005-matrix-federation-off-dns-server-name]] (hard prerequisite — SDK crypto binds device keys to MXIDs), `ORISO-Frontend/CONTEXT.md` ("labelled-encrypted vs Megolm-encrypted" flag), findings US-H01 (RC teardown), FE-H11 (1.5s polling), FE-H07 (message-preview leak), US-M04 (queue persistence); `ORISO-Element` (the unused element-web v1.11.55 distribution)
+- **Related:** [ADR-005](ADR-005-matrix-federation-off-dns-server-name.md) (hard prerequisite — SDK crypto binds device keys to MXIDs), `ORISO-Frontend/CONTEXT.md` ("labelled-encrypted vs Megolm-encrypted" flag), findings US-H01 (RC teardown), FE-H11 (1.5s polling), FE-H07 (message-preview leak), US-M04 (queue persistence); `ORISO-Element` (the unused element-web v1.11.55 distribution)
 
 ## Implementation amendment — 2026-07-11
 
@@ -43,7 +43,7 @@ Constraints shaping the decision: a hard **June 30** feature deadline (live chat
 ## Decision
 
 1. **Keep the hand-built UI as the product surface. Do NOT embed Element Web.** A generic Element timeline does not carry the agency/topic/queue/anonymous model and would cost the accessibility control we want.
-2. **Adopt matrix-js-sdk Megolm crypto under the existing UI** (replace the `crypto-js` scheme), but **only after** the clean homeserver rebuild in [[1 Analysis/ADRS/ADR-005-matrix-federation-off-dns-server-name]] — device keys and key backup bind to MXIDs, and today's MXIDs are built on a bare IP that will change.
+2. **Adopt matrix-js-sdk Megolm crypto under the existing UI** (replace the `crypto-js` scheme), but **only after** the clean homeserver rebuild in [ADR-005](ADR-005-matrix-federation-off-dns-server-name.md) — device keys and key backup bind to MXIDs, and today's MXIDs are built on a bare IP that will change.
 3. **Reuse, don't rebuild, where liftable.** Lift ElementCall's settings store, device picker and a11y primitives (font scaling, reduced-motion, keyboard shortcuts) into our shell rather than authoring them.
 4. **Use the landed `ChatTransport` facade** as the seam under the custom UI. PR #359 completed the Matrix-only runtime cutover; SDK crypto must be added behind this seam rather than by rebuilding the interface.
 5. **Keep transport migration and crypto activation as separate verified steps.** The transport cutover is complete. Crypto activation stays blocked until ADR-005 provides stable DNS-based MXIDs, after which encrypted-room creation and device/key recovery must be proven end to end.

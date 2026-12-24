@@ -3,7 +3,7 @@
 - **Status:** Angenommen — 2026-06-26 (grill-with-docs-Sitzung). Umfang zum 30. Juni und Kryptografiereihenfolge festgelegt; SDK-Megolm-Migration eingeplant, noch nicht gebaut.
 - **Datum:** 2026-06-26
 - **Entscheider:** Frank (Produkt/Frontend) und KI (Backend)
-- **Verwandt:** [[1 Analysis/ADRS/ADR-005-matrix-federation-off-dns-server-name]] (feste Voraussetzung: SDK-Kryptografie bindet Geräteschlüssel an MXIDs), `ORISO-Frontend/CONTEXT.md` (Flag „als verschlüsselt bezeichnet gegenüber Megolm-verschlüsselt“), Befunde US-H01 (RC-Abbau), FE-H11 (Abfragen alle 1,5 Sekunden), FE-H07 (Nachrichtenvorschau-Offenlegung), US-M04 (Warteschlangenpersistenz); `ORISO-Element` (ungenutzte element-web-v1.11.55-Distribution)
+- **Verwandt:** [ADR-005](ADR-005-matrix-federation-off-dns-server-name.md) (feste Voraussetzung: SDK-Kryptografie bindet Geräteschlüssel an MXIDs), `ORISO-Frontend/CONTEXT.md` (Flag „als verschlüsselt bezeichnet gegenüber Megolm-verschlüsselt“), Befunde US-H01 (RC-Abbau), FE-H11 (Abfragen alle 1,5 Sekunden), FE-H07 (Nachrichtenvorschau-Offenlegung), US-M04 (Warteschlangenpersistenz); `ORISO-Element` (ungenutzte element-web-v1.11.55-Distribution)
 
 ## Implementierungsergänzung — 2026-07-11
 
@@ -43,7 +43,7 @@ Rahmenbedingungen: feste Funktionsfrist **30. Juni**, Live-Chat etwa 90–95 % f
 ## Entscheidung
 
 1. **Eigene Oberfläche behalten. Element Web NICHT einbetten.** Dessen allgemeine Zeitleiste enthält das Beratungsstellen-/Themen-/Warteschlangen-/Anonymmodell nicht und würde die gewünschte Barrierefreiheitskontrolle kosten.
-2. **matrix-js-sdk-Megolm unter der bestehenden Oberfläche einsetzen**, als Ersatz für `crypto-js`, aber **erst nach** dem sauberen Homeserver-Neuaufbau in [[1 Analysis/ADRS/ADR-005-matrix-federation-off-dns-server-name]]. Geräteschlüssel/Sicherung binden an MXIDs; heutige IP-basierte MXIDs werden sich ändern.
+2. **matrix-js-sdk-Megolm unter der bestehenden Oberfläche einsetzen**, als Ersatz für `crypto-js`, aber **erst nach** dem sauberen Homeserver-Neuaufbau in [ADR-005](ADR-005-matrix-federation-off-dns-server-name.md). Geräteschlüssel/Sicherung binden an MXIDs; heutige IP-basierte MXIDs werden sich ändern.
 3. **Übertragbare Bestandteile weiterverwenden.** ElementCall-Einstellungsspeicher, Geräteauswahl und Barrierefreiheitsmechanismen für Schriftgröße, reduzierte Bewegung und Tastaturkürzel in unsere Oberfläche übernehmen.
 4. **Vorhandene Fassade `ChatTransport` als Grenze nutzen.** PR #359 schloss den Matrix-Laufzeitwechsel ab. SDK-Kryptografie dahinter ergänzen statt Oberfläche neu bauen.
 5. **Transportwechsel und Kryptografieaktivierung getrennt prüfen.** Transportwechsel fertig. Aktivierung bleibt bis stabilen DNS-MXIDs aus ADR-005 blockiert; danach verschlüsselte Raumerstellung und Geräte-/Schlüsselwiederherstellung durchgängig nachweisen.
