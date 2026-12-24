@@ -36,3 +36,17 @@ Topics are platform-level. A guest who opens a topic live chat gets a session in
 
 - UserService: `AcceptedLiveChatOfAnotherTenantListIT`, `FinishAcceptedLiveChatOfAnotherTenantIT` (assigned counsellor ends it; another counsellor 404; registered session 403; missing 404) and `ArchiveAcceptedLiveChatOfAnotherTenantIT` (ORISO-UserService#1879).
 - On Dev: a guest enters through tenant A, a counsellor of tenant B accepts, sees the chat under "Live-Chat", ends it; a second counsellor of tenant B gets 404 for the same id.
+
+## Amendment 2026-12-24 — an advice seeker sees their own conversations of every tenant
+
+- **Status:** Accepted product decision — Frank, 2026-12-24 ([ORISO-Frontend#3066](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/3066)). Technical review is pending; this describes the change proposed for UserService and AgencyService, not yet the behaviour of `dev`. Implementation status on 24 December 2026: points 1 to 5 are proposed in [ORISO-UserService#2031](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/2031) and [ORISO-AgencyService#427](https://github.com/OpenResilienceInitiative/ORISO-AgencyService/pull/427), point 6 in the follow-up [ORISO-UserService#2046](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/2046). None is merged. Until #2046 is merged, deleting tenant A still deletes the whole account.
+- **Changes:** the last sentence of decision 4, "An advice seeker never triggers a lookup across tenants". Everything else in this record stays as it is.
+
+An advice seeker who already counsels with tenant A may send a further request to a centre of tenant B.
+
+1. **The new conversation belongs to tenant B**, the tenant of the chosen centre. The account stays registered with tenant A.
+2. **The advice seeker sees their own conversations of every tenant**, and only their own. The tenant filter admits a row whose owner is the caller, and only while the caller holds no platform role other than `user`. An account that is also a counsellor or an admin gets no wider view.
+3. **Counsellors and admins gain nothing.** Tenant A does not see the conversation at tenant B, and tenant B does not see the one at tenant A. A counsellor of tenant B reaches the advice seeker only through the conversation at tenant B.
+4. **The conversation follows the rules of its own tenant**: data-processing agreement, paused tenant, branding and sender of its mails.
+5. **Deleting a centre of tenant B does not delete an account registered with tenant A.** Only the conversations at that centre are removed.
+6. **Deleting tenant A deletes only the conversations at tenant A.** While another tenant still counsels the advice seeker, their account and everything at that tenant stay, and the account is registered there from then on: with the tenant of their newest remaining conversation. Someone who has no conversation elsewhere but belongs to a centre of another tenant keeps the account too, registered with that tenant. Only an advice seeker with neither goes with tenant A.

@@ -36,3 +36,17 @@ Themen liegen auf Plattformebene. Ein Gast, der einen Themen-Live-Chat öffnet, 
 
 - UserService: `AcceptedLiveChatOfAnotherTenantListIT`, `FinishAcceptedLiveChatOfAnotherTenantIT` (die zugewiesene beratende Person beendet ihn; eine andere beratende Person 404; registrierte Sitzung 403; fehlend 404) und `ArchiveAcceptedLiveChatOfAnotherTenantIT` (ORISO-UserService#1879).
 - Auf Dev: Ein Gast kommt über Mandant A herein, eine beratende Person von Mandant B nimmt an, sieht den Chat unter „Live-Chat“ und beendet ihn; eine zweite beratende Person von Mandant B erhält für dieselbe ID 404.
+
+## Nachtrag 2026-12-24 — Ratsuchende sehen ihre eigenen Gespräche bei allen Mandanten
+
+- **Status:** Angenommene Produktentscheidung — Frank, 2026-12-24 ([ORISO-Frontend#3066](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/3066)). Die technische Prüfung steht aus; beschrieben ist die für UserService und AgencyService vorgeschlagene Änderung, noch nicht das Verhalten von `dev`. Umsetzungsstand am 24. Dezember 2026: Die Punkte 1 bis 5 sind in [ORISO-UserService#2031](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/2031) und [ORISO-AgencyService#427](https://github.com/OpenResilienceInitiative/ORISO-AgencyService/pull/427) vorgeschlagen, Punkt 6 im Folge-PR [ORISO-UserService#2046](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/2046). Nichts davon ist gemergt. Bis #2046 gemergt ist, löscht das Löschen von Mandant A noch das ganze Konto.
+- **Ändert:** den letzten Satz von Entscheidung 4, „Eine ratsuchende Person löst nie eine Suche über Mandanten hinweg aus“. Alles andere in diesem Dokument bleibt, wie es ist.
+
+Eine ratsuchende Person, die bereits bei Mandant A beraten wird, darf eine weitere Anfrage an eine Beratungsstelle von Mandant B stellen.
+
+1. **Das neue Gespräch gehört Mandant B**, dem Mandanten der gewählten Beratungsstelle. Das Konto bleibt bei Mandant A registriert.
+2. **Die ratsuchende Person sieht ihre eigenen Gespräche bei allen Mandanten**, und nur die eigenen. Der Mandantenfilter lässt eine Zeile zu, die der aufrufenden Person gehört, und nur solange diese keine andere Plattformrolle als `user` hat. Ein Konto, das auch beratend oder administrativ tätig ist, sieht nicht mehr als bisher.
+3. **Beratende und Admins sehen nicht mehr als bisher.** Mandant A sieht das Gespräch bei Mandant B nicht, und Mandant B sieht das bei Mandant A nicht. Eine beratende Person von Mandant B erreicht die ratsuchende Person nur über das Gespräch bei Mandant B.
+4. **Das Gespräch folgt den Regeln seines eigenen Mandanten**: Vertrag zur Auftragsverarbeitung, pausierter Mandant, Erscheinungsbild und Absender seiner E-Mails.
+5. **Das Löschen einer Beratungsstelle von Mandant B löscht kein Konto, das bei Mandant A registriert ist.** Entfernt werden nur die Gespräche bei dieser Beratungsstelle.
+6. **Wird Mandant A gelöscht, gehen nur die Gespräche bei Mandant A.** Solange ein anderer Mandant die ratsuchende Person noch berät, bleiben ihr Konto und alles bei diesem Mandanten bestehen, und das Konto ist von da an dort registriert: beim Mandanten ihres neuesten verbliebenen Gesprächs. Auch wer anderswo kein Gespräch hat, aber zu einer Beratungsstelle eines anderen Mandanten gehört, behält das Konto; es ist dann bei diesem Mandanten registriert. Nur wer beides nicht hat, geht mit Mandant A.
