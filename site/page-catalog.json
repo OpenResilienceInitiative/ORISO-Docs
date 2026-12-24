@@ -1713,13 +1713,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-037-personal-display-and-colour-contract.md",
-          "sourceHash": "e9b19641772769dd014731446d966f852df6325985e05461c05ba3b8797b00fd",
-          "reviewedAt": "2026-12-04"
+          "sourceHash": "dbc711cf4f3761ab17c536611d24170a0ec49a726ce0b9b7ad75da93895efffb",
+          "reviewedAt": "2026-12-24"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-037-personal-display-and-colour-contract.md",
-          "sourceHash": "e9b19641772769dd014731446d966f852df6325985e05461c05ba3b8797b00fd",
-          "reviewedAt": "2026-12-04"
+          "sourceHash": "dbc711cf4f3761ab17c536611d24170a0ec49a726ce0b9b7ad75da93895efffb",
+          "reviewedAt": "2026-12-24"
         }
       }
     },

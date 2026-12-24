@@ -26,7 +26,7 @@ People need to read ORISO comfortably on different screens and in different ligh
 
 ## Candidate behaviour and open decisions
 
-The Frontend candidate uses browser storage scoped to the authenticated account and tenant. It restores settings when the signed-in app is reopened. The current Admin candidate restores settings on reload in the same tab using scoped session storage. Both currently clear the active preference on explicit sign-out. Retention after sign-out and longer-lived Admin preferences need product review. Device-to-device synchronisation is a separate decision in the same Wayfinder.
+The Frontend candidate uses browser storage scoped to the authenticated account and tenant. It restores settings when the signed-in app is reopened. The current Admin candidate restores settings on reload in the same tab using scoped session storage. Decided by the product owner on 24 December 2026: the Frontend keeps scheme, contrast and text size on the device through sign-out, per account, under a hashed key that holds no name or content. People who need dark mode or large text must not lose it at every sign-in. Admin still clears the active preference on explicit sign-out; longer-lived Admin preferences need product review. Device-to-device synchronisation is a separate decision in the same Wayfinder.
 
 The candidates start at System, Standard and 100%. Frontend offers 90, 100, 125, 150, 175 and 200%. Admin offers 100, 125, 150 and 200%. The final size steps, automatic mapping from the OS contrast preference and the range of the provider's warm-to-cool control remain open. Existing work uses 5.5:1 for Medium regular text as a pilot target. [Provider neutral palette](https://github.com/OpenResilienceInitiative/ORISO-Docs/issues/152)
 
