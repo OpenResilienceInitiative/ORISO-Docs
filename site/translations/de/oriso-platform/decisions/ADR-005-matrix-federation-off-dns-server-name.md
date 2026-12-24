@@ -3,7 +3,7 @@
 - **Status:** Angenommen — 2026-06-26 (grill-with-docs-Sitzung). Zeitpunkt festgelegt: sauberer Neuaufbau Anfang Juli, vor SDK-Verschlüsselungsarbeit und vor der Aufnahme echter Träger.
 - **Datum:** 2026-06-26
 - **Entscheider:** Frank und neusta (Betrieb verantwortet Homeserver-/SSH-Zugriff)
-- **Verwandt:** [[1 Analysis/ADRS/ADR-004-chat-keep-custom-ui-adopt-matrix-sdk-megolm]] (SDK-Megolm benötigt stabile MXIDs), Befunde K8-M09 / K8-M06 (unsichere Schlüsselbehandlung) / DB-H04 / DB-M09 (IP-server_name in MXIDs eingebettet)
+- **Verwandt:** [ADR-004](ADR-004-chat-keep-custom-ui-adopt-matrix-sdk-megolm.md) (SDK-Megolm benötigt stabile MXIDs), Befunde K8-M09 / K8-M06 (unsichere Schlüsselbehandlung) / DB-H04 / DB-M09 (IP-server_name in MXIDs eingebettet)
 
 ## Ausnahme für PreDev-Implementierung — 2026-07-11
 
@@ -31,7 +31,7 @@ Matrix-Föderation in ORISO ist derzeit **falsch konfiguriert statt bewusst ausg
 ## Entscheidungsgründe
 
 - ORISO ist eine **geschlossene Beratungsplattform auf einem einzigen Homeserver**. Es gibt keinen Anwendungsfall für Föderation mit dem offenen Matrix-Netz. Sie vergrößert nur die Angriffsfläche.
-- **Stabile MXIDs sind eine feste Voraussetzung** für Megolm-Verschlüsselung mit matrix-js-sdk ([[1 Analysis/ADRS/ADR-004-chat-keep-custom-ui-adopt-matrix-sdk-megolm]]). Geräteschlüssel und Schlüsselsicherungen sind an MXIDs gebunden. `server_name` muss daher vor Aktivierung der Verschlüsselung endgültig sein.
+- **Stabile MXIDs sind eine feste Voraussetzung** für Megolm-Verschlüsselung mit matrix-js-sdk ([ADR-004](ADR-004-chat-keep-custom-ui-adopt-matrix-sdk-megolm.md)). Geräteschlüssel und Schlüsselsicherungen sind an MXIDs gebunden. `server_name` muss daher vor Aktivierung der Verschlüsselung endgültig sein.
 - Keine Produktionsbenutzer → keine Migrationskosten. Löschen und neu anlegen ist nach der Projektregel „vor Produktion, Migration überspringen“ akzeptabel.
 
 ## Entscheidung
@@ -68,5 +68,5 @@ Einen **sauberen Homeserver-Neuaufbau** durchführen mit:
 
 - **Teilweise auf Pre-Dev (oriso-dev.site) am 2026-07-02 umgesetzt**, im Rahmen der vollständigen Matrix-Migration: Synapse von **1.153.0 auf v1.155.0** aktualisiert, damals neueste stabile Version mit festem Tag statt `:latest`; **Föderationslistener-Ressource entfernt** (`/_matrix/federation` gibt jetzt 404), `federation_domain_whitelist: []` gesetzt und `accept_keys_insecurely` / `suppress_key_validation_warnings` **entfernt**. Über `kubectl` auf dem Pre-Dev-Knoten angewendet, wie beim genehmigten UserService-Hot-Deploy. Sicherungen: ConfigMap und SQLite-Online-Sicherung (`/data/homeserver.db.bak-20260702-pre1155`), lokale Kopien unter `~/ORISO/_e2e-artifacts/matrix-upgrade-20260702/`. **Hinweis:** Das Deployment wird durch Helm verwaltet (`oriso-platform-matrix-synapse`). Ein späteres `helm upgrade` aus ORISO-Kubernetes setzt Image/Konfiguration zurück, sofern das Chart nicht aktualisiert wurde. Diese Chart-Anpassung gehört zum neusta-Neuaufbau.
 - **`server_name` bewusst NICHT geändert:** weiterhin die IP `91.99.183.160`. Eine Änderung erfordert den sauberen Neuaufbau und löscht MXIDs. Das bleibt **Zuständigkeit von neusta/Betrieb**. Keine KI-Aktion an diesem Teil: Der Homeserver-Neuaufbau selbst ist ihr nicht zugeordnete Infrastruktur.
-- Die Frontend-Arbeit vom 30. Juni ([[1 Analysis/ADRS/ADR-004-chat-keep-custom-ui-adopt-matrix-sdk-megolm]]) läuft auf dem bestehenden IP-Homeserver und ändert **keine** Verschlüsselung. Sie ist daher nicht durch den Neuaufbau blockiert. Die unabhängige react-router-v7-Migration auf `dev` (PR #329) hat hier keinen Einfluss.
+- Die Frontend-Arbeit vom 30. Juni ([ADR-004](ADR-004-chat-keep-custom-ui-adopt-matrix-sdk-megolm.md)) läuft auf dem bestehenden IP-Homeserver und ändert **keine** Verschlüsselung. Sie ist daher nicht durch den Neuaufbau blockiert. Die unabhängige react-router-v7-Migration auf `dev` (PR #329) hat hier keinen Einfluss.
 - **Aufgabe für Frank/neusta:** DNS/TLS für `matrix.oriso-dev.site` auf Pre-Dev und separat `matrix.oriso.org` auf Dev bereitstellen. Danach sauberer Neuaufbau: Föderation aus, Föderationslistener und `.well-known` entfernen, `accept_keys_insecurely` entfernen. Dies ist die erste feste Voraussetzung für den Verschlüsselungsschritt im Juli und muss vor `initRustCrypto` erfolgen.

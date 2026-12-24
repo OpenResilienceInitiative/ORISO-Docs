@@ -4,6 +4,18 @@ This directory holds the platform-level architecture decision records (ADRs) imp
 previously-untracked local folder (`/Users/frankgerhardt/ORISO/0 - Docs/`, `ADR-*.md` files only,
 not its `_artifacts/` subfolder). The series was re-synchronised on 2026-08-17 from the same local folder (23 files, ADR-001 to ADR-023, one per number) so that the published documentation site renders the current text.
 
+## Writing an ADR
+
+One file in this folder is the only source: GitHub, Obsidian and the documentation site all read it.
+
+- Name it `ADR-NNN-slug.md`, start with `# ADR-NNN: title` and give it a `**Status:**` line.
+- Use plain Markdown only. No `[[wikilinks]]` and no `> [!note]` callouts: they work in Obsidian only.
+  Link to another ADR by its file name, for example `[ADR-005](ADR-005-matrix-federation-off-dns-server-name.md)`.
+- To use Obsidian, open the repository folder as a vault and switch off "Use `[[Wikilinks]]`" under
+  Files and links. The vault settings in `.obsidian/` stay local.
+
+CI checks the first two rules (`tools/docs-publication/test/adr-dialect.test.mjs`).
+
 ## Decisions authored after the import
 
 - `ADR-020-scheduled-calls-secure-invitations-and-unified-contact-calendar.md` — accepted
