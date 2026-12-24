@@ -1977,6 +1977,29 @@
       }
     },
     {
+      "id": "oriso-platform/decisions/ADR-051-one-admin-may-grant-the-counsellor-role",
+      "source": "oriso-platform/decisions/ADR-051-one-admin-may-grant-the-counsellor-role.md",
+      "route": "decisions/adr-051",
+      "aliases": [
+        "oriso-platform/decisions/ADR-051-one-admin-may-grant-the-counsellor-role",
+        "oriso-platform/decisions/ADR-051-one-admin-may-grant-the-counsellor-role.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-051-one-admin-may-grant-the-counsellor-role.md",
+          "sourceHash": "1e57c04eafd910849a8b042eaadde678c4958c79456de461eaaea2b9f4381484",
+          "reviewedAt": "2026-12-24"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-051-one-admin-may-grant-the-counsellor-role.md",
+          "sourceHash": "1e57c04eafd910849a8b042eaadde678c4958c79456de461eaaea2b9f4381484",
+          "reviewedAt": "2026-12-24"
+        }
+      }
+    },
+    {
       "id": "oriso-platform/decisions/README",
       "source": "oriso-platform/decisions/README.md",
       "route": "decisions",
@@ -1989,13 +2012,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/README.md",
-          "sourceHash": "9c7c29e591f96d4ae61b35c5c0938d3e3feca13cb289bc76b319e6aec8d18f5f",
-          "reviewedAt": "2026-12-22"
+          "sourceHash": "f67897aa71ec2d1b688ac6237a91ff84e99760d8be961d6932cdaa9fdacae74f",
+          "reviewedAt": "2026-12-24"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/README.md",
-          "sourceHash": "9c7c29e591f96d4ae61b35c5c0938d3e3feca13cb289bc76b319e6aec8d18f5f",
-          "reviewedAt": "2026-12-22"
+          "sourceHash": "f67897aa71ec2d1b688ac6237a91ff84e99760d8be961d6932cdaa9fdacae74f",
+          "reviewedAt": "2026-12-24"
         }
       }
     },
