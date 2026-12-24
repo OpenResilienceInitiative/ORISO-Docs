@@ -548,13 +548,34 @@ class RuntimeSafetyContracts(unittest.TestCase):
             args = self.module.parse(['start', '--workspace-root', tmp, '--services', 'tenantservice'])
             self.module.claim_runtime(args)
             realm = json.loads(self.module.write_realm(args).read_text())
-            user = next(user for user in realm['users'] if user['username'] == 'local-technical')
+            user = next(user for user in realm['users'] if user['username'] == 'service-account-backend-technical')
             self.assertIn('id', user, 'technical realm identity needs a stable explicit subject')
             subject = self.module.backend_env(args, 'tenantservice').get('TECHNICAL_SERVICE_SUBJECT')
             self.assertEqual(subject, user['id'])
             self.assertEqual(str(uuid.UUID(subject)), subject)
             self.assertIn('technical', user['realmRoles'])
             self.assertNotEqual(subject, 'external-subject-never-local')
+
+    def test_hybrid_backend_never_receives_local_client_secrets(self):
+        from unittest.mock import patch
+        external = {key: 'external-' + key for key in self.module.HYBRID_CLIENT_KEYS}
+        args = self.module.parse(['start', '--hybrid', '--services', 'userservice'])
+        with patch.dict(os.environ, external):
+            env = self.module.backend_env(args, 'userservice')
+            self.assertEqual({key: env[key] for key in external}, external)
+        without = {key: value for key, value in os.environ.items() if key not in external}
+        with patch.dict(os.environ, without, clear=True):
+            env = self.module.backend_env(args, 'userservice')
+            self.assertEqual({env[key] for key in external}, {''})
+
+    def test_existing_runtime_directory_is_made_private(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            runtime = Path(tmp) / '.oriso-local'
+            args = self.module.parse(['start', '--workspace-root', tmp, '--services', 'tenantservice'])
+            args.runtime.mkdir(parents=True)
+            args.runtime.chmod(0o755)
+            self.module.claim_runtime(args)
+            self.assertEqual(args.runtime.stat().st_mode & 0o777, 0o700)
 
     def test_hybrid_backend_preserves_explicit_external_subject(self):
         from unittest.mock import patch
@@ -623,7 +644,7 @@ class RuntimeSafetyContracts(unittest.TestCase):
             if 'frontend' in args.selected:
                 self.assertIn('https://localhost:9443', app['webOrigins'])
             self.assertEqual(path.name, 'online-beratung-realm.json')
-            self.assertEqual(set(user['username'] for user in realm['users']), {'local-admin', 'local-technical'})
+            self.assertEqual(set(user['username'] for user in realm['users']), {'local-admin', 'local-technical', 'service-account-backend-admin', 'service-account-backend-technical'})
 
 
 class AppTlsContracts(unittest.TestCase):
