@@ -49,5 +49,4 @@ Eine ratsuchende Person, die bereits bei Mandant A beraten wird, darf eine weite
 3. **Beratende und Admins sehen nicht mehr als bisher.** Mandant A sieht das Gespräch bei Mandant B nicht, und Mandant B sieht das bei Mandant A nicht. Eine beratende Person von Mandant B erreicht die ratsuchende Person nur über das Gespräch bei Mandant B.
 4. **Das Gespräch folgt den Regeln seines eigenen Mandanten**: Vertrag zur Auftragsverarbeitung, pausierter Mandant, Erscheinungsbild und Absender seiner E-Mails.
 5. **Das Löschen einer Beratungsstelle von Mandant B löscht kein Konto, das bei Mandant A registriert ist.** Entfernt werden nur die Gespräche bei dieser Beratungsstelle.
-
-Hier nicht entschieden: Das Löschen von Mandant A löscht weiterhin die dort registrierten Konten und damit auch deren Gespräche bei Mandant B.
+6. **Wird Mandant A gelöscht, gehen nur die Gespräche bei Mandant A.** Solange ein anderer Mandant die ratsuchende Person noch berät, bleiben ihr Konto und alles bei diesem Mandanten bestehen, und das Konto ist von da an dort registriert: beim Mandanten ihres neuesten verbliebenen Gesprächs. Nur wer von niemand anderem beraten wird, geht mit Mandant A.
