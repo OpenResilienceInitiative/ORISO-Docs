@@ -1989,12 +1989,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-051-one-admin-may-grant-the-counsellor-role.md",
-          "sourceHash": "1e57c04eafd910849a8b042eaadde678c4958c79456de461eaaea2b9f4381484",
+          "sourceHash": "5b92352043f972cab1a53d2800d50453e05f9becadf925e5acd2a30ae282c734",
           "reviewedAt": "2026-12-24"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-051-one-admin-may-grant-the-counsellor-role.md",
-          "sourceHash": "1e57c04eafd910849a8b042eaadde678c4958c79456de461eaaea2b9f4381484",
+          "sourceHash": "5b92352043f972cab1a53d2800d50453e05f9becadf925e5acd2a30ae282c734",
           "reviewedAt": "2026-12-24"
         }
       }

@@ -23,7 +23,7 @@ Example: Carla is an admin at tenant 1. Carla makes Dirk a counsellor, or takes 
 
 1. **One admin is enough.** An admin with the right to manage the counsellors of a centre may grant the counsellor role there without a second person.
 2. **The same goes for their own account.**
-3. **Reach does not change.** An admin still grants the role only inside their own tenant and centres. This record gives no admin a wider view and lets nobody act in another tenant.
+3. **Reach does not change.** A tenant or centre admin still grants the role only inside their own tenant and centres; a platform admin keeps their platform-wide reach and may grant it in any tenant. This record gives no admin a wider view or a longer reach than before.
 4. **Nothing is built on `IDENTITY_GRANT`.** The purpose stays in the code without an action behind it. ORISO-UserService#2032, which would have let a centre admin of another tenant confirm, is not to be merged.
 5. **The other handshakes stay.** Support access still needs the counsellor's confirmation. The two-person rule for resetting the credentials of a support admin or a counsellor is not touched.
 

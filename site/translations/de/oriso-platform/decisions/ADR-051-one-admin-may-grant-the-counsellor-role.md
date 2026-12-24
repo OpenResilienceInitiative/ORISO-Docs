@@ -23,7 +23,7 @@ Beispiel: Carla ist Admin bei Träger 1. Carla macht Dirk zum Berater oder träg
 
 1. **Ein Admin genügt.** Wer die Beratenden einer Beratungsstelle verwalten darf, darf die Beraterrolle dort ohne zweite Person vergeben.
 2. **Das gilt auch für das eigene Konto.**
-3. **Die Reichweite ändert sich nicht.** Ein Admin vergibt die Rolle weiterhin nur beim eigenen Träger und in den eigenen Beratungsstellen. Dieses ADR gibt keinem Admin mehr Einblick und erlaubt niemandem, bei einem anderen Träger zu handeln.
+3. **Die Reichweite ändert sich nicht.** Träger-Admins und Admins einer Beratungsstelle vergeben die Rolle weiterhin nur beim eigenen Träger und in den eigenen Beratungsstellen. Plattform-Admins behalten ihre plattformweite Reichweite und dürfen sie bei jedem Träger vergeben. Dieses ADR gibt keinem Admin mehr Einblick oder mehr Reichweite als zuvor.
 4. **Auf `IDENTITY_GRANT` wird nichts aufgebaut.** Der Zweck bleibt ohne Wirkung im Code. ORISO-UserService#2032, das einem Admin eines anderen Trägers die Bestätigung erlaubt hätte, soll nicht zusammengeführt werden.
 5. **Die anderen Handshakes bleiben.** Der Support-Zugang braucht weiter die Bestätigung der beratenden Person. Die Zwei-Personen-Regel beim Zurücksetzen der Zugangsdaten von Support-Admins oder Beratenden bleibt unberührt.
 

@@ -84,6 +84,7 @@
         "src/utils/pseudonymGenerator.ts",
         "src/components/pseudonym/PseudonymCard.tsx",
         "src/components/session/anonymousConsentInvariant.ts",
+        "src/utils/liveChatGuest.ts",
         "src/components/anonymousChat/AnonymousChat.tsx"
       ]
     },
