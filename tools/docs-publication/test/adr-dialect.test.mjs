@@ -14,18 +14,38 @@ const files = roots.flatMap(dir =>
   readdirSync(join(repo, dir)).filter(name => name.endsWith('.md')).map(name => `${dir}/${name}`));
 
 // Code blocks and inline code may show the forbidden syntax as an example.
-const prose = path => readFileSync(join(repo, path), 'utf8')
-  .replace(/^ *(```|~~~)[\s\S]*?^ *\1[^\n]*$/gm, '')
-  .replace(/`[^`\n]*`/g, '');
+// Fences are followed line by line: a block ends only at a fence of the same sign that is at least as long.
+const prose = path => {
+  let fence = null;
+  return readFileSync(join(repo, path), 'utf8').split('\n').map(line => {
+    const mark = line.match(/^[ \t>]*(`{3,}|~{3,})(.*)$/);
+    if (fence) {
+      if (mark && mark[1][0] === fence[0] && mark[1].length >= fence.length && !mark[2].trim()) fence = null;
+      return '';
+    }
+    if (mark && !(mark[1][0] === '`' && mark[2].includes('`'))) {
+      fence = mark[1];
+      return '';
+    }
+    return line.replace(/(`+)[\s\S]*?\1/g, '');
+  }).join('\n');
+};
 
 test('ADRs use no Obsidian-only syntax', () => {
   const found = files.flatMap(path => {
     const text = prose(path);
     return [
       /\[\[[^\]\n]+\]\]/.test(text) && `${path}: [[wikilink]]`,
-      /^ *> *\[!/m.test(text) && `${path}: > [!callout]`,
+      /^[ \t>*+-]*>[ \t]*\[!/m.test(text) && `${path}: > [!callout]`,
     ].filter(Boolean);
   });
+  assert.deepEqual(found, []);
+});
+
+test('every file in the decisions folder is a named ADR', () => {
+  // The documentation catalogue skips other names, so such a record would stay unpublished.
+  const found = readdirSync(join(repo, roots[0])).filter(name =>
+    name !== 'README.md' && !/^ADR-\d{3}-.*\.md$/.test(name));
   assert.deepEqual(found, []);
 });
 
@@ -38,8 +58,8 @@ test('every ADR has a numbered title and a status line', () => {
     const text = readFileSync(join(repo, path), 'utf8');
     const number = path.match(/ADR-(\d{3})/)?.[1];
     return [
-      !new RegExp(`^# ADR-${number}\\b`, 'm').test(text) && `${path}: title does not start with "# ADR-${number}"`,
-      !/\*\*Status:?\*\*|^## Status\b/m.test(text) && `${path}: no status line`,
+      !new RegExp(`^# ADR-${number}\\b`).test(text) && `${path}: first line is not "# ADR-${number}: title"`,
+      !/\*\*Status:\*\*/.test(prose(path)) && `${path}: no "**Status:**" line`,
     ].filter(Boolean);
   });
   assert.deepEqual(found, []);
