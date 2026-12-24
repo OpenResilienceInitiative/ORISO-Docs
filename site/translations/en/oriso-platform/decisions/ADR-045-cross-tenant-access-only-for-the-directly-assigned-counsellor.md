@@ -39,7 +39,7 @@ Topics are platform-level. A guest who opens a topic live chat gets a session in
 
 ## Amendment 2026-12-24 — an advice seeker sees their own conversations of every tenant
 
-- **Status:** Accepted product decision — Frank, 2026-12-24 ([ORISO-Frontend#3066](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/3066)). Technical review is pending; this describes the change proposed for UserService and AgencyService, not yet the behaviour of `dev`.
+- **Status:** Accepted product decision — Frank, 2026-12-24 ([ORISO-Frontend#3066](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/3066)). Technical review is pending; this describes the change proposed for UserService and AgencyService, not yet the behaviour of `dev`. Implementation status on 24 December 2026: points 1 to 5 are proposed in [ORISO-UserService#2031](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/2031) and [ORISO-AgencyService#427](https://github.com/OpenResilienceInitiative/ORISO-AgencyService/pull/427), point 6 in the follow-up [ORISO-UserService#2046](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/2046). None is merged. Until #2046 is merged, deleting tenant A still deletes the whole account.
 - **Changes:** the last sentence of decision 4, "An advice seeker never triggers a lookup across tenants". Everything else in this record stays as it is.
 
 An advice seeker who already counsels with tenant A may send a further request to a centre of tenant B.

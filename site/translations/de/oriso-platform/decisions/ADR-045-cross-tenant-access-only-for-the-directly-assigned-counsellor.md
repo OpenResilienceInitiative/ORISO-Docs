@@ -39,7 +39,7 @@ Themen liegen auf Plattformebene. Ein Gast, der einen Themen-Live-Chat öffnet, 
 
 ## Nachtrag 2026-12-24 — Ratsuchende sehen ihre eigenen Gespräche bei allen Mandanten
 
-- **Status:** Angenommene Produktentscheidung — Frank, 2026-12-24 ([ORISO-Frontend#3066](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/3066)). Die technische Prüfung steht aus; beschrieben ist die für UserService und AgencyService vorgeschlagene Änderung, noch nicht das Verhalten von `dev`.
+- **Status:** Angenommene Produktentscheidung — Frank, 2026-12-24 ([ORISO-Frontend#3066](https://github.com/OpenResilienceInitiative/ORISO-Frontend/issues/3066)). Die technische Prüfung steht aus; beschrieben ist die für UserService und AgencyService vorgeschlagene Änderung, noch nicht das Verhalten von `dev`. Umsetzungsstand am 24. Dezember 2026: Die Punkte 1 bis 5 sind in [ORISO-UserService#2031](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/2031) und [ORISO-AgencyService#427](https://github.com/OpenResilienceInitiative/ORISO-AgencyService/pull/427) vorgeschlagen, Punkt 6 im Folge-PR [ORISO-UserService#2046](https://github.com/OpenResilienceInitiative/ORISO-UserService/pull/2046). Nichts davon ist gemergt. Bis #2046 gemergt ist, löscht das Löschen von Mandant A noch das ganze Konto.
 - **Ändert:** den letzten Satz von Entscheidung 4, „Eine ratsuchende Person löst nie eine Suche über Mandanten hinweg aus“. Alles andere in diesem Dokument bleibt, wie es ist.
 
 Eine ratsuchende Person, die bereits bei Mandant A beraten wird, darf eine weitere Anfrage an eine Beratungsstelle von Mandant B stellen.
