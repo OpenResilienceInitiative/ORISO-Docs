@@ -40,6 +40,8 @@ CAPABILITIES = {
     'local_capture': {'supported': True, 'scope': 'loopback SMTP capture and inbox; stateless, no outbound relay'},
     'dpa': {'supported': False, 'reason': 'HTTPS edge is infrastructure; browser trust, frontend selection and signing journey require separate verification'},
 }
+# UserService's confidential clients; hybrid runs must get these from the operator.
+HYBRID_CLIENT_KEYS = ('KEYCLOAK_BACKEND_TECHNICAL_CLIENT_SECRET', 'KEYCLOAK_BACKEND_ADMIN_CLIENT_SECRET', 'KEYCLOAK_BACKEND_ADMIN_SERVICE_SUBJECT')
 
 
 class ContractError(Exception):
@@ -423,6 +425,7 @@ def claim_runtime(args):
     if marker.exists() and json.loads(marker.read_text()) != expected:
         raise ContractError('Runtime directory belongs to a different workspace/project')
     args.runtime.mkdir(parents=True, exist_ok=True, mode=0o700)
+    args.runtime.chmod(0o700)  # the realm file inside is world-readable for Keycloak
     marker.write_text(json.dumps(expected))
     (args.runtime / 'logs').mkdir(exist_ok=True)
     (args.runtime / 'pids').mkdir(exist_ok=True)
@@ -481,9 +484,9 @@ def write_ui_env(args, service):
 
 def local_technical_subject():
     realm = json.loads((HERE / 'fixtures/local-realm.json').read_text())
-    identities = [user for user in realm['users'] if user.get('username') == 'local-technical']
+    identities = [user for user in realm['users'] if user.get('username') == 'service-account-backend-technical']
     if len(identities) != 1 or 'technical' not in identities[0].get('realmRoles', []):
-        raise ContractError('Local realm must contain exactly one local-technical identity with technical role')
+        raise ContractError('Local realm must contain exactly one service-account-backend-technical identity with technical role')
     subject = identities[0].get('id', '')
     if not subject or str(uuid.UUID(subject)) != subject:
         raise ContractError('Local technical identity must have a canonical UUID subject')
@@ -508,7 +511,7 @@ def write_realm(args):
         client['redirectUris'] = [origin + '/*' for origin in origins]
     path = args.runtime / (realm['realm'] + '-realm.json')
     path.write_text(json.dumps(realm, indent=2) + '\n')
-    path.chmod(0o600)
+    path.chmod(0o644)  # Keycloak runs as uid 1000; the 0700 runtime directory keeps other host users out.
     return path
 
 
@@ -616,6 +619,9 @@ def backend_env(args, service):
         'SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI': auth + '/realms/online-beratung/protocol/openid-connect/certs',
         'IDENTITY_OPENID_CONNECT_URL': auth + '/realms/online-beratung/protocol/openid-connect',
         'IDENTITY_TECHNICAL_USER_USERNAME': 'local-technical', 'IDENTITY_TECHNICAL_USER_PASSWORD': 'local-only-technical',
+        'KEYCLOAK_BACKEND_TECHNICAL_CLIENT_SECRET': 'local-only-backend-technical',
+        'KEYCLOAK_BACKEND_ADMIN_CLIENT_SECRET': 'local-only-backend-admin',
+        'KEYCLOAK_BACKEND_ADMIN_SERVICE_SUBJECT': 'b0e74156-31a8-59f3-95b4-44b633907d98',
         'TECHNICAL_SERVICE_SUBJECT': local_technical_subject(),
         'STATISTICS_MESSAGE_COUNT_HMAC_SECRET': 'local-only-statistics-' + args.owner,
         'MATRIXRTC_CALL_POLICY_HMAC_SECRET': 'local-only-call-policy-' + args.owner,
@@ -645,9 +651,11 @@ def backend_env(args, service):
     })
     for name, service_name in [('TENANT', 'tenantservice'), ('USER', 'userservice'), ('USER_ADMIN', 'userservice'), ('AGENCY', 'agencyservice'), ('AGENCY_ADMIN', 'agencyservice'), ('CONSULTING_TYPE', 'consultingtypeservice')]:
         env[name + '_SERVICE_API_URL'] = f'http://{local}:{args.ports[service_name]}'
+    # UserService accepts only a dotless host here (a dotted host means a tenant subdomain).
+    env['CONSULTING_TYPE_SERVICE_SCOPED_API_URL'] = f'http://localhost:{args.ports["consultingtypeservice"]}'
     if args.mode == 'hybrid':
         # Explicit only; local credentials must never be tried against remote auth.
-        for key in ('KEYCLOAK_CONFIG_ADMIN_USERNAME', 'KEYCLOAK_CONFIG_ADMIN_PASSWORD', 'IDENTITY_TECHNICAL_USER_USERNAME', 'IDENTITY_TECHNICAL_USER_PASSWORD', 'TECHNICAL_SERVICE_SUBJECT'):
+        for key in ('KEYCLOAK_CONFIG_ADMIN_USERNAME', 'KEYCLOAK_CONFIG_ADMIN_PASSWORD', 'IDENTITY_TECHNICAL_USER_USERNAME', 'IDENTITY_TECHNICAL_USER_PASSWORD', 'TECHNICAL_SERVICE_SUBJECT', *HYBRID_CLIENT_KEYS):
             env[key] = os.environ.get(key, '')
     return env
 
@@ -669,7 +677,9 @@ def spawn(args, service):
             launch = ['npm', 'run', spec['script']]
             env.update({'HOST': '127.0.0.1', 'PORT': str(args.ports[service]), 'WDS_SOCKET_PORT': str(args.ports[service]), 'HTTPS': 'false'})
     else:
-        launch = ['./mvnw', 'spring-boot:run', '-Dspring-boot.run.profiles=dev', '-Dmaven.test.skip=true']
+        # UserService refuses loopback mail-link origins unless the 'local' profile is active.
+        profiles = 'dev,local' if service == 'userservice' else 'dev'
+        launch = ['./mvnw', 'spring-boot:run', f'-Dspring-boot.run.profiles={profiles}', '-Dmaven.test.skip=true']
         env = backend_env(args, service)
     return spawn_process(args, service, launch, repo, env)
 

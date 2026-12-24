@@ -64,7 +64,33 @@
       ],
       "attributes": {
         "pkce.code.challenge.method": "S256"
-      }
+      },
+      "protocolMappers": [
+        {
+          "name": "username",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-property-mapper",
+          "config": {
+            "user.attribute": "username",
+            "claim.name": "username",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "true"
+          }
+        },
+        {
+          "name": "userId",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-property-mapper",
+          "config": {
+            "user.attribute": "id",
+            "claim.name": "userId",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "true"
+          }
+        }
+      ]
     },
     {
       "clientId": "tenant-service",
@@ -107,6 +133,24 @@
       "attributes": {
         "pkce.code.challenge.method": "S256"
       }
+    },
+    {
+      "clientId": "backend-admin",
+      "enabled": true,
+      "publicClient": false,
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "secret": "local-only-backend-admin"
+    },
+    {
+      "clientId": "backend-technical",
+      "enabled": true,
+      "publicClient": false,
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "secret": "local-only-backend-technical"
     }
   ],
   "users": [
@@ -155,6 +199,26 @@
         "technical"
       ],
       "id": "99e987bf-d54c-59aa-b2b1-78c34c52a76b"
+    },
+    {
+      "id": "b0e74156-31a8-59f3-95b4-44b633907d98",
+      "username": "service-account-backend-admin",
+      "enabled": true,
+      "serviceAccountClientId": "backend-admin",
+      "clientRoles": {
+        "realm-management": [
+          "realm-admin"
+        ]
+      }
+    },
+    {
+      "id": "940d74ea-8e23-503f-81bf-07edf4feaea2",
+      "username": "service-account-backend-technical",
+      "enabled": true,
+      "serviceAccountClientId": "backend-technical",
+      "realmRoles": [
+        "technical"
+      ]
     }
   ]
 }
