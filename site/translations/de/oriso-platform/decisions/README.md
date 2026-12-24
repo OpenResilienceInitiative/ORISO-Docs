@@ -42,6 +42,7 @@ Dieses Verzeichnis enthält die Architekturentscheidungsprotokolle (ADRs) auf Pl
 - Nachträge 2026-12-04: ADR-007 (Verfügbarkeitsschalter in der Menüleiste), ADR-024 (keine Terminzeiten im Feed und in E-Mails).
 
 - Änderungen vom 2026-11-17 (ORISO-UserService#1662, ORISO-Frontend#2287): **ADR-029** — Gastkontomodus je Link (nach der Sitzung löschen, Gäste wählen, dauerhaft) mit Begrenzung durch Plattform und Träger, Konto behalten je nach Eintrittsmodus, keine E-Mail-Adresse für temporäre Konten, Gastlinks für Gruppenanrufe. **ADR-020** — nur Berater starten Anrufe (in der Anrufrichtlinie durchgesetzt, der Beitritt braucht einen anwesenden Berater), und die Selbstbuchung in Sprechstunden ersetzt den Vorlauf für automatische Bestätigung. **ADR-032** — Einstellungen für Sprechstunden und Buchungsanfragen im Kalender.
+- Änderung vom 2026-12-24 (ORISO-Frontend#3066): **ADR-045** — Ratsuchende sehen ihre eigenen Gespräche bei allen Trägern; vorgeschlagen, siehe Umsetzungsstand dort.
 
 Neue Entscheidungen in diesem Abschnitt gehören zum Repository und sind kein Teil des oben beschriebenen unveränderten Imports von 19 Dateien.
 
