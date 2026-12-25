@@ -49,6 +49,17 @@ add `--operator-confirmation PATH` containing an explicit human review record:
 }
 ```
 
+The hub start page shows the operator block and key figures from these inputs. A
+release build passes no flags, so it uses two committed files when they exist:
+
+- `tools/understand-anything/site/hub/operator/snapshot.json`
+- `tools/understand-anything/site/hub/operator/confirmation.json`
+
+Adding them in a reviewed pull request is how real operator facts reach the public
+hub. The confirmation file sits in a public repository, so agree with the reviewer
+on the name used in `confirmedBy`. A snapshot alone shows the facts as unconfirmed;
+no files at all shows "No data yet". Uncommitted changes to these files stop the build.
+
 No actual operator or confirmation record is supplied by this implementation.
 The record is an input contract, not legal approval or runtime verification.
 Only its confirmation state is exported; reviewer identity is not copied to the
