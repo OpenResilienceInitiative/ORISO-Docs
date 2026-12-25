@@ -158,7 +158,7 @@ export function ideasAsset(root,linksBytes){
 // Reviewed operator data (ORISO-Docs#91): committed files are the default, so a release build shows what a pull request approved.
 export function operatorInputs(root,{operatorSnapshot,operatorConfirmation}={}){
  if(operatorSnapshot||operatorConfirmation)return {operatorSnapshot,operatorConfirmation};
- const committed=name=>{const relative=hubSourcePrefix+'operator/'+name,file=path.join(root,relative);if(!fs.existsSync(file))return undefined;immutableSource(root,'ORISO-Docs').readSource(relative);return file;};
+ const committed=name=>{const relative=hubSourcePrefix+'operator/'+name,file=path.join(root,relative);const selected=execFileSync('git',['ls-tree','--name-only','HEAD','--',relative],{cwd:root,encoding:'utf8'}).trim()!=='';if(!selected&&!fs.existsSync(file))return undefined;if(!fs.existsSync(file))throw Error('Committed operator input is missing from the checkout: '+relative);immutableSource(root,'ORISO-Docs').readSource(relative);return file;};
  const found={operatorSnapshot:committed('snapshot.json'),operatorConfirmation:committed('confirmation.json')};
  if(found.operatorConfirmation&&!found.operatorSnapshot)throw Error('Operator confirmation without operator snapshot');
  return found;

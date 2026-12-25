@@ -28,7 +28,8 @@ function logo(theming){
  if(!source)return '';
  const encoded=source.split(',').pop(),bytes=Buffer.from(encoded,'base64');
  const mime=bytes[0]===0x89?'image/png':bytes[0]===0xff?'image/jpeg':bytes[0]===0x47?'image/gif':'image/x-icon';
- return `<img class="oplogo" src="data:${mime};base64,${escape(encoded)}" alt="">`;
+ // Same warning as in public_operator_snapshot.py: the logo is the tenant's appearance and may belong to someone else.
+ return `<figure class="oplogo"><img src="data:${mime};base64,${escape(encoded)}" alt=""><figcaption>${text('Erscheinungsbild des aufgelösten Mandanten; keine Betreiberidentität','Appearance of the resolved tenant; not operator identity')}</figcaption></figure>`;
 }
 export function renderOperator(snapshot,confirmed){
  const {payload}=snapshot;
@@ -38,12 +39,14 @@ export function renderOperator(snapshot,confirmed){
   ?text('Für diese Ausgabe liegen noch keine Betreiberdaten vor.','No operator data has been provided for this edition yet.')
   :text('Die Angaben liegen vor, sind aber noch nicht vom Betreiber bestätigt. Deshalb werden sie hier nicht gezeigt.','The facts are on file but the operator has not confirmed them yet, so they are not shown here.')}</p>`;
  const facts=FACTS.map(([key,de,en])=>{
-  const value=lookup(payload,key),framework=FRAMEWORKS[value];
+  const value=lookup(payload,key),framework=key==='supervisoryAuthority.legalFramework'?FRAMEWORKS[value]:undefined;
   const shown=confirmed&&value!==undefined?(framework?text(...framework):escape(value)):open(value);
   return `<div><dt class="vlabel">${text(de,en)}</dt><dd class="vvalue" data-operator-fact="${key}">${shown}</dd></div>`;
  }).join('\n      ');
  const figures=FIGURES.map(([key,de,en])=>{
   const {count,asOfDate}=lookup(payload,'keyFigures.'+key)||{};
+  // JSON.parse rounds larger integers, so the page would publish a wrong number without this stop.
+  if(count!==undefined&&!Number.isSafeInteger(count))throw Error('Key figure is too large to publish exactly: '+key);
   const value=confirmed&&count!==undefined?text(count.toLocaleString('de-DE'),count.toLocaleString('en-GB')):open(count);
   const date=confirmed&&asOfDate?text('Stand '+dateDe(asOfDate),'As of '+asOfDate):text('Stand unbekannt','Date unknown');
   return `<div class="card opfigure" data-key-figure="${key}"><dt class="d">${text(de,en)}</dt><dd class="opcount">${value}</dd><dd class="n">${date}</dd></div>`;

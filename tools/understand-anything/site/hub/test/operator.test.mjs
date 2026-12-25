@@ -13,6 +13,16 @@ test('a confirmed snapshot shows identity, preset, dated figures and the logo, e
  assert.match(html,/data-key-figure="registeredClients">.*?Date unknown/);
  assert.match(html,/data-operator-fact="operator.contactEmail">.*?Missing/);
 });
+test('only the framework field is translated; a name such as KDG or constructor stays as written',()=>{
+ for(const name of ['KDG','constructor'])assert.ok(renderOperator({...snapshot,payload:{operator:{legalName:name}}},true).includes(`data-operator-fact="operator.legalName">${name}</dd>`));
+});
+test('a count beyond exact integers stops the build, confirmed or not',()=>{
+ const large={...snapshot,payload:JSON.parse('{"keyFigures":{"tenants":{"count":9007199254740993}}}')};
+ for(const confirmed of [true,false])assert.throws(()=>renderOperator(large,confirmed),/too large to publish exactly: tenants/);
+});
+test('the logo is labelled as tenant appearance in both languages',()=>{
+ const html=renderOperator(snapshot,true);assert.ok(html.includes('not operator identity')&&html.includes('keine Betreiberidentität'));
+});
 test('unconfirmed facts are named as unconfirmed and never shown',()=>{
  const html=renderOperator(snapshot,false);
  for(const secret of ['Synthetic Officer','Example Street','Synthetic Authority','12345','01.10.2026','data:image'])assert.ok(!html.includes(secret),secret);
@@ -39,4 +49,6 @@ test('a release build uses the committed operator files; explicit inputs win; a 
  assert.deepEqual(operatorInputs(root),{operatorSnapshot:path.join(dir,'snapshot.json'),operatorConfirmation:path.join(dir,'confirmation.json')});
  assert.deepEqual(operatorInputs(root,{operatorSnapshot:'/x.json'}),{operatorSnapshot:'/x.json',operatorConfirmation:undefined});
  fs.appendFileSync(path.join(dir,'snapshot.json'),'\n');assert.throws(()=>operatorInputs(root));
+ git('checkout','-q','--','.');fs.rmSync(path.join(dir,'confirmation.json'));assert.throws(()=>operatorInputs(root),/missing from the checkout.*confirmation/);
+ fs.rmSync(path.join(dir,'snapshot.json'));assert.throws(()=>operatorInputs(root),/missing from the checkout/);
 });
