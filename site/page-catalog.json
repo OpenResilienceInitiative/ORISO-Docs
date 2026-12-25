@@ -1966,13 +1966,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern.md",
-          "sourceHash": "df6e6e03ee0cc4c45dad3f0d69c7486ce5504a76684ed7cd77f5b98b48bc8261",
-          "reviewedAt": "2026-12-23"
+          "sourceHash": "898507c6d054c8926118257bbcc4ebbd9c38341089477f1b7ad20629f621ab92",
+          "reviewedAt": "2026-12-24"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern.md",
-          "sourceHash": "df6e6e03ee0cc4c45dad3f0d69c7486ce5504a76684ed7cd77f5b98b48bc8261",
-          "reviewedAt": "2026-12-23"
+          "sourceHash": "898507c6d054c8926118257bbcc4ebbd9c38341089477f1b7ad20629f621ab92",
+          "reviewedAt": "2026-12-24"
         }
       }
     },
