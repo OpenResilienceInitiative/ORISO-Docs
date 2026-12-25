@@ -77,14 +77,14 @@
     {
       "id": "concept:anonymous-asker-identity",
       "name": "Anonymous Asker Identity and Pseudonyms",
-      "summary": "Askers can appear under a generated pseudonym rather than a real name. src/utils/anonName/engine.ts and src/utils/pseudonymGenerator.ts produce the names, PseudonymCard.tsx and AnimalAvatar.tsx present them, and anonymousConsentInvariant.ts plus isAnonymousAsker.ts encode the rules for when an asker counts as anonymous. Live anonymous chat is handled by src/components/anonymousChat/AnonymousChat.tsx.",
+      "summary": "Askers can appear under a generated pseudonym rather than a real name. src/utils/anonName/engine.ts and src/utils/pseudonymGenerator.ts produce the names, PseudonymCard.tsx and AnimalAvatar.tsx present them. src/utils/liveChatGuest.ts decides when an asker counts as a live chat guest. anonymousConsentInvariant.ts keeps the chat locked until an anonymous asker has given consent. Live anonymous chat is handled by src/components/anonymousChat/AnonymousChat.tsx.",
       "tags": ["anonymity", "identity", "privacy", "asker"],
       "related": [
         "src/utils/anonName/engine.ts",
         "src/utils/pseudonymGenerator.ts",
         "src/components/pseudonym/PseudonymCard.tsx",
         "src/components/session/anonymousConsentInvariant.ts",
-        "src/components/termsandconditions/isAnonymousAsker.ts",
+        "src/utils/liveChatGuest.ts",
         "src/components/anonymousChat/AnonymousChat.tsx"
       ]
     },
