@@ -14,6 +14,7 @@
     "nginx": "edge",
     "signoz": "signoz",
     "tenantservice": "tenant",
+    "traefik": "traefik",
     "userservice": "user",
     "online-counseling-keycloak": "keycloak",
     "online-counseling-mariadb": "db",
