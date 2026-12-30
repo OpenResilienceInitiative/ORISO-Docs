@@ -22,7 +22,11 @@ const FIGURES=[
  ['registeredClients','Registrierte Ratsuchende','Registered clients']
 ];
 export const operatorMarker='<!-- operator-block -->';
-const dateDe=iso=>iso.slice(0,10).split('-').reverse().join('.');
+// sourceDate may have any ISO form Python reads, such as 20261002T100000Z or 2026-W40-5T10:00:00Z. A calendar date
+// is shortened to its day; any other form is shown as written, because cutting it would publish a wrong date.
+const isoDay=iso=>/^(\d{4})-(\d{2})-(\d{2})(?!\d)/.exec(iso)||/^(\d{4})(\d{2})(\d{2})(?!\d)/.exec(iso);
+const dateDe=iso=>isoDay(iso)?.slice(1).reverse().join('.')??iso;
+const dateEn=iso=>isoDay(iso)?.slice(1).join('-')??iso;
 function logo(theming){
  const source=theming?.logo||theming?.associationLogo;
  if(!source)return '';
@@ -51,7 +55,7 @@ export function renderOperator(snapshot,confirmed){
   const date=confirmed&&asOfDate?text('Stand '+dateDe(asOfDate),'As of '+asOfDate):text('Stand unbekannt','Date unknown');
   return `<div class="card opfigure" data-key-figure="${key}"><dt class="d">${text(de,en)}</dt><dd class="opcount">${value}</dd><dd class="n">${date}</dd></div>`;
  }).join('\n      ');
- const asOf=snapshot.sourceDate?text('Stand der Betreiberdaten: '+dateDe(snapshot.sourceDate),'Operator data as of '+snapshot.sourceDate.slice(0,10)):text('Stand der Betreiberdaten: unbekannt','Operator data date: unknown');
+ const asOf=snapshot.sourceDate?text('Stand der Betreiberdaten: '+dateDe(snapshot.sourceDate),'Operator data as of '+dateEn(snapshot.sourceDate)):text('Stand der Betreiberdaten: unbekannt','Operator data date: unknown');
  const proof=[['Snapshot SHA-256',snapshot.snapshotHash],['Source SHA-256',snapshot.sourceHash],['Schema SHA-256',snapshot.schemaHash],['Origin',snapshot.origin]].filter(([,value])=>value);
  // Without any data one sentence says so; a wall of empty fields would only hide the features below.
  const body=snapshot.status==='unavailable'?'':`<div class="opcard">${confirmed?logo(payload.branding?.theming):''}<dl class="opfacts">

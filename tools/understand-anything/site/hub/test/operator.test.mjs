@@ -13,6 +13,16 @@ test('a confirmed snapshot shows identity, preset, dated figures and the logo, e
  assert.match(html,/data-key-figure="registeredClients">.*?Date unknown/);
  assert.match(html,/data-operator-fact="operator.contactEmail">.*?Missing/);
 });
+test('a compact source date is shown as a day; other accepted forms stay whole',()=>{
+ for(const sourceDate of ['20261002T100000Z','2026-10-02T10:00:00+02:00']){
+  const html=renderOperator({...snapshot,sourceDate},true);
+  assert.ok(html.includes('Stand der Betreiberdaten: 02.10.2026<')&&html.includes('Operator data as of 2026-10-02<'),sourceDate);
+ }
+ for(const sourceDate of ['2026-W40-5T10:00:00Z','2026W405T100000Z']){
+  const html=renderOperator({...snapshot,sourceDate},true);
+  assert.ok(html.includes('Stand der Betreiberdaten: '+sourceDate+'<')&&html.includes('Operator data as of '+sourceDate+'<'),sourceDate);
+ }
+});
 test('only the framework field is translated; a name such as KDG or constructor stays as written',()=>{
  for(const name of ['KDG','constructor'])assert.ok(renderOperator({...snapshot,payload:{operator:{legalName:name}}},true).includes(`data-operator-fact="operator.legalName">${name}</dd>`));
 });
