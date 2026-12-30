@@ -9,9 +9,9 @@
 
 ## In einfachen Worten
 
-Wer als Admin Beratende verwalten darf, kann jemanden allein und mit einem Klick zur Beraterin oder zum Berater machen. Das gilt für andere und für das eigene Konto. Ein früheres Papier verlangte zwei Personen: Der Plattform-Support beginnt, ein Admin der Beratungsstelle bestätigt. Dieser Schritt wurde nie fertig gebaut und entfällt.
+Wer als Admin Beratende verwalten darf, kann jemanden allein und mit einem Klick zur Beraterin oder zum Berater machen und ihr oder ihm die Rolle auch allein wieder entziehen. Das gilt für andere und für das eigene Konto. Ein früheres Papier verlangte zwei Personen: Der Plattform-Support beginnt, ein Admin der Beratungsstelle bestätigt. Dieser Schritt wurde nie fertig gebaut und entfällt.
 
-Beispiel: Carla ist Admin bei Träger 1. Carla macht Dirk zum Berater oder trägt sich selbst ein. Niemand muss bestätigen.
+Beispiel: Carla ist Admin bei Träger 1. Carla macht Dirk zum Berater oder trägt sich selbst ein. Niemand muss bestätigen. Verlässt Dirk die Beratungsstelle an einem Freitagabend, entzieht Carla ihm die Rolle sofort.
 
 ## Kontext
 
@@ -21,7 +21,7 @@ Beispiel: Carla ist Admin bei Träger 1. Carla macht Dirk zum Berater oder träg
 
 ## Entscheidung
 
-1. **Ein Admin genügt.** Wer die Beratenden einer Beratungsstelle verwalten darf, darf die Beraterrolle dort ohne zweite Person vergeben.
+1. **Ein Admin genügt.** Wer die Beratenden einer Beratungsstelle verwalten darf, darf die Beraterrolle dort ohne zweite Person vergeben und auch ohne zweite Person wieder entziehen (ergänzt am 2026-12-30, Frank).
 2. **Das gilt auch für das eigene Konto.**
 3. **Die Reichweite ändert sich nicht.** Träger-Admins und Admins einer Beratungsstelle vergeben die Rolle weiterhin nur beim eigenen Träger und in den eigenen Beratungsstellen. Plattform-Admins behalten ihre plattformweite Reichweite und dürfen sie bei jedem Träger vergeben. Dieses ADR gibt keinem Admin mehr Einblick oder mehr Reichweite als zuvor.
 4. **Auf `IDENTITY_GRANT` wird nichts aufgebaut.** Der Zweck bleibt ohne Wirkung im Code. ORISO-UserService#2032, das einem Admin eines anderen Trägers die Bestätigung erlaubt hätte, soll nicht zusammengeführt werden.

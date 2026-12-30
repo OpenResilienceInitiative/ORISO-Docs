@@ -9,9 +9,9 @@
 
 ## In plain words
 
-An admin who may manage counsellors can make someone a counsellor on their own, with one click. That holds for a colleague and for the admin's own account. An earlier paper asked for two people: platform support starts, an admin of the counselling centre confirms. That step was never finished, and it is dropped.
+An admin who may manage counsellors can make someone a counsellor on their own, with one click, and can take the role away again on their own. That holds for a colleague and for the admin's own account. An earlier paper asked for two people: platform support starts, an admin of the counselling centre confirms. That step was never finished, and it is dropped.
 
-Example: Carla is an admin at tenant 1. Carla makes Dirk a counsellor, or takes the role too. Nobody has to confirm.
+Example: Carla is an admin at tenant 1. Carla makes Dirk a counsellor, or takes the role too. Nobody has to confirm. If Dirk leaves the centre on a Friday evening, Carla removes the role at once.
 
 ## Context
 
@@ -21,7 +21,7 @@ Example: Carla is an admin at tenant 1. Carla makes Dirk a counsellor, or takes 
 
 ## Decision
 
-1. **One admin is enough.** An admin with the right to manage the counsellors of a centre may grant the counsellor role there without a second person.
+1. **One admin is enough.** An admin with the right to manage the counsellors of a centre may grant the counsellor role there without a second person, and may remove it again without one (added 2026-12-30, Frank).
 2. **The same goes for their own account.**
 3. **Reach does not change.** A tenant or centre admin still grants the role only inside their own tenant and centres; a platform admin keeps their platform-wide reach and may grant it in any tenant. This record gives no admin a wider view or a longer reach than before.
 4. **Nothing is built on `IDENTITY_GRANT`.** The purpose stays in the code without an action behind it. ORISO-UserService#2032, which would have let a centre admin of another tenant confirm, is not to be merged.
