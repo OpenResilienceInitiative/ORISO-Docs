@@ -83,7 +83,8 @@ not its `_artifacts/` subfolder). The series was re-synchronised on 2026-08-17 f
   counsellor), and self-booking in Sprechstunden replaces the Auto-confirmation Lead Time.
   **ADR-032** — Sprechstunden settings and booking requests in the calendar.
 - Amendment 2026-12-24 (ORISO-Frontend#3066): **ADR-045** — an advice seeker sees their own
-  conversations of every Träger; proposed, see its implementation status.
+  conversations of every Träger; decision accepted, technical review and implementation pending, see
+  its implementation status.
 
 New decisions in this section are repository-owned records and are not part of the unchanged
 19-file import described above.

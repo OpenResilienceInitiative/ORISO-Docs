@@ -1874,13 +1874,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md",
-          "sourceHash": "8b48835735273b9fd7b26ec2d1a2f7474ce320768e7f7676b4215085e83e6bc8",
-          "reviewedAt": "2026-12-24"
+          "sourceHash": "300e26cbaea4a61c20fc5b25abd23af041f3b2c347ac464bac0fda54cfb7cc71",
+          "reviewedAt": "2026-12-30"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md",
-          "sourceHash": "8b48835735273b9fd7b26ec2d1a2f7474ce320768e7f7676b4215085e83e6bc8",
-          "reviewedAt": "2026-12-24"
+          "sourceHash": "300e26cbaea4a61c20fc5b25abd23af041f3b2c347ac464bac0fda54cfb7cc71",
+          "reviewedAt": "2026-12-30"
         }
       }
     },
@@ -1989,13 +1989,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/README.md",
-          "sourceHash": "d43251f0b335c650a3d2ec484771345805059590fd2da7519307fa78f595f84b",
-          "reviewedAt": "2026-12-22"
+          "sourceHash": "2d59594198b9a09c57355809e1b59d6362908ae5fcb77cc2887ed4a3d2141a2f",
+          "reviewedAt": "2026-12-30"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/README.md",
-          "sourceHash": "d43251f0b335c650a3d2ec484771345805059590fd2da7519307fa78f595f84b",
-          "reviewedAt": "2026-12-22"
+          "sourceHash": "2d59594198b9a09c57355809e1b59d6362908ae5fcb77cc2887ed4a3d2141a2f",
+          "reviewedAt": "2026-12-30"
         }
       }
     },
