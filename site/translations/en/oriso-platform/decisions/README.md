@@ -93,7 +93,7 @@ New decisions in this section are repository-owned records and are not part of t
 - [`ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern.md`](ADR-049-one-archive-pipeline-configurable-deletion-and-one-log-pattern.md)
   — accepted by the product owner on 2026-12-11 and amended on 2026-12-12 (ORISO-Frontend#2926). Not all of it is built yet; see its implementation status. Every deletion goes through the read-only archive; the read window after an advice seeker deletes is configurable per chat type (default 14 days); one "Löschen" card with DSGVO/KDG presets (values pending legal review); counsellor-side changes apply at once, advice-seeker-side changes only to what starts afterwards; one filter bar and column set for every log tab. Makes the 48 hours of ADR-044 the Live Chat default.
 - [`ADR-051-one-admin-may-grant-the-counsellor-role.md`](ADR-051-one-admin-may-grant-the-counsellor-role.md)
-  — accepted by the product owner 2026-12-24 (ORISO-UserService#499). One admin may grant the counsellor role, to others and to themselves; supersedes the two-person rule in §5 of the internal ADR-018 (live handshake), not this series' ADR-018.
+  — accepted by the product owner 2026-12-24, amended 2026-12-30 (ORISO-UserService#499). One admin may grant or remove the counsellor role, for others and for themselves; supersedes the two-person rule in §5 of the internal ADR-018 (live handshake), not this series' ADR-018.
 
 ## Known issues
 

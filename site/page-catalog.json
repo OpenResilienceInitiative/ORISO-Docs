@@ -1989,12 +1989,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-051-one-admin-may-grant-the-counsellor-role.md",
-          "sourceHash": "bb35c9aa82a7901416bf00f77e1808f1f713421a35068468d5ea074d5175fd6e",
+          "sourceHash": "4175b97a9ca09be7df93500d57033b395888226a39728a2a8ce6a154b802a8fa",
           "reviewedAt": "2026-12-30"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-051-one-admin-may-grant-the-counsellor-role.md",
-          "sourceHash": "bb35c9aa82a7901416bf00f77e1808f1f713421a35068468d5ea074d5175fd6e",
+          "sourceHash": "4175b97a9ca09be7df93500d57033b395888226a39728a2a8ce6a154b802a8fa",
           "reviewedAt": "2026-12-30"
         }
       }
@@ -2012,13 +2012,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/README.md",
-          "sourceHash": "f67897aa71ec2d1b688ac6237a91ff84e99760d8be961d6932cdaa9fdacae74f",
-          "reviewedAt": "2026-12-24"
+          "sourceHash": "3333ee478cd171404d196722fd66494f9e758513ed681cc1217840a0f18255e2",
+          "reviewedAt": "2026-12-30"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/README.md",
-          "sourceHash": "f67897aa71ec2d1b688ac6237a91ff84e99760d8be961d6932cdaa9fdacae74f",
-          "reviewedAt": "2026-12-24"
+          "sourceHash": "3333ee478cd171404d196722fd66494f9e758513ed681cc1217840a0f18255e2",
+          "reviewedAt": "2026-12-30"
         }
       }
     },

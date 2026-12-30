@@ -1,4 +1,4 @@
-# ADR-051: One admin may grant the counsellor role
+# ADR-051: One admin may grant or remove the counsellor role
 
 - **Status:** Accepted by the product owner — 2026-12-24 (Frank)
 - **Date:** 2026-12-24

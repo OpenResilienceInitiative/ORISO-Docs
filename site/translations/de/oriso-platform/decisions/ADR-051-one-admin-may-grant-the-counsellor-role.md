@@ -1,4 +1,4 @@
-# ADR-051: Ein Admin allein darf die Beraterrolle vergeben
+# ADR-051: Ein Admin allein darf die Beraterrolle vergeben und entziehen
 
 - **Status:** Angenommen durch den Product Owner — 2026-12-24 (Frank)
 - **Datum:** 2026-12-24
