@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-from bundle.contract import ContractError, seal, validate
+from bundle.contract import ContractError, seal, validate, write_json
 from bundle.storage import publish, pull, rollback
 
 NOW = dt.datetime(2026, 9, 7, tzinfo=dt.timezone.utc)
@@ -548,6 +548,17 @@ class TransferTests(unittest.TestCase):
         with locked(self.local), self.assertRaises(ContractError):
             pull(self.fetch, self.local, now=NOW)
         self.assertEqual((self.local / "current").resolve(), self.old)
+
+
+class WriteJsonTest(unittest.TestCase):
+    def test_spends_no_size_budget_on_formatting(self):
+        value = {"nodes": [{"id": "ä", "tags": []}], "edges": []}
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / "graph.json"
+            write_json(path, value)
+            self.assertEqual(
+                path.read_text(), '{"nodes":[{"id":"ä","tags":[]}],"edges":[]}\n'
+            )
 
 
 if __name__ == "__main__":
