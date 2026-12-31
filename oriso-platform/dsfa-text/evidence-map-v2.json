@@ -601,6 +601,100 @@
       ]
     },
     {
+      "slug": "login-password-grant-browser",
+      "chapter": "6.5",
+      "claim": "Die Webanwendung nimmt das Passwort bei der Anmeldung im Klartext entgegen und übermittelt es im Password-Grant-Verfahren unmittelbar an das Identitätsmanagement.",
+      "decision": "oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk.md",
+      "source": {
+        "branch": "docs/dsfa-login-password-322",
+        "commit": "b78b24b9cafddd9189475a82a2e59f72584b7860",
+        "path": "oriso-platform/dsfa-text/evidence-map.yaml",
+        "sha256": "326bc4cfbcff19fd97e02208dc34f7aa7d4cd6a5d537a7371d17dc3192954f3b"
+      },
+      "legacyStatus": "live",
+      "lifecycle": "documented",
+      "runtime": {
+        "state": "not-verified",
+        "environment": null,
+        "deployedCommit": null,
+        "observedAt": null,
+        "evidence": []
+      },
+      "evidence": [
+        {
+          "repo": "ORISO-Frontend",
+          "path": "src/components/sessionCookie/getKeycloakAccessToken.ts",
+          "expect": [
+            "grant_type=password",
+            "keycloakAccessToken"
+          ],
+          "source": {
+            "branch": "origin/dev",
+            "commit": "ae97c2359e74701dd8cf8e8016aec8bbba2d68b1",
+            "path": "src/components/sessionCookie/getKeycloakAccessToken.ts",
+            "sha256": "72a9beee15456046c07ec1575e2af3cab6fd8a56075526e46b514b8ae032f715"
+          },
+          "sourceVerification": "matched",
+          "sourceKind": "blob"
+        }
+      ]
+    },
+    {
+      "slug": "userservice-plaintext-password-operations",
+      "chapter": "6.5",
+      "claim": "Der Nutzerdienst verarbeitet das Klartextpasswort bei Registrierung, Passwortänderung und Vorgängen, die mit dem Passwort bestätigt werden, etwa der Kontolöschung.",
+      "source": {
+        "branch": "docs/dsfa-login-password-322",
+        "commit": "b78b24b9cafddd9189475a82a2e59f72584b7860",
+        "path": "oriso-platform/dsfa-text/evidence-map.yaml",
+        "sha256": "326bc4cfbcff19fd97e02208dc34f7aa7d4cd6a5d537a7371d17dc3192954f3b"
+      },
+      "legacyStatus": "live",
+      "lifecycle": "documented",
+      "runtime": {
+        "state": "not-verified",
+        "environment": null,
+        "deployedCommit": null,
+        "observedAt": null,
+        "evidence": []
+      },
+      "evidence": [
+        {
+          "repo": "ORISO-UserService",
+          "path": "src/main/java/de/caritas/cob/userservice/api/facade/CreateUserFacade.java",
+          "expect": [
+            "updatePassword",
+            "getPassword"
+          ],
+          "source": {
+            "branch": "origin/dev",
+            "commit": "2082f403b08d686dba87be4ac2952347aa7253e4",
+            "path": "src/main/java/de/caritas/cob/userservice/api/facade/CreateUserFacade.java",
+            "sha256": "279aa579ee6c61a6a9e39a5189041fd6fa158e77cbb6b2ed82e35b84a85c75f6"
+          },
+          "sourceVerification": "matched",
+          "sourceKind": "blob"
+        },
+        {
+          "repo": "ORISO-UserService",
+          "path": "src/main/java/de/caritas/cob/userservice/api/adapters/web/controller/UserAccountControllerDelegate.java",
+          "expect": [
+            "changePassword",
+            "deactivateAndFlagUserAccountForDeletion",
+            "validatePasswordIgnoring2fa"
+          ],
+          "source": {
+            "branch": "origin/dev",
+            "commit": "2082f403b08d686dba87be4ac2952347aa7253e4",
+            "path": "src/main/java/de/caritas/cob/userservice/api/adapters/web/controller/UserAccountControllerDelegate.java",
+            "sha256": "533fcf368e1a6037cdb4a76efe3a566e379c5ad968b169dd161860bc90c39004"
+          },
+          "sourceVerification": "matched",
+          "sourceKind": "blob"
+        }
+      ]
+    },
+    {
       "slug": "otp-mechanics",
       "chapter": "6.5",
       "claim": "Zweiter Faktor: TOTP (6 Stellen, 30 s) oder E-Mail-Einmalcode (6 Stellen, 15 min, max. 3 Fehlversuche).",
@@ -1334,12 +1428,13 @@
     {
       "slug": "server-key-backup-secret-storage",
       "chapter": "6.9",
-      "claim": "Serverseitiges, verschlüsseltes Schlüssel-Backup mit Geheimspeicher (4S); der Wiederherstellungsschlüssel verbleibt beim Nutzer, der Server kann die Schlüssel nicht lesen.",
+      "claim": "Serverseitiges, verschlüsseltes Schlüssel-Backup mit Geheimspeicher (4S); je nach Einstellung des Trägers verbleibt der Wiederherstellungsschlüssel allein beim Nutzer oder der Server verwahrt eine passwortversiegelte Kopie.",
+      "decision": "oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk.md",
       "source": {
-        "branch": "docs/dsfa-structure-2026-09",
-        "commit": "97c9fe17cde5e313ef4a6f1186f15f4636e945fc",
+        "branch": "docs/dsfa-login-password-322",
+        "commit": "b78b24b9cafddd9189475a82a2e59f72584b7860",
         "path": "oriso-platform/dsfa-text/evidence-map.yaml",
-        "sha256": "97c26fcb005a0d2fa389893b424a69a931cc6f9703613dc79eac5f5368e7d052"
+        "sha256": "326bc4cfbcff19fd97e02208dc34f7aa7d4cd6a5d537a7371d17dc3192954f3b"
       },
       "legacyStatus": "live",
       "lifecycle": "documented",
@@ -1362,11 +1457,43 @@
           ],
           "source": {
             "branch": "origin/dev",
-            "commit": "6e2d18af75ea8af10d71f54aa598c6b72356c2e3",
+            "commit": "ae97c2359e74701dd8cf8e8016aec8bbba2d68b1",
             "path": "src/services/matrixKeyBackupService.ts",
-            "sha256": "7ff8faad0cf378e43d068fadb137dfea9fdd593321b1eb4a972bab88cff69421"
+            "sha256": "3f34b6517cc10d554d56efb87ecd299d2ae4e112d8e91b7dbfa44dce4fc4a1f9"
           },
           "sourceVerification": "identifiers-missing",
+          "sourceKind": "blob"
+        },
+        {
+          "repo": "ORISO-Frontend",
+          "path": "src/services/matrixPasswordRecoveryService.ts",
+          "expect": [
+            "PASSWORD_RECOVERY_SECRET",
+            "createRecoveryKeyFromPassphrase",
+            "setAccountData"
+          ],
+          "source": {
+            "branch": "origin/dev",
+            "commit": "ae97c2359e74701dd8cf8e8016aec8bbba2d68b1",
+            "path": "src/services/matrixPasswordRecoveryService.ts",
+            "sha256": "6a8807e3c6574ee4454dc91c9487ec48c69cfd55ea3893b56195d34355966c5d"
+          },
+          "sourceVerification": "matched",
+          "sourceKind": "blob"
+        },
+        {
+          "repo": "ORISO-UserService",
+          "path": "src/main/java/de/caritas/cob/userservice/api/service/ChatRecoveryEnrollmentPolicyService.java",
+          "expect": [
+            "ChatRecoveryEnrollmentPolicyService"
+          ],
+          "source": {
+            "branch": "origin/dev",
+            "commit": "2082f403b08d686dba87be4ac2952347aa7253e4",
+            "path": "src/main/java/de/caritas/cob/userservice/api/service/ChatRecoveryEnrollmentPolicyService.java",
+            "sha256": "b49283981b73edbf204a2e35c3536ea8e3d33535bfb9f485ae7a5b735177de4f"
+          },
+          "sourceVerification": "matched",
           "sourceKind": "blob"
         }
       ]
