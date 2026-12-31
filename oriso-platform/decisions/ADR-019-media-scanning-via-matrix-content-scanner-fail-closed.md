@@ -132,7 +132,7 @@ that processes attachment plaintext.
 ## Amendment 2026-12-22 — the AI check applies per room, and people may open an unjudged picture at their own risk
 
 **Tracking:** ORISO-Frontend#2976 · **Decided by:** the product owner, 9–10 December 2026; consent
-rule (Decision 5): 30 December 2026.
+rule (Decision 5): 30 December 2026; forwarded pictures: 31 December 2026.
 
 ### Why
 
@@ -154,7 +154,8 @@ every non-zero exit of the scan script.
    fail-closed in the sense of this ADR: neither releases a file it has not cleared.
 2. **The recipient's client picks the path from the room's setting.** The Frontend resolves
    `featureMediaAiScan<ChatType>Enabled` through the conversation feature cascade. If the switch is
-   on but no AI path is configured, the picture is withheld (not shown through the virus-only path).
+   on but no AI path is configured, a picture whose sender consented is withheld (not shown through
+   the virus-only path). A picture without consent never needs the AI path and follows Decision 5.
 3. **A verdict endpoint names the reason.** The AI instance's scan script records one word per
    media id (`clean`, `virus`, `unsafe`, `uncertain`, `unavailable`), and a read-only sidecar serves
    it at `/_media_ai/verdict/<server>/<mediaId>`. The model now answers `SAFE`, `UNSAFE` or `UNSURE`;
@@ -169,9 +170,17 @@ every non-zero exit of the scan script.
      Without that, the app sends no picture. The UserService stores the consent per person and room;
      it can be revoked in the session's "Einwilligungen" menu item. With the switch off there is no
      notice and nothing goes to Mistral.
-   - **Applying.** Before it fetches a picture, the recipient's client asks the UserService for the
-     room's active consents. The sender must be listed, with a consent no later than the message.
-     Consenting again starts a new time, so pictures from before a revocation stay uncovered.
+   - **Applying.** Before it fetches a picture, the recipient's client asks the UserService whether
+     this picture is covered. The service reads the sender and time of the message from the homeserver.
+     The sender needs an active consent for the room that is no later than the message. Pictures sent
+     before the consent, for example while the switch was off, are not covered. Consenting again starts
+     a new time, so pictures from before a revocation stay uncovered.
+   - **Forwarded pictures.** The person who forwards must be covered, and so must the person who first
+     sent the picture: for the room and time of the original message, and not revoked since. A copy
+     names its original message, and forwarding a copy keeps that name. The UserService also compares
+     the sender with the person who uploaded the file. A copy that hides its origin is therefore
+     noticed. If the origin cannot be established, the picture is not covered. This includes copies
+     made before this rule and originals the homeserver no longer has.
    - **Without consent.** The picture takes the virus-only path. If that clears it, it is shown and
      marked "Nicht KI-geprüft" ("Not AI-checked"). The manual reveal in live chats stays.
    - **Fail closed towards the provider.** While the answer is pending, nothing is fetched. A missing,
@@ -194,6 +203,10 @@ A member consents on Monday, sends a picture, and revokes on Tuesday. Whoever op
 Wednesday gets that picture through the virus-only path, marked "Nicht KI-geprüft". If somebody's
 client already had it checked on Monday, Mistral has received it; revoking does not call it back.
 
+Anna consents in the group "Trauer" and sends a picture. Ben, who consented in the team group, forwards
+it there: both are covered, so it goes to the AI check. If Anna had not consented, or revokes later, the
+copy in the team group takes the virus-only path and is marked "Nicht KI-geprüft", whatever Ben chose.
+
 Without this amendment, the only options were the AI check for every room (supervision pictures to
 Mistral, Admin switches without effect) or for none (no protection for the groups that need it).
 
@@ -205,8 +218,8 @@ Mistral, Admin switches without effect) or for none (no protection for the group
   the blocked direct media route stay server-enforced for every client.
 - The verdict endpoint reveals the verdict for a media id to anyone who knows the id. Media ids are
   random and already grant the file itself to members; the verdict is less than that.
-- With unmodified clients, Mistral sees only pictures from rooms whose switch is on and whose sender's
-  consent covers them. It gets the pixels only, without EXIF data such as the GPS position.
+- With unmodified clients, Mistral sees only pictures from rooms whose switch is on and that are covered
+  by the consent of their sender and, if forwarded, of their first sender. It gets the pixels only, without EXIF data such as the GPS position.
 - **A picture without consent is not covered by the protection.** A nude picture from a sender who
   revoked is shown after the virus scan alone. This is the second deliberate exception to property 1:
   the sender's consent outranks the AI check.
@@ -218,9 +231,14 @@ Mistral, Admin switches without effect) or for none (no protection for the group
 
 - **The recipient's client applies the rule, not the server.** The AI scanner does not check consent.
   A modified client in the room could send a picture to the AI path although its sender did not agree.
-- **A consent answer may be reused for up to 5 seconds**, so that a room with many pictures asks once.
-  A revocation made on another device can therefore take effect up to 5 seconds late. A check that is
-  already running is not stopped.
+- **What a modified client can do when forwarding.** Leaving out the origin, or naming another
+  person's message, does not work: sender, uploader and origin no longer match. Two ways remain. It can
+  name a different message of the same first sender from a room where that person consented, because the
+  homeserver cannot see which file an encrypted message carries. And it can upload the opened picture
+  again, which makes it a new picture of the person who forwards it.
+- **Every picture is asked about anew.** A "no" for the room may be shared for up to 5 seconds, a
+  "yes" is never reused for a fetch. A revocation therefore counts for every check that starts after it.
+  A check that is already running is not stopped.
 - **Room members can see who has consented.** The UserService gives current members the Matrix id and
   consent time of everyone with an active consent in that room. Non-members get nothing.
 - **Provider retention is 30 days unless zero retention is approved.** Mistral keeps inputs and outputs

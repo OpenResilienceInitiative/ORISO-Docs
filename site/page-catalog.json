@@ -1253,12 +1253,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-019-media-scanning-via-matrix-content-scanner-fail-closed.md",
-          "sourceHash": "4d339c43b24f383bcdb009c8223a1568919987466504604a79ccf750309be0f1",
+          "sourceHash": "3d25e23ecb4a99299dd7ea9c6b6efe2af45b7b85d12e17e3fcf1afffc3422f30",
           "reviewedAt": "2026-12-31"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-019-media-scanning-via-matrix-content-scanner-fail-closed.md",
-          "sourceHash": "4d339c43b24f383bcdb009c8223a1568919987466504604a79ccf750309be0f1",
+          "sourceHash": "3d25e23ecb4a99299dd7ea9c6b6efe2af45b7b85d12e17e3fcf1afffc3422f30",
           "reviewedAt": "2026-12-31"
         }
       }
