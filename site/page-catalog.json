@@ -1874,13 +1874,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md",
-          "sourceHash": "300e26cbaea4a61c20fc5b25abd23af041f3b2c347ac464bac0fda54cfb7cc71",
-          "reviewedAt": "2026-12-30"
+          "sourceHash": "972714f09a9a3cfb7544b11f3d845ee352c090d258475b020848f1bd5ec24e71",
+          "reviewedAt": "2026-12-31"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md",
-          "sourceHash": "300e26cbaea4a61c20fc5b25abd23af041f3b2c347ac464bac0fda54cfb7cc71",
-          "reviewedAt": "2026-12-30"
+          "sourceHash": "972714f09a9a3cfb7544b11f3d845ee352c090d258475b020848f1bd5ec24e71",
+          "reviewedAt": "2026-12-31"
         }
       }
     },
@@ -1977,6 +1977,29 @@
       }
     },
     {
+      "id": "oriso-platform/decisions/ADR-051-one-admin-may-grant-the-counsellor-role",
+      "source": "oriso-platform/decisions/ADR-051-one-admin-may-grant-the-counsellor-role.md",
+      "route": "decisions/adr-051",
+      "aliases": [
+        "oriso-platform/decisions/ADR-051-one-admin-may-grant-the-counsellor-role",
+        "oriso-platform/decisions/ADR-051-one-admin-may-grant-the-counsellor-role.md"
+      ],
+      "owner": "ORISO-Docs",
+      "lifecycle": "current",
+      "translations": {
+        "de": {
+          "path": "site/translations/de/oriso-platform/decisions/ADR-051-one-admin-may-grant-the-counsellor-role.md",
+          "sourceHash": "4175b97a9ca09be7df93500d57033b395888226a39728a2a8ce6a154b802a8fa",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "path": "site/translations/en/oriso-platform/decisions/ADR-051-one-admin-may-grant-the-counsellor-role.md",
+          "sourceHash": "4175b97a9ca09be7df93500d57033b395888226a39728a2a8ce6a154b802a8fa",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
       "id": "oriso-platform/decisions/README",
       "source": "oriso-platform/decisions/README.md",
       "route": "decisions",
@@ -1989,13 +2012,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/README.md",
-          "sourceHash": "2d59594198b9a09c57355809e1b59d6362908ae5fcb77cc2887ed4a3d2141a2f",
-          "reviewedAt": "2026-12-30"
+          "sourceHash": "1125272eaa67574d673f7c8652732dd9f6f8233f418e9b9c9b3a28d690410cb3",
+          "reviewedAt": "2026-12-31"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/README.md",
-          "sourceHash": "2d59594198b9a09c57355809e1b59d6362908ae5fcb77cc2887ed4a3d2141a2f",
-          "reviewedAt": "2026-12-30"
+          "sourceHash": "1125272eaa67574d673f7c8652732dd9f6f8233f418e9b9c9b3a28d690410cb3",
+          "reviewedAt": "2026-12-31"
         }
       }
     },
