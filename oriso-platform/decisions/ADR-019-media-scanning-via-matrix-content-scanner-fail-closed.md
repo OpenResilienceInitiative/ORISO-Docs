@@ -187,8 +187,11 @@ every non-zero exit of the scan script.
      late or unreadable answer counts as "no consent". If the room's switch cannot be read, the
      picture is withheld.
 6. **Off by default.** The chart deploys no AI path unless an operator enables it, confirms the signed
-   sub-processor agreement and supplies the API key. The Admin switches count as off unless both the
-   main switch and the one for the chat type are on.
+   sub-processor agreement and supplies the API key. The Admin switches, one per
+   chat type, default to off on every level: platform, Träger and Beratungsstelle. TenantService
+   delivers them as off until an admin turns one on. An "on" that was only stored because the former
+   default was on does not count as a decision. If an admin turns the check on and no AI path is
+   configured, pictures that need the check are withheld.
 
 ### Example
 
