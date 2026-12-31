@@ -1851,12 +1851,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md",
-          "sourceHash": "d73a1b874143689579686b8d211fa834f250f2dd307dafb606614e0f37b10041",
+          "sourceHash": "4bb714506da643cf501da0677de33faee1843aee4a718f6c3408f74b834f2751",
           "reviewedAt": "2026-12-11"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md",
-          "sourceHash": "d73a1b874143689579686b8d211fa834f250f2dd307dafb606614e0f37b10041",
+          "sourceHash": "4bb714506da643cf501da0677de33faee1843aee4a718f6c3408f74b834f2751",
           "reviewedAt": "2026-12-11"
         }
       }
@@ -1874,13 +1874,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md",
-          "sourceHash": "78536e3eab28a89f486d9632b5eb5f815f67ae834eafe484edb59ab6e8bdce89",
-          "reviewedAt": "2026-12-09"
+          "sourceHash": "0f13d7a98bb10b30e05bd9104177f8683b0f9b171805cdf363473b69d4d54a56",
+          "reviewedAt": "2026-12-31"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md",
-          "sourceHash": "78536e3eab28a89f486d9632b5eb5f815f67ae834eafe484edb59ab6e8bdce89",
-          "reviewedAt": "2026-12-09"
+          "sourceHash": "0f13d7a98bb10b30e05bd9104177f8683b0f9b171805cdf363473b69d4d54a56",
+          "reviewedAt": "2026-12-31"
         }
       }
     },
@@ -2012,13 +2012,13 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/README.md",
-          "sourceHash": "3333ee478cd171404d196722fd66494f9e758513ed681cc1217840a0f18255e2",
-          "reviewedAt": "2026-12-30"
+          "sourceHash": "1125272eaa67574d673f7c8652732dd9f6f8233f418e9b9c9b3a28d690410cb3",
+          "reviewedAt": "2026-12-31"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/README.md",
-          "sourceHash": "3333ee478cd171404d196722fd66494f9e758513ed681cc1217840a0f18255e2",
-          "reviewedAt": "2026-12-30"
+          "sourceHash": "1125272eaa67574d673f7c8652732dd9f6f8233f418e9b9c9b3a28d690410cb3",
+          "reviewedAt": "2026-12-31"
         }
       }
     },
