@@ -144,8 +144,30 @@ Punkte sind als Löschkonzept-Maßnahmen ausgewiesen (Abschnitt 6.18).
 
 Die Anmeldung erfolgt über ein zentrales Identitätsmanagement (Keycloak) auf Basis von OAuth 2.0
 und OpenID Connect mit signierten Token; Passwörter werden ausschließlich als gesalzene Hashwerte
-im Identitätsmanagement gespeichert und sind der Anwendung zu keinem Zeitpunkt im Klartext
-zugänglich. Sämtliche Verbindungen sind transportverschlüsselt.
+im Identitätsmanagement gespeichert. Sämtliche Verbindungen sind transportverschlüsselt.
+
+**Umgang mit dem Klartextpasswort.** Bei der Anmeldung nimmt die Anwendung im Browser das Passwort
+im Klartext entgegen und übermittelt es unmittelbar an das Identitätsmanagement (OAuth 2.0
+„Resource Owner Password Credentials", in Keycloak „Direct Grant"). Bei Registrierung,
+Passwortänderung und einzelnen Vorgängen, die mit dem Passwort zu bestätigen sind (etwa der
+Kontolöschung), verarbeitet es zusätzlich der Nutzerdienst (UserService).
+
+> **Restrisiko.** Wer die ausgelieferte Webanwendung oder das Identitätsmanagement kontrolliert,
+> kann eingegebene Passwörter mitlesen. Besteht für ein Konto eine passwortversiegelte Kopie des
+> Wiederherstellungsschlüssels, lässt sich mit dem Passwort und Lesezugriff auf die
+> Matrix-Kontodaten auch der bisherige Nachrichtenverlauf entschlüsseln. Bei kurzen, schwachen oder
+> vor Einführung der Passwortrichtlinie gesetzten Passwörtern genügt dafür bereits ein entwendeter
+> Datenbankabzug des Matrix-Servers, weil sich das Passwort offline erraten lässt. Diese Risiken
+> sind in ADR-048 bewusst akzeptiert.
+>
+> **Gegenmaßnahme.** Träger mit hohem Schutzbedarf wählen je Rolle den Modus
+> „Wiederherstellungsschlüssel"; eine passwortversiegelte Kopie entsteht dann nicht. Die Umstellung
+> wirkt nur für danach angelegte Konten, bestehende behalten ihre Kopie. Vor einer manipulierten
+> Webanwendung schützt auch dieser Modus nicht allgemein.
+>
+> **Offen.** Auch wer den Nutzerdienst kontrolliert, kann bei den genannten Vorgängen Passwörter
+> mitlesen. ADR-048 behandelt den Nutzerdienst nicht als Stelle, die Klartextpasswörter
+> verarbeitet; über dieses Risiko ist noch zu entscheiden (ORISO-Docs, Issue 322).
 
 **Rollenmodell.** Die Plattform kennt vier Personalebenen sowie die ratsuchende Person; intern
 bilden feingranulare Realm-Rollen die API-Rechte ab.
@@ -172,16 +194,18 @@ Trägers erlaubt, ohne dessen vertrauliche Betriebs- und Beratungsmetadaten eins
 existiert derzeit nicht. Dieses Restrisiko ist in Abschnitt 6.16 behandelt.
 
 **Zwei-Faktor-Authentisierung.** Als zweiter Faktor stehen eine Authenticator-Anwendung (TOTP,
-sechsstelliger Code, 30-Sekunden-Intervall) sowie ein E-Mail-Einmalcode (sechsstellig,
-Gültigkeit 15 Minuten, höchstens drei Fehlversuche) zur Verfügung. Für Ratsuchende ist die
-Einrichtung optional. Für alle über das Einladungsverfahren angelegten Konten — insbesondere
+sechsstelliger Code, 30-Sekunden-Intervall) sowie ein E-Mail-Einmalcode (sechsstellig, Gültigkeit 15
+Minuten, höchstens drei Fehlversuche) zur Verfügung. Für Ratsuchende ist die Einrichtung optional;
+das verbleibende Risiko, dass eine Person mit Kenntnis des Passworts den Beratungsverlauf lesen
+kann, ist bewusst akzeptiert und in ADR-047 begründet. Als Gegenmaßnahme ist dort eine Empfehlung in
+der Anwendung beschlossen. Für alle über das Einladungsverfahren angelegten Konten — insbesondere
 Träger- und Beratungsstellen-Administration sowie Beratende — ist die Einrichtung **verbindlicher
 Bestandteil der Kontoaktivierung**: Das Konto bleibt gesperrt, bis ein zweiter Faktor aktiv ist.
 Eine Befreiung ist ausschließlich administrativ möglich, setzt die Angabe eines Grundes voraus und
 wird personenbezogen mit Zeitpunkt und veranlassender Person dokumentiert. Für die
 Plattform-Administration besteht demgegenüber lediglich eine Aufforderung beim Anmelden, die
-sitzungsweise zurückgestellt werden kann („später einrichten") und bei der nächsten Anmeldung
-erneut erscheint; ein technischer Zwang besteht insoweit nicht.
+sitzungsweise zurückgestellt werden kann („später einrichten") und bei der nächsten Anmeldung erneut
+erscheint; ein technischer Zwang besteht insoweit nicht.
 
 > **Ehrliche Grenzbenennung.** Die maßgebliche Konfiguration des Identitätsmanagements wird beim
 > Erststart importiert und anschließend zur Laufzeit durch Skripte verändert; keine der im
@@ -328,10 +352,12 @@ nicht.
 5. **Serverseitiges Schlüssel-Backup („Silent Key Backup").** Zur Wiederherstellung nach
    Geräteverlust oder Neuanmeldung wird ein serverseitiges, seinerseits verschlüsseltes Backup
    aller Raumschlüssel geführt. Der Schlüssel zu diesem Backup liegt in einem verschlüsselten
-   Geheimspeicher (Secret Storage), der ausschließlich über einen beim Nutzer verbleibenden
-   Wiederherstellungsschlüssel geöffnet werden kann. Der Server kann die gesicherten Schlüssel
-   nicht lesen. Ein Zurücksetzen des Backups ist destruktiv: Die zuvor gesicherte Historie wird
-   dauerhaft unlesbar.
+   Geheimspeicher (Secret Storage), der nur mit dem Wiederherstellungsschlüssel geöffnet werden
+   kann. Je nach Einstellung des Trägers verbleibt dieser allein beim Nutzer, oder der Server
+   verwahrt zusätzlich eine mit dem Anmeldepasswort versiegelte Kopie. Ohne den
+   Wiederherstellungsschlüssel oder dieses Passwort kann der Server die gesicherten Schlüssel nicht
+   lesen; das Restrisiko der versiegelten Kopie beschreibt Abschnitt 6.5. Ein Zurücksetzen
+   des Backups ist destruktiv: Die zuvor gesicherte Historie wird dauerhaft unlesbar.
 6. **Geparktes Gerät (Device Dehydration).** Ein zusätzliches, hinterlegtes Pseudo-Gerät zur
    nahtlosen Wiederaufnahme ist implementiert, steht jedoch unter einem Freigabeschalter und ist
    nur bei dessen Aktivierung wirksam. Es erweitert die Angriffsfläche um eine serverseitig
@@ -345,16 +371,18 @@ keine Beratungsdaten den Heimserver der Plattform in Richtung fremder Server.
 
 > **Ehrliche Abgrenzung — was zugesichert wird und was nicht.** Zugesichert wird, dass
 > Beratungsinhalte den Server ausschließlich verschlüsselt erreichen und verlassen und dass
-> Betreiber und Dienstleister sie nicht im Klartext einsehen können. **Nicht** zugesichert wird
-> ein kryptografischer Ausschluss jeder denkbaren Betreiberhandlung: Der Heimserver verfügt über
-> administrative Funktionen, mit denen sich Sitzungstoken für Nutzerkonten ausstellen lassen; ein
-> so erlangter Zugang könnte künftige Schlüssel empfangen. Innerhalb einer Beratungsstelle ist die
-> maßgebliche Vertraulichkeitsgrenze zudem nicht die Verschlüsselung, sondern die
-> anwendungsseitige Zugriffskontrolle in Verbindung mit dem protokollierten Übergabeverfahren
-> (ADR-002, Abschnitt 6.13). Diese Unterscheidung wird bewusst offengelegt, weil ein pauschales
-> Verschlüsselungsversprechen den tatsächlichen Schutz falsch beschreiben würde. Als
-> flankierende organisatorische Maßnahme ist der administrative Zugriff auf den Heimserver beim
-> Betreiber vertraglich zu binden und zu protokollieren.
+> Betreiber und Dienstleister sie im regulären Betrieb nicht im Klartext einsehen können. **Nicht**
+> zugesichert wird ein kryptografischer Ausschluss jeder denkbaren Betreiberhandlung: Der Heimserver
+> verfügt über administrative Funktionen, mit denen sich Sitzungstoken für Nutzerkonten ausstellen
+> lassen; ein so erlangter Zugang könnte künftige Schlüssel empfangen. Bei Konten mit
+> passwortversiegelter Kopie könnte ein Betreiber, der Passwörter mitliest, zudem die bisherige
+> Historie entschlüsseln (Abschnitt 6.5). Innerhalb einer Beratungsstelle ist die maßgebliche
+> Vertraulichkeitsgrenze zudem nicht die Verschlüsselung, sondern die anwendungsseitige
+> Zugriffskontrolle in Verbindung mit dem protokollierten Übergabeverfahren (ADR-002, Abschnitt
+> 6.13). Diese Unterscheidung wird bewusst offengelegt, weil ein pauschales
+> Verschlüsselungsversprechen den tatsächlichen Schutz falsch beschreiben würde. Als flankierende
+> organisatorische Maßnahme ist der administrative Zugriff auf den Heimserver beim Betreiber
+> vertraglich zu binden und zu protokollieren.
 
 **Verbesserung gegenüber der Vorgängerplattform.** Auf der Vorgängerplattform war die
 Ende-zu-Ende-Verschlüsselung funktionsschaltergesteuert und stand neben einem serverseitigen

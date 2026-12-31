@@ -176,6 +176,28 @@ entries:
         lines: "1-36"
         expect: ["oriso.admin.twoFactorSetupDeferredFor", "deferTwoFactorSetup", "sessionStorage"]
 
+  - slug: login-password-grant-browser
+    chapter: "6.5"
+    claim: "Die Webanwendung nimmt das Passwort bei der Anmeldung im Klartext entgegen und übermittelt es im Password-Grant-Verfahren unmittelbar an das Identitätsmanagement."
+    status: live
+    decision: oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk.md
+    evidence:
+      - repo: ORISO-Frontend
+        path: src/components/sessionCookie/getKeycloakAccessToken.ts
+        expect: ["grant_type=password", "keycloakAccessToken"]
+
+  - slug: userservice-plaintext-password-operations
+    chapter: "6.5"
+    claim: "Der Nutzerdienst verarbeitet das Klartextpasswort bei Registrierung, Passwortänderung und Vorgängen, die mit dem Passwort bestätigt werden, etwa der Kontolöschung."
+    status: live
+    evidence:
+      - repo: ORISO-UserService
+        path: src/main/java/de/caritas/cob/userservice/api/facade/CreateUserFacade.java
+        expect: ["updatePassword", "getPassword"]
+      - repo: ORISO-UserService
+        path: src/main/java/de/caritas/cob/userservice/api/adapters/web/controller/UserAccountControllerDelegate.java
+        expect: ["changePassword", "deactivateAndFlagUserAccountForDeletion", "validatePasswordIgnoring2fa"]
+
   - slug: otp-mechanics
     chapter: "6.5"
     claim: "Zweiter Faktor: TOTP (6 Stellen, 30 s) oder E-Mail-Einmalcode (6 Stellen, 15 min, max. 3 Fehlversuche)."
@@ -364,13 +386,20 @@ entries:
 
   - slug: server-key-backup-secret-storage
     chapter: "6.9"
-    claim: "Serverseitiges, verschlüsseltes Schlüssel-Backup mit Geheimspeicher (4S); der Wiederherstellungsschlüssel verbleibt beim Nutzer, der Server kann die Schlüssel nicht lesen."
+    claim: "Serverseitiges, verschlüsseltes Schlüssel-Backup mit Geheimspeicher (4S); je nach Einstellung des Trägers verbleibt der Wiederherstellungsschlüssel allein beim Nutzer oder der Server verwahrt eine passwortversiegelte Kopie."
     status: live
+    decision: oriso-platform/decisions/ADR-048-password-sealed-recovery-key-copy-accepted-risk.md
     evidence:
       - repo: ORISO-Frontend
         path: src/services/matrixKeyBackupService.ts
         lines: "6-175"
         expect: ["bootstrapSecretStorage", "recoveryKey", "keyBackup"]
+      - repo: ORISO-Frontend
+        path: src/services/matrixPasswordRecoveryService.ts
+        expect: ["PASSWORD_RECOVERY_SECRET", "createRecoveryKeyFromPassphrase", "setAccountData"]
+      - repo: ORISO-UserService
+        path: src/main/java/de/caritas/cob/userservice/api/service/ChatRecoveryEnrollmentPolicyService.java
+        expect: ["ChatRecoveryEnrollmentPolicyService"]
 
   - slug: device-dehydration-behind-toggle
     chapter: "6.9"
