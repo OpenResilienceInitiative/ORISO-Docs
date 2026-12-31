@@ -191,7 +191,11 @@ every non-zero exit of the scan script.
    chat type, default to off on every level: platform, Träger and Beratungsstelle. TenantService
    delivers them as off until an admin turns one on. An "on" that was only stored because the former
    default was on does not count as a decision. If an admin turns the check on and no AI path is
-   configured, pictures that need the check are withheld.
+   configured, pictures that need the check are withheld. One exception is accepted (product decision,
+   31 Dec 2026): if only the Beratungsstelle turned the check on, no AI path is configured, and its
+   settings are still loading or could not be loaded, the picture is shown after the virus check.
+   Nothing goes to the AI provider. Withholding there would also hold back pictures on installations
+   without the AI check whenever that request is slow or fails.
 
 ### Example
 
