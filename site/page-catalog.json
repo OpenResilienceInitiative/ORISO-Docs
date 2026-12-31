@@ -1874,12 +1874,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md",
-          "sourceHash": "1bd7d82d85361874f33f70556e95e49f5d00b0d8b37878ae1398fb22f54954da",
+          "sourceHash": "18f0717c09f8fe5e94b8a0313b8c5da0acd48f4fff8845ee53159af3f6ca2f22",
           "reviewedAt": "2026-12-31"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md",
-          "sourceHash": "1bd7d82d85361874f33f70556e95e49f5d00b0d8b37878ae1398fb22f54954da",
+          "sourceHash": "18f0717c09f8fe5e94b8a0313b8c5da0acd48f4fff8845ee53159af3f6ca2f22",
           "reviewedAt": "2026-12-31"
         }
       }
