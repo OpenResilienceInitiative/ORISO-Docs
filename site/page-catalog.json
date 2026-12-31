@@ -1851,12 +1851,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md",
-          "sourceHash": "d73a1b874143689579686b8d211fa834f250f2dd307dafb606614e0f37b10041",
+          "sourceHash": "4bb714506da643cf501da0677de33faee1843aee4a718f6c3408f74b834f2751",
           "reviewedAt": "2026-12-11"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-044-finished-live-chats-read-only-archive-deleted-after-48-hours.md",
-          "sourceHash": "d73a1b874143689579686b8d211fa834f250f2dd307dafb606614e0f37b10041",
+          "sourceHash": "4bb714506da643cf501da0677de33faee1843aee4a718f6c3408f74b834f2751",
           "reviewedAt": "2026-12-11"
         }
       }
@@ -1874,12 +1874,12 @@
       "translations": {
         "de": {
           "path": "site/translations/de/oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md",
-          "sourceHash": "7864bd66da8c455db22d55e099ffdad4b171f90a6994fb90767ad152d555a6ef",
+          "sourceHash": "0f13d7a98bb10b30e05bd9104177f8683b0f9b171805cdf363473b69d4d54a56",
           "reviewedAt": "2026-12-31"
         },
         "en": {
           "path": "site/translations/en/oriso-platform/decisions/ADR-045-cross-tenant-access-only-for-the-directly-assigned-counsellor.md",
-          "sourceHash": "7864bd66da8c455db22d55e099ffdad4b171f90a6994fb90767ad152d555a6ef",
+          "sourceHash": "0f13d7a98bb10b30e05bd9104177f8683b0f9b171805cdf363473b69d4d54a56",
           "reviewedAt": "2026-12-31"
         }
       }
