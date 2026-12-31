@@ -83,7 +83,8 @@ class RenderArtifactTests(unittest.TestCase):
    self.assertEqual(record['inputHash'],digest(data['markdown'].encode()))
    for filename,info in record['artifacts'].items():
     path=artifact/filename;self.assertEqual(info['bytes'],path.stat().st_size);self.assertEqual(info['sha256'],digest(path.read_bytes()))
-   pdf=PdfReader(artifact/f'dsfa-v5-draft-{locale}.pdf');text=' '.join('\n'.join(page.extract_text().splitlines()[2:]) for page in pdf.pages)
+   pdf=PdfReader(artifact/f'dsfa-v5-draft-{locale}.pdf');text=' '.join(re.sub(r'\A\s*ORISO DSFA [^\n]*NICHT FREIGEGEBEN\s+\d+\s*\n','',page.extract_text()) for page in pdf.pages)
+   for number,page in enumerate(pdf.pages,1):self.assertRegex(page.extract_text(),rf'\A\s*ORISO DSFA v5-draft · {locale.upper()} · UNAPPROVED / NICHT FREIGEGEBEN\s+{number}\s*\n')
    self.assertIn('v5-draft',pdf.metadata.title);self.assertIn('UNAPPROVED',text)
    parser=Blocks();parser.feed(public_body(data));normal_pdf=normal(text)
    for block in parser.blocks:self.assertTrue(normal(block) in normal_pdf,'Missing PDF block: '+block[:120])
