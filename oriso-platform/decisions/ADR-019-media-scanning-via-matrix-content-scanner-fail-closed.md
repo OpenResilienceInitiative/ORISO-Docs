@@ -1,6 +1,6 @@
 # ADR-019 — Media scanning via matrix-content-scanner, fail-closed, pluggable AI check
 
-**Status:** Accepted · **Date:** 2026-07-18 · **Amended:** 2026-12-01 (E2EE addendum), 2026-12-22 (AI check per room, see the end)
+**Status:** Accepted · **Date:** 2026-07-18 · **Amended:** 2026-12-01 (E2EE addendum), 2026-12-22 (AI check per room, see the end), 2026-12-31 (AI check only with the sender's consent, same section)
 
 > **Renumbered 2026-08-08 from ADR-014 (ORISO-Docs#73).** Two accepted ADRs both carried
 > the number 014, so every cross-reference to "ADR-014" was ambiguous. The later of the two —
@@ -131,7 +131,8 @@ that processes attachment plaintext.
 
 ## Amendment 2026-12-22 — the AI check applies per room, and people may open an unjudged picture at their own risk
 
-**Tracking:** ORISO-Frontend#2976 · **Decided by:** the product owner, 9–10 December 2026.
+**Tracking:** ORISO-Frontend#2976 · **Decided by:** the product owner, 9–10 December 2026; consent
+rule (Decision 5): 30 December 2026.
 
 ### Why
 
@@ -162,18 +163,36 @@ every non-zero exit of the scan script.
    or `unavailable`, or the AI path does not answer, anyone in the room may, after an explicit
    confirmation, download the picture through the virus-only path. The picture is never shown
    inline. `unsafe` and `virus` never offer this: nobody, counsellors included, can open them.
-5. **Consent.** Before the first picture in a room with the check on, the sender confirms a notice;
-   the consent is stored per person and room in the UserService and can be revoked in the session's
-   "Einwilligungen" menu item. With the switch off there is no notice and nothing goes to Mistral.
+5. **Only with the sender's consent.** A picture goes to the AI provider only if its sender had
+   consented when sending it and has not revoked since.
+   - **Asking.** Before the first picture in a room with the check on, the sender confirms a notice.
+     Without that, the app sends no picture. The UserService stores the consent per person and room;
+     it can be revoked in the session's "Einwilligungen" menu item. With the switch off there is no
+     notice and nothing goes to Mistral.
+   - **Applying.** Before it fetches a picture, the recipient's client asks the UserService for the
+     room's active consents. The sender must be listed, with a consent no later than the message.
+     Consenting again starts a new time, so pictures from before a revocation stay uncovered.
+   - **Without consent.** The picture takes the virus-only path. If that clears it, it is shown and
+     marked "Nicht KI-geprüft" ("Not AI-checked"). The manual reveal in live chats stays.
+   - **Fail closed towards the provider.** While the answer is pending, nothing is fetched. A missing,
+     late or unreadable answer counts as "no consent". If the room's switch cannot be read, the
+     picture is withheld.
+6. **Off by default.** The chart deploys no AI path unless an operator enables it, confirms the signed
+   sub-processor agreement and supplies the API key. The Admin switches count as off unless both the
+   main switch and the one for the chat type are on.
 
 ### Example
 
 The self-help group "Trauer" has the switch on; supervision has it off. A member posts a nude
-picture: the other members' clients fetch it through the AI path, Pixtral answers `UNSAFE`, and
-everyone sees a grey tile that cannot be opened. The group still sees that something was sent,
+picture and had consented: the other members' clients fetch it through the AI path, the model
+answers `UNSAFE`, and everyone sees a grey tile that cannot be opened. The group still sees that something was sent,
 which often signals a crisis. A blurry photo of a letter gets `UNSURE`: the tile says the check
 was unsure and offers "Auf eigenes Risiko herunterladen". In supervision the same pictures only
 pass the virus scan, with no delay and no data going to Mistral.
+
+A member consents on Monday, sends a picture, and revokes on Tuesday. Whoever opens the group on
+Wednesday gets that picture through the virus-only path, marked "Nicht KI-geprüft". If somebody's
+client already had it checked on Monday, Mistral has received it; revoking does not call it back.
 
 Without this amendment, the only options were the AI check for every room (supervision pictures to
 Mistral, Admin switches without effect) or for none (no protection for the groups that need it).
@@ -186,8 +205,28 @@ Mistral, Admin switches without effect) or for none (no protection for the group
   the blocked direct media route stay server-enforced for every client.
 - The verdict endpoint reveals the verdict for a media id to anyone who knows the id. Media ids are
   random and already grant the file itself to members; the verdict is less than that.
-- Mistral sees only pictures from rooms whose switch is on, and only after the sender's consent.
+- With unmodified clients, Mistral sees only pictures from rooms whose switch is on and whose sender's
+  consent covers them. It gets the pixels only, without EXIF data such as the GPS position.
+- **A picture without consent is not covered by the protection.** A nude picture from a sender who
+  revoked is shown after the virus scan alone. This is the second deliberate exception to property 1:
+  the sender's consent outranks the AI check.
 - Code: ORISO-Helm (second scanner instance, verdict sidecar), ORISO-UserService (consent API),
   ORISO-Frontend (path choice, states, consent dialog). Activation on any environment still needs
   the signed sub-processor agreement (ORISO-Admin#734) and an explicit operator decision.
+
+### Known limits of the consent rule
+
+- **The recipient's client applies the rule, not the server.** The AI scanner does not check consent.
+  A modified client in the room could send a picture to the AI path although its sender did not agree.
+- **A consent answer may be reused for up to 5 seconds**, so that a room with many pictures asks once.
+  A revocation made on another device can therefore take effect up to 5 seconds late. A check that is
+  already running is not stopped.
+- **Room members can see who has consented.** The UserService gives current members the Matrix id and
+  consent time of everyone with an active consent in that room. Non-members get nothing.
+- **Provider retention is 30 days unless zero retention is approved.** Mistral keeps inputs and outputs
+  for 30 rolling days to monitor abuse. Zero data retention must be requested and approved for the
+  account. The "zero-retention" in the original Decision is therefore a condition to fulfil, not a
+  given; the chart can neither switch it on nor prove it.
+- **Model.** The default is `ministral-14b-2512`. Mistral retired its predecessor `pixtral-12b-2409`.
+  If a model is retired, every check that needs it answers `unavailable`.
 

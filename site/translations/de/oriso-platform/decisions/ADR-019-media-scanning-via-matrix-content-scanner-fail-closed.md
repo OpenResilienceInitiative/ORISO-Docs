@@ -1,6 +1,6 @@
 # ADR-019 — Medienprüfung über matrix-content-scanner: im Fehlerfall gesperrt, austauschbare KI-Prüfung
 
-**Status:** Angenommen · **Datum:** 2026-07-18 · **Ergänzt:** 2026-12-01 (E2EE-Nachtrag), 2026-12-22 (KI-Prüfung pro Raum, siehe Ende)
+**Status:** Angenommen · **Datum:** 2026-07-18 · **Ergänzt:** 2026-12-01 (E2EE-Nachtrag), 2026-12-22 (KI-Prüfung pro Raum, siehe Ende), 2026-12-31 (KI-Prüfung nur mit Einwilligung der sendenden Person, gleicher Abschnitt)
 
 > **Am 2026-08-08 von ADR-014 umnummeriert (ORISO-Docs#73).** Zwei angenommene ADRs trugen beide die Nummer 014, weshalb jeder Querverweis auf „ADR-014“ mehrdeutig war. Der spätere der beiden — dieser, angenommen am 2026-07-18 — erhielt die neue Nummer. `ADR-014-shared-legal-text-objects-…` (angenommen am 2026-07-16) behält 014. Eingehende Verweise in `0 - Docs` wurden entsprechend angepasst.
 
@@ -76,7 +76,7 @@ Der Scanner hält den Klartext jedes geprüften Anhangs kurzzeitig. Das ist bei 
 
 ## Nachtrag 2026-12-22 — die KI-Prüfung gilt pro Raum, und ungeklärte Bilder lassen sich auf eigenes Risiko öffnen
 
-**Tracking:** ORISO-Frontend#2976 · **Entschieden vom Product Owner am 9. und 10. Dezember 2026.**
+**Tracking:** ORISO-Frontend#2976 · **Entschieden vom Product Owner am 9. und 10. Dezember 2026; Einwilligungsregel (Entscheidung 5) am 30. Dezember 2026.**
 
 ### Warum
 
@@ -90,11 +90,18 @@ Zwei weitere Lücken: Eine Prüfung, die nicht laufen konnte (Anbieter nicht err
 2. **Der Client des Empfängers wählt den Pfad nach der Einstellung des Raums.** Das Frontend liest `featureMediaAiScan<ChatType>Enabled` über die Kaskade der Gesprächsfunktionen. Ist der Schalter an, aber kein KI-Pfad konfiguriert, bleibt das Bild gesperrt.
 3. **Ein Ergebnis-Endpunkt nennt den Grund.** Das Prüfskript der KI-Instanz hält pro Medien-ID ein Wort fest (`clean`, `virus`, `unsafe`, `uncertain`, `unavailable`). Ein Begleitdienst liefert es lesend unter `/_media_ai/verdict/<server>/<mediaId>` aus. Das Modell antwortet jetzt `SAFE`, `UNSAFE` oder `UNSURE`. `UNSURE` ist Exit-Code 3 (wird gecacht, sperrt).
 4. **Download auf eigenes Risiko, die bewusste Ausnahme von Eigenschaft 1.** Bei `uncertain`, `unavailable` oder wenn der KI-Pfad nicht antwortet, darf jede Person im Raum das Bild nach ausdrücklicher Bestätigung über den reinen Virenpfad herunterladen. Inline angezeigt wird es nie. Bei `unsafe` und `virus` gibt es diesen Weg nicht: Niemand kann diese Bilder öffnen, auch Beraterinnen und Berater nicht.
-5. **Einwilligung.** Vor dem ersten Bild in einem Raum mit eingeschalteter Prüfung bestätigt die sendende Person einen Hinweis. Die Einwilligung wird pro Person und Raum im UserService gespeichert und lässt sich im Menüpunkt „Einwilligungen“ der Sitzung widerrufen. Ist der Schalter aus, gibt es keinen Hinweis, und nichts geht an Mistral.
+5. **Nur mit Einwilligung der sendenden Person.** Ein Bild geht nur dann an den KI-Anbieter, wenn die sendende Person beim Senden eingewilligt hatte und seitdem nicht widerrufen hat.
+   - **Abfrage.** Vor dem ersten Bild in einem Raum mit eingeschalteter Prüfung bestätigt die sendende Person einen Hinweis. Ohne Bestätigung sendet die App kein Bild. Der UserService speichert die Einwilligung pro Person und Raum; widerrufen lässt sie sich im Menüpunkt „Einwilligungen“ der Sitzung. Ist der Schalter aus, gibt es keinen Hinweis, und nichts geht an Mistral.
+   - **Anwendung.** Bevor der Client des Empfängers ein Bild holt, fragt er beim UserService die aktiven Einwilligungen des Raums ab. Die sendende Person muss dort stehen, und ihre Einwilligung darf nicht jünger sein als die Nachricht. Eine erneute Einwilligung beginnt mit neuer Zeit; Bilder von vor dem Widerruf bleiben deshalb ohne Einwilligung.
+   - **Ohne Einwilligung.** Das Bild nimmt den reinen Virenpfad. Gibt dieser es frei, wird es angezeigt und mit „Nicht KI-geprüft“ gekennzeichnet. Das manuelle Aufdecken in Live-Chats bleibt.
+   - **Im Zweifel nicht an den Anbieter.** Solange die Antwort aussteht, wird nichts geholt. Eine fehlende, verspätete oder unlesbare Antwort zählt als „keine Einwilligung“. Lässt sich der Schalter des Raums nicht lesen, bleibt das Bild gesperrt.
+6. **Standardmäßig aus.** Das Chart stellt den KI-Pfad nur bereit, wenn der Betrieb ihn einschaltet, den unterschriebenen AVV mit dem Unterauftragsverarbeiter bestätigt und den API-Schlüssel hinterlegt. Die Admin-Schalter gelten als aus, solange nicht der Hauptschalter und der Schalter des Chat-Typs beide an sind.
 
 ### Beispiel
 
-In der Selbsthilfegruppe „Trauer“ ist der Schalter an, in der Supervision aus. Ein Mitglied schickt ein Nacktbild. Die Clients der anderen holen es über den KI-Pfad, Pixtral antwortet `UNSAFE`, und alle sehen eine graue Kachel, die sich nicht öffnen lässt. Die Gruppe sieht trotzdem, dass etwas geschickt wurde. Das ist oft ein Hinweis auf eine Krise. Ein unscharfes Foto eines Briefes bekommt `UNSURE`: Die Kachel sagt, dass die Prüfung unsicher war, und bietet „Auf eigenes Risiko herunterladen“ an. In der Supervision durchlaufen dieselben Bilder nur die Virenprüfung, ohne Verzögerung und ohne dass Daten an Mistral gehen.
+In der Selbsthilfegruppe „Trauer“ ist der Schalter an, in der Supervision aus. Ein Mitglied, das eingewilligt hat, schickt ein Nacktbild. Die Clients der anderen holen es über den KI-Pfad, das Modell antwortet `UNSAFE`, und alle sehen eine graue Kachel, die sich nicht öffnen lässt. Die Gruppe sieht trotzdem, dass etwas geschickt wurde. Das ist oft ein Hinweis auf eine Krise. Ein unscharfes Foto eines Briefes bekommt `UNSURE`: Die Kachel sagt, dass die Prüfung unsicher war, und bietet „Auf eigenes Risiko herunterladen“ an. In der Supervision durchlaufen dieselben Bilder nur die Virenprüfung, ohne Verzögerung und ohne dass Daten an Mistral gehen.
+
+Ein Mitglied willigt am Montag ein, schickt ein Bild und widerruft am Dienstag. Wer die Gruppe am Mittwoch öffnet, bekommt das Bild über den reinen Virenpfad, gekennzeichnet mit „Nicht KI-geprüft“. Hat ein anderer Client es schon am Montag prüfen lassen, hat Mistral es erhalten; der Widerruf holt es nicht zurück.
 
 Ohne diesen Nachtrag gäbe es nur die KI-Prüfung für alle Räume (Supervisionsbilder gehen an Mistral, die Admin-Schalter wirken nicht) oder für keinen (kein Schutz für die Gruppen, die ihn brauchen).
 
@@ -102,6 +109,15 @@ Ohne diesen Nachtrag gäbe es nur die KI-Prüfung für alle Räume (Supervisions
 
 - Welcher Pfad genutzt wird, setzt der Client des Empfängers durch. Ein veränderter Client könnte in einem Raum mit eingeschaltetem Schalter den Virenpfad abfragen. Das ist akzeptiert: Die KI-Prüfung schützt Menschen davor, belastende Bilder versehentlich zu sehen. Sie ist keine Zugriffskontrolle. Virenprüfung und die gesperrte direkte Medienroute bleiben für jeden Client serverseitig durchgesetzt.
 - Der Ergebnis-Endpunkt verrät das Ergebnis zu einer Medien-ID allen, die die ID kennen. Medien-IDs sind zufällig und geben Mitgliedern ohnehin die Datei selbst. Das Ergebnis ist weniger als das.
-- Mistral sieht nur Bilder aus Räumen mit eingeschaltetem Schalter, und nur nach Einwilligung der sendenden Person.
+- Bei unveränderten Clients sieht Mistral nur Bilder aus Räumen mit eingeschaltetem Schalter, die von der Einwilligung der sendenden Person gedeckt sind. Übermittelt werden nur die Bildpunkte, ohne EXIF-Daten wie die GPS-Position.
+- **Ein Bild ohne Einwilligung ist vom Schutz nicht erfasst.** Ein Nacktbild von jemandem, der widerrufen hat, wird allein nach der Virenprüfung angezeigt. Das ist die zweite bewusste Ausnahme von Eigenschaft 1: Die Einwilligung der sendenden Person geht der KI-Prüfung vor.
 - Code: ORISO-Helm (zweite Scanner-Instanz, Ergebnis-Begleitdienst), ORISO-UserService (Einwilligungs-API), ORISO-Frontend (Pfadwahl, Zustände, Einwilligungsdialog). Die Aktivierung in einer Umgebung braucht weiterhin den unterschriebenen AVV mit dem Unterauftragsverarbeiter (ORISO-Admin#734) und eine ausdrückliche Entscheidung des Betreibers.
+
+### Bekannte Grenzen der Einwilligungsregel
+
+- **Der Client des Empfängers wendet die Regel an, nicht der Server.** Der KI-Scanner prüft die Einwilligung nicht. Ein veränderter Client im Raum könnte ein Bild an den KI-Pfad geben, obwohl die sendende Person nicht zugestimmt hat.
+- **Eine Antwort zur Einwilligung darf bis zu 5 Sekunden wiederverwendet werden**, damit ein Raum mit vielen Bildern nur einmal fragt. Ein Widerruf auf einem anderen Gerät kann deshalb bis zu 5 Sekunden später wirken. Eine bereits laufende Prüfung wird nicht abgebrochen.
+- **Mitglieder des Raums können sehen, wer eingewilligt hat.** Der UserService nennt aktuellen Mitgliedern die Matrix-ID und den Zeitpunkt der Einwilligung aller Personen mit aktiver Einwilligung in diesem Raum. Wer nicht Mitglied ist, erhält nichts.
+- **Der Anbieter speichert 30 Tage, sofern „Zero Data Retention“ nicht genehmigt ist.** Mistral bewahrt Ein- und Ausgaben 30 Tage rollierend auf, um Missbrauch zu erkennen. Dieser Verzicht auf Speicherung muss für das Konto beantragt und genehmigt werden. „Keine Aufbewahrung“ in der ursprünglichen Entscheidung ist daher eine zu erfüllende Bedingung, keine gegebene Tatsache; das Chart kann sie weder einschalten noch nachweisen.
+- **Modell.** Voreingestellt ist `ministral-14b-2512`. Den Vorgänger `pixtral-12b-2409` hat Mistral abgeschaltet. Wird ein Modell abgeschaltet, antwortet jede Prüfung, die es braucht, mit `unavailable`.
 
